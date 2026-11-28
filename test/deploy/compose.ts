@@ -1,26 +1,368 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
+// The committed compose file and its rules, read as text by the deploy tests.
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { parse } from "yaml";
+import type { ScalarTag } from "yaml";
 
-export const COMPOSE_PATH: string = "";
+const REPO_ROOT = resolve(import.meta.dirname, "..", "..");
 
-export const STACK_SERVICES: readonly string[] = [];
+export const COMPOSE_PATH: string = "deploy/compose.yaml";
 
-export const ONE_SHOT_SERVICES: readonly string[] = [];
+export const STACK_SERVICES: readonly string[] = [
+  "ursitoare",
+  "postgres",
+  "keycloak",
+  "mintkey-broker",
+  "mintkey-proxy",
+  "mintkey-vault",
+];
 
-export const STACK_LIMITS: Readonly<Record<string, string>> = {};
+export const ONE_SHOT_SERVICES: readonly string[] = ["owner-job"];
 
-export const MINTKEY_DIGESTS: Readonly<Record<string, string>> = {};
+export const STACK_LIMITS: Readonly<Record<string, string>> = {
+  ursitoare: "512m",
+  postgres: "512m",
+  keycloak: "768m",
+  "mintkey-broker": "128m",
+  "mintkey-proxy": "128m",
+  "mintkey-vault": "320m",
+};
+
+export const MINTKEY_DIGESTS: Readonly<Record<string, string>> = {
+  keycloak: "sha256:3f3c5f8e03c614774b4bd9173b88391fefa4153bfc010d8012d59ad825377332",
+  "mintkey-broker": "sha256:f38871ef0555d5c3213de5d562f57b51de817b606a5b1005d43e5aad53ad0e5d",
+  "mintkey-proxy": "sha256:290571d9f98d155384367401fafb270de83d9fee4fa91f40594307f45b8c9305",
+  "mintkey-vault": "sha256:45fd9f1c27f1b84016032508ef51f2e1abcf9af9292bfb8c7add544ff479eb35",
+};
 
 export const OWNER_JOB_STEPS: readonly string[] = [];
 
-export function readCompose(_path?: string): unknown {
-  throw new Error("not implemented");
+const ENGINE_IMAGE = "ursitoare/ursitoare:local";
+const POSTGRES_IMAGE =
+  "postgres:18@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b";
+
+const PINNED_IMAGES: Readonly<Record<string, string>> = {
+  keycloak: `quay.io/keycloak/keycloak:26.8.1@${MINTKEY_DIGESTS.keycloak}`,
+  "mintkey-broker": `ghcr.io/welikecode/mintkey-broker:sha-8766937@${MINTKEY_DIGESTS["mintkey-broker"]}`,
+  "mintkey-proxy": `ghcr.io/welikecode/mintkey-proxy-plugin:sha-8766937@${MINTKEY_DIGESTS["mintkey-proxy"]}`,
+  "mintkey-vault": `ghcr.io/welikecode/mintkey-vault-adapter:sha-8766937@${MINTKEY_DIGESTS["mintkey-vault"]}`,
+};
+
+const MINTKEY_SERVICES: readonly string[] = [
+  "mintkey-broker",
+  "mintkey-proxy",
+  "mintkey-vault",
+];
+
+const GOMEMLIMITS: Readonly<Record<string, string>> = {
+  "mintkey-broker": "100MiB",
+  "mintkey-proxy": "100MiB",
+  "mintkey-vault": "256MiB",
+};
+
+const GUARDED_KEYCLOAK_NAMES: readonly string[] = [
+  "KC_URSITOARE_CLIENT_SECRET",
+  "KC_URSITOARE_FIRST_USER",
+  "KC_URSITOARE_FIRST_PASSWORD",
+];
+
+const TOP_LEVEL_VOLUMES: readonly string[] = [
+  "pgdata",
+  "vault-data",
+  "broker-wal",
+  "proxy-wal",
+];
+
+const SERVICE_VOLUMES: Readonly<Record<string, readonly string[]>> = {
+  postgres: ["pgdata:/var/lib/postgresql", "./postgres/initdb:/docker-entrypoint-initdb.d:ro"],
+  keycloak: ["./keycloak/import:/opt/keycloak/data/import:ro"],
+  "mintkey-broker": ["broker-wal:/var/lib/mintkey"],
+  "mintkey-proxy": ["proxy-wal:/var/lib/mintkey"],
+  "mintkey-vault": ["vault-data:/var/lib/mintkey"],
+};
+
+const DEPENDENCIES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  ursitoare: {
+    "owner-job": "service_completed_successfully",
+    "mintkey-broker": "service_healthy",
+    "mintkey-proxy": "service_healthy",
+    "mintkey-vault": "service_healthy",
+  },
+  "owner-job": { postgres: "service_healthy" },
+  keycloak: { postgres: "service_healthy" },
+  "mintkey-proxy": {
+    "mintkey-broker": "service_healthy",
+    "mintkey-vault": "service_healthy",
+  },
+};
+
+function tagged(name: string): ScalarTag {
+  return {
+    tag: name,
+    resolve: (value: string) => ({ [name]: parse(value) }),
+  };
+}
+
+export function readCompose(path?: string): unknown {
+  const file = join(REPO_ROOT, path ?? COMPOSE_PATH);
+  const text = readFileSync(file, "utf8");
+  return parse(text, { customTags: [tagged("!reset"), tagged("!override")] }) as unknown;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isMovingTag(image: string): boolean {
+  if (image.includes("@sha256:")) return false;
+  const withoutDigest = image.split("@")[0] ?? image;
+  const lastSlash = withoutDigest.lastIndexOf("/");
+  const lastColon = withoutDigest.lastIndexOf(":");
+  if (lastColon <= lastSlash) return true;
+  return withoutDigest.slice(lastColon + 1) === "latest";
+}
+
+function environmentProblems(
+  name: string,
+  environment: unknown,
+  problems: string[],
+): Record<string, unknown> {
+  if (environment !== undefined && !isRecord(environment)) {
+    problems.push(`${name}: environment must be a map`);
+    return {};
+  }
+  return isRecord(environment) ? environment : {};
+}
+
+function imageProblems(name: string, service: Record<string, unknown>, problems: string[]): void {
+  if (name === "postgres") {
+    if (service.image !== POSTGRES_IMAGE) {
+      problems.push("postgres: image is not postgres:18 pinned by a sha256 digest");
+    }
+    return;
+  }
+  if (name === "ursitoare" || name === "owner-job") {
+    if (service.image !== ENGINE_IMAGE) {
+      problems.push(`${name}: image is not ${ENGINE_IMAGE}`);
+    }
+    const build = service.build;
+    if (
+      !isRecord(build) ||
+      build.context !== ".." ||
+      build.dockerfile !== "Dockerfile"
+    ) {
+      problems.push(`${name}: build is not context .. and Dockerfile`);
+    }
+    return;
+  }
+  const expected = PINNED_IMAGES[name];
+  if (expected === undefined) return;
+  const image = service.image;
+  if (image === expected) return;
+  if (typeof image === "string" && isMovingTag(image)) {
+    problems.push(`${name}: image uses a moving tag`);
+  } else {
+    problems.push(`${name}: image is not the pinned reference`);
+  }
+}
+
+function longRunningProblems(
+  name: string,
+  service: Record<string, unknown>,
+  problems: string[],
+): void {
+  if (Object.prototype.hasOwnProperty.call(service, "container_name")) {
+    problems.push(`${name}: container_name is set`);
+  }
+  if (service.restart !== "unless-stopped") {
+    problems.push(`${name}: restart is not unless-stopped`);
+  }
+  if (!isRecord(service.healthcheck)) {
+    problems.push(`${name}: no healthcheck`);
+  }
+  const expectedLimit = STACK_LIMITS[name] ?? "";
+  if (service.mem_limit !== expectedLimit) {
+    problems.push(`${name}: mem_limit is ${String(service.mem_limit)}, expected ${expectedLimit}`);
+  }
+}
+
+function keycloakProblems(
+  environment: Record<string, unknown>,
+  realmPlaceholders: readonly string[],
+  problems: string[],
+): void {
+  for (const placeholder of realmPlaceholders) {
+    if (!Object.prototype.hasOwnProperty.call(environment, placeholder)) {
+      problems.push(`keycloak: environment lacks ${placeholder}`);
+    }
+  }
+  for (const name of GUARDED_KEYCLOAK_NAMES) {
+    const value = environment[name];
+    const pattern = new RegExp(`^\\$\\{${name}:\\?[^}]+\\}$`);
+    if (typeof value !== "string" || !pattern.test(value)) {
+      problems.push(`keycloak: ${name} is not \${${name}:?message}`);
+    }
+  }
+}
+
+function guardedReferenceProblems(
+  services: Record<string, unknown>,
+  problems: string[],
+): void {
+  for (const [name, service] of Object.entries(services)) {
+    if (!isRecord(service)) continue;
+    const environment = service.environment;
+    if (!isRecord(environment)) continue;
+    for (const [variable, value] of Object.entries(environment)) {
+      if (typeof value !== "string") continue;
+      const pattern = /\$\{([A-Za-z_][A-Za-z0-9_]*)([^}]*)\}/g;
+      let match: RegExpExecArray | null;
+      while ((match = pattern.exec(value)) !== null) {
+        const referenced = match[1];
+        if (referenced === undefined || !GUARDED_KEYCLOAK_NAMES.includes(referenced)) continue;
+        const suffix = match[2] ?? "";
+        if (!suffix.startsWith(":?")) {
+          problems.push(`${name}: ${variable} reads ${referenced} without :?`);
+        }
+      }
+    }
+  }
+}
+
+function volumeProblems(doc: Record<string, unknown>, problems: string[]): void {
+  const volumes = isRecord(doc.volumes) ? doc.volumes : {};
+  for (const name of TOP_LEVEL_VOLUMES) {
+    if (!Object.prototype.hasOwnProperty.call(volumes, name)) {
+      problems.push(`volumes: missing ${name}`);
+    }
+  }
+  for (const name of Object.keys(volumes)) {
+    if (!TOP_LEVEL_VOLUMES.includes(name)) {
+      problems.push(`volumes: unexpected ${name}`);
+    }
+  }
+}
+
+function serviceVolumeProblems(
+  services: Record<string, unknown>,
+  problems: string[],
+): void {
+  for (const [name, mounts] of Object.entries(SERVICE_VOLUMES)) {
+    const service = services[name];
+    if (!isRecord(service)) continue;
+    const mounted = Array.isArray(service.volumes) ? service.volumes : [];
+    for (const mount of mounts) {
+      if (!mounted.includes(mount)) {
+        problems.push(`${name}: does not mount ${mount}`);
+      }
+    }
+  }
+}
+
+function dependencyProblems(
+  services: Record<string, unknown>,
+  problems: string[],
+): void {
+  for (const [name, dependencies] of Object.entries(DEPENDENCIES)) {
+    const service = services[name];
+    if (!isRecord(service)) continue;
+    const dependsOn = isRecord(service.depends_on) ? service.depends_on : {};
+    for (const [dependency, condition] of Object.entries(dependencies)) {
+      const entry = dependsOn[dependency];
+      if (!isRecord(entry) || entry.condition !== condition) {
+        problems.push(`${name}: depends_on ${dependency} is not ${condition}`);
+      }
+    }
+  }
+}
+
+function postgresHealthcheckProblems(
+  services: Record<string, unknown>,
+  problems: string[],
+): void {
+  const service = services.postgres;
+  if (!isRecord(service)) return;
+  const healthcheck = isRecord(service.healthcheck) ? service.healthcheck : {};
+  const test = Array.isArray(healthcheck.test) ? healthcheck.test : [];
+  let usesHost = false;
+  for (let index = 0; index < test.length - 1; index += 1) {
+    if (test[index] === "-h" && test[index + 1] === "127.0.0.1") {
+      usesHost = true;
+      break;
+    }
+  }
+  if (!usesHost) {
+    problems.push("postgres: healthcheck does not use -h 127.0.0.1");
+  }
 }
 
 export function composeProblems(
-  _doc: unknown,
-  _opts: { realmPlaceholders: readonly string[]; secretFiles: readonly string[] },
+  doc: unknown,
+  opts: { realmPlaceholders: readonly string[]; secretFiles: readonly string[] },
 ): string[] {
-  throw new Error("not implemented");
+  const problems: string[] = [];
+  const record = isRecord(doc) ? doc : {};
+
+  if (record.name !== "ursitoare") {
+    problems.push("name: project name is not ursitoare");
+  }
+
+  const services = isRecord(record.services) ? record.services : {};
+  const expectedServices = [...STACK_SERVICES, ...ONE_SHOT_SERVICES];
+
+  for (const name of expectedServices) {
+    if (!Object.prototype.hasOwnProperty.call(services, name)) {
+      problems.push(`services: missing ${name}`);
+    }
+  }
+  for (const name of Object.keys(services)) {
+    if (!expectedServices.includes(name)) {
+      problems.push(`services: unexpected ${name}`);
+    }
+  }
+
+  for (const name of expectedServices) {
+    const service = services[name];
+    if (!isRecord(service)) continue;
+
+    const environment = environmentProblems(name, service.environment, problems);
+    imageProblems(name, service, problems);
+
+    if (STACK_SERVICES.includes(name)) {
+      longRunningProblems(name, service, problems);
+    } else if (name === "owner-job" && service.restart !== "no") {
+      problems.push("owner-job: restart is not no");
+    }
+
+    const goMemLimit = GOMEMLIMITS[name];
+    if (goMemLimit !== undefined && environment.GOMEMLIMIT !== goMemLimit) {
+      problems.push(
+        `${name}: GOMEMLIMIT is ${String(environment.GOMEMLIMIT)}, expected ${goMemLimit}`,
+      );
+    }
+    if (MINTKEY_SERVICES.includes(name) && environment.MINTKEY_ENV !== "production") {
+      problems.push(`${name}: MINTKEY_ENV is not production`);
+    }
+    if (name === "ursitoare") {
+      if (environment.URSITOARE_HOST !== "0.0.0.0") {
+        problems.push("ursitoare: URSITOARE_HOST is not 0.0.0.0");
+      }
+      if (environment.URSITOARE_AUDIT_SINK !== "enabled") {
+        problems.push("ursitoare: URSITOARE_AUDIT_SINK is not enabled");
+      }
+    }
+    if (name === "keycloak") {
+      keycloakProblems(environment, opts.realmPlaceholders, problems);
+    }
+  }
+
+  guardedReferenceProblems(services, problems);
+  volumeProblems(record, problems);
+  serviceVolumeProblems(services, problems);
+  dependencyProblems(services, problems);
+  postgresHealthcheckProblems(services, problems);
+
+  return problems;
 }
 
 export function ownerJobProblems(_script: string): string[] {
