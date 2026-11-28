@@ -132,3 +132,5 @@
 {"at":"2026-11-28T11:23:25Z","run":"r-20261128T1123Z-9dbf","type":"unit.dispatched","unit":"openspec:add-audit-sink"}
 {"at":"2026-11-28T13:42:50Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-audit-sink"}
 {"at":"2026-11-28T13:42:50Z","run":"r-20261128T1342Z-b655","type":"unit.dispatched","unit":"openspec:add-audit-sink"}
+{"at":"2026-11-28T16:06:10Z","attempt":1,"cost_usd":0.0,"runs":3,"type":"plan.charged","unit":"openspec:add-audit-sink"}
+{"at":"2026-11-28T16:06:10Z","run":"r-20261128T1606Z-4812","type":"unit.dispatched","unit":"openspec:add-audit-sink"}
