@@ -12,6 +12,7 @@ import {
   createHealthRegistry,
   DEFAULT_WEB_DIST,
   definePublicRoutes,
+  installAuditSink,
   installGracefulShutdown,
   installPep,
   isWebBuilt,
@@ -53,7 +54,7 @@ import {
 } from "./interpreter/index.ts";
 import type { InterpreterDeps } from "./interpreter/index.ts";
 import { createServiceResolver } from "./credentials/index.ts";
-import { checkEgress, createGateway, createVaultWriter } from "./gateway/index.ts";
+import { checkEgress, createGateway, createVaultWriter, mintkeyTenantId } from "./gateway/index.ts";
 import { createPolicyRuntime } from "./grants/index.ts";
 import type { PolicyRuntime } from "./grants/index.ts";
 import { createCodeRunner, createInvokePath, dryRunInvokers } from "./runtimes/index.ts";
@@ -346,6 +347,17 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       tracer: noopTracer,
       pep,
     });
+    if (
+      config.auditSink !== undefined &&
+      database !== null &&
+      (config.role === "all" || config.role === "api")
+    ) {
+      installAuditSink(internal, {
+        pool: database.appPool,
+        clock: systemClock,
+        mintkeyTenantId,
+      });
+    }
     await deps.inspectServers?.({ public: server, internal });
   } catch (error) {
     await internal?.close().catch(() => undefined);
