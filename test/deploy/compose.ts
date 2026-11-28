@@ -296,6 +296,83 @@ function postgresHealthcheckProblems(
   }
 }
 
+const SERVICE_NETWORKS: Readonly<Record<string, readonly string[]>> = {
+  ursitoare: ["front", "app", "mintkey"],
+  postgres: ["app"],
+  keycloak: ["front", "app"],
+  "mintkey-broker": ["mintkey"],
+  "mintkey-proxy": ["mintkey", "egress"],
+  "mintkey-vault": ["mintkey"],
+  "owner-job": ["app"],
+};
+
+const INTERNAL_NETWORKS: Readonly<Record<string, boolean>> = {
+  front: false,
+  egress: false,
+  app: true,
+  mintkey: true,
+};
+
+const SERVICE_PORTS: Readonly<Record<string, readonly string[]>> = {
+  ursitoare: ["127.0.0.1:${URSITOARE_HTTP_PORT:-8080}:8080"],
+  keycloak: ["127.0.0.1:${KEYCLOAK_HTTP_PORT:-8180}:8080"],
+};
+
+function networkProblems(
+  doc: Record<string, unknown>,
+  services: Record<string, unknown>,
+  problems: string[],
+): void {
+  const networks = isRecord(doc.networks) ? doc.networks : {};
+  for (const [name, internal] of Object.entries(INTERNAL_NETWORKS)) {
+    const network = networks[name];
+    const isInternal = isRecord(network) && network.internal === true;
+    if (internal && !isInternal) problems.push(`networks: ${name} is not internal`);
+    if (!internal && isInternal) problems.push(`networks: ${name} is internal`);
+  }
+  for (const [name, expected] of Object.entries(SERVICE_NETWORKS)) {
+    const service = services[name];
+    if (!isRecord(service)) continue;
+    const declared = service.networks;
+    const actual = Array.isArray(declared)
+      ? declared.map((entry) => String(entry))
+      : isRecord(declared)
+        ? Object.keys(declared)
+        : [];
+    for (const network of actual) {
+      if (!expected.includes(network)) {
+        problems.push(`${name}: is on the unexpected network ${network}`);
+      }
+    }
+    for (const network of expected) {
+      if (!actual.includes(network)) problems.push(`${name}: is not on the network ${network}`);
+    }
+  }
+  const proxy = services["mintkey-proxy"];
+  if (isRecord(proxy) && isRecord(proxy.environment)) {
+    for (const variable of Object.keys(proxy.environment)) {
+      if (variable.includes("DATABASE")) {
+        problems.push(`mintkey-proxy: has the database variable ${variable}`);
+      }
+    }
+  }
+}
+
+function portProblems(services: Record<string, unknown>, problems: string[]): void {
+  for (const name of [...STACK_SERVICES, ...ONE_SHOT_SERVICES]) {
+    const service = services[name];
+    if (!isRecord(service)) continue;
+    const expected = SERVICE_PORTS[name] ?? [];
+    const actual = Array.isArray(service.ports) ? service.ports.map((port) => String(port)) : [];
+    for (const port of actual) {
+      if (!expected.includes(port)) problems.push(`${name}: publishes ${port}`);
+    }
+    for (const port of expected) {
+      if (!actual.includes(port)) problems.push(`${name}: does not publish ${port}`);
+    }
+  }
+}
+
 export function composeProblems(
   doc: unknown,
   opts: { realmPlaceholders: readonly string[]; secretFiles: readonly string[] },
@@ -361,6 +438,8 @@ export function composeProblems(
   serviceVolumeProblems(services, problems);
   dependencyProblems(services, problems);
   postgresHealthcheckProblems(services, problems);
+  networkProblems(record, services, problems);
+  portProblems(services, problems);
 
   return problems;
 }
