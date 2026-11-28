@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-11-28T18:20:40Z",
+  "integrated_revision": "902ca707678a2b8856df58cd4231e517358bede2",
+  "merge_commit": "902ca707678a2b8856df58cd4231e517358bede2",
+  "plan_digest": "4adcec585ee8dfd7",
+  "plan_id": "m8",
+  "postcheck": "pass",
+  "pr": 200,
+  "receipt_id": "m8/openspec:add-audit-sink/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "d36cb93ee72b24e2c761028814e424935b71dcbb",
+  "spec_digest": "7f5d0cc87be90573",
+  "target": "main",
+  "unit_id": "openspec:add-audit-sink"
+}
