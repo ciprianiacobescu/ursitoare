@@ -14,7 +14,7 @@ Tests follow `test-plan.md`. Every test file starts with `assert.equal(typeof <t
 
 ## 4. The fragment
 
-- [ ] 4.1 Write `src/audit/audit-sink-policy.test.ts` first (scenario "The fragment permits the sink principal alone": the test `C-3cfdcf72 only the sink principal may emit`, rows of `test-plan.md` § Fragment; it asserts `existsSync` of the fragment before it reads it), then create `src/audit/policy/audit-sink.cedar` with the exact text of the requirement. Run `pnpm run test src/audit/audit-sink-policy.test.ts`
+- [x] 4.1 Write `src/audit/audit-sink-policy.test.ts` first (scenario "The fragment permits the sink principal alone": the test `C-3cfdcf72 only the sink principal may emit`, rows of `test-plan.md` § Fragment; it asserts `existsSync` of the fragment before it reads it), then create `src/audit/policy/audit-sink.cedar` with the exact text of the requirement. Run `pnpm run test src/audit/audit-sink-policy.test.ts`
 
 ## 5. The route
 
