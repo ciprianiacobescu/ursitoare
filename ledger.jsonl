@@ -145,3 +145,5 @@
 {"at":"2026-11-28T18:22:43Z","run":"r-20261128T1822Z-b2e4","type":"unit.dispatched","unit":"openspec:add-hobbyist-compose"}
 {"at":"2026-11-28T21:02:20Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-hobbyist-compose"}
 {"at":"2026-11-28T21:02:20Z","run":"r-20261128T2102Z-2d31","type":"unit.dispatched","unit":"openspec:add-hobbyist-compose"}
+{"at":"2026-11-28T23:23:33Z","attempt":1,"cost_usd":0.289132,"runs":3,"type":"plan.charged","unit":"openspec:add-hobbyist-compose"}
+{"at":"2026-11-28T23:23:33Z","run":"r-20261128T2323Z-6834","type":"unit.dispatched","unit":"openspec:add-hobbyist-compose"}
