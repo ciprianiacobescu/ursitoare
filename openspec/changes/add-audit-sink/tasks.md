@@ -10,7 +10,7 @@ Tests follow `test-plan.md`. Every test file starts with `assert.equal(typeof <t
 
 ## 3. The mapping
 
-- [ ] 3.1 Write `src/audit/sink-event.test.ts` first (scenario "The mapping of wire events": the test `C-a34b3a9b mapMintkeyEvent and refusalEvent rows`, rows M1 to M23 and the three refusal rows of `test-plan.md` § Mapping), then implement `SINK_ROLE`, `SINK_REFUSAL_EVENT`, `mapMintkeyEvent` and `refusalEvent` in `src/audit/sink-event.ts` (design 3 and 4, redaction included; every returned event also passes `validateEvent`) and add the export lines to `src/audit/index.ts`. Run `pnpm run test src/audit/sink-event.test.ts`
+- [x] 3.1 Write `src/audit/sink-event.test.ts` first (scenario "The mapping of wire events": the test `C-a34b3a9b mapMintkeyEvent and refusalEvent rows`, rows M1 to M23 and the three refusal rows of `test-plan.md` § Mapping), then implement `SINK_ROLE`, `SINK_REFUSAL_EVENT`, `mapMintkeyEvent` and `refusalEvent` in `src/audit/sink-event.ts` (design 3 and 4, redaction included; every returned event also passes `validateEvent`) and add the export lines to `src/audit/index.ts`. Run `pnpm run test src/audit/sink-event.test.ts`
 
 ## 4. The fragment
 
