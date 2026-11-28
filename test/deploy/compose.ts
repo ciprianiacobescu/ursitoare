@@ -81,6 +81,24 @@ const SERVICE_VOLUMES: Readonly<Record<string, readonly string[]>> = {
   "mintkey-vault": ["vault-data:/var/lib/mintkey"],
 };
 
+const SERVICE_SECRETS: Readonly<Record<string, readonly string[]>> = {
+  ursitoare: [
+    "db_app_password",
+    "engine_key",
+    "oidc_client_secret",
+    "mk_issue_token",
+    "mk_vault_writer_token",
+  ],
+  "owner-job": [
+    "db_app_password",
+    "db_owner_password",
+    "db_superuser_password",
+    "mk_broker_token",
+    "mk_proxy_token",
+  ],
+  postgres: ["db_keycloak_password", "db_superuser_password"],
+};
+
 const DEPENDENCIES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   ursitoare: {
     "owner-job": "service_completed_successfully",
@@ -398,6 +416,26 @@ export function composeProblems(
     }
   }
 
+  const secrets = isRecord(record.secrets) ? record.secrets : {};
+  if (isRecord(doc)) {
+    for (const name of opts.secretFiles) {
+      if (!Object.prototype.hasOwnProperty.call(secrets, name)) {
+        problems.push(`secrets: ${name} is not declared`);
+      }
+    }
+    for (const name of Object.keys(secrets)) {
+      if (!opts.secretFiles.includes(name)) {
+        problems.push(`secrets: ${name} is not a SECRET_FILES name`);
+      } else {
+        const entry = secrets[name];
+        const file = isRecord(entry) ? entry.file : undefined;
+        if (file !== `./secrets/${name}`) {
+          problems.push(`secrets: ${name} is not file ./secrets/${name}`);
+        }
+      }
+    }
+  }
+
   for (const name of expectedServices) {
     const service = services[name];
     if (!isRecord(service)) continue;
@@ -427,9 +465,58 @@ export function composeProblems(
       if (environment.URSITOARE_AUDIT_SINK !== "enabled") {
         problems.push("ursitoare: URSITOARE_AUDIT_SINK is not enabled");
       }
+      for (const variable of Object.keys(environment)) {
+        if (variable.startsWith("URSITOARE_DATABASE_OWNER_")) {
+          problems.push(`ursitoare: holds the owner variable ${variable}`);
+        } else if (variable.startsWith("URSITOARE_DATABASE_ADMIN_")) {
+          problems.push(`ursitoare: holds the owner variable ${variable}`);
+        } else if (
+          variable.startsWith("URSITOARE_AUDIT_SINK_") &&
+          variable.endsWith("_FILE")
+        ) {
+          problems.push(`ursitoare: holds the owner variable ${variable}`);
+        }
+      }
     }
     if (name === "keycloak") {
       keycloakProblems(environment, opts.realmPlaceholders, problems);
+    }
+    if (name === "owner-job") {
+      if (!Object.prototype.hasOwnProperty.call(environment, "URSITOARE_DATABASE_URL")) {
+        problems.push("owner-job: environment lacks URSITOARE_DATABASE_URL");
+      }
+      if (
+        Object.prototype.hasOwnProperty.call(environment, "URSITOARE_DATABASE_PASSWORD_FILE") &&
+        !Object.prototype.hasOwnProperty.call(environment, "URSITOARE_DATABASE_URL")
+      ) {
+        problems.push(
+          "owner-job: URSITOARE_DATABASE_PASSWORD_FILE has no URSITOARE_DATABASE_URL",
+        );
+      }
+    }
+
+    const mounts = Array.isArray(service.secrets)
+      ? service.secrets.map((value) => String(value))
+      : [];
+    const expectedMounts = SERVICE_SECRETS[name];
+    for (const mount of mounts) {
+      if (!Object.prototype.hasOwnProperty.call(secrets, mount)) {
+        problems.push(`${name}: mounts the undeclared secret ${mount}`);
+      } else if (expectedMounts !== undefined && !expectedMounts.includes(mount)) {
+        problems.push(`${name}: mounts the unexpected secret ${mount}`);
+      }
+    }
+
+    for (const [variable, value] of Object.entries(environment)) {
+      if (typeof value !== "string") continue;
+      const match = /^\/run\/secrets\/(.+)$/.exec(value);
+      if (!match) continue;
+      const secretName = match[1] as string;
+      if (!mounts.includes(secretName)) {
+        problems.push(
+          `${name}: ${variable} reads /run/secrets/${secretName}, which the service does not mount`,
+        );
+      }
     }
   }
 
