@@ -19,7 +19,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 5. The vault client and the proxy smoke
 
-- [ ] 5.1 Write `test/support/fake-egress/vault-client-pairs.test.ts` first (scenario "The vault client sends both pairs and the fake still accepts"), then edit `callVault` in `test/support/fake-egress/vault-client.ts` to send the two service headers beside the existing two. Run `pnpm run test test/support/fake-egress/vault-client-pairs.test.ts`, `pnpm run test test/support/fake-egress/vault.test.ts` and `pnpm run test test/support/fake-egress/contract.test.ts` (the last two frozen, green on arrival)
+- [x] 5.1 Write `test/support/fake-egress/vault-client-pairs.test.ts` first (scenario "The vault client sends both pairs and the fake still accepts"), then edit `callVault` in `test/support/fake-egress/vault-client.ts` to send the two service headers beside the existing two. Run `pnpm run test test/support/fake-egress/vault-client-pairs.test.ts`, `pnpm run test test/support/fake-egress/vault.test.ts` and `pnpm run test test/support/fake-egress/contract.test.ts` (the last two frozen, green on arrival)
 - [ ] 5.2 Write `test/support/stack/smoke.test.ts` first (scenario "proxySmoke against the fake egress"), then replace the scaffold stubs of `proxySmoke` and `smokeTarget` in `test/support/stack/smoke.ts` and add its main guard (`smokeTarget(process.env.STACK_DIR ?? "/run/stack-e2e")`, print `ok: <detail>` or `failed: <detail>`, exit 0 or 1). Run `pnpm run test test/support/stack/smoke.test.ts`
 
 ## 6. The runner image

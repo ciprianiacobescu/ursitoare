@@ -32,6 +32,8 @@ export function callVault(
     if (who !== null) {
       headers[VAULT_IDENTITY_HEADER] = who.identity;
       headers[VAULT_TOKEN_HEADER] = who.token;
+      headers["x-mintkey-service-identity"] = who.identity;
+      headers["x-mintkey-service-token"] = who.token;
     }
     const stream = session.request(headers, { endStream: false });
     const chunks: Buffer[] = [];
