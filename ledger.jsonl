@@ -179,3 +179,5 @@
 {"at":"2026-11-29T15:32:36Z","run":"r-20261129T1532Z-43e3","type":"unit.dispatched","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T18:06:44Z","attempt":1,"cost_usd":2.009655,"runs":2,"type":"plan.charged","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T18:06:44Z","run":"r-20261129T1806Z-4b01","type":"unit.dispatched","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T20:17:50Z","attempt":1,"cost_usd":2.009655,"runs":3,"type":"plan.charged","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T20:17:50Z","run":"r-20261129T2017Z-c642","type":"unit.dispatched","unit":"openspec:add-stack-realm-reset"}
