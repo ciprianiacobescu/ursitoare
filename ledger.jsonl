@@ -187,3 +187,6 @@
 {"at":"2026-11-29T23:43:38Z","head":"36eedcc91e38f83c6c66f8ce2ca50088ce006b77","pr":206,"target_before":"908768401c27ed1356eb5bf2677b84f5dd77e62a","type":"unit.merge_requested","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T23:43:44Z","ci":"not_run","head":"36eedcc91e38f83c6c66f8ce2ca50088ce006b77","merge_commit":"1b482c9f6707ea3accc24cb1481cf42f53a7423b","method":"squash","pr":206,"raced":false,"type":"unit.merged","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T23:43:50Z","branch":"l4/openspec/add-stack-realm-reset","head":"36eedcc91e38f83c6c66f8ce2ca50088ce006b77","type":"unit.branch_deleted","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T23:51:52Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"1b482c9f6707ea3accc24cb1481cf42f53a7423b","status":"pass","type":"unit.postcheck","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T23:51:52Z","revision":"1b482c9f6707ea3accc24cb1481cf42f53a7423b","type":"unit.integrated","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T23:51:52Z","attempt":1,"cost_usd":3.131896,"runs":4,"type":"plan.charged","unit":"openspec:add-stack-realm-reset"}
