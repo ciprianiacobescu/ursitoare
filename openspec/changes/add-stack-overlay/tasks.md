@@ -24,7 +24,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 6. The runner image
 
-- [ ] 6.1 Write `test/support/stack/runner-image.test.ts` first (scenario "The committed Dockerfile and ignore file"; it imports `buildContext` from `test/deploy/compose.ts`; it does not read `.gitignore`, whose lines are present at base), then create `deploy/e2e/runner.Dockerfile` and `deploy/e2e/runner.Dockerfile.dockerignore` from `test-plan-data.md`. Run `pnpm run test test/support/stack/runner-image.test.ts`
+- [x] 6.1 Write `test/support/stack/runner-image.test.ts` first (scenario "The committed Dockerfile and ignore file"; it imports `buildContext` from `test/deploy/compose.ts`; it does not read `.gitignore`, whose lines are present at base), then create `deploy/e2e/runner.Dockerfile` and `deploy/e2e/runner.Dockerfile.dockerignore` from `test-plan-data.md`. Run `pnpm run test test/support/stack/runner-image.test.ts`
 
 ## 7. The run script
 
