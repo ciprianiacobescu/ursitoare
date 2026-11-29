@@ -10,7 +10,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 3. The overlay entry
 
-- [ ] 3.1 Write `test/support/stack/overlay-main.test.ts` first (scenario "A state directory, two runs, bad input and the compose file"; it imports `readCompose` from `test/deploy/compose.ts` and `SECRET_FILES` from `src/cli/init-secrets.ts`), then replace the scaffold stubs of `stackAdminDeps` and `overlayMain` in `test/support/stack/keycloak-overlay.ts` and add the main guard (`process.exitCode = await overlayMain(process.argv.slice(2), …)` on the real streams). Run `pnpm run test test/support/stack/overlay-main.test.ts` and `pnpm run test test/support/stack/overlay-admin.test.ts`
+- [x] 3.1 Write `test/support/stack/overlay-main.test.ts` first (scenario "A state directory, two runs, bad input and the compose file"; it imports `readCompose` from `test/deploy/compose.ts` and `SECRET_FILES` from `src/cli/init-secrets.ts`), then replace the scaffold stubs of `stackAdminDeps` and `overlayMain` in `test/support/stack/keycloak-overlay.ts` and add the main guard (`process.exitCode = await overlayMain(process.argv.slice(2), …)` on the real streams). Run `pnpm run test test/support/stack/overlay-main.test.ts` and `pnpm run test test/support/stack/overlay-admin.test.ts`
 
 ## 4. The template
 

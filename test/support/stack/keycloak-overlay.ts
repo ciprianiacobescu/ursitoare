@@ -1,6 +1,11 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import type { OverlayUser } from "./project.ts";
+import { readClients, readUsers } from "./project.ts";
 import { REALM_GROUPS } from "../../deploy/realm.ts";
 
 export const MAX_OVERLAY_ROUNDS: number = 3;
@@ -287,14 +292,41 @@ export async function applyRealmOverlay(
   throw new Error(`overlay: the realm still lacks ${gaps.join(", ")}`);
 }
 
-export function stackAdminDeps(_dir: string): AdminDeps {
-  throw new Error("not implemented");
+export function stackAdminDeps(dir: string): AdminDeps {
+  const adminPassword = readFileSync(join(dir, "secrets", "keycloak_admin_password"), "utf8").replace(/\r?\n$/, "");
+  return { adminBaseUrl: "http://keycloak:8080", adminUser: "admin", adminPassword };
 }
 
 export async function overlayMain(
-  _argv: readonly string[],
-  _io: { stdout(text: string): void; stderr(text: string): void },
-  _opts?: { dir?: string; adminBaseUrl?: string; fetch?: typeof fetch },
+  argv: readonly string[],
+  io: { stdout(text: string): void; stderr(text: string): void },
+  opts?: { dir?: string; adminBaseUrl?: string; fetch?: typeof fetch },
 ): Promise<number> {
-  throw new Error("not implemented");
+  if (argv.length > 0) {
+    io.stderr("usage: keycloak-overlay.ts\n");
+    return 64;
+  }
+  try {
+    const dir = opts?.dir ?? process.env.STACK_DIR ?? "/run/stack-e2e";
+    const overlay = stackOverlay(readUsers(dir), readClients(dir));
+    const base = stackAdminDeps(dir);
+    const deps: AdminDeps = {
+      ...base,
+      ...(opts?.adminBaseUrl === undefined ? {} : { adminBaseUrl: opts.adminBaseUrl }),
+      ...(opts?.fetch === undefined ? {} : { fetch: opts.fetch }),
+    };
+    const { applied } = await applyRealmOverlay(deps, overlay);
+    io.stdout(`overlay: applied ${applied}\n`);
+    return 0;
+  } catch (error) {
+    io.stderr(`overlay failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
+    return 1;
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  process.exitCode = await overlayMain(process.argv.slice(2), {
+    stdout: (text) => process.stdout.write(text),
+    stderr: (text) => process.stderr.write(text),
+  });
 }
