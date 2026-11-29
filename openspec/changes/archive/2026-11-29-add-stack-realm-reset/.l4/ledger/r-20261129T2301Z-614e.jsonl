@@ -45,3 +45,8 @@
 {"ts": "2026-11-29T23:33:08.470257Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 45, "type": "step.timed", "phase": "verify", "round": 2, "seconds": 1890.9}
 {"ts": "2026-11-29T23:33:08.471230Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 46, "type": "phase.changed", "from": "verifying", "to": "verified", "trigger": "verify_pass", "exit_code": null}
 {"ts": "2026-11-29T23:33:11.318664Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 47, "type": "pr.labels", "number": 206, "labels": ["l4:verified"]}
+{"ts": "2026-11-29T23:33:17.700824Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 48, "type": "pr.ready", "url": "<forge>/ciprianiacobescu/ursitoare/pull/206", "number": 206, "head": "36eedcc91e38f83c6c66f8ce2ca50088ce006b77"}
+{"ts": "2026-11-29T23:33:17.702135Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 49, "type": "phase.changed", "from": "verified", "to": "in_review", "trigger": "hand_off_pushed", "exit_code": 0}
+{"ts": "2026-11-29T23:33:20.082170Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 50, "type": "pr.labels", "number": 206, "labels": ["l4:in_review"]}
+{"ts": "2026-11-29T23:33:21.268580Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 51, "type": "lock.released"}
+{"ts": "2026-11-29T23:33:21.269726Z", "run_id": "r-20261129T2301Z-614e", "unit": "openspec:add-stack-realm-reset", "seq": 52, "type": "run.finished", "exit_code": 0}
