@@ -34,5 +34,6 @@ service in the stack tier (`docs/testing.md`).
 | `tool-surface.ts` | `add-tool-registry` | `fixtureSurface`: a tool surface built from test-catalogue blocks |
 | `adapter-kit.ts` | `add-tool-adapters` | Stub HTTP, MCP and code adapters, the code runner and the adapter surfaces of the U47b tests |
 | `invoke-runs/` | `add-tool-invocation` | The `read-then-pay`, `hooked-pay` and `untrusted-into-write` live-run flows, their loader (`invokeRunVersion`) and `acmeCatalogue` |
+| `stack/keycloak-overlay.ts`, `stack/reset.ts`, `stack/fake-admin.ts` | `add-stack-realm-reset` | The realm overlay through Keycloak's admin API, the engine-database reset from a template, and the in-process fake admin server that tests them |
 
 The files `global-setup.ts` and `e2e-stack/main.ts` began as bootstrap placeholders; `add-db-foundation` and `add-e2e-stack` replaced them.
