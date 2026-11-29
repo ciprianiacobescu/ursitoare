@@ -2,7 +2,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 1. The overlay plan
 
-- [ ] 1.1 Write `test/support/stack/overlay-plan.test.ts` first (scenarios "Four users, another group and no users" and "The base realm, a full realm and altered copies": rows P1 to P7), then replace the scaffold stubs of `stackOverlay`, `planOverlay` and `overlayGaps` in `test/support/stack/keycloak-overlay.ts`. Run `pnpm run test test/support/stack/overlay-plan.test.ts`
+- [x] 1.1 Write `test/support/stack/overlay-plan.test.ts` first (scenarios "Four users, another group and no users" and "The base realm, a full realm and altered copies": rows P1 to P7), then replace the scaffold stubs of `stackOverlay`, `planOverlay` and `overlayGaps` in `test/support/stack/keycloak-overlay.ts`. Run `pnpm run test test/support/stack/overlay-plan.test.ts`
 
 ## 2. The admin client and its fake
 
