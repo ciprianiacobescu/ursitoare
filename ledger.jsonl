@@ -186,3 +186,4 @@
 {"at":"2026-11-29T23:01:35Z","run":"r-20261129T2301Z-614e","type":"unit.dispatched","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T23:43:38Z","head":"36eedcc91e38f83c6c66f8ce2ca50088ce006b77","pr":206,"target_before":"908768401c27ed1356eb5bf2677b84f5dd77e62a","type":"unit.merge_requested","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T23:43:44Z","ci":"not_run","head":"36eedcc91e38f83c6c66f8ce2ca50088ce006b77","merge_commit":"1b482c9f6707ea3accc24cb1481cf42f53a7423b","method":"squash","pr":206,"raced":false,"type":"unit.merged","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T23:43:50Z","branch":"l4/openspec/add-stack-realm-reset","head":"36eedcc91e38f83c6c66f8ce2ca50088ce006b77","type":"unit.branch_deleted","unit":"openspec:add-stack-realm-reset"}
