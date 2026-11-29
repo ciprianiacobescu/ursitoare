@@ -14,7 +14,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 4. The template
 
-- [ ] 4.1 Write `test/support/stack/reset-template.test.ts` first (scenario "Create, repeat, a template one migration behind, and refusals"; its own `startCluster()`, the output captured), then replace the scaffold stubs of `ENGINE_DATABASE`, `TEMPLATE_DATABASE`, `ResetError` and `prepareTemplate` in `test/support/stack/reset.ts`. Run `pnpm run test test/support/stack/reset-template.test.ts`
+- [x] 4.1 Write `test/support/stack/reset-template.test.ts` first (scenario "Create, repeat, a template one migration behind, and refusals"; its own `startCluster()`, the output captured), then replace the scaffold stubs of `ENGINE_DATABASE`, `TEMPLATE_DATABASE`, `ResetError` and `prepareTemplate` in `test/support/stack/reset.ts`. Run `pnpm run test test/support/stack/reset-template.test.ts`
 
 ## 5. The reset and its recovery
 
