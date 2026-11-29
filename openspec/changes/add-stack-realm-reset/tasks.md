@@ -18,7 +18,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 5. The reset and its recovery
 
-- [ ] 5.1 Write `test/support/stack/reset-engine.test.ts` first (scenario "Recreate, a restart, a silent engine and refusals") and `test/support/stack/reset-recovery.test.ts` (scenario "A reset that fails after the drop, then db-roles, db-prepare and a reset"; it imports `createDefaultRegistry` from `src/cli/builtin.ts` and `runCli` from `src/cli/run.ts`), then replace the scaffold stubs of `resetEngineDatabase` and `waitForEngine` in `test/support/stack/reset.ts`. Run `pnpm run test test/support/stack/reset-engine.test.ts`, `pnpm run test test/support/stack/reset-recovery.test.ts` and `pnpm run test test/support/stack/reset-template.test.ts`
+- [x] 5.1 Write `test/support/stack/reset-engine.test.ts` first (scenario "Recreate, a restart, a silent engine and refusals") and `test/support/stack/reset-recovery.test.ts` (scenario "A reset that fails after the drop, then db-roles, db-prepare and a reset"; it imports `createDefaultRegistry` from `src/cli/builtin.ts` and `runCli` from `src/cli/run.ts`), then replace the scaffold stubs of `resetEngineDatabase` and `waitForEngine` in `test/support/stack/reset.ts`. Run `pnpm run test test/support/stack/reset-engine.test.ts`, `pnpm run test test/support/stack/reset-recovery.test.ts` and `pnpm run test test/support/stack/reset-template.test.ts`
 
 ## 6. The reset entry
 

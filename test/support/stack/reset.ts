@@ -141,12 +141,74 @@ export async function prepareTemplate(
   return { created, applied };
 }
 
-export async function resetEngineDatabase(_deps: ResetDeps): Promise<{ engineRestarted: boolean }> {
-  throw new Error("not implemented");
+const HEALTH_REQUEST_TIMEOUT_MS = 5000;
+
+export async function resetEngineDatabase(deps: ResetDeps): Promise<{ engineRestarted: boolean }> {
+  const admin = createPool(
+    { url: deps.adminUrl, password: { reveal: () => deps.adminPassword } },
+    { max: 2, applicationName: "ursitoare-stack-reset" },
+  );
+  try {
+    try {
+      await admin.query(`DROP DATABASE IF EXISTS "${ENGINE_DATABASE}" WITH (FORCE)`);
+    } catch (error) {
+      throw new ResetError("drop", reasonOf(error));
+    }
+    const create = `CREATE DATABASE "${ENGINE_DATABASE}" OWNER "${ROLE_OWNER}" TEMPLATE "${TEMPLATE_DATABASE}"`;
+    try {
+      await admin.query(create);
+    } catch (error) {
+      if (reasonOf(error) !== "55006") {
+        throw new ResetError("create", reasonOf(error));
+      }
+      try {
+        await admin.query(
+          "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()",
+          [TEMPLATE_DATABASE],
+        );
+        await admin.query(create);
+      } catch (retry) {
+        throw new ResetError("create", reasonOf(retry));
+      }
+    }
+  } finally {
+    await admin.end().catch(() => undefined);
+  }
+  const { sawFailure } = await waitForEngine(deps);
+  return { engineRestarted: sawFailure };
 }
 
-export async function waitForEngine(_deps: ResetDeps): Promise<{ sawFailure: boolean }> {
-  throw new Error("not implemented");
+async function engineHealthy(origin: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${origin}/health`, {
+      signal: AbortSignal.timeout(HEALTH_REQUEST_TIMEOUT_MS),
+    });
+    if (response.status !== 200) {
+      await response.body?.cancel().catch(() => undefined);
+      return false;
+    }
+    const body = (await response.json()) as { checks?: { db?: unknown } };
+    return body.checks?.db === "ok";
+  } catch {
+    return false;
+  }
+}
+
+export async function waitForEngine(deps: ResetDeps): Promise<{ sawFailure: boolean }> {
+  const timeoutMs = deps.healthTimeoutMs ?? 180000;
+  const pollMs = deps.healthPollMs ?? 1000;
+  const started = Date.now();
+  let sawFailure = false;
+  for (;;) {
+    if (await engineHealthy(deps.engineOrigin)) {
+      return { sawFailure };
+    }
+    sawFailure = true;
+    if (Date.now() - started >= timeoutMs) {
+      throw new ResetError("health", "timeout");
+    }
+    await new Promise((resolve) => setTimeout(resolve, pollMs));
+  }
 }
 
 export function stackResetDeps(_dir: string): ResetDeps {
