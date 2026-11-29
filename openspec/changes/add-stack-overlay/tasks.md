@@ -15,7 +15,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 4. The fakes behind one TLS front
 
-- [ ] 4.1 Write `test/support/stack/fakes-main.test.ts` first (the `fakeRoute` table and rows F1 to F6; certificates from `tls.ts`), then replace the scaffold stubs of `fakeRoute` and `startStackFakes` in `test/support/stack/fakes-main.ts` and add its main guard (`STACK_TLS_DIR`, close on `SIGTERM`). Run `pnpm run test test/support/stack/fakes-main.test.ts`
+- [x] 4.1 Write `test/support/stack/fakes-main.test.ts` first (the `fakeRoute` table and rows F1 to F6; certificates from `tls.ts`), then replace the scaffold stubs of `fakeRoute` and `startStackFakes` in `test/support/stack/fakes-main.ts` and add its main guard (`STACK_TLS_DIR`, close on `SIGTERM`). Run `pnpm run test test/support/stack/fakes-main.test.ts`
 
 ## 5. The vault client and the proxy smoke
 
