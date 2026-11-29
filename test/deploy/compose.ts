@@ -586,8 +586,57 @@ export function ownerJobProblems(script: string): string[] {
   return problems;
 }
 
-export function idpExternalProblems(_base: unknown, _overlay: unknown): string[] {
-  throw new Error("not implemented");
+export function idpExternalProblems(base: unknown, overlay: unknown): string[] {
+  const problems: string[] = [];
+  const baseRecord = isRecord(base) ? base : {};
+  const overlayRecord = isRecord(overlay) ? overlay : {};
+  const overlayServices = isRecord(overlayRecord.services) ? overlayRecord.services : {};
+
+  const keycloak = overlayServices.keycloak;
+  if (
+    !isRecord(keycloak) ||
+    !Object.prototype.hasOwnProperty.call(keycloak, "!reset") ||
+    keycloak["!reset"] !== null ||
+    Object.keys(keycloak).length !== 1
+  ) {
+    problems.push("idp-external: keycloak is not removed");
+  }
+
+  const engine = isRecord(overlayServices.ursitoare) ? overlayServices.ursitoare : {};
+  const engineEnvironment = isRecord(engine.environment) ? engine.environment : {};
+  if (engineEnvironment.URSITOARE_OIDC_ISSUER !== "${EXTERNAL_OIDC_ISSUER}") {
+    problems.push("idp-external: the engine's issuer is not EXTERNAL_OIDC_ISSUER");
+  }
+  if (engineEnvironment.URSITOARE_OIDC_BACKCHANNEL_URL !== "") {
+    problems.push("idp-external: the engine keeps a back-channel");
+  }
+  if (
+    engineEnvironment.URSITOARE_OIDC_CLIENT_ID !==
+    "${EXTERNAL_OIDC_CLIENT_ID:-ursitoare-engine}"
+  ) {
+    problems.push("idp-external: the engine's client id is not EXTERNAL_OIDC_CLIENT_ID");
+  }
+
+  const ownerJob = isRecord(overlayServices["owner-job"]) ? overlayServices["owner-job"] : {};
+  const ownerEnvironment = isRecord(ownerJob.environment) ? ownerJob.environment : {};
+  if (ownerEnvironment.OWNER_JOB_ISSUER !== "${EXTERNAL_OIDC_ISSUER}") {
+    problems.push("idp-external: the owner job's issuer is not EXTERNAL_OIDC_ISSUER");
+  }
+  if (ownerEnvironment.OWNER_JOB_ORGANIZATION !== "${EXTERNAL_OIDC_ORGANIZATION}") {
+    problems.push("idp-external: the owner job's organization is not EXTERNAL_OIDC_ORGANIZATION");
+  }
+
+  const baseServices = isRecord(baseRecord.services) ? baseRecord.services : {};
+  for (const service of Object.values(baseServices)) {
+    if (!isRecord(service)) continue;
+    const dependsOn = isRecord(service.depends_on) ? service.depends_on : {};
+    if (Object.prototype.hasOwnProperty.call(dependsOn, "keycloak")) {
+      problems.push("idp-external: ursitoare still depends on keycloak");
+      break;
+    }
+  }
+
+  return problems;
 }
 
 export function dockerfileProblems(_dockerfile: string, _dockerignore: string): string[] {

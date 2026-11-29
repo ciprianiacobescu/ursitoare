@@ -9,7 +9,7 @@ Tests follow `test-plan.md` (files, ids, fixtures), `test-plan-rows.md` and `tes
 ## 2. The owner job and the overlay
 
 - [x] 2.1 Write `test/deploy/owner-job.test.ts` first (rows O1 to O9 and the registry scenario), then replace the scaffold stubs of `OWNER_JOB_STEPS` and `ownerJobProblems` and create `deploy/owner-job.sh` from `test-plan-data.md`. Run `pnpm run test test/deploy/owner-job.test.ts`
-- [ ] 2.2 Write `test/deploy/idp-external.test.ts` first (rows I1 to I6), then replace the scaffold stub of `idpExternalProblems` and create `deploy/compose.idp-external.yaml` from `test-plan-data.md`. Run `pnpm run test test/deploy/idp-external.test.ts`
+- [x] 2.2 Write `test/deploy/idp-external.test.ts` first (rows I1 to I6), then replace the scaffold stub of `idpExternalProblems` and create `deploy/compose.idp-external.yaml` from `test-plan-data.md`. Run `pnpm run test test/deploy/idp-external.test.ts`
 
 ## 3. The engine image
 

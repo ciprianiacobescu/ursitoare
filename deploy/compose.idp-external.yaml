@@ -1,0 +1,13 @@
+# Replaces Keycloak with your identity provider (docs/deploy.md):
+#   docker compose -f deploy/compose.yaml -f deploy/compose.idp-external.yaml up -d --build --wait
+services:
+  keycloak: !reset null
+  ursitoare:
+    environment:
+      URSITOARE_OIDC_ISSUER: ${EXTERNAL_OIDC_ISSUER}
+      URSITOARE_OIDC_BACKCHANNEL_URL: ""
+      URSITOARE_OIDC_CLIENT_ID: ${EXTERNAL_OIDC_CLIENT_ID:-ursitoare-engine}
+  owner-job:
+    environment:
+      OWNER_JOB_ISSUER: ${EXTERNAL_OIDC_ISSUER}
+      OWNER_JOB_ORGANIZATION: ${EXTERNAL_OIDC_ORGANIZATION}
