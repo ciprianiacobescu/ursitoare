@@ -11,7 +11,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 3. Forwarders and the runner entry
 
-- [ ] 3.1 Write `test/support/stack/forward.test.ts` first (scenario "Pass-through, a closed target, a busy port and the exit code"), then replace the scaffold stubs of `stackForwards` and `startForwarders` in `test/support/stack/forward.ts` and of `runnerMain` in `test/support/stack/runner-main.ts` (with its main guard: `process.exitCode = await runnerMain(process.argv.slice(2))`). Run `pnpm run test test/support/stack/forward.test.ts`
+- [x] 3.1 Write `test/support/stack/forward.test.ts` first (scenario "Pass-through, a closed target, a busy port and the exit code"), then replace the scaffold stubs of `stackForwards` and `startForwarders` in `test/support/stack/forward.ts` and of `runnerMain` in `test/support/stack/runner-main.ts` (with its main guard: `process.exitCode = await runnerMain(process.argv.slice(2))`). Run `pnpm run test test/support/stack/forward.test.ts`
 
 ## 4. The fakes behind one TLS front
 
