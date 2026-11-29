@@ -2,7 +2,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 1. The test certificates
 
-- [ ] 1.1 Write `test/support/stack/tls.test.ts` first (scenario "Chain, host names and a real handshake"), then replace the stubs in `test/support/stack/tls.ts` (`FAKE_HOSTS`, `createTestCa`, `issueServerCertificate`) with `node:crypto` and a small DER writer. Run `pnpm run test test/support/stack/tls.test.ts`
+- [x] 1.1 Write `test/support/stack/tls.test.ts` first (scenario "Chain, host names and a real handshake"), then replace the stubs in `test/support/stack/tls.ts` (`FAKE_HOSTS`, `createTestCa`, `issueServerCertificate`) with `node:crypto` and a small DER writer. Run `pnpm run test test/support/stack/tls.test.ts`
 
 ## 2. Project rules, overlay and state
 
