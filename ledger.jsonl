@@ -154,3 +154,6 @@
 {"at":"2026-11-29T04:39:24Z","head":"dbf71d65c49c68335988880583610e9b1c99b611","pr":202,"target_before":"916315df5d6ec1fda018c534a62387923e0765d8","type":"unit.merge_requested","unit":"openspec:add-hobbyist-compose"}
 {"at":"2026-11-29T04:39:29Z","ci":"not_run","head":"dbf71d65c49c68335988880583610e9b1c99b611","merge_commit":"8a0987d35610e656b8e97fb788d38465db2e3874","method":"squash","pr":202,"raced":false,"type":"unit.merged","unit":"openspec:add-hobbyist-compose"}
 {"at":"2026-11-29T04:39:35Z","branch":"l4/openspec/add-hobbyist-compose","head":"dbf71d65c49c68335988880583610e9b1c99b611","type":"unit.branch_deleted","unit":"openspec:add-hobbyist-compose"}
+{"at":"2026-11-29T04:46:13Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"8a0987d35610e656b8e97fb788d38465db2e3874","status":"pass","type":"unit.postcheck","unit":"openspec:add-hobbyist-compose"}
+{"at":"2026-11-29T04:46:13Z","revision":"8a0987d35610e656b8e97fb788d38465db2e3874","type":"unit.integrated","unit":"openspec:add-hobbyist-compose"}
+{"at":"2026-11-29T04:46:13Z","attempt":1,"cost_usd":1.891644,"runs":5,"type":"plan.charged","unit":"openspec:add-hobbyist-compose"}

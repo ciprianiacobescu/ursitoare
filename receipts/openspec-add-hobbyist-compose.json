@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-11-29T04:46:13Z",
+  "integrated_revision": "8a0987d35610e656b8e97fb788d38465db2e3874",
+  "merge_commit": "8a0987d35610e656b8e97fb788d38465db2e3874",
+  "plan_digest": "4adcec585ee8dfd7",
+  "plan_id": "m8",
+  "postcheck": "pass",
+  "pr": 202,
+  "receipt_id": "m8/openspec:add-hobbyist-compose/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "dbf71d65c49c68335988880583610e9b1c99b611",
+  "spec_digest": "b07a1f967cdf415a",
+  "target": "main",
+  "unit_id": "openspec:add-hobbyist-compose"
+}
