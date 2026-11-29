@@ -28,7 +28,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 7. The run script
 
-- [ ] 7.1 Write `test/support/stack/script.test.ts` first (both script scenarios, rows S1 to S21, S5b, T1 to T27 and `projectMain steps`; it reads every `scripts/stack-e2e.d/*.sh`), then replace the scaffold stub of `scriptProblems` and add the `steps` branch of `projectMain` in `test/support/stack/project.ts` and create `scripts/stack-e2e.sh` and `scripts/stack-e2e.d/30-proxy-smoke.sh` from `test-plan-data.md`. Run `pnpm run test test/support/stack/script.test.ts`
+- [x] 7.1 Write `test/support/stack/script.test.ts` first (both script scenarios, rows S1 to S21, S5b, T1 to T27 and `projectMain steps`; it reads every `scripts/stack-e2e.d/*.sh`), then replace the scaffold stub of `scriptProblems` and add the `steps` branch of `projectMain` in `test/support/stack/project.ts` and create `scripts/stack-e2e.sh` and `scripts/stack-e2e.d/30-proxy-smoke.sh` from `test-plan-data.md`. Run `pnpm run test test/support/stack/script.test.ts`
 
 ## 8. The documents
 
