@@ -157,3 +157,4 @@
 {"at":"2026-11-29T04:46:13Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"8a0987d35610e656b8e97fb788d38465db2e3874","status":"pass","type":"unit.postcheck","unit":"openspec:add-hobbyist-compose"}
 {"at":"2026-11-29T04:46:13Z","revision":"8a0987d35610e656b8e97fb788d38465db2e3874","type":"unit.integrated","unit":"openspec:add-hobbyist-compose"}
 {"at":"2026-11-29T04:46:13Z","attempt":1,"cost_usd":1.891644,"runs":5,"type":"plan.charged","unit":"openspec:add-hobbyist-compose"}
+{"at":"2026-11-29T04:47:47Z","branch":"l4/archive/openspec/add-hobbyist-compose","head":"7281dd5bba2a7f3ded35f377b2370cc985099fa1","type":"unit.branch_deleted","unit":"openspec:add-hobbyist-compose"}
