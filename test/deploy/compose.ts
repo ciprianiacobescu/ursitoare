@@ -35,7 +35,14 @@ export const MINTKEY_DIGESTS: Readonly<Record<string, string>> = {
   "mintkey-vault": "sha256:45fd9f1c27f1b84016032508ef51f2e1abcf9af9292bfb8c7add544ff479eb35",
 };
 
-export const OWNER_JOB_STEPS: readonly string[] = [];
+export const OWNER_JOB_STEPS: readonly string[] = [
+  "db-roles",
+  "db-prepare",
+  "tenant-create",
+  "tenant-idp",
+  "tenant-sink",
+  "admin bootstrap-admin",
+];
 
 const ENGINE_IMAGE = "ursitoare/ursitoare:local";
 const POSTGRES_IMAGE =
@@ -531,8 +538,52 @@ export function composeProblems(
   return problems;
 }
 
-export function ownerJobProblems(_script: string): string[] {
-  throw new Error("not implemented");
+const CLI_CALL = "node src/cli/main.ts ";
+
+export function ownerJobProblems(script: string): string[] {
+  const problems: string[] = [];
+  const lines = script.split("\n");
+  if (lines[0] !== "#!/bin/sh") problems.push("owner-job: first line is not #!/bin/sh");
+
+  const first = lines.slice(1).find((line) => line.trim() !== "" && !line.trim().startsWith("#"));
+  if (first?.trim() !== "set -eu") problems.push("owner-job: first command is not set -eu");
+
+  const calls = lines
+    .filter((line) => line.includes(CLI_CALL))
+    .map((line) => {
+      const rest = line.slice(line.indexOf(CLI_CALL) + CLI_CALL.length);
+      const words = rest.split(/\s+/).filter((word) => word.length > 0);
+      const step = words[0] === "admin" ? words.slice(0, 2).join(" ") : (words[0] ?? "");
+      return { step, rest };
+    });
+  const steps = calls.map((call) => call.step);
+  if (steps.join("\n") !== OWNER_JOB_STEPS.join("\n")) {
+    problems.push(`owner-job: steps are [${steps.join(", ")}], expected [${OWNER_JOB_STEPS.join(", ")}]`);
+  }
+
+  const lineOf = (step: string): string | undefined => calls.find((call) => call.step === step)?.rest;
+  const names = (step: string, option: string): boolean =>
+    new RegExp(`${option}\\s+"\\$OWNER_JOB_TENANT_NAME"`).test(lineOf(step) ?? "");
+  for (const step of ["tenant-create", "tenant-idp", "tenant-sink"]) {
+    if (!names(step, step === "tenant-create" ? "--name" : "--tenant-name")) {
+      problems.push(`owner-job: ${step} does not name the tenant`);
+    }
+  }
+  const idp = lineOf("tenant-idp") ?? "";
+  if (!/--issuer\s/.test(idp) || !/--organization\s/.test(idp)) {
+    problems.push("owner-job: tenant-idp lacks --issuer or --organization");
+  }
+  const bootstrap = lineOf("admin bootstrap-admin") ?? "";
+  if (!/--issuer\s/.test(bootstrap)) problems.push("owner-job: bootstrap-admin does not pass --issuer");
+  if (!/--tenant\s+"\$tenant_id"/.test(bootstrap)) {
+    problems.push("owner-job: bootstrap-admin does not pass --tenant");
+  }
+  if (lines.some((line) => /\|\|\s*(true|:)\b|^\s*set\s+\+e/.test(line))) {
+    problems.push("owner-job: a failure is ignored");
+  }
+  const last = [...lines].reverse().find((line) => line.trim() !== "");
+  if (last?.trim() !== "exit 0") problems.push("owner-job: last command is not exit 0");
+  return problems;
 }
 
 export function idpExternalProblems(_base: unknown, _overlay: unknown): string[] {
