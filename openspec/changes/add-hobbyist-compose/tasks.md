@@ -18,4 +18,4 @@ Tests follow `test-plan.md` (files, ids, fixtures), `test-plan-rows.md` and `tes
 ## 4. The operator documents
 
 - [x] 4.1 Write `test/deploy/docs-deploy.test.ts` first, then create `docs/deploy.md` as the requirement "docs/deploy.md is the first-run guide" says (design 4, 7 and 8 give the facts). Run `pnpm run test test/deploy/docs-deploy.test.ts`
-- [ ] 4.2 Write `test/deploy/docs-operations.test.ts` first, then create `docs/operations.md` as the requirement "docs/operations.md covers backup, restore, upgrade and rotation" says. Run `pnpm run test test/deploy/docs-operations.test.ts` and `pnpm run test test/arch/repo.test.ts`
+- [x] 4.2 Write `test/deploy/docs-operations.test.ts` first, then create `docs/operations.md` as the requirement "docs/operations.md covers backup, restore, upgrade and rotation" says. Run `pnpm run test test/deploy/docs-operations.test.ts` and `pnpm run test test/arch/repo.test.ts`
