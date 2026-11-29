@@ -6,7 +6,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 2. The admin client and its fake
 
-- [ ] 2.1 Write `test/support/stack/overlay-admin.test.ts` first (both apply scenarios: F0, the two runs, rows E1 to E8), then replace the scaffold stubs of `startFakeAdmin` in `test/support/stack/fake-admin.ts` (routes of `test-plan-data.md` § The fake admin server) and of `MAX_OVERLAY_ROUNDS`, `readAdminState` and `applyRealmOverlay` in `test/support/stack/keycloak-overlay.ts`. Run `pnpm run test test/support/stack/overlay-admin.test.ts` and `pnpm run test test/support/stack/overlay-plan.test.ts`
+- [x] 2.1 Write `test/support/stack/overlay-admin.test.ts` first (both apply scenarios: F0, the two runs, rows E1 to E8), then replace the scaffold stubs of `startFakeAdmin` in `test/support/stack/fake-admin.ts` (routes of `test-plan-data.md` § The fake admin server) and of `MAX_OVERLAY_ROUNDS`, `readAdminState` and `applyRealmOverlay` in `test/support/stack/keycloak-overlay.ts`. Run `pnpm run test test/support/stack/overlay-admin.test.ts` and `pnpm run test test/support/stack/overlay-plan.test.ts`
 
 ## 3. The overlay entry
 

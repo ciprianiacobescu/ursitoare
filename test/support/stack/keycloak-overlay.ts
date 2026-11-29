@@ -3,7 +3,7 @@
 import type { OverlayUser } from "./project.ts";
 import { REALM_GROUPS } from "../../deploy/realm.ts";
 
-export const MAX_OVERLAY_ROUNDS: number = 0;
+export const MAX_OVERLAY_ROUNDS: number = 3;
 
 export interface RealmOverlay {
   groups: readonly string[];
@@ -179,15 +179,112 @@ export interface AdminDeps {
   requestTimeoutMs?: number;
 }
 
-export async function readAdminState(_deps: AdminDeps): Promise<AdminState> {
-  throw new Error("not implemented");
+const REALM_PATH = "/admin/realms/ursitoare";
+const TOKEN_STEP = "the admin token request";
+
+async function send(deps: AdminDeps, step: string, url: string, init: RequestInit): Promise<Response> {
+  const doFetch = deps.fetch ?? fetch;
+  try {
+    return await doFetch(url, { ...init, signal: AbortSignal.timeout(deps.requestTimeoutMs ?? 30000) });
+  } catch (error) {
+    const name = error instanceof Error ? error.name : "";
+    throw new Error(`overlay: ${step} ${name === "TimeoutError" || name === "AbortError" ? "timed out" : "could not be sent"}`, { cause: error });
+  }
+}
+
+async function readJson(res: Response): Promise<unknown> {
+  try {
+    return (await res.json()) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
+async function fetchToken(deps: AdminDeps): Promise<string> {
+  const body = new URLSearchParams({
+    grant_type: "password",
+    client_id: "admin-cli",
+    username: deps.adminUser,
+    password: deps.adminPassword,
+  }).toString();
+  const res = await send(deps, TOKEN_STEP, `${deps.adminBaseUrl}/realms/master/protocol/openid-connect/token`, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  if (!res.ok) throw new Error(`overlay: ${TOKEN_STEP} answered ${res.status}`);
+  const parsed = (await readJson(res)) as { access_token?: unknown } | null | undefined;
+  const token = parsed?.access_token;
+  if (typeof token !== "string" || token === "") throw new Error(`overlay: ${TOKEN_STEP} answered no access token`);
+  return token;
+}
+
+async function readList(deps: AdminDeps, token: string, path: string): Promise<Record<string, unknown>[]> {
+  const step = `GET ${path}`;
+  const res = await send(deps, step, `${deps.adminBaseUrl}${path}`, { method: "GET", headers: { authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error(`overlay: ${step} answered ${res.status}`);
+  const parsed = await readJson(res);
+  if (!Array.isArray(parsed)) throw new Error(`overlay: ${step} answered a body that is not a list`);
+  return parsed as Record<string, unknown>[];
+}
+
+function text(row: Record<string, unknown>, key: string): string {
+  const value = row[key];
+  return typeof value === "string" ? value : "";
+}
+
+async function readWithToken(deps: AdminDeps, token: string): Promise<AdminState> {
+  const groups = (await readList(deps, token, `${REALM_PATH}/groups?first=0&max=1000`)).map((g) => ({ id: text(g, "id"), name: text(g, "name") }));
+  const orgRows = await readList(deps, token, `${REALM_PATH}/organizations?first=0&max=1000`);
+  const organizations: AdminState["organizations"] = [];
+  for (const o of orgRows) {
+    const id = text(o, "id");
+    const members = await readList(deps, token, `${REALM_PATH}/organizations/${id}/members?first=0&max=1000`);
+    organizations.push({ id, alias: text(o, "alias"), members: members.map((m) => text(m, "username")) });
+  }
+  const userRows = await readList(deps, token, `${REALM_PATH}/users?first=0&max=1000&briefRepresentation=true`);
+  const users: AdminState["users"] = [];
+  for (const u of userRows) {
+    const id = text(u, "id");
+    const memberOf = await readList(deps, token, `${REALM_PATH}/users/${id}/groups?briefRepresentation=true`);
+    users.push({ id, username: text(u, "username"), groups: memberOf.map((g) => text(g, "name")) });
+  }
+  const clients = (await readList(deps, token, `${REALM_PATH}/clients?first=0&max=1000`)).map((c) => text(c, "clientId"));
+  return { groups, organizations, users, clients };
+}
+
+export async function readAdminState(deps: AdminDeps): Promise<AdminState> {
+  return readWithToken(deps, await fetchToken(deps));
+}
+
+async function write(deps: AdminDeps, token: string, request: OverlayRequest): Promise<boolean> {
+  const step = `${request.method} ${request.path}`;
+  const res = await send(deps, step, `${deps.adminBaseUrl}${request.path}`, {
+    method: request.method,
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    ...(request.body === null ? {} : { body: JSON.stringify(request.body) }),
+  });
+  if (res.status === 409 && request.method === "POST") return false;
+  if (!res.ok) throw new Error(`overlay: ${step} answered ${res.status}`);
+  return true;
 }
 
 export async function applyRealmOverlay(
-  _deps: AdminDeps,
-  _overlay: RealmOverlay,
+  deps: AdminDeps,
+  overlay: RealmOverlay,
 ): Promise<{ applied: number }> {
-  throw new Error("not implemented");
+  let applied = 0;
+  let gaps: string[] = [];
+  for (let round = 1; round <= MAX_OVERLAY_ROUNDS; round += 1) {
+    const token = await fetchToken(deps);
+    const state = await readWithToken(deps, token);
+    gaps = overlayGaps(state, overlay);
+    if (gaps.length === 0) return { applied };
+    for (const request of planOverlay(state, overlay)) {
+      if (await write(deps, token, request)) applied += 1;
+    }
+  }
+  throw new Error(`overlay: the realm still lacks ${gaps.join(", ")}`);
 }
 
 export function stackAdminDeps(_dir: string): AdminDeps {
