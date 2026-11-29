@@ -28,4 +28,3 @@ COPY --chown=node:node deploy/owner-job.sh ./deploy/owner-job.sh
 USER node
 EXPOSE 8080
 CMD ["node", "src/main.ts"]
-" filePath="/home/runner/.cache/l4/worktrees/ursitoare-302fad6a21/openspec/add-hobbyist-compose/Dockerfile
