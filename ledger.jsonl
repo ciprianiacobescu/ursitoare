@@ -175,3 +175,5 @@
 {"at":"2026-11-29T15:30:30Z","revision":"0eb349bdbac7ab2b99c420718b8e2d6bffa01e4d","type":"unit.integrated","unit":"openspec:add-stack-overlay"}
 {"at":"2026-11-29T15:30:30Z","attempt":1,"cost_usd":4.681268,"runs":5,"type":"plan.charged","unit":"openspec:add-stack-overlay"}
 {"at":"2026-11-29T15:32:35Z","branch":"l4/archive/openspec/add-stack-overlay","head":"ed2954114de5393415774fca446efd897bb19b30","type":"unit.branch_deleted","unit":"openspec:add-stack-overlay"}
+{"at":"2026-11-29T15:32:36Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T15:32:36Z","run":"r-20261129T1532Z-43e3","type":"unit.dispatched","unit":"openspec:add-stack-realm-reset"}
