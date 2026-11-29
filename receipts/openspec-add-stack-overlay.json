@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-11-29T15:30:30Z",
+  "integrated_revision": "0eb349bdbac7ab2b99c420718b8e2d6bffa01e4d",
+  "merge_commit": "0eb349bdbac7ab2b99c420718b8e2d6bffa01e4d",
+  "plan_digest": "4adcec585ee8dfd7",
+  "plan_id": "m8",
+  "postcheck": "pass",
+  "pr": 204,
+  "receipt_id": "m8/openspec:add-stack-overlay/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "7571fd3300fcaec6731426cfd69338d5e7e2c38c",
+  "spec_digest": "e61e10a04f01394f",
+  "target": "main",
+  "unit_id": "openspec:add-stack-overlay"
+}
