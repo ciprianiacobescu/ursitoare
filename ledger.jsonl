@@ -190,3 +190,4 @@
 {"at":"2026-11-29T23:51:52Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"1b482c9f6707ea3accc24cb1481cf42f53a7423b","status":"pass","type":"unit.postcheck","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T23:51:52Z","revision":"1b482c9f6707ea3accc24cb1481cf42f53a7423b","type":"unit.integrated","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T23:51:52Z","attempt":1,"cost_usd":3.131896,"runs":4,"type":"plan.charged","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T23:54:00Z","branch":"l4/archive/openspec/add-stack-realm-reset","head":"323146c243ff3c8625f7d3e90a3891e81f0c132d","type":"unit.branch_deleted","unit":"openspec:add-stack-realm-reset"}
