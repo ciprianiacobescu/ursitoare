@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import type { Clock } from "../../../src/core/index.ts";
 import { systemClock } from "../../../src/core/index.ts";
 import { ROLE_OWNER, createPool, prepareDatabase } from "../../../src/db/index.ts";
@@ -211,14 +215,63 @@ export async function waitForEngine(deps: ResetDeps): Promise<{ sawFailure: bool
   }
 }
 
-export function stackResetDeps(_dir: string): ResetDeps {
-  throw new Error("not implemented");
+export function stackResetDeps(dir: string): ResetDeps {
+  const adminPassword = readFileSync(join(dir, "secrets", "db_superuser_password"), "utf8").replace(/\r?\n$/, "");
+  const ownerPassword = readFileSync(join(dir, "secrets", "db_owner_password"), "utf8").replace(/\r?\n$/, "");
+  return {
+    adminUrl: "postgres://postgres@postgres:5432/postgres?sslmode=disable",
+    adminPassword,
+    ownerUrl: "postgres://ursitoare_owner@postgres:5432/ursitoare?sslmode=disable",
+    ownerPassword,
+    engineOrigin: "http://ursitoare:8080",
+  };
 }
 
 export async function resetMain(
-  _argv: readonly string[],
-  _io: { stdout(text: string): void; stderr(text: string): void },
-  _opts?: { dir?: string; deps?: Partial<ResetDeps> },
+  argv: readonly string[],
+  io: { stdout(text: string): void; stderr(text: string): void },
+  opts?: { dir?: string; deps?: Partial<ResetDeps> },
 ): Promise<number> {
-  throw new Error("not implemented");
+  if (argv.length !== 1 || (argv[0] !== "--prepare" && argv[0] !== "--wait")) {
+    io.stderr("usage: reset.ts --prepare | --wait\n");
+    return 64;
+  }
+
+  const dir = opts?.dir ?? process.env.STACK_DIR ?? "/run/stack-e2e";
+  let base: ResetDeps;
+  try {
+    base = stackResetDeps(dir);
+  } catch {
+    io.stderr("reset failed: the settings could not be read\n");
+    return 1;
+  }
+  const deps: ResetDeps = { ...base, ...(opts?.deps ?? {}) };
+
+  try {
+    if (argv[0] === "--wait") {
+      await waitForEngine(deps);
+      io.stdout("engine: healthy\n");
+      return 0;
+    }
+
+    const template = await prepareTemplate(deps);
+    const engine = await resetEngineDatabase(deps);
+    io.stdout(`template: ${template.created ? "created" : "present"}; migrations applied: ${template.applied}\n`);
+    io.stdout(`reset: engine database recreated; the engine ${engine.engineRestarted ? "restarted" : "stayed up"}\n`);
+    return 0;
+  } catch (error) {
+    if (error instanceof ResetError) {
+      io.stderr(`${error.message}\n`);
+      return error.step === "health" ? 3 : 1;
+    }
+    io.stderr("reset failed: the settings could not be read\n");
+    return 1;
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  process.exitCode = await resetMain(process.argv.slice(2), {
+    stdout: (text) => process.stdout.write(text),
+    stderr: (text) => process.stderr.write(text),
+  });
 }

@@ -22,7 +22,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 6. The reset entry
 
-- [ ] 6.1 Write `test/support/stack/reset-main.test.ts` first (scenario "Prepare, wait, a dead engine, bad input and the compose file"), then replace the scaffold stubs of `stackResetDeps` and `resetMain` in `test/support/stack/reset.ts` and add the main guard. Run `pnpm run test test/support/stack/reset-main.test.ts` and `pnpm run test test/support/stack/reset-engine.test.ts`
+- [x] 6.1 Write `test/support/stack/reset-main.test.ts` first (scenario "Prepare, wait, a dead engine, bad input and the compose file"), then replace the scaffold stubs of `stackResetDeps` and `resetMain` in `test/support/stack/reset.ts` and add the main guard. Run `pnpm run test test/support/stack/reset-main.test.ts` and `pnpm run test test/support/stack/reset-engine.test.ts`
 
 ## 7. The steps and the README
 
