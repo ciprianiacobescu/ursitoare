@@ -7,7 +7,7 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 ## 2. Project rules, overlay and state
 
 - [x] 2.1 Write `test/support/stack/overlay.test.ts` first (both overlay scenarios, rows O1 to O13), then replace the stubs of the constants, `readOverlay`, `mergeCompose` and `overlayProblems` in `test/support/stack/project.ts`, and create `deploy/compose.e2e.yaml` from `test-plan-data.md`. Run `pnpm run test test/support/stack/overlay.test.ts`
-- [ ] 2.2 Write `test/support/stack/state.test.ts` first (both state scenarios), then replace the scaffold stubs of `OverlayUser` use, `OVERLAY_USERS`, `stateProblems`, `readUsers`, `readClients`, `prepareState` and the `state`, `prepare`, `check` and usage branches of `projectMain` in `test/support/stack/project.ts`, and add its main guard (`projectMain(process.argv.slice(2), …)` on the real stdin, stdout and stderr when `project.ts` is the entry script). Run `pnpm run test test/support/stack/state.test.ts`
+- [x] 2.2 Write `test/support/stack/state.test.ts` first (both state scenarios), then replace the scaffold stubs of `OverlayUser` use, `OVERLAY_USERS`, `stateProblems`, `readUsers`, `readClients`, `prepareState` and the `state`, `prepare`, `check` and usage branches of `projectMain` in `test/support/stack/project.ts`, and add its main guard (`projectMain(process.argv.slice(2), …)` on the real stdin, stdout and stderr when `project.ts` is the entry script). Run `pnpm run test test/support/stack/state.test.ts`
 
 ## 3. Forwarders and the runner entry
 
