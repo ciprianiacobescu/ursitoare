@@ -51,6 +51,15 @@ Each fake lives in `test/support/`, is owned by one change (see `test/support/RE
 - No sleeps: wait on the page (`expect(locator).to_be_visible()`), never on time.
 - Tests marked `stack` run only with `E2E_PROFILE=stack`.
 
+## Stack profile
+
+`scripts/stack-e2e.sh` acts only on compose project `ursitoare-e2e` and publishes no host port; pytest and the browser run in the network from the runner.
+The Node journeys stay fake-only; the stack profile runs the pytest journeys.
+Each `scripts/stack-e2e.d/NN-*.sh` is one step: steps below 90 run in file-name order and the first failure stops the run; steps from 90 run from the exit trap, then `docker compose stop`.
+If `.stack-e2e/` is lost while the project's volumes remain, the run stops with exit code 2 and changes nothing; `--wipe` moves `.stack-e2e/` to `.stack-e2e.<UTC timestamp>.bak` and runs `docker compose -p ursitoare-e2e down -v`.
+The proxy trusts the test CA through `SSL_CERT_DIR=/etc/ursitoare-test-ca`; to use a bundle instead, set `SSL_CERT_FILE` to `/etc/ursitoare-test-ca/ca.pem` in `deploy/compose.e2e.yaml`.
+Run files that `scripts/stack-e2e.sh` writes under `.stack-out/` are mode 0600 and hold no secret value; `.stack-out/` is mode 0700.
+
 ## Run the gates locally
 
 ```sh
@@ -61,4 +70,4 @@ pnpm run e2e
 ```
 
 The per-merge run is `.github/workflows/e2e.yml`. The milestone stack run (from M8): `scripts/stack-e2e.sh` (U61) starts the compose project, runs
-`E2E_PROFILE=stack pnpm run e2e`, and stops the project (`docker compose stop`, never `down -v`).
+`E2E_PROFILE=stack pnpm run e2e`, and stops the project (see the `## Stack profile` section).

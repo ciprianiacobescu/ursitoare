@@ -32,4 +32,4 @@ Tests follow `test-plan.md`, `test-plan-rows.md` and `test-plan-data.md`. Every 
 
 ## 8. The documents
 
-- [ ] 8.1 Write `test/support/stack/docs.test.ts` first (scenario "The documents"), then edit `docs/testing.md` (the `## Stack profile` section of `test-plan.md` § Docs before the closing paragraph, which points to it; `A reset discards every durable workflow` stays) and add the `stack/` row to `test/support/README.md`. Run `pnpm run test test/support/stack/docs.test.ts`
+- [x] 8.1 Write `test/support/stack/docs.test.ts` first (scenario "The documents"), then edit `docs/testing.md` (the `## Stack profile` section of `test-plan.md` § Docs before the closing paragraph, which points to it; `A reset discards every durable workflow` stays) and add the `stack/` row to `test/support/README.md`. Run `pnpm run test test/support/stack/docs.test.ts`
