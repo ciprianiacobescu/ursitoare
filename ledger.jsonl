@@ -181,3 +181,4 @@
 {"at":"2026-11-29T18:06:44Z","run":"r-20261129T1806Z-4b01","type":"unit.dispatched","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T20:17:50Z","attempt":1,"cost_usd":2.009655,"runs":3,"type":"plan.charged","unit":"openspec:add-stack-realm-reset"}
 {"at":"2026-11-29T20:17:50Z","run":"r-20261129T2017Z-c642","type":"unit.dispatched","unit":"openspec:add-stack-realm-reset"}
+{"at":"2026-11-29T22:59:57Z","detail":"the target main (908768401c) is not in the unit head","reason":"stale","type":"unit.merge_refused","unit":"openspec:add-stack-realm-reset"}
