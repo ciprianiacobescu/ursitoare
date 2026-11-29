@@ -10,15 +10,15 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour |  | The first user changes the init-secrets password at first sign-in |
-| FB-002 | submitted | tests |  | 10-keycloak.sh stays executable |
+| FB-001 | taken | behaviour |  | The first user changes the init-secrets password at first sign-in |
+| FB-002 | taken | tests |  | 10-keycloak.sh stays executable |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: The first user changes the init-secrets password at first sign-in
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** behaviour
 - **Lesson:** no
 - **By:** CiprianSpot, 2026-11-29T12:38:28Z
@@ -32,12 +32,13 @@ The first user must change the password that init-secrets wrote. The realm templ
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-keycloak-realm-followup-1
 
 ---
 
 ## FB-002: 10-keycloak.sh stays executable
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** tests
 - **Lesson:** no
 - **By:** CiprianSpot, 2026-11-29T12:38:29Z
@@ -47,3 +48,4 @@ Add a test that deploy/postgres/initdb/10-keycloak.sh is executable in git (mode
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-keycloak-realm-followup-1
