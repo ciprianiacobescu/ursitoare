@@ -1,0 +1,17 @@
+{
+  "schema": "l4/followup@1",
+  "parent": "openspec:add-hobbyist-compose",
+  "items": [
+    {
+      "id": "FB-001",
+      "sha256": "0f79241d61b97cc7501ee7104932d70af0f11107ef3fc63b9a56ddf42dc47c83"
+    }
+  ],
+  "chores": [
+    "F-938942f1"
+  ],
+  "test_chores": [
+    "F-938942f1"
+  ],
+  "refactors": []
+}

@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | tests |  | Dockerfile and .dockerignore checks miss stray lines |
+| FB-001 | taken | tests |  | Dockerfile and .dockerignore checks miss stray lines |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: Dockerfile and .dockerignore checks miss stray lines
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** tests
 - **Lesson:** no
 - **By:** CiprianSpot, 2026-11-29T12:38:28Z
@@ -27,3 +27,4 @@ Add a test that fails on a stray line in Dockerfile or .dockerignore. On 2026-11
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-hobbyist-compose-followup-1
