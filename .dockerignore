@@ -25,5 +25,3 @@ deploy/.env
 deploy/secrets
 **/*.test.ts
 **/*.test.tsx
-"
-" filePath="/home/runner/.cache/l4/worktrees/ursitoare-302fad6a21/openspec/add-hobbyist-compose/.dockerignore
