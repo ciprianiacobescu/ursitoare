@@ -201,8 +201,18 @@ export function overlayProblems(config: unknown): string[] {
   }
 
   const secrets = isRecord(doc.secrets) ? doc.secrets : {};
+  // `docker compose config` drops a top-level secret that no service mounts (keycloak takes its two passwords from
+  // the env file), so an absent secret is a problem only when the document has no secrets map or a service mounts it.
+  const mounted = (name: string): boolean =>
+    Object.values(services).some(
+      (entry) =>
+        isRecord(entry) &&
+        Array.isArray(entry.secrets) &&
+        entry.secrets.some((s) => s === name || (isRecord(s) && s.source === name)),
+    );
   for (const { name } of SECRET_FILES) {
     const entry = secrets[name];
+    if (entry === undefined && isRecord(doc.secrets) && !mounted(name)) continue;
     const file = isRecord(entry) ? entry.file : undefined;
     const wanted = `.stack-e2e/secrets/${name}`;
     if (typeof file !== "string" || (file !== wanted && !file.endsWith(`/${wanted}`))) {
