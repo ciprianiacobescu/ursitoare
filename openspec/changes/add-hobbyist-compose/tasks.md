@@ -13,7 +13,7 @@ Tests follow `test-plan.md` (files, ids, fixtures), `test-plan-rows.md` and `tes
 
 ## 3. The engine image
 
-- [ ] 3.1 Write `test/deploy/dockerfile.test.ts` first (rows D1 to D10 and the build-context scenario), then replace the scaffold stubs of `dockerfileProblems` and `buildContext` and create `Dockerfile` and `.dockerignore` from `test-plan-data.md`. Run `pnpm run test test/deploy/dockerfile.test.ts` and `pnpm run test test/arch/secrets.test.ts`
+- [x] 3.1 Write `test/deploy/dockerfile.test.ts` first (rows D1 to D10 and the build-context scenario), then replace the scaffold stubs of `dockerfileProblems` and `buildContext` and create `Dockerfile` and `.dockerignore` from `test-plan-data.md`. Run `pnpm run test test/deploy/dockerfile.test.ts` and `pnpm run test test/arch/secrets.test.ts`
 
 ## 4. The operator documents
 

@@ -639,10 +639,170 @@ export function idpExternalProblems(base: unknown, overlay: unknown): string[] {
   return problems;
 }
 
-export function dockerfileProblems(_dockerfile: string, _dockerignore: string): string[] {
-  throw new Error("not implemented");
+const REQUIRED_IGNORE_LINES: readonly string[] = [
+  ".l4",
+  ".stack-e2e",
+  ".stack-out",
+  "node_modules",
+  "e2e",
+  "test",
+  "seed",
+  "tools",
+  "openspec",
+  "docs",
+  "deploy/secrets",
+  "deploy/.env",
+  ".env",
+  "**/*.test.ts",
+];
+
+export function dockerfileProblems(dockerfile: string, dockerignore: string): string[] {
+  const problems: string[] = [];
+  const lines = dockerfile.split("\n");
+  const fromLines = lines.filter((line) => /^FROM /.test(line));
+
+  for (const fromLine of fromLines) {
+    const match = fromLine.match(/^FROM\s+(\S+)/);
+    const image = match?.[1] ?? "";
+    if (image.startsWith("node:24-bookworm-slim") && !image.includes("@sha256:")) {
+      if (!problems.includes("Dockerfile: base image node:24-bookworm-slim is not pinned by digest")) {
+        problems.push("Dockerfile: base image node:24-bookworm-slim is not pinned by digest");
+      }
+    }
+  }
+
+  const stages: Record<string, string[]> = {};
+  let current: string | null = null;
+  for (const line of lines) {
+    const stageMatch = line.match(/^FROM\s+\S+(?:\s+AS\s+(\S+))?\s*$/);
+    if (stageMatch) {
+      current = stageMatch[1] ?? null;
+      if (current !== null) stages[current] = [];
+      continue;
+    }
+    if (current !== null) {
+      const bucket = stages[current];
+      if (bucket !== undefined) bucket.push(line);
+    }
+  }
+
+  const runtimeLines = stages.runtime ?? [];
+  const depsLines = stages.deps ?? [];
+
+  let runtimeCopiesTest = false;
+  let runtimeCopiesDot = false;
+  for (const line of runtimeLines) {
+    const copyMatch = line.match(/^\s*COPY\b(.*)$/);
+    if (!copyMatch) continue;
+    const rest = copyMatch[1] ?? "";
+    const pathTokens = rest.split(/\s+/).filter((token) => token.length > 0 && !token.startsWith("--"));
+    if (pathTokens.some((token) => token === "test" || token === "./test" || token.startsWith("test/") || token.startsWith("./test/"))) {
+      runtimeCopiesTest = true;
+    }
+    if (pathTokens.includes(".")) {
+      runtimeCopiesDot = true;
+    }
+  }
+  if (runtimeCopiesTest) problems.push("Dockerfile: the runtime stage copies test");
+  if (runtimeCopiesDot) problems.push("Dockerfile: the runtime stage copies .");
+
+  const hasUserNode = runtimeLines.some((line) => /^\s*USER\s+node\s*$/.test(line));
+  if (!hasUserNode) problems.push("Dockerfile: the runtime user is root");
+
+  const cmdExpected = 'CMD ["node", "src/main.ts"]';
+  const hasCmd = runtimeLines.some((line) => line.trim() === cmdExpected);
+  if (!hasCmd) problems.push('Dockerfile: the runtime CMD is not ["node", "src/main.ts"]');
+
+  const depsInstallLines = depsLines.filter((line) => /pnpm install/.test(line));
+  let missingFrozen = false;
+  let missingProd = false;
+  for (const line of depsInstallLines) {
+    if (!line.includes("--frozen-lockfile")) missingFrozen = true;
+    if (!line.includes("--prod")) missingProd = true;
+  }
+  if (depsInstallLines.length > 0) {
+    if (missingFrozen) problems.push("Dockerfile: pnpm install without --frozen-lockfile");
+    if (missingProd) problems.push("Dockerfile: the deps stage installs development dependencies");
+  }
+
+  const ignoreLines = dockerignore.split("\n").map((line) => line.trim());
+  for (const line of ignoreLines) {
+    if (line.startsWith("!")) {
+      problems.push(`.dockerignore: ${line} re-includes a path`);
+    }
+  }
+  for (const required of REQUIRED_IGNORE_LINES) {
+    if (!ignoreLines.includes(required)) {
+      problems.push(`.dockerignore: ${required} is not excluded`);
+    }
+  }
+
+  return problems;
 }
 
-export function buildContext(_dockerignore: string, _paths: readonly string[]): string[] {
-  throw new Error("not implemented");
+export function buildContext(dockerignore: string, paths: readonly string[]): string[] {
+  const patterns = dockerignore
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith("#"))
+    .map((line) => {
+      const neg = line.startsWith("!");
+      const pat = neg ? line.slice(1).trim() : line;
+      return { neg, pat };
+    });
+
+  function globToRegex(pattern: string): RegExp {
+    const s = pattern.replace(/\*\*\//g, "\u0000");
+    let re = "";
+    for (let i = 0; i < s.length; i += 1) {
+      const c = s[i] as string;
+      if (c === "*") {
+        if (s[i + 1] === "*") {
+          re += ".*";
+          i += 1;
+        } else {
+          re += "[^/]*";
+        }
+      } else if (c === "?") {
+        re += "[^/]";
+      } else if (/[.+^${}()|[\]\\]/.test(c)) {
+        re += "\\" + c;
+      } else {
+        re += c;
+      }
+    }
+    return new RegExp("^" + re.replaceAll("\u0000", "(.*/)?") + "$");
+  }
+
+  const compiled = patterns.map(({ neg, pat }) => {
+    const dirOnly = pat.endsWith("/");
+    const base = dirOnly ? pat.slice(0, -1) : pat;
+    const stripped = base.startsWith("/") ? base.slice(1) : base;
+    return { neg, dirOnly, re: globToRegex(stripped) };
+  });
+
+  function patternMatches(path: string, entry: { dirOnly: boolean; re: RegExp }): boolean {
+    const candidates: string[] = [path];
+    const parts = path.split("/");
+    for (let i = 1; i < parts.length; i += 1) {
+      candidates.push(parts.slice(0, i).join("/"));
+    }
+    for (const candidate of candidates) {
+      if (entry.dirOnly && candidate === path) continue;
+      if (entry.re.test(candidate)) return true;
+    }
+    return false;
+  }
+
+  const kept: string[] = [];
+  for (const path of paths) {
+    let ignored = false;
+    for (const entry of compiled) {
+      if (patternMatches(path, entry)) {
+        ignored = !entry.neg;
+      }
+    }
+    if (!ignored) kept.push(path);
+  }
+  return kept;
 }
