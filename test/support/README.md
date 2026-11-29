@@ -11,6 +11,7 @@ service in the stack tier (`docs/testing.md`).
 | `pg.ts` | `add-db-foundation` | `withTestDatabase()`: a fresh migrated database with owner and app-role pools |
 | `tenants.ts` | `add-tenancy-foundation` | Two seeded tenants for isolation tests |
 | `e2e-stack/` | `add-e2e-stack` | The offline stack the e2e gate serves; it grows only through part files that other changes add (discovered in file-name order) |
+| `stack/` | `add-stack-overlay` | The helpers of `scripts/stack-e2e.sh` |
 | `fake-oidc/` | `add-fake-oidc` | Keycloak-shaped OIDC provider, two organisations, journey users, a bad-token minting helper |
 | `catalogue/` | `add-test-catalogue` | The 20 mock blocks, RF-1, `rf-1-core`, `rf-1-core-approval` |
 | `hook-flows/` | `add-test-catalogue` | Synthetic hook flows on the M5 node kinds; in M5 only `f-eff`, `f-ret` and `f-ret-exhausted` run |

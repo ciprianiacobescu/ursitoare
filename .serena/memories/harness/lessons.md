@@ -30,5 +30,5 @@ The OIDC route handlers are async and call reply...send() without returning repl
 ## L-e7230fe4 · Guard rule repeated: red scope
 - **Source:** 2 runs
 - **Dedupe key:** guard-violation-red-scope
-- **Reinforced:** 1 · 2026-11-24
+- **Reinforced:** 2 · 2026-11-29
 The guard rule `red scope` was triggered in 2 separate runs. Do not touch the files it protects; the harness reverts the change and the run loses time.
