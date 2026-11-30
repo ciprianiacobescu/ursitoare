@@ -1,4 +1,5 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
+import { chmodSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 export interface MainIo {
   stdout(text: string): void;
@@ -16,14 +17,84 @@ export interface ContainerSnapshot {
   env: Readonly<Record<string, string>>;
 }
 
-export const SNAPSHOT_ENV_KEEP: readonly string[] = [];
+export const SNAPSHOT_ENV_KEEP: readonly string[] = [
+  "MINTKEY_ENV",
+  "MINTKEY_BROKER_SIGNING_KEY_FILE",
+  "MINTKEY_VAULT_KEK_FILE",
+  "MINTKEY_AUD_ENFORCEMENT",
+];
 
-export function snapshotOf(_inspect: unknown, _opts?: { keep?: readonly string[] }): ContainerSnapshot[] {
-  throw new Error("not implemented");
+const REDACTED = "[redacted]";
+const SAFE_VALUE = /^[A-Za-z0-9_./-]{1,120}$/;
+const SECRET_NAME = /PASSWORD|SECRET|TOKEN/;
+
+function asObject(value: unknown): Record<string, unknown> | null {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
 }
 
-export function readSnapshot(_path: string): ContainerSnapshot[] {
-  throw new Error("not implemented");
+export function snapshotOf(inspect: unknown, opts?: { keep?: readonly string[] }): ContainerSnapshot[] {
+  if (!Array.isArray(inspect)) return [];
+  const keep = opts?.keep ?? SNAPSHOT_ENV_KEEP;
+  const records: ContainerSnapshot[] = [];
+  for (const raw of inspect as unknown[]) {
+    const entry = asObject(raw);
+    if (entry === null) continue;
+    const config = asObject(entry["Config"]);
+    const service = asObject(config?.["Labels"])?.["com.docker.compose.service"];
+    if (typeof service !== "string" || service === "") continue;
+    const state = asObject(entry["State"]);
+    const memory = asObject(entry["HostConfig"])?.["Memory"];
+    const env: Record<string, string> = {};
+    const entries = config?.["Env"];
+    if (Array.isArray(entries)) {
+      for (const item of entries as unknown[]) {
+        if (typeof item !== "string") continue;
+        const eq = item.indexOf("=");
+        if (eq < 0) continue;
+        const name = item.slice(0, eq);
+        if (!keep.includes(name)) continue;
+        const value = item.slice(eq + 1);
+        env[name] = SECRET_NAME.test(name) || !SAFE_VALUE.test(value) ? REDACTED : value;
+      }
+    }
+    records.push({
+      service,
+      running: state?.["Running"] === true,
+      memoryBytes: typeof memory === "number" ? memory : 0,
+      oomKilled: state?.["OOMKilled"] === true,
+      restartCount: typeof entry["RestartCount"] === "number" ? entry["RestartCount"] : 0,
+      env,
+    });
+  }
+  return records.sort((a, b) => (a.service < b.service ? -1 : a.service > b.service ? 1 : 0));
+}
+
+function isSnapshot(value: unknown): value is ContainerSnapshot {
+  const r = asObject(value);
+  return (
+    r !== null &&
+    typeof r["service"] === "string" &&
+    typeof r["running"] === "boolean" &&
+    typeof r["memoryBytes"] === "number" &&
+    typeof r["oomKilled"] === "boolean" &&
+    typeof r["restartCount"] === "number" &&
+    asObject(r["env"]) !== null
+  );
+}
+
+export function readSnapshot(path: string): ContainerSnapshot[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    throw new Error(`${path}: not a readable snapshot`);
+  }
+  if (!Array.isArray(parsed) || !(parsed as unknown[]).every(isSnapshot)) {
+    throw new Error(`${path}: not a snapshot`);
+  }
+  return parsed as ContainerSnapshot[];
 }
 
 export function exit10Problems(_snap: readonly ContainerSnapshot[]): string[] {
@@ -46,18 +117,42 @@ export function restartProblems(
   throw new Error("not implemented");
 }
 
-export function writeRunFile(_path: string, _text: string): void {
-  throw new Error("not implemented");
+export function writeRunFile(path: string, text: string): void {
+  writeFileSync(path, text, { mode: 0o600 });
+  chmodSync(path, 0o600);
 }
 
-export function runDirectory(_env: Env): string | null {
-  throw new Error("not implemented");
+export function runDirectory(env: Env): string | null {
+  const out = env["STACK_OUT"];
+  const run = env["STACK_RUN"];
+  if (out === undefined || out === "" || run === undefined || run === "") return null;
+  if (!/^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(run)) return null;
+  return join(out, run);
 }
 
 export async function conformanceMain(
-  _argv: readonly string[],
-  _io: MainIo,
-  _opts?: { env?: Env; stdin?: string },
+  argv: readonly string[],
+  io: MainIo,
+  opts?: { env?: Env; stdin?: string },
 ): Promise<number> {
-  throw new Error("not implemented");
+  const mode = argv[0];
+  if (mode === "snapshot") {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(opts?.stdin ?? readFileSync(0, "utf8"));
+    } catch {
+      io.stderr("snapshot: the input is not JSON\n");
+      return 1;
+    }
+    const records = snapshotOf(parsed);
+    if (records.length === 0) {
+      io.stderr("snapshot: no container in the input\n");
+      return 1;
+    }
+    io.stdout(`${JSON.stringify(records, null, 2)}\n`);
+    return 0;
+  }
+  if (mode === "exit10" || mode === "exit12") throw new Error("not implemented");
+  io.stderr("usage: conformance.ts snapshot, exit10 or exit12\n");
+  return 64;
 }

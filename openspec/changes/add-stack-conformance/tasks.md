@@ -2,7 +2,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`; step texts are in `test-pla
 
 ## 1. The snapshots and exit 10
 
-- [ ] 1.1 Write `test/support/stack/snapshot.test.ts` first (`C-fc6a3269 a snapshot keeps six fields`), then replace the stubs of `SNAPSHOT_ENV_KEEP`, `snapshotOf`, `readSnapshot`, `writeRunFile`, `runDirectory` and the `snapshot` mode of `conformanceMain` in `test/support/stack/conformance.ts`. Run `pnpm run test test/support/stack/snapshot.test.ts`
+- [x] 1.1 Write `test/support/stack/snapshot.test.ts` first (`C-fc6a3269 a snapshot keeps six fields`), then replace the stubs of `SNAPSHOT_ENV_KEEP`, `snapshotOf`, `readSnapshot`, `writeRunFile`, `runDirectory` and the `snapshot` mode of `conformanceMain` in `test/support/stack/conformance.ts`. Run `pnpm run test test/support/stack/snapshot.test.ts`
 - [ ] 1.2 Write `test/support/stack/exit10.test.ts` first (`C-573d23d6 exit 10 counts six containers`; it imports `STACK_SERVICES`, `STACK_LIMITS` from `test/deploy/compose.ts`), then replace `exit10Problems`, `limitSummary` and the `exit10` mode. Run `pnpm run test test/support/stack/exit10.test.ts`
 
 ## 2. The form step
