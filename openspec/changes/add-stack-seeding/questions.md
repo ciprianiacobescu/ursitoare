@@ -26,7 +26,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-013 | answered | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
 | Q-014 | answered | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
 | Q-015 | answered | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
-| Q-016 | open | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
+| Q-016 | answered | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
 | Q-017 | open | none | verdict | Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied? |
 | Q-018 | open | none | verdict | Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s) |
 <!-- l4:index:end -->
@@ -515,7 +515,8 @@ accept The conftest satisfies each clause by reading. seed_users on the stack pr
 
 ## Q-016: Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -542,6 +543,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The conftest defines FAKE_ONLY_TESTS as the two pairs of the scenario, and both files hold the named tests: test_e2e_stack.py has six test functions and test_m4_runs.py holds the Alice and Bob journeys. is_fake_only matches the file name exactly and the test name against the listed name or *, so it is true for any test of test_e2e_stack.py and for the Alice journey in test_m4_runs.py, and false for the Bob journey, for the Alice name in test_m7_tools.py and for the file test_e2e_stack.py.bak. pytest_collection_modifyitems takes originalname, so the parametrised Alice item named <test>[chromium] gets the fake_only marker and test_m7_tools.py::test_x does not. pytest_configure adds the marker line test-plan-rows.md § conftest lines gives, which satisfies --strict-markers from pyproject.toml. The marking happens in the collection hook before the -m expression applies, so -m fake_only collects the six stack tests and the Alice journey and the other expression deselects them while keeping the Bob test, and the L4_E2E_BASE_URL mirror at import lets the child collect with only E2E_BASE_URL set. The two pytest tests assert all of this, including the child collections exiting 0; they carry no red record because the project keeps pytest tests out of the red step.
 ---
 
 ## Q-017: Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied?
