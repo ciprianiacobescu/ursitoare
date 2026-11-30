@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | taken | tests |  | Dockerfile and .dockerignore checks miss stray lines |
+| FB-001 | addressed | tests |  | Dockerfile and .dockerignore checks miss stray lines |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: Dockerfile and .dockerignore checks miss stray lines
 
-- **Status:** taken
+- **Status:** addressed
 - **Kind:** tests
 - **Lesson:** no
 - **By:** CiprianSpot, 2026-11-29T12:38:28Z
@@ -27,4 +27,4 @@ Add a test that fails on a stray line in Dockerfile or .dockerignore. On 2026-11
 
 ### Outcome
 <!-- written by the harness -->
-Taken into add-hobbyist-compose-followup-1
+Addressed in round 1 at cb7c5adbcf: test/deploy/dockerfile-stray.test.ts adds tests that read the committed Dockerfile and .dockerignore and fail on stray lines (non-comment/non-directive/non-instruction/non-continuation for Dockerfile; double quote or filePath= for dockerignore), and feedback.md marks FB-001 taken.
