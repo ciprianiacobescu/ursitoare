@@ -14,7 +14,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`. Every Node test starts, ins
 
 ## 4. The seeder
 
-- [ ] 4.1 Write `test/support/stack/seed-stack.test.ts` first (both seed scenarios on the in-process stack of `test-plan.md` § Fixtures; the second test runs rows E1 to E10 on the first test's stack, closed in the file's top-level `after`), then replace the scaffold stubs of `SeedError` and `seedStack` in `test/support/stack/seed.ts` (decisions 7 and 8; the U59a commands run through `runCli`). Run `pnpm run test test/support/stack/seed-stack.test.ts` and `pnpm run test test/support/stack/seed-plan.test.ts`
+- [x] 4.1 Write `test/support/stack/seed-stack.test.ts` first (both seed scenarios on the in-process stack of `test-plan.md` § Fixtures; the second test runs rows E1 to E10 on the first test's stack, closed in the file's top-level `after`), then replace the scaffold stubs of `SeedError` and `seedStack` in `test/support/stack/seed.ts` (decisions 7 and 8; the U59a commands run through `runCli`). Run `pnpm run test test/support/stack/seed-stack.test.ts` and `pnpm run test test/support/stack/seed-plan.test.ts`
 
 ## 5. The settings and the control composition
 
