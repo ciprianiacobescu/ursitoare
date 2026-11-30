@@ -1,0 +1,272 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/identity/oidc/sessions.ts:237-259",
+      "test/support/fake-tools/index.ts",
+      "web/src/auth/session-client.ts:24-33",
+      "test/support/stack",
+      "src/tenancy/bootstrap.ts",
+      "test/deploy/compose.ts",
+      "src/cli/init-secrets.ts",
+      "docs/decisions/0002",
+      "test/support/stack/{control,keycloak-login,seed}.ts",
+      "test/support/stack/runner-main.ts",
+      "e2e/conftest.py",
+      "e2e/test_stack_seeding.py",
+      "scripts/stack-e2e.d/50-journeys.sh",
+      "test/support/stack/control.test.ts",
+      "test/support/stack/control.ts",
+      "test/support/stack/keycloak-login.test.ts",
+      "test/support/stack/keycloak-login.ts",
+      "test/support/stack/seed-plan.test.ts",
+      "test/support/stack/seed.ts",
+      "test/support/stack/seed-stack.test.ts",
+      "test/support/stack/seed-settings.test.ts",
+      "deploy/compose.e2e.yaml",
+      "test/support/stack/runner-control.test.ts",
+      "test/support/stack/journeys-step.test.ts",
+      "stack",
+      "test/support/README.md",
+      "**/forward.test.ts",
+      "**/users.json",
+      "**/<test>[chromium]",
+      "**/test_stack_seeding.py",
+      "**/test_l4_c_*.py",
+      "**/conftest.py",
+      "**/index.ts",
+      "**/project.ts",
+      "**/reset.ts",
+      "**/test_e2e_stack.py",
+      "module cli",
+      "module deploy",
+      "module docs",
+      "module e2e",
+      "module identity",
+      "module scripts",
+      "module tenancy",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/conftest.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "e2e/test_stack_seeding.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261129T2353Z-286d.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T0119Z-da26.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T0348Z-29c9.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T0620Z-b5a2.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T0852Z-e57d.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T1112Z-df15.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T1213Z-f0bb.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T1230Z-2172.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/.l4/ledger/r-20261130T1455Z-8e67.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-seeding/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "scripts/stack-e2e.d/50-journeys.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/README.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/stack/control.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/control.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/journeys-step.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/keycloak-login.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/keycloak-login.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/runner-control.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/runner-main.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/seed-plan.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/seed-settings.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/seed-stack.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/seed.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: scripts/stack-e2e.d/50-journeys.sh, test/support/stack/control.ts, test/support/stack/keycloak-login.ts, test/support/stack/runner-main.ts, test/support/stack/seed.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "scripts/stack-e2e.d/50-journeys.sh",
+      "test/support/stack/control.ts",
+      "test/support/stack/keycloak-login.ts",
+      "test/support/stack/runner-main.ts",
+      "test/support/stack/seed.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3485,
+      "passed": 3485,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 15,
+      "new_passed": 15,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

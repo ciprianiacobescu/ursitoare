@@ -13,6 +13,22 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | test/support/stack/control.test.ts:241: capture window collects the test runner's own report |
 | Q-002 | answered | 7.1 | technical | e2e/conftest.py: green must edit existing fixture bodies for task 7.1 |
+| Q-003 | open | none | verdict | Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied? |
+| Q-004 | open | none | verdict | Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied? |
+| Q-005 | open | none | verdict | Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied? |
+| Q-006 | open | none | verdict | Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied? |
+| Q-007 | open | none | verdict | Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied? |
+| Q-008 | open | none | verdict | Criterion C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port): accept as satisfied? |
+| Q-009 | open | none | verdict | Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied? |
+| Q-010 | open | none | verdict | Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied? |
+| Q-011 | open | none | verdict | Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied? |
+| Q-012 | open | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
+| Q-013 | open | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
+| Q-014 | open | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
+| Q-015 | open | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
+| Q-016 | open | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
+| Q-017 | open | none | verdict | Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied? |
+| Q-018 | open | none | verdict | Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s) |
 <!-- l4:index:end -->
 
 ---
@@ -65,3 +81,489 @@ Edit `e2e/conftest.py`: allow task 7.1 to change the existing `fresh_state`, `us
 ### Answer
 <!-- write below this line -->
 Option 1: open `e2e/conftest.py` for task 7.1, exactly as tasks.md 7.1 describes. Change the bodies of fresh_state, users and login, and add the L4_E2E_BASE_URL mirror, STACK_RESET_TIMEOUT_S, FAKE_ONLY_TESTS, is_fake_only, pytest_configure, pytest_collection_modifyitems, reset_state, first_reset, stack_seeded, seed_users, is_me_response and check_capabilities. Keep every existing name and signature, and keep the fake-profile behaviour unchanged: on the fake profile fresh_state still resets through the control listener, and users and login still return and sign in the fake users, so the existing journeys stay green. Only the stack profile takes the new paths. Change no test file. Answered by the owner's delegate (Claude Code) after checking l4/implementer/opened.py: a file opened only by the task text may only grow, so 7.1 cannot pass without this answer.
+
+---
+
+## Q-003: Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test)
+
+### Context
+Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test) is needs human after round 1.
+
+Scenario:
+\- **WHEN** a test installs a fault `GET /health` 503 through a fixture and then requests `fresh_state` before loading `/health`
+\- **THEN** the page load answers 200; without `fresh_state` it answers 503 with `error.code` `"FAULT_INJECTED"`; the fault is deleted again in the fixture teardown
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test_e2e_stack::test_fresh_state_clears_faults[chromium] (passed, pass_to_pass); test_e2e_stack::test_injected_fault_fails_the_route[chromium] (passed, pass_to_pass)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-004: Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control)
+
+### Context
+Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control) is needs human after round 1.
+
+Scenario:
+\- **WHEN** with `E2E_PROFILE=stack` and `E2E_CONTROL_URL=http://127.0.0.1:1` the fixture is requested, and in another test with profile `fake` and the same URL
+\- **THEN** the first returns without any request; the second raises `RuntimeError` whose message contains the URL
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test_e2e_stack::test_fresh_state_is_a_noop_on_the_stack_profile (passed, pass_to_pass); test_e2e_stack::test_fresh_state_reports_an_unreachable_control_url (passed, pass_to_pass)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-005: Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL)
+
+### Context
+Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL) is needs human after round 1.
+
+Scenario:
+\- **WHEN** with `E2E_PROFILE=stack`, `E2E_CONTROL_URL=http://127.0.0.1:1` and `E2E_STACK_CONTROL_URL` a loopback server answering 204 the fixture is requested; then `reset_state()` runs against a server answering 500 with `{ "error": { "code": "STACK_RESET_FAILED", "message": "m", "details": { "step": "health" } } }`, against `http://127.0.0.1:1`, with the variable deleted, and with profile `fake` and `E2E_CONTROL_URL` the first server; then `first_reset("stack")` runs with `E2E_STACK_CONTROL_URL` the 204 server, again with the variable deleted, and `first_reset("fake")` with `E2E_CONTROL_URL` the 204 server
+\- **THEN** the fixture returns `None` and the server saw one request `POST /reset` with an empty body and no `Content-Type`, sent with `timeout` 300; the 500 raises `RuntimeError` `reset failed at <url>: STACK_RESET_FAILED {"step": "health"}`; the dead URL raises `RuntimeError` containing `http://127.0.0.1:1`; with `E2E_STACK_CONTROL_URL` deleted (unset) nothing is sent; the fake profile posts to `E2E_CONTROL_URL` with `timeout` 60; `first_reset` sends one `POST /reset` with `timeout` 300 the first time and nothing the second and third
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: no verdict
+Tracing tests: none
+Ignored tests: test_stack_seeding::test_fresh_state_on_the_stack_profile (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-006: Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset)
+
+### Context
+Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `startStackControl({ port: 0, reset, users })` runs with a `reset` that records `start<n>` and `end<n>` around a 30 ms wait; `POST /reset` is sent twice together; then four times where `reset` rejects: an `Error` `password=hunter2 failed` with `step` `health`, an `Error` `boom hunter2`, one with `step` `POST /api/v1/teams`, one with a `step` of 65 `s`; stdout and stderr are captured
+\- **THEN** the first two answer 204 and the record is `start1,end1,start2,end2`; the next four answer 500 with `{ "error": { "code": "STACK_RESET_FAILED", "message": "The stack reset failed at step health", "details": { "step": "health" } } }` and `step` `health`, `unknown`, `POST /api/v1/teams`, `unknown`; no body holds `hunter2`; nothing was written to stdout or stderr; `url` starts `http://127.0.0.1:`
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.control.test.ts::C-2da4ce8c: the control server serialises resets and sanitises failures (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-007: Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close)
+
+### Context
+Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close) is needs human after round 1.
+
+Scenario:
+\- **WHEN** with `users` returning `alice` and `carol` as `OverlayUser` values, `GET /seed` is sent; then `POST /faults`, `DELETE /faults`, `GET /reset`, `GET /` and `PUT /seed`; then `GET /seed` with a `users` that throws; and `close()` while a reset waits on a gate that opens after the call
+\- **THEN** the seed answer is 200 with `cache-control` `no-store` and the body `{ users: { alice, carol } }`, each user with exactly the keys `username`, `password`, `displayName`, `tenantName`, `capabilities`; the five other requests answer 404 `{ "error": { "code": "NOT_FOUND", "message": "Not found" } }`; the throwing `users` answers 500 `STACK_SEED_FAILED`; `close()` resolves after the reset ended; a later connection is refused
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.control.test.ts::C-4660e7aa: the control server seeds, rejects unknown routes and closes after a reset (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-008: Criterion C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port)
+
+### Context
+Criterion C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `runnerMain` runs with `forwards: []` and a free `port`: with `control` `{ port, reset, users }` and a child fetching `http://127.0.0.1:<port>/seed` that exits 0 on a 200; without `control` and a child that exits 0 only when that fetch is refused; with `control` on a port another listener holds and a child that would write a marker file; and with the child `node -e process.exit(7)`
+\- **THEN** the answers are 0 (the port refused afterwards), 0, 1 with stderr `runner: the stack control server could not start (EADDRINUSE)` and no marker file, and 7; `runner-main.ts` holds `stackControlOptions(` and `process.env.STACK_DIR`
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.runner-control.test.ts::C-991f47b8: control on, off and on a busy port (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-009: Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack)
+
+### Context
+Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack) is needs human after round 1.
+
+Scenario:
+\- **WHEN** on `startE2eStack` with all its parts `signInThroughKeycloak` runs for `alice`, `bob`, `carol` and `mallory` with `fake.passwordOf(name)`; with `carol` `request("GET", "/api/v1/me")` twice, then `request("POST", "/api/v1/teams", { teamId: "t-probe" })` and `request("GET", "/api/v1/nope")`; then for `carol` with password `wrong`, for `nobody`, and with `engineOrigin` `http://127.0.0.1:1`
+\- **THEN** each `cookie` matches `^ursitoare_session=[A-Za-z0-9_-]+$` and each `csrfToken` is 43 characters of `[A-Za-z0-9_-]`; `capabilities` hold `test_flow` for `alice` and `mallory`, `read_registry` for `bob`, `manage_users_roles` for `carol`; after the two `me` calls `csrfToken` equals the second answer's token, the POST answers `{ status: 201, body: { teamId: "t-probe" } }` and the last request 404 `NOT_FOUND`; the three failures reject `STACK_LOGIN_FAILED`: `the provider refused the credentials` twice, `sign-in step login could not be sent`
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.keycloak-login.test.ts::C-2acfa75f: a session from the fake OIDC on the in-process stack (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-010: Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals)
+
+### Context
+Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `signInThroughKeycloak` runs against an engine and a provider server (two origins) on rows F1 to F7 of `test-plan-rows.md` § Sign-in forms (Keycloak's attribute order and cookies; the fake's order; a username-only form; no form; a foreign redirect; a refusing callback; a bad password)
+\- **THEN** F1 and F2 answer the session `ursitoare_session=S1`, `CSRF1`, and `request("POST", "/api/v1/teams", { teamId: "finance" })` reaches the engine with `x-csrf-token` `CSRF1`, `content-type` `application/json` and that cookie; F3 rejects `STACK_LOGIN_TWO_STEP`, F4 to F7 `STACK_LOGIN_FAILED`, each with its row's message
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.keycloak-login.test.ts::C-1ed4fe46: the sign-in forms and refusals (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-011: Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order)
+
+### Context
+Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `seedPlan(STACK_SEED, "http://localhost:8180/realms/ursitoare")` runs twice, and `seedPlan({ ...STACK_SEED, tenants: [], tenantMaps: [] }, "i")` once
+\- **THEN** the full plans deep-equal the 14 steps of `test-plan-rows.md` § Seed plan, the `surface` equal to `fixtureSurface(["erp.lookup_vendor@1", "erp.create_payment@1"], { untrustedResult: { "erp.lookup_vendor@1": false, "erp.create_payment@1": false } })` and the last body `{ toolServerId: "acme", authScheme: "API_KEY_HEADER", headerName: "x-fake-tools-key", value: "stack-seed-key" }`; only the sixth holds a `tenantIdOf`; the reduced plan holds six `api` steps and no `cli`
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.seed-plan.test.ts::C-b5c2cb89: seedPlan lists fourteen steps (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-012: Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants)
+
+### Context
+Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants) is needs human after round 1.
+
+Scenario:
+\- **WHEN** on `startE2eStack` without its `tenant-b`, `rbac`, `catalogue`, `tool-servers` and `internal` parts, with `Other X` and `Other Y` inserted, `seedStack` runs twice with the fixtures of `test-plan.md` (`fetch` records every `/api/` call); then each user signs in
+\- **THEN** both runs resolve `{ steps: 14 }` with nothing written to stdout or stderr; the recorded calls are `GET /api/v1/me 200`, `POST /api/v1/teams 201`, three `PUT /api/v1/idp-group-map 200`, `POST /api/v1/tool-servers 201`, `POST /api/v1/credentials 201`, and in the second run `409` for the three POSTs; the tenants, their rows and the two sink routes are those of `test-plan-rows.md` § Seed result (20 blocks and four mappings for `E2E tenant`, one mapping for `Tenant B`, nothing for the others); every user's `/api/v1/me` grants the `capabilities` of `OVERLAY_USERS`
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.seed-stack.test.ts::C-dac2edea seedStack seeds and repeats (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-013: Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself)
+
+### Context
+Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself) is needs human after round 1.
+
+Scenario:
+\- **WHEN** on that seeded stack `seedStack` runs for rows E1 to E10 of `test-plan-rows.md` § Seed failures (files, passwords, users, the engine port and two API answers changed one at a time)
+\- **THEN** each rejects with `SeedError` and its row's message, from `seed failed at step owner password (unreadable)` to `seed failed at step POST /api/v1/teams (http_403)`; no message holds an owner password, a token, a user password or a path
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.seed-stack.test.ts::C-5f0e0f91 seedStack failures name steps (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-014: Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition)
+
+### Context
+Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `stackSeedDeps` runs on a temp `dir` holding only `users.json`; `stackControlOptions(dir, hooks)` runs with recording hooks, `secrets/db_superuser_password` `SUPER-fixture` and `secrets/db_owner_password` `OWNER-fixture`, and `reset()` is called; then with a reset hook rejecting `{ step: "create" }`; then on a `dir` without `secrets/`; then `users()` before and after `users.json` is rewritten; and `deploy/compose.yaml` and `deploy/compose.e2e.yaml` are read
+\- **THEN** `ownerEnv` is the table of `test-plan-rows.md` § Settings (each name in `SECRET_FILES`); `engineOrigin` equals the engine's `URSITOARE_PUBLIC_BASE_URL` and the runner's `E2E_BASE_URL`, `issuer` the engine's `URSITOARE_OIDC_ISSUER` (`${VAR:-default}` resolved) and the port of the runner's `E2E_STACK_CONTROL_URL` is `STACK_CONTROL_PORT`; the hooks ran reset (with `stackResetDeps(dir)`) then seed (with `stackSeedDeps(dir)`); the failing reset ended the call and the seed hook did not run; the missing `secrets/` rejected `seed failed at step settings (unreadable)` before any hook; `users()` answered the old, then the new file; no message holds `SUPER-fixture` or `OWNER-fixture`
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.seed-settings.test.ts::C-d91866cf the seed settings match (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-015: Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check)
+
+### Context
+Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `seed_users("stack")` runs against a loopback server answering `GET /seed` with `{ "users": { "carol": … } }`, with `E2E_STACK_CONTROL_URL` set and then deleted; `seed_users("fake")` with `E2E_CONTROL_URL`; `check_capabilities` for `alice` (`["test_flow", "read_registry"]`) granted `["read_registry", "test_flow", "other"]`, for `bob` without `capabilities`, and for `alice` granted `["other"]`; `is_me_response` on five responses (GET 200 on `/api/v1/me`, the same with `?x=1`, a POST, a 401, `/api/v1/me/teams`)
+\- **THEN** the first returns the users object after one `GET /seed`, the second raises `RuntimeError` `the users fixture needs the fake profile, not 'stack'`, the third returns the object; `check_capabilities` returns `None` twice, then raises `AssertionError` `login: alice lacks capabilities: test_flow, read_registry`; `is_me_response` answers true, true, false, false, false
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: no verdict
+Tracing tests: none
+Ignored tests: test_stack_seeding::test_the_login_capability_check (no proof that it discriminates (no red, audit or generated record)); test_stack_seeding::test_users_on_the_stack_profile (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-016: Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack profile deselects them)
+
+### Context
+Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack profile deselects them) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `is_fake_only` runs on five pairs, `pytest_collection_modifyitems` on two stub items (the Alice journey named `<test>[chromium]` with `originalname` `<test>`, and `test_m7_tools.py::test_x`), `pytest_configure` on a recording config, and pytest itself collects `e2e` with `-m fake_only` and with `-m "not fake_only and not stack"`, as a child with only `E2E_BASE_URL` set
+\- **THEN** both collections exit 0; `FAKE_ONLY_TESTS` is `(("test_e2e_stack.py", "*"), ("test_m4_runs.py", "test_c_4ef9cb9c_alice_test_runs_a_flow_and_follows_the_run"))` and both files hold their names; `is_fake_only` is true for any test of `test_e2e_stack.py` and the Alice journey, false for `test_c_bffa668a_bob_reads_the_run_but_cannot_start_one`, the Alice name in `test_m7_tools.py` and the file `test_e2e_stack.py.bak`; the first stub is marked `fake_only`, the second not; the config gets the marker line of `test-plan-rows.md` § conftest lines; `-m fake_only` collects exactly the six tests of `test_e2e_stack.py` and the Alice journey, the other expression none of them and still the Bob test above
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: no verdict
+Tracing tests: none
+Ignored tests: test_stack_seeding::test_fake_only_list_and_hook (no proof that it discriminates (no red, audit or generated record)); test_stack_seeding::test_pytest_collects_the_fake_only_tests_and_deselects_them (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-017: Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row)
+
+### Context
+Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row) is needs human after round 1.
+
+Scenario:
+\- **WHEN** a test reads `scripts/stack-e2e.sh`, every `scripts/stack-e2e.d/*.sh`, `e2e/conftest.py`, `e2e/test_stack_seeding.py` and `test/support/README.md`, and runs `scriptProblems` on the committed text and on `50-journeys.sh` with `$COMPOSE run` replaced by `docker compose run`
+\- **THEN** the committed set answers `[]` and the altered copy `step 50-journeys.sh: S3 docker compose outside $COMPOSE: ` plus its command line; `50-journeys.sh` holds `pytest e2e -m "not fake_only and not stack"` once and `--tb=short` and `--junitxml="/run/stack-out/$STACK_RUN/e2e-junit.xml"` (a long traceback would put the `users` passwords into the junit file); `e2e/conftest.py` holds the lines of `test-plan-rows.md` § conftest lines and the `def` lines `web/src/ui/e2e-helpers.test.ts` pins; `test_stack_seeding.py` holds `@pytest.mark.milestone("M8")` and the ids `C-9f2ca313`, `C-96935fd5`, `C-78c649be`; the README has one line starting `` | `stack/control.ts`, `stack/keycloak-login.ts`, `stack/seed.ts` | `add-stack-seeding` | ``
+
+Why: the judge gave no verdict for this criterion
+Judge: no verdict
+Tracing tests: test.support.stack.journeys-step.test.ts::C-41ff6de3 the journeys step and conftest (passed, red_assertion)
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-018: Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s)
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s)
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
