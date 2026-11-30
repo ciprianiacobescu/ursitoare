@@ -14,6 +14,12 @@ Both handlers ask the store for page.limit + 1 rows to detect a next page, so li
 - **Reinforced:** 6 · 2026-11-21
 A criterion about what a user sees or does needs a browser test that traces it by id (`C-<hex>` in the test name). A unit test does not cover it. Put the browser test in the end-to-end directory (`e2e/`, not under `tests/`, whose gate has no server) and write it with the change, not after the verifier asks.
 
+## L-a59d24a6 · Guard rule repeated: opened file
+- **Source:** 2 runs
+- **Dedupe key:** guard-violation-opened-file
+- **Reinforced:** 1 · 2026-11-30
+The guard rule `opened file` was triggered in 2 separate runs. Do not touch the files it protects; the harness reverts the change and the run loses time.
+
 ## L-c96adcf5 · Guard rule repeated: frozen test
 - **Source:** 2 runs
 - **Dedupe key:** guard-violation-frozen-test
