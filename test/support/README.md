@@ -35,5 +35,6 @@ service in the stack tier (`docs/testing.md`).
 | `adapter-kit.ts` | `add-tool-adapters` | Stub HTTP, MCP and code adapters, the code runner and the adapter surfaces of the U47b tests |
 | `invoke-runs/` | `add-tool-invocation` | The `read-then-pay`, `hooked-pay` and `untrusted-into-write` live-run flows, their loader (`invokeRunVersion`) and `acmeCatalogue` |
 | `stack/keycloak-overlay.ts`, `stack/reset.ts`, `stack/fake-admin.ts` | `add-stack-realm-reset` | The realm overlay through Keycloak's admin API, the engine-database reset from a template, and the in-process fake admin server that tests them |
+| `stack/control.ts`, `stack/keycloak-login.ts`, `stack/seed.ts` | `add-stack-seeding` | The stack control server of the pytest journeys, the sign-in through the provider's one-page form, and the seed of a freshly reset database |
 
 The files `global-setup.ts` and `e2e-stack/main.ts` began as bootstrap placeholders; `add-db-foundation` and `add-e2e-stack` replaced them.
