@@ -20,7 +20,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-007 | answered | none | verdict | Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied? |
 | Q-008 | answered | none | verdict | Criterion C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port): accept as satisfied? |
 | Q-009 | answered | none | verdict | Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied? |
-| Q-010 | open | none | verdict | Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied? |
+| Q-010 | answered | none | verdict | Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied? |
 | Q-011 | open | none | verdict | Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied? |
 | Q-012 | open | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
 | Q-013 | open | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
@@ -317,7 +317,8 @@ accept signInThroughKeycloak follows the engine's login redirect by hand, posts 
 
 ## Q-010: Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -344,6 +345,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The second test builds an engine and a provider server on two loopback origins per row F1 to F7 exactly as test-plan-rows.md describes: Keycloak's attribute order with onsubmit before action and a hidden credentialId, the fake's order, a username-only form, no form, a foreign redirect, a refusing callback and a bad password. The provider requires its own cookies and the unescaped query parameters, and the engine requires the login cookie on the callback and the session cookie on /me. For F1 and F2 the test asserts the session ursitoare_session=S1 with CSRF1 and that the POST reaches the engine with x-csrf-token CSRF1, content-type application/json and the cookie; F3 asserts STACK_LOGIN_TWO_STEP and F4 to F7 STACK_LOGIN_FAILED, each with its row's message. The implementation finds the form by its id whatever the attribute order, unescapes &amp; in the action, keeps cookies per origin and raises each fixed message, and the test passed.
 ---
 
 ## Q-011: Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied?
