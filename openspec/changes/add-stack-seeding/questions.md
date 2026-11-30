@@ -22,7 +22,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-009 | answered | none | verdict | Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied? |
 | Q-010 | answered | none | verdict | Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied? |
 | Q-011 | answered | none | verdict | Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied? |
-| Q-012 | open | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
+| Q-012 | answered | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
 | Q-013 | open | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
 | Q-014 | open | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
 | Q-015 | open | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
@@ -383,7 +383,8 @@ accept seedPlan is a pure function that emits, per tenant, tenant-create then te
 
 ## Q-012: Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -410,6 +411,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept seedStack runs the plan in order: cli steps through runCli with the owner environment and the default registry, capturing stdout and stderr into arrays and taking each tenant id from the tenant <id> "<name>" line; catalogue through importCatalogue and groupmap through setGroupMapping over a pool built from the owner URL and the password file read at the start of the call; one sign-in of carol with a capability check before the first api step; then each api step through that session with a 409 counting as present, resolving { steps: 14 }. The red-asserting Node test starts the in-process stack without the five excluded parts, inserts Other X and Other Y, runs seedStack twice with a recording fetch, asserts { steps: 14 } twice, the exact recorded call list with the three 409s in the second run, the four tenants and their rows per test-plan-rows.md Seed result, the two sink routes of E2E tenant, and that every OVERLAY_USERS user signs in with their capabilities and tenant name. It passed. The typecheck errors quoted in the gate excerpt refer to an earlier revision of the test file: the current file uses Parameters<typeof fetch>[0] and an envValue helper where those lines were.
 ---
 
 ## Q-013: Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied?
