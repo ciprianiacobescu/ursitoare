@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | test/support/stack/control.test.ts:241: capture window collects the test runner's own report |
 | Q-002 | answered | 7.1 | technical | e2e/conftest.py: green must edit existing fixture bodies for task 7.1 |
-| Q-003 | open | none | verdict | Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied? |
 | Q-005 | open | none | verdict | Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied? |
 | Q-006 | open | none | verdict | Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied? |
@@ -86,7 +86,8 @@ Option 1: open `e2e/conftest.py` for task 7.1, exactly as tasks.md 7.1 describes
 
 ## Q-003: Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -113,6 +114,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept On the fake profile the fresh_state fixture still calls reset_state, which posts POST /reset to E2E_CONTROL_URL with a 60-second timeout, and the fake's reset runner clears the fault table before re-seeding, so a faulted GET /health answers 200 after fresh_state and 503 FAULT_INJECTED without it. Both frozen tracing tests in test_e2e_stack.py passed as pass_to_pass and their assertions match each THEN clause, including the DELETE /faults teardown in the injected_fault fixture.
 ---
 
 ## Q-004: Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied?
