@@ -220,3 +220,4 @@
 {"at":"2026-11-30T22:03:15Z","run":"r-20261130T2203Z-2c93","type":"unit.dispatched","unit":"openspec:add-stack-seeding"}
 {"at":"2026-11-30T22:43:33Z","head":"c1645a0ef9c509fee74da648f87bdfd6652b2153","pr":208,"target_before":"1b17a0eabcc06cf5399e7e653527e6617117bbf2","type":"unit.merge_requested","unit":"openspec:add-stack-seeding"}
 {"at":"2026-11-30T22:43:39Z","ci":"not_run","head":"c1645a0ef9c509fee74da648f87bdfd6652b2153","merge_commit":"d8cf1311df57684dee6b156716a4a0700cd155fd","method":"squash","pr":208,"raced":false,"type":"unit.merged","unit":"openspec:add-stack-seeding"}
+{"at":"2026-11-30T22:43:44Z","branch":"l4/openspec/add-stack-seeding","head":"c1645a0ef9c509fee74da648f87bdfd6652b2153","type":"unit.branch_deleted","unit":"openspec:add-stack-seeding"}
