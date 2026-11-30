@@ -297,7 +297,7 @@ export function RegisterPage(): ReactNode {
                       `Excluded: ${operation.excluded}`
                     ) : (
                       <select
-                        className="ui-input"
+                        className="ui-input min-w-32"
                         aria-label={`${label("effectOf")}${operation.operationId ?? ""}`}
                         value={effects[operation.operationId ?? ""] ?? ""}
                         onChange={(event) => {
