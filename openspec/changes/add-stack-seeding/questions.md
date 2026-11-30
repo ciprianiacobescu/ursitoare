@@ -45,6 +45,7 @@ Edit `test/support/stack/control.test.ts`: in the second test, assert only that 
 ## Q-002: e2e/conftest.py: green must edit existing fixture bodies for task 7.1
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): the answer would unfreeze e2e/conftest.py of task 7.1, a test-support file: a person's change (delegate.unfreeze opens test files only)
 - **Blocking tasks:** 7.1
 - **Kind:** technical
 - **Asked:** 2026-11-30T12:44Z by deepseek-free, run r-20261130T1230Z-2172, task 7.1
