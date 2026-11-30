@@ -10,7 +10,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`. Every Node test starts, ins
 
 ## 3. The seed plan
 
-- [ ] 3.1 Write `test/support/stack/seed-plan.test.ts` first (scenario "The seed plan in order", the table of `test-plan-rows.md` § Seed plan), then replace the scaffold stubs of `STACK_SEED` and `seedPlan` in `test/support/stack/seed.ts`. Run `pnpm run test test/support/stack/seed-plan.test.ts`
+- [x] 3.1 Write `test/support/stack/seed-plan.test.ts` first (scenario "The seed plan in order", the table of `test-plan-rows.md` § Seed plan), then replace the scaffold stubs of `STACK_SEED` and `seedPlan` in `test/support/stack/seed.ts`. Run `pnpm run test test/support/stack/seed-plan.test.ts`
 
 ## 4. The seeder
 
