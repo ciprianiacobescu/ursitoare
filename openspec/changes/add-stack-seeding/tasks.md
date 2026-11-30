@@ -6,7 +6,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`. Every Node test starts, ins
 
 ## 2. The sign-in helper
 
-- [ ] 2.1 Write `test/support/stack/keycloak-login.test.ts` first (both sign-in scenarios; rows F1 to F7 build two loopback servers in the test), then replace the scaffold stubs of `StackLoginError` and `signInThroughKeycloak` in `test/support/stack/keycloak-login.ts` (decisions 4 and 5). Run `pnpm run test test/support/stack/keycloak-login.test.ts`
+- [x] 2.1 Write `test/support/stack/keycloak-login.test.ts` first (both sign-in scenarios; rows F1 to F7 build two loopback servers in the test), then replace the scaffold stubs of `StackLoginError` and `signInThroughKeycloak` in `test/support/stack/keycloak-login.ts` (decisions 4 and 5). Run `pnpm run test test/support/stack/keycloak-login.test.ts`
 
 ## 3. The seed plan
 
