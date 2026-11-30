@@ -2,7 +2,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`. Every Node test starts, ins
 
 ## 1. The control server
 
-- [ ] 1.1 Write `test/support/stack/control.test.ts` first (both control scenarios), then replace the scaffold stub of `startStackControl` in `test/support/stack/control.ts` (decision 1). Run `pnpm run test test/support/stack/control.test.ts`
+- [x] 1.1 Write `test/support/stack/control.test.ts` first (both control scenarios), then replace the scaffold stub of `startStackControl` in `test/support/stack/control.ts` (decision 1). Run `pnpm run test test/support/stack/control.test.ts`
 
 ## 2. The sign-in helper
 

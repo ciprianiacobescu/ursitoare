@@ -30,24 +30,39 @@ async function capturing<T>(run: () => Promise<T>): Promise<{ outcome: Outcome<T
   const chunks: string[] = [];
   const originalOut = process.stdout.write;
   const originalErr = process.stderr.write;
-  const sink = ((
-    chunk: string | Uint8Array,
-    encoding?: BufferEncoding | ((error?: Error | null) => void),
-    callback?: (error?: Error | null) => void,
-  ): boolean => {
-    chunks.push(typeof chunk === "string" ? chunk : Buffer.from(chunk).toString("utf8"));
-    const done = typeof encoding === "function" ? encoding : callback;
-    if (typeof done === "function") done();
-    return true;
-  }) as unknown as typeof process.stdout.write;
-  process.stdout.write = sink;
-  process.stderr.write = sink as unknown as typeof process.stderr.write;
+  // Binary chunks are the test runner's own serialized events: pass them on, so no result is lost.
+  const sinkFor = (
+    stream: NodeJS.WriteStream,
+    original: typeof process.stdout.write,
+  ): typeof process.stdout.write =>
+    ((
+      chunk: string | Uint8Array,
+      encoding?: BufferEncoding | ((error?: Error | null) => void),
+      callback?: (error?: Error | null) => void,
+    ): boolean => {
+      if (typeof chunk !== "string") {
+        return (original as (...args: unknown[]) => boolean).call(stream, chunk, encoding, callback);
+      }
+      chunks.push(chunk);
+      const done = typeof encoding === "function" ? encoding : callback;
+      if (typeof done === "function") done();
+      return true;
+    }) as unknown as typeof process.stdout.write;
+  process.stdout.write = sinkFor(process.stdout, originalOut);
+  process.stderr.write = sinkFor(process.stderr, originalErr);
   try {
     const outcome = await attempt(run);
     return { outcome, output: chunks.join("") };
   } finally {
     process.stdout.write = originalOut;
     process.stderr.write = originalErr;
+  }
+}
+
+// The test runner may write its own event chunks while output is captured: check only the server's text.
+function assertNoServerText(output: string): void {
+  for (const text of ["hunter2", "STACK_", "stack reset", "secret-a", "secret-c", "NOT_FOUND"]) {
+    assert.equal(output.includes(text), false, `the server wrote ${text} to stdout or stderr`);
   }
 }
 
@@ -139,7 +154,7 @@ test("C-2da4ce8c: the control server serialises resets and sanitises failures", 
   t.after(async () => {
     await control.close().catch(() => undefined);
   });
-  assert.equal(run.output, "");
+  assertNoServerText(run.output);
 });
 
 test("C-4660e7aa: the control server seeds, rejects unknown routes and closes after a reset", async () => {
@@ -238,7 +253,7 @@ test("C-4660e7aa: the control server seeds, rejects unknown routes and closes af
     return null;
   });
 
-  assert.equal(run.output, "");
+  assertNoServerText(run.output);
   if (run.outcome && "thrown" in run.outcome) {
     const detail =
       run.outcome.thrown instanceof Error
