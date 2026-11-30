@@ -208,3 +208,4 @@
 {"actor":"agent","at":"2026-11-30T12:28:45Z","by":"the+github@ciprianiacobescu.com","extend":{},"harness_version":"0.4.62","marker":"CLAUDECODE","reason":"add-stack-seeding retried: task 7.1 failed 7 times because the opened-file guard restores e2e/conftest.py whenever an existing statement changes or a pytest_ hook is added; the note asks the implementer for a question naming the file so an answer opens it (delegate)","type":"plan.resumed"}
 {"at":"2026-11-30T12:30:39Z","attempt":1,"cost_usd":5.031946,"runs":7,"type":"plan.charged","unit":"openspec:add-stack-seeding"}
 {"at":"2026-11-30T12:30:39Z","run":"r-20261130T1230Z-2172","type":"unit.dispatched","unit":"openspec:add-stack-seeding"}
+{"at":"2026-11-30T12:47:14Z","detail":"awaiting_human: no new answers (open: Q-002) (escalated to a person: Q-002)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-stack-seeding"}
