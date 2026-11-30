@@ -215,3 +215,4 @@
 {"at":"2026-11-30T17:22:41Z","attempt":1,"cost_usd":8.933774,"runs":9,"type":"plan.charged","unit":"openspec:add-stack-seeding"}
 {"at":"2026-11-30T17:22:41Z","run":"r-20261130T1722Z-fa46","type":"unit.dispatched","unit":"openspec:add-stack-seeding"}
 {"at":"2026-11-30T17:31:35Z","detail":"awaiting_human: no new answers (verdicts open: Q-018) (escalated to a person: Q-018)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-stack-seeding"}
+{"at":"2026-11-30T22:03:13Z","by":"harness","reason":"the cause is gone: openspec:add-stack-seeding is awaiting_human","type":"plan.resumed"}
