@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied? |
 | Q-005 | answered | none | verdict | Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied? |
-| Q-006 | open | none | verdict | Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied? |
+| Q-006 | answered | none | verdict | Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied? |
 | Q-007 | open | none | verdict | Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied? |
 | Q-008 | open | none | verdict | Criterion C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port): accept as satisfied? |
 | Q-009 | open | none | verdict | Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied? |
@@ -185,7 +185,8 @@ accept The conftest satisfies every clause of the scenario by reading. On the st
 
 ## Q-006: Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -212,6 +213,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept startStackControl chains each POST /reset on a promise so resets run one at a time, answers 204 on success and 500 with code STACK_RESET_FAILED, the fixed message The stack reset failed at step <step> and details.step, where the step is taken from the rejection only when it matches one to 64 characters of letters, digits, spaces and . _ : / - starting with a letter or digit, else unknown. The rejection's own message never reaches the body, the module makes no console or stream write, and the url is built from 127.0.0.1 and the bound port. The red-asserting Node test checks every clause of the scenario and passed.
 ---
 
 ## Q-007: Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied?
