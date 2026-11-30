@@ -23,7 +23,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-010 | answered | none | verdict | Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied? |
 | Q-011 | answered | none | verdict | Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied? |
 | Q-012 | answered | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
-| Q-013 | open | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
+| Q-013 | answered | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
 | Q-014 | open | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
 | Q-015 | open | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
 | Q-016 | open | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
@@ -416,7 +416,8 @@ accept seedStack runs the plan in order: cli steps through runCli with the owner
 
 ## Q-013: Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -443,6 +444,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The tracing Node test builds rows E1 to E10 exactly as test-plan-rows.md § Seed failures lists them (a missing owner password file, the broker token as proxy token, a missing proxy token, a wrong owner password, carol's password wrong, users without carol, carol with bob's record and the manage_users_roles capability, a dead engine origin, and a fetch answering 500 to the tool-servers POST and 403 to the teams POST), asserts each rejection is a SeedError with the row's exact message, and checks that no message holds the owner password, the broker or proxy token, any user password or the fixture directory. The implementation builds every message as seed failed at step <step> (<reason>) from fixed step words, command names, CLI codes, StackLoginError codes, no_user, missing_<capability> and http_<status>, so no secret or path can enter it. The test passed in the latest report as a red-asserting test; the typecheck errors in the gate excerpt name code (RequestInfo at line 105) that the current file no longer contains.
 ---
 
 ## Q-014: Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied?
