@@ -22,7 +22,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`. Every Node test starts, ins
 
 ## 6. The runner entry
 
-- [ ] 6.1 Write `test/support/stack/runner-control.test.ts` first (scenario "Control on, off and on a busy port"), then edit `test/support/stack/runner-main.ts`: add the optional `control` member to `runnerMain`'s `opts` (started after the forwarders, closed in every case, `runner: the stack control server could not start (<code>)` and exit 1 when it cannot listen) and change its entry guard to pass `stackControlOptions(process.env.STACK_DIR ?? "/run/stack-e2e")`. Run `pnpm run test test/support/stack/runner-control.test.ts` and `pnpm run test test/support/stack/forward.test.ts` (frozen, green on arrival)
+- [x] 6.1 Write `test/support/stack/runner-control.test.ts` first (scenario "Control on, off and on a busy port"), then edit `test/support/stack/runner-main.ts`: add the optional `control` member to `runnerMain`'s `opts` (started after the forwarders, closed in every case, `runner: the stack control server could not start (<code>)` and exit 1 when it cannot listen) and change its entry guard to pass `stackControlOptions(process.env.STACK_DIR ?? "/run/stack-e2e")`. Run `pnpm run test test/support/stack/runner-control.test.ts` and `pnpm run test test/support/stack/forward.test.ts` (frozen, green on arrival)
 
 ## 7. The conftest, the step and the README
 
