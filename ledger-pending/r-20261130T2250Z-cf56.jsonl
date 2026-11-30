@@ -1,2 +1,3 @@
 {"ts": "2026-11-30T22:51:01.828578Z", "run_id": "r-20261130T2250Z-cf56", "unit": "openspec:add-stack-seeding", "seq": 1, "type": "run.started", "harness_version": "0.4.62", "harness_commit": "50573ea5feaf46b96881f3f66d2c16a717ca265c", "command": "plan --sweep", "branch": "l4/openspec/add-stack-seeding"}
 {"ts": "2026-11-30T22:51:01.829029Z", "run_id": "r-20261130T2250Z-cf56", "unit": "openspec:add-stack-seeding", "seq": 2, "type": "phase.changed", "from": "in_review", "to": "merged", "trigger": "pr_merged", "exit_code": 0, "pr": 208, "merge_commit": "d8cf1311df57684dee6b156716a4a0700cd155fd"}
+{"ts": "2026-11-30T22:51:04.079101Z", "run_id": "r-20261130T2250Z-cf56", "unit": "openspec:add-stack-seeding", "seq": 3, "type": "run.finished", "exit_code": 0}
