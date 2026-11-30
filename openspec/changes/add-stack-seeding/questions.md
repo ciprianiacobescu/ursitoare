@@ -19,7 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-006 | answered | none | verdict | Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied? |
 | Q-007 | answered | none | verdict | Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied? |
 | Q-008 | answered | none | verdict | Criterion C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port): accept as satisfied? |
-| Q-009 | open | none | verdict | Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied? |
+| Q-009 | answered | none | verdict | Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied? |
 | Q-010 | open | none | verdict | Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied? |
 | Q-011 | open | none | verdict | Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied? |
 | Q-012 | open | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
@@ -284,7 +284,8 @@ accept runnerMain starts the control server only when opts.control is given, aft
 
 ## Q-009: Criterion C-2acfa75f (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A session from the fake OIDC on the in-process stack): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -311,6 +312,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept signInThroughKeycloak follows the engine's login redirect by hand, posts the form, follows the callback with cookies kept per origin, reads /api/v1/me and answers the session cookie pair, the csrfToken and the capabilities. request sends the cookie, accept json, x-csrf-token for every method but GET and a JSON body, answers status and body for every status, and takes a new csrfToken from any GET /api/v1/me it makes. An unreachable engine rejects STACK_LOGIN_FAILED with the fixed message sign-in step login could not be sent, and a non-redirect answer to the credential post rejects with the provider refused the credentials. The red-asserting Node test runs the four users on the in-process stack, the two carol /me calls, the POST and the 404, and the three failures, asserting each THEN clause, and passed.
 ---
 
 ## Q-010: Criterion C-1ed4fe46 (e2e-stack-seeding › signInThroughKeycloak signs in through the provider's one-page form › A Keycloak-shaped form, a two-page form and the refusals): accept as satisfied?
