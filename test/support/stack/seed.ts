@@ -1,6 +1,7 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import { createDefaultRegistry, runCli } from "../../../src/cli/index.ts";
 import { createPool } from "../../../src/db/index.ts";
@@ -8,12 +9,15 @@ import { setGroupMapping } from "../../../src/identity/index.ts";
 import { importCatalogue } from "../../../src/registry/index.ts";
 import { findTenantByName, withTenantTx } from "../../../src/tenancy/index.ts";
 import { readCatalogueDocument } from "../catalogue/document.ts";
+import { readCompose } from "../../deploy/compose.ts";
+import { fixtureSurface } from "../tool-surface.ts";
 import type { StackControlOptions } from "./control.ts";
 import { StackLoginError, signInThroughKeycloak } from "./keycloak-login.ts";
 import type { StackSession } from "./keycloak-login.ts";
+import { readUsers } from "./project.ts";
 import type { OverlayUser } from "./project.ts";
+import { resetEngineDatabase, stackResetDeps } from "./reset.ts";
 import type { ResetDeps } from "./reset.ts";
-import { fixtureSurface } from "../tool-surface.ts";
 
 export interface StackSeed {
   tenants: readonly { name: string; organization: string; sink: boolean; bootstrapAdmin: boolean }[];
@@ -346,16 +350,86 @@ export async function seedStack(deps: SeedDeps): Promise<{ steps: number }> {
   return { steps: plan.length };
 }
 
-export function stackSeedDeps(_dir: string): SeedDeps {
-  throw new Error("not implemented");
+const OWNER_ENV_NAMES = [
+  "URSITOARE_DATABASE_OWNER_URL",
+  "URSITOARE_DATABASE_OWNER_PASSWORD_FILE",
+  "URSITOARE_DATABASE_URL",
+  "URSITOARE_DATABASE_PASSWORD_FILE",
+  "URSITOARE_AUDIT_SINK_BROKER_TOKEN_FILE",
+  "URSITOARE_AUDIT_SINK_PROXY_TOKEN_FILE",
+] as const;
+
+function ownerEnvFromCompose(dir: string): Record<string, string> {
+  const document = readCompose();
+  const services =
+    typeof document === "object" && document !== null
+      ? (document as { services?: unknown }).services
+      : undefined;
+  const owner =
+    typeof services === "object" && services !== null
+      ? (services as Record<string, unknown>)["owner-job"]
+      : undefined;
+  const environment =
+    typeof owner === "object" && owner !== null
+      ? (owner as { environment?: unknown }).environment
+      : undefined;
+  if (typeof environment !== "object" || environment === null || Array.isArray(environment)) {
+    throw new SeedError("settings", "unreadable");
+  }
+  const entries = environment as Record<string, unknown>;
+  const ownerEnv: Record<string, string> = {};
+  for (const name of OWNER_ENV_NAMES) {
+    const value = entries[name];
+    if (typeof value !== "string") {
+      throw new SeedError("settings", "unreadable");
+    }
+    ownerEnv[name] = value.replaceAll("/run/secrets/", `${join(dir, "secrets")}/`);
+  }
+  return ownerEnv;
+}
+
+export function stackSeedDeps(dir: string): SeedDeps {
+  let ownerEnv: Record<string, string>;
+  try {
+    ownerEnv = ownerEnvFromCompose(dir);
+  } catch (error) {
+    if (error instanceof SeedError) {
+      throw error;
+    }
+    throw new SeedError("settings", "unreadable");
+  }
+  return {
+    ownerEnv,
+    engineOrigin: "http://127.0.0.1:8080",
+    issuer: STACK_ISSUER,
+    users: readUsers(dir),
+  };
 }
 
 export function stackControlOptions(
-  _dir: string,
-  _hooks?: {
+  dir: string,
+  hooks?: {
     reset?: (deps: ResetDeps) => Promise<unknown>;
     seed?: (deps: SeedDeps) => Promise<unknown>;
   },
 ): StackControlOptions {
-  throw new Error("not implemented");
+  const resetHook = hooks?.reset ?? resetEngineDatabase;
+  const seedHook = hooks?.seed ?? seedStack;
+  return {
+    async reset(): Promise<void> {
+      let resetDeps: ResetDeps;
+      let seedDeps: SeedDeps;
+      try {
+        resetDeps = stackResetDeps(dir);
+        seedDeps = stackSeedDeps(dir);
+      } catch {
+        throw new SeedError("settings", "unreadable");
+      }
+      await resetHook(resetDeps);
+      await seedHook(seedDeps);
+    },
+    users(): Readonly<Record<string, OverlayUser>> {
+      return readUsers(dir);
+    },
+  };
 }

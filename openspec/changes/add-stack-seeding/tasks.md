@@ -18,7 +18,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`. Every Node test starts, ins
 
 ## 5. The settings and the control composition
 
-- [ ] 5.1 Write `test/support/stack/seed-settings.test.ts` first (scenario "Settings from files and the control composition"; it imports `readCompose` from `test/deploy/compose.ts`, `SECRET_FILES` from `src/cli/init-secrets.ts` and reads `deploy/compose.e2e.yaml` as YAML), then replace the scaffold stubs of `STACK_ISSUER`, `stackSeedDeps` and `stackControlOptions` in `test/support/stack/seed.ts`. Run `pnpm run test test/support/stack/seed-settings.test.ts`
+- [x] 5.1 Write `test/support/stack/seed-settings.test.ts` first (scenario "Settings from files and the control composition"; it imports `readCompose` from `test/deploy/compose.ts`, `SECRET_FILES` from `src/cli/init-secrets.ts` and reads `deploy/compose.e2e.yaml` as YAML), then replace the scaffold stubs of `STACK_ISSUER`, `stackSeedDeps` and `stackControlOptions` in `test/support/stack/seed.ts`. Run `pnpm run test test/support/stack/seed-settings.test.ts`
 
 ## 6. The runner entry
 
