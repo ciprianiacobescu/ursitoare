@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | accepted | 1.1 | technical | test/support/stack/control.test.ts:241: capture window collects the test runner's own report |
 | Q-002 | answered | 7.1 | technical | e2e/conftest.py: green must edit existing fixture bodies for task 7.1 |
 | Q-003 | answered | none | verdict | Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied? |
-| Q-004 | open | none | verdict | Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied? |
+| Q-004 | answered | none | verdict | Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied? |
 | Q-005 | open | none | verdict | Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied? |
 | Q-006 | open | none | verdict | Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied? |
 | Q-007 | open | none | verdict | Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied? |
@@ -119,7 +119,8 @@ accept On the fake profile the fresh_state fixture still calls reset_state, whic
 
 ## Q-004: Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -146,6 +147,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept With E2E_PROFILE=stack and no E2E_STACK_CONTROL_URL, reset_state returns before building any request, so the fixture returns None without a request. With profile fake and E2E_CONTROL_URL http://127.0.0.1:1 the connection is refused, urllib raises URLError, and reset_state re-raises a RuntimeError whose message holds the URL. Both frozen tracing tests passed and assert exactly those two outcomes.
 ---
 
 ## Q-005: Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied?
