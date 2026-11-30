@@ -11,14 +11,14 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | none | verdict | Criterion C-9d536467 (web-tools › Trust table controls shrink until their values cannot be read — feedback FB-001 › Trust table controls shrink until their values cannot be read): accept as satisfied? |
+| Q-001 | answered | none | verdict | Criterion C-9d536467 (web-tools › Trust table controls shrink until their values cannot be read — feedback FB-001 › Trust table controls shrink until their values cannot be read): accept as satisfied? |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: Criterion C-9d536467 (web-tools › Trust table controls shrink until their values cannot be read — feedback FB-001 › Trust table controls shrink until their values cannot be read): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -45,3 +45,4 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion holds as written. I checked it in a real browser on the fake e2e stack at the unit head 95383247. Both browser tests in e2e/test_m8_tool_trust_widths.py pass at the head. With only the four min-w-32 classes removed (RegisterPage.tsx, ReviewSections.tsx, TrustControls.tsx) and the web app rebuilt, both fail: the Register Effect select measures 88.8 px at 1366x860, and the Tool settings Tool name input measures 41.8 px at 390x844, each below 128 px. So the browser tests discriminate the fix even though no red record was kept. Screenshots at the head show the Effect and Data class selects reading Skip and Not set in full at 1366x860. At 390x844 the Operations and Tool settings tables scroll sideways inside their own box, the page has no horizontal scroll (assert_layout passes), and each control is at least 128 px wide, as the scenario allows.
