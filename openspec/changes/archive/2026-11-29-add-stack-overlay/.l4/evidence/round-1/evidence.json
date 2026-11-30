@@ -1,0 +1,341 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "scripts/stack-e2e.d",
+      "ursitoare/stack-runner:local",
+      "ursitoare/ursitoare:e2e",
+      "http://127.0.0.1",
+      "http://localhost",
+      "docs/testing.md",
+      "test/arch/secrets.ts",
+      ".stack-e2e/.env",
+      ".stack-e2e",
+      "fake-oidc/seed.ts:51-55",
+      "src/pdp/capabilities.ts:12-23",
+      "src/gateway/vault.ts:62-67",
+      "src/main.ts",
+      "$STACK_OUT/<run>",
+      "test/deploy/compose.ts",
+      "src/cli/init-secrets.ts",
+      "test/support/fake-egress/contract.ts",
+      "docs/decisions/0002",
+      ".stack-out",
+      "ca/ca.pem",
+      "tls/cert.pem",
+      "tls/key.pem",
+      "E2E_BASE_URL=http://127.0.0.1",
+      "E2E_STACK_CONTROL_URL=http://127.0.0.1",
+      "STACK_DIR=/run/stack-e2e",
+      "STACK_OUT=/run/stack-out",
+      "test/support/stack/tls.test.ts",
+      "test/support/stack/tls.ts",
+      "test/support/stack/overlay.test.ts",
+      "test/support/stack/project.ts",
+      "deploy/compose.e2e.yaml",
+      "test/support/stack/state.test.ts",
+      "test/support/stack/forward.test.ts",
+      "test/support/stack/forward.ts",
+      "test/support/stack/runner-main.ts",
+      "test/support/stack/fakes-main.test.ts",
+      "test/support/stack/fakes-main.ts",
+      "test/support/fake-egress/vault-client-pairs.test.ts",
+      "test/support/fake-egress/vault-client.ts",
+      "test/support/stack/smoke.test.ts",
+      "test/support/stack/smoke.ts",
+      "test/support/stack/runner-image.test.ts",
+      "deploy/e2e/runner.Dockerfile",
+      "deploy/e2e/runner.Dockerfile.dockerignore",
+      "test/support/stack/script.test.ts",
+      "scripts/stack-e2e.sh",
+      "scripts/stack-e2e.d/30-proxy-smoke.sh",
+      "test/support/stack/docs.test.ts",
+      "stack",
+      "test/support/README.md",
+      "https://*.fake.test",
+      "**/tls.ts",
+      "**/${NAME:?...}",
+      "**/project.ts",
+      "**/smoke.ts",
+      "**/index.ts",
+      "test/support/stack/*.ts",
+      ".stack-e2e.*.bak/",
+      "**/OWNER_JOB_*",
+      "**/users.json",
+      "**/clients.json",
+      "scripts/stack-e2e.d/NN-*.sh",
+      "scripts/stack-e2e.d/*.sh",
+      "module $STACK_OUT",
+      "module .stack-e2e",
+      "module E2E_BASE_URL=http:",
+      "module E2E_STACK_CONTROL_URL=http:",
+      "module STACK_DIR=",
+      "module STACK_OUT=",
+      "module ca",
+      "module cli",
+      "module deploy",
+      "module docs",
+      "module fake-oidc",
+      "module gateway",
+      "module http:",
+      "module main",
+      "module pdp",
+      "module scripts",
+      "module test",
+      "module tls",
+      "module ursitoare"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "deploy/compose.e2e.yaml",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "deploy/e2e/runner.Dockerfile",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "deploy/e2e/runner.Dockerfile.dockerignore",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "docs/testing.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-overlay/.l4/ledger/r-20261129T0447Z-ca79.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-overlay/.l4/ledger/r-20261129T0718Z-fbcb.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-overlay/.l4/ledger/r-20261129T0947Z-dcb6.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-overlay/.l4/ledger/r-20261129T1216Z-fef7.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-overlay/.l4/ledger/r-20261129T1405Z-bdd9.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-overlay/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "scripts/stack-e2e.d/30-proxy-smoke.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "scripts/stack-e2e.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/README.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/fake-egress/vault-client-pairs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-egress/vault-client.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/docs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/fakes-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/fakes-main.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/forward.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/forward.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/overlay.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/project.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/runner-image.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/runner-main.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/script.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/smoke.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/smoke.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/state.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/tls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/tls.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: scripts/stack-e2e.d/30-proxy-smoke.sh, scripts/stack-e2e.sh, test/support/fake-egress/vault-client.ts, test/support/stack/fakes-main.ts, test/support/stack/forward.ts and 4 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "scripts/stack-e2e.d/30-proxy-smoke.sh",
+      "scripts/stack-e2e.sh",
+      "test/support/fake-egress/vault-client.ts",
+      "test/support/stack/fakes-main.ts",
+      "test/support/stack/forward.ts",
+      "test/support/stack/project.ts",
+      "test/support/stack/runner-main.ts",
+      "test/support/stack/smoke.ts",
+      "test/support/stack/tls.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3451,
+      "passed": 3451,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 19,
+      "new_passed": 19,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
