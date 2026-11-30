@@ -212,3 +212,5 @@
 {"at":"2026-11-30T14:55:36Z","by":"harness","reason":"the cause is gone: openspec:add-stack-seeding is awaiting_human","type":"plan.resumed"}
 {"at":"2026-11-30T14:55:39Z","attempt":1,"cost_usd":6.210972,"runs":8,"type":"plan.charged","unit":"openspec:add-stack-seeding"}
 {"at":"2026-11-30T14:55:39Z","run":"r-20261130T1455Z-8e67","type":"unit.dispatched","unit":"openspec:add-stack-seeding"}
+{"at":"2026-11-30T17:22:41Z","attempt":1,"cost_usd":8.933774,"runs":9,"type":"plan.charged","unit":"openspec:add-stack-seeding"}
+{"at":"2026-11-30T17:22:41Z","run":"r-20261130T1722Z-fa46","type":"unit.dispatched","unit":"openspec:add-stack-seeding"}
