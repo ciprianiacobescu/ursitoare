@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | 7.1 | technical | e2e/conftest.py: green must edit existing fixture bodies for task 7.1 |
 | Q-003 | answered | none | verdict | Criterion C-67438cd6 (e2e-stack › fresh_state resets the stack on the fake profile › Faults and state cleared before a test): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-ef0357b4 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile and unreachable control): accept as satisfied? |
-| Q-005 | open | none | verdict | Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied? |
+| Q-005 | answered | none | verdict | Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied? |
 | Q-006 | open | none | verdict | Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied? |
 | Q-007 | open | none | verdict | Criterion C-4660e7aa (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Seed users, other routes and close): accept as satisfied? |
 | Q-008 | open | none | verdict | Criterion C-991f47b8 (e2e-stack-seeding › The runner starts the control server only when given one › Control on, off and on a busy port): accept as satisfied? |
@@ -152,7 +152,8 @@ accept With E2E_PROFILE=stack and no E2E_STACK_CONTROL_URL, reset_state returns 
 
 ## Q-005: Criterion C-9f2ca313 (e2e-stack › fresh_state resets the stack on the fake profile › Stack profile with a stack control URL): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -179,6 +180,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The conftest satisfies every clause of the scenario by reading. On the stack profile reset_state posts POST /reset to E2E_STACK_CONTROL_URL with no data (so urllib adds no Content-Type and sends an empty body) and timeout STACK_RESET_TIMEOUT_S, which is 300; a 500 with the engine envelope raises RuntimeError formatted as reset failed at <url>: <code> <json details>; a refused connection raises RuntimeError naming the URL; an unset variable returns before any request; the fake profile posts to E2E_CONTROL_URL with timeout 60; first_reset calls reset_state only when the profile is stack and the variable is set and not empty. The pytest test test_fresh_state_on_the_stack_profile asserts each of these against loopback servers, recording the timeout handed to the opener. It was ignored only because no red record exists for a pytest test, which the project's rules expect: red steps run only the Node gate.
 ---
 
 ## Q-006: Criterion C-2da4ce8c (e2e-stack-seeding › The stack control server answers the fake's control API on loopback only › Reset, a serialised pair and a failing reset): accept as satisfied?
