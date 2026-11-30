@@ -101,6 +101,7 @@
     {
       "username": "${KC_URSITOARE_FIRST_USER}",
       "enabled": true,
+      "requiredActions": ["UPDATE_PASSWORD"],
       "credentials": [{ "type": "password", "value": "${KC_URSITOARE_FIRST_PASSWORD}", "temporary": true }],
       "groups": ["/ursitoare-admins", "/ursitoare-authors", "/team-default"]
     }
