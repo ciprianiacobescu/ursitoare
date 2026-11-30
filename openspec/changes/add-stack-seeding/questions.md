@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1 | technical | test/support/stack/control.test.ts:241: capture window collects the test runner's own report |
+| Q-001 | accepted | 1.1 | technical | test/support/stack/control.test.ts:241: capture window collects the test runner's own report |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: test/support/stack/control.test.ts:241: capture window collects the test runner's own report
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-11-30T01:13Z by claude-sonnet, run r-20261129T2353Z-286d, task 1.1
