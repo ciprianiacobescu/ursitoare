@@ -27,7 +27,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-014 | answered | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
 | Q-015 | answered | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
 | Q-016 | answered | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
-| Q-017 | open | none | verdict | Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied? |
+| Q-017 | answered | none | verdict | Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied? |
 | Q-018 | open | none | verdict | Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s) |
 <!-- l4:index:end -->
 
@@ -548,7 +548,8 @@ accept The conftest defines FAKE_ONLY_TESTS as the two pairs of the scenario, an
 
 ## Q-017: Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -575,6 +576,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The committed step file begins with set -euo pipefail after the shebang and runs the journeys once with $COMPOSE run --rm runner uv run --project e2e --frozen pytest e2e -m "not fake_only and not stack" --tb=short --junitxml="/run/stack-out/$STACK_RUN/e2e-junit.xml", byte for byte the text of test-plan-rows.md. The tracing Node test runs scriptProblems on the committed script and steps and asserts an empty list, replaces $COMPOSE run with docker compose run and asserts the single S3 problem with the step prefix and the command line, which the S3 rule in project.ts produces. It asserts every conftest line of test-plan-rows.md § conftest lines, the marker text, the guard above the mirror, the decorator directly above stack_seeded, and the four def lines that web/src/ui/e2e-helpers.test.ts pins, all present in e2e/conftest.py. It asserts test_stack_seeding.py holds the M8 milestone marker and the three l4 ids, which it does, and that test/support/README.md has exactly one line starting with the stack/control.ts, stack/keycloak-login.ts, stack/seed.ts row for add-stack-seeding, which sits right after the add-stack-realm-reset row. The test passed in the latest report as a red-asserting test.
 ---
 
 ## Q-018: Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s)
