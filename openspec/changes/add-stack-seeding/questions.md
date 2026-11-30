@@ -25,7 +25,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-012 | answered | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
 | Q-013 | answered | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
 | Q-014 | answered | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
-| Q-015 | open | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
+| Q-015 | answered | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
 | Q-016 | open | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
 | Q-017 | open | none | verdict | Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied? |
 | Q-018 | open | none | verdict | Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s) |
@@ -482,7 +482,8 @@ accept The tracing Node test runs stackSeedDeps on a temp dir holding only users
 
 ## Q-015: Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -509,6 +510,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The conftest satisfies each clause by reading. seed_users on the stack profile with E2E_STACK_CONTROL_URL set reads GET /seed at that URL once and returns the users object; with the variable unset on the stack profile neither branch matches and it raises RuntimeError the users fixture needs the fake profile, not 'stack'; on the fake profile it reads E2E_CONTROL_URL and returns the object. check_capabilities computes the capabilities of the user dict missing from the granted list, returns None when none are missing or the dict has no capabilities, and otherwise raises AssertionError login: alice lacks capabilities: test_flow, read_registry in the user's order. is_me_response is true only for a GET with status 200 whose URL path is exactly /api/v1/me, so the query-string case is true and the POST, 401 and /api/v1/me/teams cases are false. login waits for the page's own /me answer through page.expect_response(is_me_response) and makes no request of its own. The two pytest tests in e2e/test_stack_seeding.py assert exactly these outcomes against a loopback server and stand-in responses; the project's rules keep pytest tests out of the red step, so they carry no red record and the verifier checks them by reading.
 ---
 
 ## Q-016: Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p
