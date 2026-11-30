@@ -1,0 +1,71 @@
+# The e2e overlay of deploy/compose.yaml. scripts/stack-e2e.sh is its only user (project ursitoare-e2e; docs/testing.md).
+services:
+  ursitoare:
+    image: ursitoare/ursitoare:e2e
+    ports: !reset []
+  owner-job:
+    image: ursitoare/ursitoare:e2e
+    environment:
+      OWNER_JOB_TENANT_NAME: E2E tenant
+      OWNER_JOB_ORGANIZATION: org-a
+  keycloak:
+    ports: !reset []
+  mintkey-proxy:
+    environment:
+      SSL_CERT_DIR: /etc/ursitoare-test-ca
+    extra_hosts:
+      - loopback-canary.fake.test:127.0.0.1
+    volumes:
+      - ../.stack-e2e/ca:/etc/ursitoare-test-ca:ro
+  fakes:
+    image: ursitoare/stack-runner:local
+    build:
+      context: ..
+      dockerfile: deploy/e2e/runner.Dockerfile
+    restart: "no"
+    command: ["node", "test/support/stack/fakes-main.ts"]
+    networks:
+      egress:
+        aliases: [tools.fake.test, mcp.fake.test, echo.fake.test]
+    volumes:
+      - ../.stack-e2e/tls:/run/stack-tls:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(443, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+  runner:
+    image: ursitoare/stack-runner:local
+    profiles: [runner]
+    init: true
+    shm_size: 1gb
+    networks: [front, app, mintkey, egress]
+    entrypoint: ["node", "test/support/stack/runner-main.ts"]
+    environment:
+      E2E_PROFILE: stack
+      E2E_BASE_URL: http://127.0.0.1:8080
+      E2E_STACK_CONTROL_URL: http://127.0.0.1:39181
+      STACK_DIR: /run/stack-e2e
+      STACK_OUT: /run/stack-out
+      STACK_RUN: ${STACK_RUN:-}
+    volumes:
+      - ../.stack-e2e:/run/stack-e2e:ro
+      - ../.stack-out:/run/stack-out
+
+secrets:
+  engine_key: { file: ../.stack-e2e/secrets/engine_key }
+  kek: { file: ../.stack-e2e/secrets/kek }
+  signing_seed: { file: ../.stack-e2e/secrets/signing_seed }
+  mk_issue_token: { file: ../.stack-e2e/secrets/mk_issue_token }
+  mk_proxy_token: { file: ../.stack-e2e/secrets/mk_proxy_token }
+  mk_broker_token: { file: ../.stack-e2e/secrets/mk_broker_token }
+  mk_vault_proxy_token: { file: ../.stack-e2e/secrets/mk_vault_proxy_token }
+  mk_vault_writer_token: { file: ../.stack-e2e/secrets/mk_vault_writer_token }
+  db_superuser_password: { file: ../.stack-e2e/secrets/db_superuser_password }
+  db_owner_password: { file: ../.stack-e2e/secrets/db_owner_password }
+  db_app_password: { file: ../.stack-e2e/secrets/db_app_password }
+  db_keycloak_password: { file: ../.stack-e2e/secrets/db_keycloak_password }
+  oidc_client_secret: { file: ../.stack-e2e/secrets/oidc_client_secret }
+  keycloak_admin_password: { file: ../.stack-e2e/secrets/keycloak_admin_password }
+  first_user_password: { file: ../.stack-e2e/secrets/first_user_password }
