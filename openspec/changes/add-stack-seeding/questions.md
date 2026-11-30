@@ -24,7 +24,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-011 | answered | none | verdict | Criterion C-b5c2cb89 (e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order): accept as satisfied? |
 | Q-012 | answered | none | verdict | Criterion C-dac2edea (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants): accept as satisfied? |
 | Q-013 | answered | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
-| Q-014 | open | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
+| Q-014 | answered | none | verdict | Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied? |
 | Q-015 | open | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
 | Q-016 | open | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
 | Q-017 | open | none | verdict | Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied? |
@@ -449,7 +449,8 @@ accept The tracing Node test builds rows E1 to E10 exactly as test-plan-rows.md 
 
 ## Q-014: Criterion C-d91866cf (e2e-stack-seeding › The seed settings come from the state directory and match the compose file › Settings from files and the control composition): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -476,6 +477,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The tracing Node test runs stackSeedDeps on a temp dir holding only users.json and deep-equals ownerEnv both to the Settings table and to the owner-job environment of deploy/compose.yaml with /run/secrets/ rewritten, checks each secret file name against SECRET_FILES, asserts engineOrigin equals the engine's URSITOARE_PUBLIC_BASE_URL and the runner's E2E_BASE_URL, the issuer equals the engine's URSITOARE_OIDC_ISSUER with the default resolved, and the runner's E2E_STACK_CONTROL_URL port is 39181, the STACK_CONTROL_PORT. It then writes the two secret files, calls stackControlOptions with recording hooks and asserts reset ran before seed with stackResetDeps(dir) and stackSeedDeps(dir), that a reset hook rejecting { step: "create" } ends the call without running seed, that a dir without secrets/ rejects SeedError settings unreadable before any hook, that users() reads the file again after it is rewritten, and that no message holds SUPER-fixture or OWNER-fixture. The implementation reads the compose file and users.json only, and builds the reset settings inside the reset call, where stackResetDeps reading the missing secret files becomes the settings error. The test passed in the latest report.
 ---
 
 ## Q-015: Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac
