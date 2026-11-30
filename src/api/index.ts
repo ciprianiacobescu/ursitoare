@@ -11,6 +11,8 @@ export { PAGE_QUERY_SCHEMA, readPage, startAfter, paginate } from "./pagination.
 export type { ListQuery } from "./audit-query.ts";
 export type { AuditApiDeps, AuditVerification, WalkQueue } from "./audit-routes.ts";
 export { registerAuditRoutes, createWalkQueue } from "./audit-routes.ts";
+export type { AuditSinkDeps } from "./audit-sink-routes.ts";
+export { installAuditSink } from "./audit-sink-routes.ts";
 export type { BlockApiDeps } from "./block-routes.ts";
 export { registerBlockRoutes } from "./block-routes.ts";
 export type { ToolServerApiDeps } from "./tool-server-routes.ts";

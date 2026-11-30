@@ -1,0 +1,254 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/db/migrate.ts",
+      "src/pdp/fragments.ts:72-74",
+      "web/dist",
+      "src/api/web.ts",
+      "src/main.ts",
+      "src/interpreter/fakes.ts",
+      "test",
+      "seed",
+      "e2e",
+      "dir",
+      "test/arch/rules.ts:281-300",
+      "src/main.ts:482-486",
+      "src/config/config.ts",
+      "http://localhost:${KEYCLOAK_HTTP_PORT:-8180}/realms/ursitoare",
+      "http://keycloak",
+      "http://127.0.0.1:${URSITOARE_HTTP_PORT:-8080}",
+      "src/identity/oidc/logout.ts",
+      "docs/deploy.md",
+      "https://hub.docker.com/v2/repositories/library/postgres/tags/18",
+      ".../library/node/tags/24-bookworm-slim",
+      "test/deploy/compose.ts",
+      "src/cli/init-secrets.ts",
+      "test/deploy/realm.ts",
+      "src/config/admin.ts",
+      "src/config/index.ts",
+      "src/cli/builtin.ts",
+      "docs/decisions/0002",
+      "test/deploy/compose.test.ts",
+      "test/deploy/compose-env.test.ts",
+      "deploy/compose.yaml",
+      "test/deploy/compose-network.test.ts",
+      "test/deploy/compose-secrets.test.ts",
+      "test/deploy/owner-job.test.ts",
+      "deploy/owner-job.sh",
+      "test/deploy/idp-external.test.ts",
+      "deploy/compose.idp-external.yaml",
+      "test/deploy/dockerfile.test.ts",
+      "test/deploy/docs-deploy.test.ts",
+      "test/deploy/docs-operations.test.ts",
+      "docs/operations.md",
+      "**/*.cedar",
+      "**/*.test.ts",
+      "**/*",
+      "**/",
+      "**/:?",
+      "**/${NAME:?message}",
+      "module ...",
+      "module api",
+      "module cli",
+      "module config",
+      "module db",
+      "module deploy",
+      "module docs",
+      "module http:",
+      "module https:",
+      "module identity",
+      "module interpreter",
+      "module main",
+      "module pdp",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": ".dockerignore",
+        "module": null,
+        "kind": "root",
+        "label": null,
+        "reason": "root file, not judged"
+      },
+      {
+        "path": "Dockerfile",
+        "module": null,
+        "kind": "root",
+        "label": null,
+        "reason": "root file, not judged"
+      },
+      {
+        "path": "deploy/compose.idp-external.yaml",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "deploy/compose.yaml",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "deploy/owner-job.sh",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "docs/deploy.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "docs/operations.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-hobbyist-compose/.l4/ledger/r-20261128T1822Z-b2e4.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-hobbyist-compose/.l4/ledger/r-20261128T2102Z-2d31.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-hobbyist-compose/.l4/ledger/r-20261128T2323Z-6834.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-hobbyist-compose/.l4/ledger/r-20261129T0130Z-a1e8.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-hobbyist-compose/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/deploy/compose-env.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/compose-network.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/compose-secrets.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/compose.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/compose.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/deploy/dockerfile.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/docs-deploy.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/docs-operations.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/idp-external.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/deploy/owner-job.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: deploy/owner-job.sh, test/deploy/compose.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "deploy/owner-job.sh",
+      "test/deploy/compose.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3432,
+      "passed": 3432,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 18,
+      "new_passed": 18,
+      "skipped_unchanged": []
+    },
+    "findings": []
+  }
+}

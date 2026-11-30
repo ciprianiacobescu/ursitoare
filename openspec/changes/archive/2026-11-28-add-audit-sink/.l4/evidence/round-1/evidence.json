@@ -1,0 +1,295 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "test/arch/egress-sites.test.ts",
+      "src/audit/event.ts",
+      "src/config/egress.test.ts",
+      "src/main.api.test.ts",
+      "docs/api/openapi.json",
+      "src/audit/policy/audit-sink.cedar",
+      "test/support/e2e-stack/parts/70-internal.ts",
+      "docs/decisions/0002",
+      "src/config/index.ts",
+      "src/audit/index.ts",
+      "src/api/index.ts",
+      "src/main.ts",
+      "src/pdp/actions.test.ts",
+      "src/grants/policy-runtime.test.ts",
+      "src/grants/policy-deploy.test.ts",
+      "src/grants/policy-deploy-stays.test.ts",
+      "src/pdp/capabilities.test.ts",
+      "web/src/tools/policies.test.ts",
+      "web/src/tools/calls.test.ts",
+      "e2e/test_m6_tool_pages.py",
+      "src/config/audit-sink.test.ts",
+      "src/config/audit-sink.ts",
+      "src/config/config.ts",
+      "src/pdp/actions.ts",
+      "src/pdp/emit-audit-catalogue.test.ts",
+      "src/audit/sink-event.test.ts",
+      "src/audit/sink-event.ts",
+      "src/audit/audit-sink-policy.test.ts",
+      "src/api/audit-sink-routes.test.ts",
+      "src/api/audit-sink-faults.test.ts",
+      "src/api/audit-sink-routes.ts",
+      "src/main.audit-sink.test.ts",
+      "test/support/e2e-stack/internal-part.test.ts",
+      "test/support/e2e-stack/internal-part.ts",
+      "**/[SINK_ROLE]",
+      "**/index.ts",
+      "**/auditSink?",
+      "**/[",
+      "**/actions.ts",
+      "module api",
+      "module audit",
+      "module config",
+      "module docs",
+      "module e2e",
+      "module grants",
+      "module main",
+      "module main.api.test",
+      "module main.audit-sink.test",
+      "module pdp",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-audit-sink/.l4/ledger/r-20261128T1123Z-9dbf.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-audit-sink/.l4/ledger/r-20261128T1342Z-b655.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-audit-sink/.l4/ledger/r-20261128T1606Z-4812.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-audit-sink/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/audit-sink-faults.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/audit-sink-routes.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/audit-sink-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/index.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/audit/audit-sink-policy.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/audit/index.ts",
+        "module": "audit",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/audit/policy/audit-sink.cedar",
+        "module": "audit",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/audit/sink-event.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/audit/sink-event.ts",
+        "module": "audit",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/config/audit-sink.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/config/audit-sink.ts",
+        "module": "config",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/config/config.ts",
+        "module": "config",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/config/index.ts",
+        "module": "config",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-deploy-stays.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-deploy.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-runtime.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.audit-sink.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/actions.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/actions.ts",
+        "module": "pdp",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/emit-audit-catalogue.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/internal-part.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/internal-part.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/e2e-stack/parts/70-internal.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/audit-sink-routes.ts, src/api/index.ts, src/audit/index.ts, src/audit/sink-event.ts, src/config/audit-sink.ts and 6 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/audit-sink-routes.ts",
+      "src/api/index.ts",
+      "src/audit/index.ts",
+      "src/audit/sink-event.ts",
+      "src/config/audit-sink.ts",
+      "src/config/config.ts",
+      "src/config/index.ts",
+      "src/main.ts",
+      "src/pdp/actions.ts",
+      "test/support/e2e-stack/internal-part.ts",
+      "test/support/e2e-stack/parts/70-internal.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3414,
+      "passed": 3414,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 16,
+      "new_passed": 16,
+      "skipped_unchanged": []
+    },
+    "findings": []
+  }
+}

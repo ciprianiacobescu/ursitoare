@@ -6,11 +6,11 @@ The Phase-1 policy catalogue on the Cedar engine: the named actions with their t
 ## Requirements
 
 ### Requirement: The action catalogue lists the Phase-1 actions
-`ACTIONS` and `ACTION_NAMES` SHALL hold exactly the 25 Phase-1 actions, each with its Cedar schema fragment, its resource types and whether it is a capability, and no Phase-2 action.
+`ACTIONS` and `ACTION_NAMES` SHALL hold exactly the 25 Phase-1 actions and the sink action `emit_audit` (26 names, in name order), each with its Cedar schema fragment, its resource types and whether it is a capability, and no Phase-2 action. `emit_audit` SHALL apply to `Tenant` and SHALL NOT be a capability, so `GET /api/v1/me` never lists it.
 
 #### Scenario: The 25 actions
 - **WHEN** `ACTION_NAMES` and `Object.keys(ACTIONS)` are read
-- **THEN** both equal `["activate_flow","approve_task","approve_tool_surface","author_flow","debug_run","deploy_policy","dry_run_flow","edit_flow","edit_profile","invoke_llm","invoke_tool","manage_credentials","manage_tenant","manage_triggers","manage_users_roles","read_audit","read_context","read_flow","read_registry","read_run","read_self","register_context_source","register_tool_server","start_run","test_flow"]`
+- **THEN** both are the 26 names, in this order, equal to `["activate_flow","approve_task","approve_tool_surface","author_flow","debug_run","deploy_policy","dry_run_flow","edit_flow","edit_profile","emit_audit","invoke_llm","invoke_tool","manage_credentials","manage_tenant","manage_triggers","manage_users_roles","read_audit","read_context","read_flow","read_registry","read_run","read_self","register_context_source","register_tool_server","start_run","test_flow"]`
 
 #### Scenario: Phase-2 actions are absent
 - **WHEN** `Object.hasOwn(ACTIONS, name)` is read for `import_skill`, `load_skill`, `read_trace`, `propose_change`, `apply_change`, `run_eval` and `read_holdout_items`
@@ -22,7 +22,7 @@ The Phase-1 policy catalogue on the Cedar engine: the named actions with their t
 
 #### Scenario: Capability flags
 - **WHEN** the names whose `capability` is `false` are collected
-- **THEN** they are exactly `["activate_flow","approve_task","invoke_llm","invoke_tool"]`, and the other 21 entries have `"Tenant"` in `resources`
+- **THEN** they are exactly `["activate_flow","approve_task","emit_audit","invoke_llm","invoke_tool"]` (`ACTIONS.emit_audit` equals `{ cedar: 'action emit_audit appliesTo { principal: User, resource: Tenant, context: {} };', resources: ["Tenant"], capability: false, context: {} }`), and the other 21 entries have `"Tenant"` in `resources`
 
 ### Requirement: The Cedar schema is built from the catalogue
 `buildSchema` SHALL return one Cedar schema text holding the entity types of design.md decision 3 and the fragment of every action in name order, and SHALL accept extra tool argument names with a declared Cedar type.
@@ -33,7 +33,7 @@ The Phase-1 policy catalogue on the Cedar engine: the named actions with their t
 
 #### Scenario: One fragment per action, in order
 - **WHEN** `buildSchema()` is split into lines
-- **THEN** each `ACTIONS[name].cedar` is one line, those 25 lines appear in `ACTION_NAMES` order, the text ends with a newline and contains the line `type ToolArgs = { "url"?: String, "url_host"?: String };`
+- **THEN** each `ACTIONS[name].cedar` is one line, those 26 lines appear in `ACTION_NAMES` order, the text ends with a newline and contains the line `type ToolArgs = { "url"?: String, "url_host"?: String };`
 
 #### Scenario: Extra tool arguments
 - **WHEN** `buildSchema({ toolArgs: { tags: "Set<String>", amount: "decimal" } })` runs and its text is loaded by `createPdp`

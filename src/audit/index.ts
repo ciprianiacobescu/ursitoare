@@ -7,6 +7,13 @@ export type { AuditOrigin, AuditRecord } from "./hash.ts";
 export { GENESIS_HASH, formatAt, canonicalEvent, chainHash } from "./hash.ts";
 export type { AuditEventInput, ValidatedEvent } from "./event.ts";
 export { validateEvent, isSecretKeyName } from "./event.ts";
+export type { SinkEmitter, SinkEvent, SinkMapping } from "./sink-event.ts";
+export {
+  SINK_REFUSAL_EVENT,
+  SINK_ROLE,
+  mapMintkeyEvent,
+  refusalEvent,
+} from "./sink-event.ts";
 export type { AppendOptions } from "./append.ts";
 export { appendAudit, appendAuditCommitted } from "./append.ts";
 export type { KeyMaterial } from "./mac.ts";
