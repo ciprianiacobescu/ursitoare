@@ -28,7 +28,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-015 | answered | none | verdict | Criterion C-96935fd5 (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › users on the stack profile and the login check): ac |
 | Q-016 | answered | none | verdict | Criterion C-78c649be (e2e-stack-seeding › The conftest uses the stack control server, marks the fake-only tests and checks the roles after sign-in › fake_only marks the fake-only tests and the stack p |
 | Q-017 | answered | none | verdict | Criterion C-41ff6de3 (e2e-stack-seeding › The journeys step follows the step rules and the README lists the helpers › The committed step, an altered copy and the README row): accept as satisfied? |
-| Q-018 | open | none | verdict | Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s) |
+| Q-018 | answered | none | verdict | Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s) |
 <!-- l4:index:end -->
 
 ---
@@ -581,7 +581,7 @@ accept The committed step file begins with set -euo pipefail after the shebang a
 
 ## Q-018: Hold H-bfb6e7a2: the judge's reply was discarded (part 1 of 2, timeout: no answer within 600s)
 
-- **Status:** open
+- **Status:** answered
 - **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The hold records that the judge's review of part 1 of 2 of the diff was never delivered (timeout), so that part of the diff has no judge verdict at all. The hold names no file, criterion or finding I could check, and its judge-reason is empty, so there is nothing concrete for me to confirm or refute by reading. Accepting would mean standing in for a full review of an unknown half of the diff, which I cannot do, and such a judge-view hold is one a person decides. I also cannot run the gate: the latest gate excerpt shows typecheck errors in test/support/stack/seed-stack.test.ts (RequestInfo at line 105, undefined-to-string at 170 and 171); the current file no longer holds RequestInfo and uses Parameters<typeof fetch>[0] and an envValue helper there, which suggests the excerpt is from an older revision, but I cannot verify that the current tree typechecks. Every criterion was accepted individually in Q-003 to Q-017, but that does not settle a judge-view hold.
 - **Blocking tasks:** none
 - **Kind:** verdict
@@ -598,3 +598,4 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept Reviewed by the owner's delegate in place of the judge part that timed out. I read the whole code diff: the control server, the sign-in helper, the seed, the runner entry, the conftest edits and the journeys step. Secrets come only from files, errors carry codes and no secret text, the control server listens on loopback only, redirects are followed by hand with an origin check, and the fake-profile paths of fresh_state, users and login are unchanged (the fake seed rows carry no capabilities). At a361dee7, locally: typecheck and lint pass and the 47 stack support tests pass. Two mutants, one printing the seed passwords and one printing the reset error, both fail the control tests. On the real stack on the owner's Mac at a361dee7, the reset, the seed, the control server and the five stack-seeding tests pass, and 110 journeys pass. 39 journeys fail on a locator from before this unit: the login helper looks up the password field by a label that Keycloak's "Show password" toggle also matches. With an exact label, 144 pass. The remaining 5 fail because runs stay queued after the per-test database reset, which is engine and reset behaviour. Neither is among this unit's criteria. The delegate fixes the locator on main after the merge and takes up the queued runs separately. Answered by the owner's delegate.
