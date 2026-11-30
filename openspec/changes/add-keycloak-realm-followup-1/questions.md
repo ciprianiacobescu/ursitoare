@@ -11,14 +11,14 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1 | technical | test/deploy/realm-template.test.ts:198 expected first user lacks requiredActions |
+| Q-001 | accepted | 1.1 | technical | test/deploy/realm-template.test.ts:198 expected first user lacks requiredActions |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: test/deploy/realm-template.test.ts:198 expected first user lacks requiredActions
 
-- **Status:** open
+- **Status:** accepted
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-11-30T18:43Z by deepseek-free, run r-20261130T1738Z-fc58, task 1.1
