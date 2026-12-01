@@ -1,6 +1,6 @@
 // The contract runner reads its target and records one row per check (criterion C-7c2383bc).
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -247,13 +247,7 @@ test("C-7c2383bc a target from files and every row", { timeout: 120000 }, async 
   assert.equal(noCarol.thrown, "stackContractTarget: users has no carol");
 
   // A missing secret file.
-  for (const [name, value] of [
-    ["oidc_client_secret", "OIDC-SECRET-1"],
-    ["mk_vault_writer_token", "WRITER-TOKEN-1"],
-    ["mk_vault_proxy_token", "PROXY-TOKEN-1"],
-  ] as const) {
-    writeFileSync(join(dirNoToken, "secrets", name), `${value}\n`);
-  }
+  unlinkSync(join(dirNoToken, "secrets", "mk_issue_token"));
   const noToken = await attempt(() => stackContractTarget(dirNoToken, all));
   assert.ok(isThrown(noToken), "a missing mk_issue_token must throw");
   assert.match(noToken.thrown, /mk_issue_token/);
