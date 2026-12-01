@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 3.1 | technical | Allow file writes for the red step |
 | Q-002 | accepted | 3.1 | technical | test/support/stack/contracts-target.test.ts:257 — the missing-secret case never removes mk_issue_token |
-| Q-003 | open | 6.1 | technical | e2e/test_stack_conformance.py is missing and frozen from the green step (test/support/stack/conformance-steps.test.ts:220) |
+| Q-003 | accepted | 6.1 | technical | e2e/test_stack_conformance.py is missing and frozen from the green step (test/support/stack/conformance-steps.test.ts:220) |
 <!-- l4:index:end -->
 
 ---
@@ -69,7 +69,8 @@ Edit `test/support/stack/contracts-target.test.ts`: import `unlinkSync` from nod
 
 ## Q-003: e2e/test_stack_conformance.py is missing and frozen from the green step (test/support/stack/conformance-steps.test.ts:220)
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 6.1
 - **Kind:** technical
 - **Asked:** 2026-12-01T12:41Z by deepseek-free, run r-20261201T1100Z-a907, task 6.1
