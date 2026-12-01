@@ -9,6 +9,7 @@ import { REALM_CLIENTS } from "../../deploy/realm.ts";
 import { egressContract } from "../fake-egress/contract.ts";
 import type { EgressContractTarget } from "../fake-egress/contract.ts";
 import { callVault, putCredential } from "../fake-egress/vault-client.ts";
+import { frame } from "../fake-egress/wire.ts";
 import { oidcContract } from "../fake-oidc/index.ts";
 import type { OidcContractCredentials } from "../fake-oidc/index.ts";
 import { limitSummary, readSnapshot, restartProblems, runDirectory, writeRunFile } from "./conformance.ts";
@@ -149,7 +150,7 @@ function targetSecrets(target: StackContractTarget, extra: ExtraCheckDeps): stri
   ];
 }
 
-interface ExtraOutcome {
+export interface ExtraOutcome {
   ok: boolean;
   detail: string;
 }
@@ -191,9 +192,13 @@ function audienceOutcome(audience: TokenAudience, wanted: boolean): ExtraOutcome
   return { ok: has === wanted, detail: `aud ${audience.aud}` };
 }
 
-async function listVersionsOutcome(target: StackContractTarget): Promise<ExtraOutcome> {
+// A unary gRPC call carries exactly one length-prefixed message, even an empty one. A body with no frame is refused
+// by the server's request decoding (status 13) before any check runs, so it proves nothing about the vault.
+const EMPTY_MESSAGE = frame(new Uint8Array(0));
+
+export async function listVersionsOutcome(target: StackContractTarget): Promise<ExtraOutcome> {
   try {
-    const answer = await callVault(target.egress.vaultUrl, null, Buffer.alloc(0), { path: LIST_VERSIONS_PATH });
+    const answer = await callVault(target.egress.vaultUrl, null, EMPTY_MESSAGE, { path: LIST_VERSIONS_PATH });
     return {
       ok: answer.grpcStatus === 7 || answer.grpcStatus === 16,
       detail: `grpc status ${answer.grpcStatus}`,
@@ -437,7 +442,7 @@ export async function floodCheck(
   let reason: string | undefined;
   for (;;) {
     try {
-      const answer = await callVault(vaultUrl, null, Buffer.alloc(0), { path: VAULT_HEALTH_PATH });
+      const answer = await callVault(vaultUrl, null, EMPTY_MESSAGE, { path: VAULT_HEALTH_PATH });
       if (answer.grpcStatus === 0 && healthServing(answer.body)) {
         return { ok: true, detail: `serving after ${calls} wrong-token calls` };
       }
