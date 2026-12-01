@@ -7,7 +7,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`; step texts are in `test-pla
 
 ## 2. The form step
 
-- [ ] 2.1 Write `test/support/fake-oidc/contract-form.test.ts` first (`C-33519c13 the form step reads any attribute order`), then edit `loadForm` in `test/support/fake-oidc/contract.ts` (decision 8). Run `pnpm run test test/support/fake-oidc/contract-form.test.ts` and `pnpm run test test/support/fake-oidc/contract.test.ts` (frozen, green on arrival)
+- [x] 2.1 Write `test/support/fake-oidc/contract-form.test.ts` first (`C-33519c13 the form step reads any attribute order`), then edit `loadForm` in `test/support/fake-oidc/contract.ts` (decision 8). Run `pnpm run test test/support/fake-oidc/contract-form.test.ts` and `pnpm run test test/support/fake-oidc/contract.test.ts` (frozen, green on arrival)
 
 ## 3. The contract runner and the exit rows
 

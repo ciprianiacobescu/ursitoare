@@ -111,9 +111,12 @@ async function loadForm(jar: CookieJar, url: string): Promise<string> {
   const response = await send(jar, url);
   assert.equal(response.status, 200, "the authorization endpoint did not render a form");
   const html = await response.text();
-  const match = /<form id="kc-form-login" method="post" action="([^"]*)"/.exec(html);
-  assert.ok(match !== null, "the login page has no form action");
-  const action = match[1];
+  const formTags = [...html.matchAll(/<form\b[^>]*>/gi)].map((match) => match[0]);
+  const formTag = formTags.find((tag) => /\bid\s*=\s*["']kc-form-login["']/.test(tag));
+  assert.ok(formTag !== undefined, "the login page has no form action");
+  const actionMatch = /\baction\s*=\s*["']([^"']*)["']/.exec(formTag);
+  assert.ok(actionMatch !== null, "the login page has no form action");
+  const action = actionMatch[1];
   assert.ok(action !== undefined);
   return new URL(unescapeHtml(action), url).toString();
 }
