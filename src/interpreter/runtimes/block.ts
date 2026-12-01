@@ -29,6 +29,13 @@ export const blockRuntime: NodeRuntime = {
       );
     }
     const hooks = services.hooks;
+    let decidedInBody = false;
+
+    const rememberDecision = (decisionId: string | undefined): void => {
+      if (decisionId === undefined) return;
+      decidedInBody = true;
+      services.decided?.(decisionId);
+    };
 
     const resolveArgs = (): JsonValue => {
       try {
@@ -93,6 +100,7 @@ export const blockRuntime: NodeRuntime = {
 
     const readCall = async (call: ToolCall): Promise<{ output: JsonValue; decisionId?: string }> => {
       const answer = await authorizeOf(call);
+      rememberDecision(answer?.decisionId);
       const invokeCtx: StepContext =
         answer === undefined ? ctx : { ...ctx, authorization: answer };
       let result;
@@ -136,7 +144,7 @@ export const blockRuntime: NodeRuntime = {
         return authorized ? { output: value, decisionId } : value;
       });
       const recorded = authorized ? (step as { output: JsonValue; decisionId: string | null }) : null;
-      if (recorded !== null && recorded.decisionId !== null) {
+      if (recorded !== null && recorded.decisionId !== null && !decidedInBody) {
         services.decided?.(recorded.decisionId);
       }
       return outcomeOf(recorded === null ? step : recorded.output);
@@ -160,6 +168,7 @@ export const blockRuntime: NodeRuntime = {
       }
       const hookArgs = hooks === undefined ? {} : { args: call.args };
       const answer = await authorizeOf(call);
+      rememberDecision(answer?.decisionId);
       let decision;
       try {
         decision = await services.effects.before(call, ctx);
@@ -198,7 +207,7 @@ export const blockRuntime: NodeRuntime = {
       args?: JsonValue;
       decisionId?: string;
     };
-    if (decisionId !== undefined) services.decided?.(decisionId);
+    if (decisionId !== undefined && !decidedInBody) services.decided?.(decisionId);
 
     const final = await services.ops.runStep<JsonValue>(`${nodeId}#done`, async () => {
       const call = args === undefined ? prepare() : build(args);

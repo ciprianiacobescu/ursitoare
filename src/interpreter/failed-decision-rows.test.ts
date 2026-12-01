@@ -274,7 +274,7 @@ test("C-197127ad a replay of an allowed call that fails writes the same decision
   const replayDeps = depsFor(replayStore, replayInvoker);
   await start(replayDeps);
   const replayRun = await executeRun(
-    memoryWorkflowOps("r_1", recorded.values),
+    memoryWorkflowOps("r_1", recorded.values.slice(0, 3)),
     replayDeps,
     T,
     "r_1",
