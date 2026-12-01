@@ -75,6 +75,7 @@ def test_alice_is_denied_then_reads_and_stubs(
     base_url: str,
     fresh_state: None,
     users: dict[str, dict[str, str]],
+    e2e_profile: str,
 ) -> None:
     # 1. carol approves the seeded server
     login(page, users["carol"])
@@ -89,6 +90,10 @@ def test_alice_is_denied_then_reads_and_stubs(
         )
         expect(tools.get_by_role("row").filter(has_text=name)).to_contain_text("trusted")
     region = page.get_by_role("region", name="Surface", exact=True)
+    if e2e_profile == "stack":
+        # The stack seed registers acme as carol through the API (add-stack-seeding row 13), the fake as its seed
+        # actor, so on the stack carol approves a surface she submitted and must tick the self-approval box.
+        region.get_by_role("checkbox", name="I approve my own surface", exact=True).check()
     region.get_by_role("button", name="Approve surface", exact=True).click()
     dialog = page.get_by_role("dialog", name=re.compile(r"^Approve surface [0-9a-f]{12}\?$"))
     dialog.get_by_role("button", name="Approve surface", exact=True).click()
