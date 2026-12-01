@@ -245,3 +245,5 @@
 {"at":"2026-12-01T11:01:00Z","run":"r-20261201T1100Z-a907","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T12:45:27Z","detail":"awaiting_human: no new answers (open: Q-003)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T14:52:38Z","by":"harness","reason":"the cause is gone: openspec:add-stack-conformance is awaiting_human","type":"plan.resumed"}
+{"at":"2026-12-01T14:52:39Z","attempt":1,"cost_usd":7.696183,"runs":9,"type":"plan.charged","unit":"openspec:add-stack-conformance"}
+{"at":"2026-12-01T14:52:39Z","run":"r-20261201T1452Z-35d8","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
