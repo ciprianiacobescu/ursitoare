@@ -95,7 +95,20 @@ export const STACK_CONTRACT_REPORT: string = "contracts.json";
 export const EXIT_ROWS: Readonly<
   Record<12 | 19, readonly { suite: "egress" | "extra"; names: readonly string[] }[]>
 > = {
-  12: [],
+  12: [
+    {
+      suite: "egress",
+      names: [
+        "issue needs the service token",
+        "vault put with a denied identity is refused",
+        "proxy refuses a request without a bearer",
+      ],
+    },
+    {
+      suite: "extra",
+      names: ["vault ListVersions without an identity is refused"],
+    },
+  ],
   19: [
     {
       suite: "extra",
@@ -482,6 +495,15 @@ export async function contractsMain(
         return 0;
       }
       for (const problem of problems) io.stdout(`${name}: ${problem}\n`);
+      return 1;
+    }
+    if (name === "exit12") {
+      const problems = contractProblems(rows, EXIT_ROWS[12]);
+      if (problems.length === 0) {
+        io.stdout("exit12: ok\n");
+        return 0;
+      }
+      for (const problem of problems) io.stdout(`exit12: ${problem}\n`);
       return 1;
     }
     if (name === "exit19") {

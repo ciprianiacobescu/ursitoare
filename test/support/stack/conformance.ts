@@ -137,8 +137,39 @@ export function limitSummary(_snap: readonly ContainerSnapshot[]): string {
   return `limits of the six sum to ${total / MIB} MiB (limits, not usage)`;
 }
 
-export function exit12EnvProblems(_snap: readonly ContainerSnapshot[]): string[] {
-  throw new Error("not implemented");
+const EXIT12_SERVICES: readonly string[] = ["mintkey-broker", "mintkey-proxy", "mintkey-vault"];
+
+export function exit12EnvProblems(snap: readonly ContainerSnapshot[]): string[] {
+  const problems: string[] = [];
+  for (const service of EXIT12_SERVICES) {
+    const record = snap.find((entry) => entry.service === service);
+    if (record === undefined) {
+      problems.push(`${service}: no snapshot`);
+      continue;
+    }
+    if (record.env["MINTKEY_ENV"] !== "production") {
+      problems.push(`${service}: MINTKEY_ENV is not production`);
+    }
+    if (service === "mintkey-broker") {
+      const file = record.env["MINTKEY_BROKER_SIGNING_KEY_FILE"];
+      if (file === undefined || file === "") {
+        problems.push(`${service}: MINTKEY_BROKER_SIGNING_KEY_FILE is not set`);
+      }
+    }
+    if (service === "mintkey-vault") {
+      const file = record.env["MINTKEY_VAULT_KEK_FILE"];
+      if (file === undefined || file === "") {
+        problems.push(`${service}: MINTKEY_VAULT_KEK_FILE is not set`);
+      }
+    }
+    if (service === "mintkey-proxy" || service === "mintkey-vault") {
+      const enforcement = record.env["MINTKEY_AUD_ENFORCEMENT"];
+      if (enforcement !== undefined && enforcement !== "strict") {
+        problems.push(`${service}: MINTKEY_AUD_ENFORCEMENT is ${enforcement}`);
+      }
+    }
+  }
+  return problems;
 }
 
 export function restartProblems(
@@ -205,7 +236,27 @@ export async function conformanceMain(
     io.stdout(`exit10: ok; ${limitSummary(snap)}\n`);
     return 0;
   }
-  if (mode === "exit12") throw new Error("not implemented");
+  if (mode === "exit12") {
+    const dir = runDirectory(opts?.env ?? process.env);
+    if (dir === null) {
+      io.stderr("exit12: STACK_OUT and STACK_RUN are not set\n");
+      return 1;
+    }
+    let snap: ContainerSnapshot[];
+    try {
+      snap = readSnapshot(join(dir, "before.json"));
+    } catch (error) {
+      io.stderr(`exit12: ${error instanceof Error ? error.message : "not a readable snapshot"}\n`);
+      return 1;
+    }
+    const problems = exit12EnvProblems(snap);
+    if (problems.length > 0) {
+      for (const problem of problems) io.stdout(`exit12: ${problem}\n`);
+      return 1;
+    }
+    io.stdout("exit12: ok\n");
+    return 0;
+  }
   io.stderr("usage: conformance.ts snapshot, exit10 or exit12\n");
   return 64;
 }
