@@ -440,3 +440,10 @@ The Grants page SHALL read `GET /tool-servers` (all pages) beside its other read
 #### Scenario: A failed server read leaves the Grants page as it was
 - **WHEN** the steps of test-plan-browser.md § Grants markers and failed reads run with `/tool-servers` answering 403 (`test_a_failed_server_read_shows_no_marker`), then 500 with `/blocks` and `/grants` also failing (`test_a_failed_server_read_adds_no_alert`), then 401 with no session (`test_an_unanswered_server_read_does_not_end_the_session`)
 - **THEN** the rows show their text and one badge each, `[data-slot="ref-marker"]` has 0 matches, the page has 0 alerts and the URL still ends `/admin/grants`; in the error state the page has exactly 2 alerts, the options of "Tool" are exactly `["Choose a tool"]` and "Create grant" has `aria-disabled` `true`
+
+### Requirement: Trust table controls shrink until their values cannot be read — feedback FB-001
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: Trust table controls shrink until their values cannot be read
+- **WHEN** the Register page's operations table is shown at 1366x860, or the operations table or the Tool settings table is shown at 390x844
+- **THEN** every Effect select, Data class select and Tool name input in that table is at least 128 px wide, so its chosen value (Not set, public, private, Proposed, Skip, a tool name) reads in full; the table may scroll sideways inside its own box, and the page itself still has no horizontal scroll
