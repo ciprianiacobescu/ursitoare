@@ -1,0 +1,21 @@
+{
+  "schema": "l4/followup@1",
+  "parent": "openspec:add-keycloak-realm",
+  "items": [
+    {
+      "id": "FB-001",
+      "sha256": "a8174c5e6bee9d1c81eabc50bfadfdcb09ddd0214aae5a9ecbda8e8f6afb1717"
+    },
+    {
+      "id": "FB-002",
+      "sha256": "1469329655ccf5ca8eb3574011df930be3f2ab8370b37f90c6977f65e3dc0aad"
+    }
+  ],
+  "chores": [
+    "F-0d4d3580"
+  ],
+  "test_chores": [
+    "F-0d4d3580"
+  ],
+  "refactors": []
+}

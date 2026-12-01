@@ -29,7 +29,7 @@ export function DataClassSelect(props: {
 }): ReactNode {
   return (
     <select
-      className="ui-input"
+      className="ui-input min-w-32"
       aria-label={fillName(TRUST_NAMES["dataClassOf"] ?? "", props.name)}
       value={props.value ?? ""}
       onChange={(event) => {

@@ -119,3 +119,8 @@
 {"ts": "2026-11-30T14:53:35.206078Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 119, "type": "step.timed", "phase": "verify", "round": 1, "seconds": 1578.1}
 {"ts": "2026-11-30T14:53:35.206590Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 120, "type": "phase.changed", "from": "verifying", "to": "verified", "trigger": "verify_pass", "exit_code": null}
 {"ts": "2026-11-30T14:53:38.655143Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 121, "type": "pr.labels", "number": 209, "labels": ["l4:verified"]}
+{"ts": "2026-11-30T14:53:47.632291Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 122, "type": "pr.ready", "url": "<forge>/ciprianiacobescu/ursitoare/pull/209", "number": 209, "head": "b7a7461c6f67e1ff079101970cdfd1f98f576887"}
+{"ts": "2026-11-30T14:53:47.633370Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 123, "type": "phase.changed", "from": "verified", "to": "in_review", "trigger": "hand_off_pushed", "exit_code": 0}
+{"ts": "2026-11-30T14:53:50.937799Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 124, "type": "pr.labels", "number": 209, "labels": ["l4:in_review"]}
+{"ts": "2026-11-30T14:53:52.498983Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 125, "type": "lock.released"}
+{"ts": "2026-11-30T14:53:52.499609Z", "run_id": "r-20261130T1259Z-542b", "unit": "openspec:add-hobbyist-compose-followup-1", "seq": 126, "type": "run.finished", "exit_code": 0}

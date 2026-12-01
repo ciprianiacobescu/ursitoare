@@ -196,9 +196,10 @@ test("C-998a2d20 the committed template is the realm of the test plan", () => {
     ],
     users: [
       {
-        username: "${KC_URSITOARE_FIRST_USER}",
-        enabled: true,
-        credentials: [{ type: "password", value: "${KC_URSITOARE_FIRST_PASSWORD}", temporary: true }],
+         username: "${KC_URSITOARE_FIRST_USER}",
+         enabled: true,
+         requiredActions: ["UPDATE_PASSWORD"],
+         credentials: [{ type: "password", value: "${KC_URSITOARE_FIRST_PASSWORD}", temporary: true }],
         groups: ["/ursitoare-admins", "/ursitoare-authors", "/team-default"],
       },
     ],

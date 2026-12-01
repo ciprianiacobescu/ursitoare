@@ -10,15 +10,15 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour |  | The first user changes the init-secrets password at first sign-in |
-| FB-002 | submitted | tests |  | 10-keycloak.sh stays executable |
+| FB-001 | addressed | behaviour |  | The first user changes the init-secrets password at first sign-in |
+| FB-002 | addressed | tests |  | 10-keycloak.sh stays executable |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: The first user changes the init-secrets password at first sign-in
 
-- **Status:** submitted
+- **Status:** addressed
 - **Kind:** behaviour
 - **Lesson:** no
 - **By:** CiprianSpot, 2026-11-29T12:38:28Z
@@ -32,12 +32,13 @@ The first user must change the password that init-secrets wrote. The realm templ
 
 ### Outcome
 <!-- written by the harness -->
+Addressed in round 1 at 75b67d6365: deploy/keycloak/import/ursitoare-realm.json:104 adds "requiredActions": ["UPDATE_PASSWORD"] while temporary: true is kept; test.deploy.realm-first-password.test.ts::C-834fdff6 passed.
 
 ---
 
 ## FB-002: 10-keycloak.sh stays executable
 
-- **Status:** submitted
+- **Status:** addressed
 - **Kind:** tests
 - **Lesson:** no
 - **By:** CiprianSpot, 2026-11-29T12:38:29Z
@@ -47,3 +48,4 @@ Add a test that deploy/postgres/initdb/10-keycloak.sh is executable in git (mode
 
 ### Outcome
 <!-- written by the harness -->
+Addressed in round 1 at 75b67d6365: test/deploy/initdb-keycloak-executable.test.ts added, asserting git mode 100755; gate test "10-keycloak.sh is executable in git (mode 100755)" passed; existing tests and assertions unchanged.
