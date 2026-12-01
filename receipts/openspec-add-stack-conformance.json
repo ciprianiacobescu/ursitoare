@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-01T18:28:31Z",
+  "integrated_revision": "23f6deb89615f94d050c34f7756e421dab7a54d3",
+  "merge_commit": "23f6deb89615f94d050c34f7756e421dab7a54d3",
+  "plan_digest": "4adcec585ee8dfd7",
+  "plan_id": "m8",
+  "postcheck": "pass",
+  "pr": 213,
+  "receipt_id": "m8/openspec:add-stack-conformance/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "95d68f45b49e30c45178ee55d9411b22bb93f615",
+  "spec_digest": "9af5193a47be00d4",
+  "target": "main",
+  "unit_id": "openspec:add-stack-conformance"
+}
