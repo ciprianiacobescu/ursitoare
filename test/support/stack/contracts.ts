@@ -3,6 +3,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { chmodSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { REALM_CLIENTS } from "../../deploy/realm.ts";
 import { egressContract } from "../fake-egress/contract.ts";
@@ -817,4 +818,14 @@ export async function contractsMain(
   if (mode === "bracket") return bracketMode(env, io);
   if (mode === "summary") return summaryMode(env, io);
   return checksMode(env, io);
+}
+
+// Run as a script by the steps in scripts/stack-e2e.d. The exit is explicit: an open socket of a check must not keep the
+// step waiting.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const code = await contractsMain(process.argv.slice(2), {
+    stdout: (text) => process.stdout.write(text),
+    stderr: (text) => process.stderr.write(text),
+  });
+  process.exit(code);
 }

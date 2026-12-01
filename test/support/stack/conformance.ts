@@ -1,5 +1,6 @@
 import { chmodSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { STACK_LIMITS, STACK_SERVICES } from "../../deploy/compose.ts";
 
@@ -278,4 +279,11 @@ export async function conformanceMain(
   }
   io.stderr("usage: conformance.ts snapshot, exit10 or exit12\n");
   return 64;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  process.exitCode = await conformanceMain(process.argv.slice(2), {
+    stdout: (text) => process.stdout.write(text),
+    stderr: (text) => process.stderr.write(text),
+  });
 }
