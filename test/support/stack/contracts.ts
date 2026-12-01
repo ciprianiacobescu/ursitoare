@@ -94,7 +94,19 @@ export const STACK_CONTRACT_REPORT: string = "contracts.json";
 
 export const EXIT_ROWS: Readonly<
   Record<12 | 19, readonly { suite: "egress" | "extra"; names: readonly string[] }[]>
-> = { 12: [], 19: [] };
+> = {
+  12: [],
+  19: [
+    {
+      suite: "extra",
+      names: [
+        "a pre-registered MCP client gets the ursitoare-mcp audience",
+        "a client without it gets no such audience",
+        "anonymous dynamic registration is refused",
+      ],
+    },
+  ],
+};
 
 const REDACTED = "[redacted]";
 const MAX_DETAIL_LENGTH = 200;
@@ -470,6 +482,15 @@ export async function contractsMain(
         return 0;
       }
       for (const problem of problems) io.stdout(`${name}: ${problem}\n`);
+      return 1;
+    }
+    if (name === "exit19") {
+      const problems = contractProblems(rows, EXIT_ROWS[19]);
+      if (problems.length === 0) {
+        io.stdout("exit19: ok\n");
+        return 0;
+      }
+      for (const problem of problems) io.stdout(`exit19: ${problem}\n`);
       return 1;
     }
     throw new Error("not implemented");
