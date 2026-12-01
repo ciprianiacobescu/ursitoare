@@ -171,7 +171,7 @@ def login(page, user: dict, path: str = "/sign-in") -> None:
     page.goto(path)
     page.get_by_role("button", name="Sign in", exact=True).click()
     page.get_by_label("Username or email").fill(user["username"])
-    page.get_by_label("Password").fill(user["password"])
+    page.get_by_label("Password", exact=True).fill(user["password"])
     submit = page.get_by_role("button", name="Sign In", exact=True)
     if "capabilities" in user:
         with page.expect_response(is_me_response) as me:
