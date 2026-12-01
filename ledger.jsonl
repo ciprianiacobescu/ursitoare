@@ -254,3 +254,4 @@
 {"actor":"agent","at":"2026-12-01T16:41:15Z","by":"the+github@ciprianiacobescu.com","extend":{},"harness_version":"0.4.62","marker":"CLAUDECODE","reason":"delegate: task 6.1 halted because green may not add a test path; the person commit 2ffdc8d2 adds e2e/test_stack_conformance.py from the reviewed Python rows; unit retried","type":"plan.resumed"}
 {"at":"2026-12-01T16:42:43Z","attempt":1,"cost_usd":10.284426,"runs":11,"type":"plan.charged","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T16:42:43Z","run":"r-20261201T1642Z-8a94","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
+{"at":"2026-12-01T18:21:04Z","head":"95d68f45b49e30c45178ee55d9411b22bb93f615","pr":213,"target_before":"d3bbb5456f75de1c2a1a9b04735a20901a1651f5","type":"unit.merge_requested","unit":"openspec:add-stack-conformance"}
