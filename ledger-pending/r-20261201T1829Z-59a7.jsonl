@@ -1,2 +1,3 @@
 {"ts": "2026-12-01T18:30:08.011274Z", "run_id": "r-20261201T1829Z-59a7", "unit": "openspec:add-stack-conformance", "seq": 1, "type": "run.started", "harness_version": "0.4.62", "harness_commit": "50573ea5feaf46b96881f3f66d2c16a717ca265c", "command": "plan --sweep", "branch": "l4/openspec/add-stack-conformance"}
 {"ts": "2026-12-01T18:30:08.011708Z", "run_id": "r-20261201T1829Z-59a7", "unit": "openspec:add-stack-conformance", "seq": 2, "type": "phase.changed", "from": "in_review", "to": "merged", "trigger": "pr_merged", "exit_code": 0, "pr": 213, "merge_commit": "23f6deb89615f94d050c34f7756e421dab7a54d3"}
+{"ts": "2026-12-01T18:30:10.645066Z", "run_id": "r-20261201T1829Z-59a7", "unit": "openspec:add-stack-conformance", "seq": 3, "type": "run.finished", "exit_code": 0}
