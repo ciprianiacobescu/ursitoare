@@ -2,12 +2,12 @@
 
 - Status: stopped
 - Repository: https://github.com/ciprianiacobescu/ursitoare
-- Target: main at 323146c243ff3c8625f7d3e90a3891e81f0c132d
+- Target: main at d3bbb5456f75de1c2a1a9b04735a20901a1651f5
 - Merge: auto
 - Activated by: the+github@ciprianiacobescu.com
 - No promotion target is set. Promotion was not performed.
-- Written: 2026-11-30T12:10:33Z
-- Stopped: unit_halted (openspec:add-stack-seeding): task 7.1: max_task_attempts (3) reached in green on deepseek-free (2), beam (2), claude-sonnet (3); last failure: red tests still failing: test.support.stack.journeys-step.test.ts::C-41ff6de3 the journeys step and conftest
+- Written: 2026-12-01T16:39:53Z
+- Stopped: unit_halted (openspec:add-stack-conformance): task 6.1: max_task_attempts (3) reached in green on deepseek-free (2), claude-sonnet (3); last failure: red tests still failing: test.support.stack.conformance-steps.test.ts::C-538f6b35 the Python file defines the eight stack tests and obeys its rules
 
 ## Units
 
@@ -82,20 +82,22 @@
 - Usage: $3.13, 4 run(s), 1 attempt(s)
 
 ### openspec:add-stack-seeding
-- Result: not integrated
-- Pull request: <forge>/ciprianiacobescu/ursitoare/pull/208
-- Merge commit: none
-- Post-merge check: not run
-- Usage: $5.03, 6 run(s), 1 attempt(s)
-- Delegate decisions:
-  - Q-001 (technical): accept by the delegate (claude-fable-5-1 via claude-code), $1.97
+- Result: integrated at d8cf1311df57684dee6b156716a4a0700cd155fd
+- Pull request: 208
+- Merge commit: d8cf1311df57684dee6b156716a4a0700cd155fd
+- Post-merge check: pass with profile all (6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e)
+- Usage: $15.31, 10 run(s), 1 attempt(s)
 
 ### openspec:add-stack-conformance
 - Result: not integrated
-- Pull request: none
+- Pull request: <forge>/ciprianiacobescu/ursitoare/pull/213
 - Merge commit: none
 - Post-merge check: not run
-- Usage: $0.00, 0 run(s), 1 attempt(s)
+- Usage: $10.28, 10 run(s), 1 attempt(s)
+- Delegate decisions:
+  - Q-003 (technical): accept by the delegate (claude-fable-5-1 via claude-code), $1.74
+  - Q-002 (technical): accept by the delegate (claude-fable-5-1 via claude-code), $0.75
+  - Q-001 (technical): escalated by the delegate (claude-fable-5-1 via claude-code), $0.69: The question asks the harness to grant Write/Edit (and Bash) permission so the red step of task 3.1 can create its test file. Nothing in the repository settles a tool-permission mode; I cannot verify the denial, cannot change the permission mode, and no answer from the code would unblock the impleme
 
 ## Batches
 
@@ -103,6 +105,6 @@
 
 ## Usage
 
-- Cost: $71.45
+- Cost: $92.01
 - Of which the readiness review: $13.95
-- Runs that dispatched a unit: 56
+- Runs that dispatched a unit: 70
