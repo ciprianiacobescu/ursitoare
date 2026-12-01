@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | web/src/tools/TrustControls.tsx:25 | Trust table controls shrink until their values cannot be read |
+| FB-001 | addressed | behaviour | web/src/tools/TrustControls.tsx:25 | Trust table controls shrink until their values cannot be read |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: Trust table controls shrink until their values cannot be read
 
-- **Status:** submitted
+- **Status:** addressed
 - **Kind:** behaviour
 - **Where:** `web/src/tools/TrustControls.tsx:25-45`
 - **Where:** `web/src/tools/RegisterPage.tsx:272-283`
@@ -74,3 +74,4 @@ Seen on screenshots of the merged pages (e2e/test_m8_tool_trust.py and e2e/test_
 
 ### Outcome
 <!-- written by the harness -->
+Addressed in round 2 at ff2584f6f0: web/src/tools/TrustControls.tsx:32, web/src/tools/RegisterPage.tsx:300, and web/src/tools/ReviewSections.tsx:223,247 add "min-w-32"; the two test_m8_tool_trust_widths browser tests passed.

@@ -220,7 +220,7 @@ export function ReviewSections(props: {
       header: "Tool name",
       cell: (row: SettingsRow) => (
         <input
-          className="ui-input"
+          className="ui-input min-w-32"
           type="text"
           aria-label={`Tool name of ${row.serverName}`}
           value={draft.names?.[row.serverName] ?? ""}
@@ -244,7 +244,7 @@ export function ReviewSections(props: {
       header: "Effect",
       cell: (row: SettingsRow) => (
         <select
-          className="ui-input"
+          className="ui-input min-w-32"
           aria-label={`Effect of ${row.serverName}`}
           value={draft.effects[row.serverName] ?? ""}
           onChange={(event) => {
