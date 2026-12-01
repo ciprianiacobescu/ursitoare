@@ -95,8 +95,30 @@ export const EXIT_ROWS: Readonly<
   Record<12 | 19, readonly { suite: "egress" | "extra"; names: readonly string[] }[]>
 > = { 12: [], 19: [] };
 
-export function redactDetail(_text: string, _secrets: readonly string[]): string {
-  throw new Error("not implemented");
+const REDACTED = "[redacted]";
+const MAX_DETAIL_LENGTH = 200;
+const JWT_SHAPE = /[A-Za-z0-9_-]{3,}\.[A-Za-z0-9_-]{3,}\.[A-Za-z0-9_-]{3,}/g;
+const BEARER_SHAPE = /\bBearer\s+\S+/gi;
+
+export function redactDetail(text: string, secrets: readonly string[]): string {
+  let scrubbed = text;
+  const ordered = secrets.filter((secret) => secret.length > 0).sort((a, b) => b.length - a.length);
+  for (const secret of ordered) scrubbed = scrubbed.split(secret).join(REDACTED);
+  scrubbed = scrubbed.replace(JWT_SHAPE, REDACTED);
+  scrubbed = scrubbed.replace(BEARER_SHAPE, `Bearer ${REDACTED}`);
+  return scrubbed.replace(/\s+/g, " ").trim().slice(0, MAX_DETAIL_LENGTH);
+}
+
+function targetSecrets(target: StackContractTarget, extra: ExtraCheckDeps): string[] {
+  return [
+    target.oidc.credentials.clientSecret,
+    target.oidc.credentials.password,
+    target.egress.brokerServiceToken,
+    target.egress.vaultAdmin.token,
+    target.egress.vaultDenied.token,
+    extra.callerSecrets["e2e-mcp-caller"],
+    extra.callerSecrets["e2e-plain-caller"],
+  ];
 }
 
 interface ExtraOutcome {
@@ -301,8 +323,12 @@ export async function runStackContracts(
     if (runner === undefined) continue;
     checks.push({ suite: "extra", name, run: () => runner(target, extra) });
   }
+  const secrets = targetSecrets(target, extra);
   const rows: ContractRow[] = [];
-  for (const check of checks) rows.push(await runWithTimeout(check, timeoutMs));
+  for (const check of checks) {
+    const row = await runWithTimeout(check, timeoutMs);
+    rows.push({ ...row, detail: redactDetail(row.detail, secrets) });
+  }
   return rows;
 }
 
