@@ -25,7 +25,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`; step texts are in `test-pla
 ## 5. The probes
 
 - [x] 5.1 Write `test/support/stack/sink-probe.test.ts` first (`C-640a7f33 the sink probe counts three rows`; it imports `mapMintkeyEvent`, `refusalEvent` and `SINK_REFUSAL_EVENT` from `src/audit/sink-event.ts`), then replace `countSinkRows`, `sinkProblems`, `sinkProbe` and `sinkProbeMain` in `test/support/stack/sink-probe.ts` (decision 10). Run `pnpm run test test/support/stack/sink-probe.test.ts`
-- [ ] 5.2 Write `test/support/stack/credential-probe.test.ts` first (`C-b5b4cac0 the credential probe writes through`), then replace `credentialProbe`, `credentialProblems` and `credentialProbeMain` in `test/support/stack/credential-probe.ts`. Run `pnpm run test test/support/stack/credential-probe.test.ts`
+- [x] 5.2 Write `test/support/stack/credential-probe.test.ts` first (`C-b5b4cac0 the credential probe writes through`), then replace `credentialProbe`, `credentialProblems` and `credentialProbeMain` in `test/support/stack/credential-probe.ts`. Run `pnpm run test test/support/stack/credential-probe.test.ts`
 
 ## 6. The steps, the Python file and the README
 
