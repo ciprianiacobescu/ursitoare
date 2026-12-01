@@ -243,3 +243,4 @@
 {"at":"2026-12-01T11:00:58Z","branch":"l4/archive/openspec/add-stack-seeding","head":"fe01ca93c074ce78d1c428204d3ce7c3dcaca47a","type":"unit.branch_deleted","unit":"openspec:add-stack-seeding"}
 {"at":"2026-12-01T11:01:00Z","attempt":1,"cost_usd":6.091602,"runs":8,"type":"plan.charged","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T11:01:00Z","run":"r-20261201T1100Z-a907","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
+{"at":"2026-12-01T12:45:27Z","detail":"awaiting_human: no new answers (open: Q-003)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-stack-conformance"}
