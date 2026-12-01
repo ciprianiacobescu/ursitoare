@@ -418,8 +418,10 @@ export function contractProblems(
   return problems;
 }
 
-export function summaryLines(_rows: readonly ContractRow[]): string[] {
-  throw new Error("not implemented");
+export function summaryLines(rows: readonly ContractRow[]): string[] {
+  return rows.map(
+    (row) => `${row.ok ? "ok" : "not ok"} ${row.suite}: ${row.name} (${row.detail})`,
+  );
 }
 
 const RUN_MODES = ["run", "flood", "bracket", "summary", "checks"] as const;
@@ -514,6 +516,18 @@ export async function contractsMain(
       }
       for (const problem of problems) io.stdout(`exit19: ${problem}\n`);
       return 1;
+    }
+    if (name === "c4") {
+      let canary: ContractRow | undefined;
+      for (const row of rows) {
+        if (row.suite === "extra" && row.name === CANARY_CHECK) canary = row;
+      }
+      if (canary === undefined) {
+        io.stderr("verdict: the report has no canary row\n");
+        return 1;
+      }
+      io.stdout(`c4: ${canary.ok ? "ok" : "not ok"} (${canary.detail})\n`);
+      return canary.ok ? 0 : 1;
     }
     throw new Error("not implemented");
   }
