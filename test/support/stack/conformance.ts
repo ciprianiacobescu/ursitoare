@@ -1,6 +1,8 @@
 import { chmodSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { STACK_LIMITS, STACK_SERVICES } from "../../deploy/compose.ts";
+
 export interface MainIo {
   stdout(text: string): void;
   stderr(text: string): void;
@@ -97,12 +99,42 @@ export function readSnapshot(path: string): ContainerSnapshot[] {
   return parsed as ContainerSnapshot[];
 }
 
-export function exit10Problems(_snap: readonly ContainerSnapshot[]): string[] {
-  throw new Error("not implemented");
+const MIB = 1048576;
+const IGNORED_SERVICES: readonly string[] = ["owner-job", "fakes", "runner"];
+
+function limitBytes(service: string): number {
+  const match = /^(\d+)m$/.exec(STACK_LIMITS[service] ?? "");
+  return match === null ? 0 : Number(match[1]) * MIB;
+}
+
+export function exit10Problems(snap: readonly ContainerSnapshot[]): string[] {
+  const problems: string[] = [];
+  for (const service of STACK_SERVICES) {
+    const running = snap.filter((r) => r.service === service && r.running);
+    if (running.length !== 1) {
+      problems.push(`${service}: ${running.length} running containers, need 1`);
+      continue;
+    }
+    const record = running[0] as ContainerSnapshot;
+    const need = limitBytes(service);
+    if (record.memoryBytes !== need) {
+      problems.push(`${service}: memory limit ${record.memoryBytes} bytes, need ${need}`);
+    }
+    if (record.oomKilled) problems.push(`${service}: OOM killed`);
+  }
+  const seen = new Set<string>();
+  for (const r of snap) {
+    if (!r.running || seen.has(r.service)) continue;
+    if (STACK_SERVICES.includes(r.service) || IGNORED_SERVICES.includes(r.service)) continue;
+    seen.add(r.service);
+    problems.push(`${r.service}: not one of the six services`);
+  }
+  return problems;
 }
 
 export function limitSummary(_snap: readonly ContainerSnapshot[]): string {
-  throw new Error("not implemented");
+  const total = STACK_SERVICES.reduce((sum, service) => sum + limitBytes(service), 0);
+  return `limits of the six sum to ${total / MIB} MiB (limits, not usage)`;
 }
 
 export function exit12EnvProblems(_snap: readonly ContainerSnapshot[]): string[] {
@@ -152,7 +184,28 @@ export async function conformanceMain(
     io.stdout(`${JSON.stringify(records, null, 2)}\n`);
     return 0;
   }
-  if (mode === "exit10" || mode === "exit12") throw new Error("not implemented");
+  if (mode === "exit10") {
+    const dir = runDirectory(opts?.env ?? process.env);
+    if (dir === null) {
+      io.stderr("exit10: STACK_OUT and STACK_RUN are not set\n");
+      return 1;
+    }
+    let snap: ContainerSnapshot[];
+    try {
+      snap = readSnapshot(join(dir, "before.json"));
+    } catch (error) {
+      io.stderr(`exit10: ${error instanceof Error ? error.message : "not a readable snapshot"}\n`);
+      return 1;
+    }
+    const problems = exit10Problems(snap);
+    if (problems.length > 0) {
+      io.stdout(`exit10: ${problems.join("; ")}\n`);
+      return 1;
+    }
+    io.stdout(`exit10: ok; ${limitSummary(snap)}\n`);
+    return 0;
+  }
+  if (mode === "exit12") throw new Error("not implemented");
   io.stderr("usage: conformance.ts snapshot, exit10 or exit12\n");
   return 64;
 }
