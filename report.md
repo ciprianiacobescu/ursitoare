@@ -1,13 +1,13 @@
 # Delivery plan m8
 
-- Status: stopped
+- Status: completed
 - Repository: https://github.com/ciprianiacobescu/ursitoare
-- Target: main at d3bbb5456f75de1c2a1a9b04735a20901a1651f5
+- Target: main at 23f6deb89615f94d050c34f7756e421dab7a54d3
 - Merge: auto
 - Activated by: the+github@ciprianiacobescu.com
 - No promotion target is set. Promotion was not performed.
-- Written: 2026-12-01T16:39:53Z
-- Stopped: unit_halted (openspec:add-stack-conformance): task 6.1: max_task_attempts (3) reached in green on deepseek-free (2), claude-sonnet (3); last failure: red tests still failing: test.support.stack.conformance-steps.test.ts::C-538f6b35 the Python file defines the eight stack tests and obeys its rules
+- Written: 2026-12-01T18:32:06Z
+- Completed at: 23f6deb89615f94d050c34f7756e421dab7a54d3
 
 ## Units
 
@@ -89,11 +89,11 @@
 - Usage: $15.31, 10 run(s), 1 attempt(s)
 
 ### openspec:add-stack-conformance
-- Result: not integrated
-- Pull request: <forge>/ciprianiacobescu/ursitoare/pull/213
-- Merge commit: none
-- Post-merge check: not run
-- Usage: $10.28, 10 run(s), 1 attempt(s)
+- Result: integrated at 23f6deb89615f94d050c34f7756e421dab7a54d3
+- Pull request: 213
+- Merge commit: 23f6deb89615f94d050c34f7756e421dab7a54d3
+- Post-merge check: pass with profile all (6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e)
+- Usage: $10.69, 11 run(s), 1 attempt(s)
 - Delegate decisions:
   - Q-003 (technical): accept by the delegate (claude-fable-5-1 via claude-code), $1.74
   - Q-002 (technical): accept by the delegate (claude-fable-5-1 via claude-code), $0.75
@@ -101,10 +101,10 @@
 
 ## Batches
 
-- m8-stack (profile none): not checked
+- m8-stack (profile none): accepted at 23f6deb89615f94d050c34f7756e421dab7a54d3
 
 ## Usage
 
-- Cost: $92.01
+- Cost: $92.42
 - Of which the readiness review: $13.95
-- Runs that dispatched a unit: 70
+- Runs that dispatched a unit: 71
