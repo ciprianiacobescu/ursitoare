@@ -256,3 +256,4 @@
 {"at":"2026-12-01T16:42:43Z","run":"r-20261201T1642Z-8a94","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T18:21:04Z","head":"95d68f45b49e30c45178ee55d9411b22bb93f615","pr":213,"target_before":"d3bbb5456f75de1c2a1a9b04735a20901a1651f5","type":"unit.merge_requested","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T18:21:09Z","ci":"not_run","head":"95d68f45b49e30c45178ee55d9411b22bb93f615","merge_commit":"23f6deb89615f94d050c34f7756e421dab7a54d3","method":"squash","pr":213,"raced":false,"type":"unit.merged","unit":"openspec:add-stack-conformance"}
+{"at":"2026-12-01T18:21:15Z","branch":"l4/openspec/add-stack-conformance","head":"95d68f45b49e30c45178ee55d9411b22bb93f615","type":"unit.branch_deleted","unit":"openspec:add-stack-conformance"}
