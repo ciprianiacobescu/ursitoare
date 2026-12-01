@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { Clock } from "../../../src/core/index.ts";
 import { systemClock } from "../../../src/core/index.ts";
 import { ROLE_OWNER, createPool, prepareDatabase } from "../../../src/db/index.ts";
-import { prepareDurable } from "../../../src/durable/index.ts";
+import { DBOS_SCHEMA, prepareDurable } from "../../../src/durable/index.ts";
 
 export const ENGINE_DATABASE: string = "ursitoare";
 
@@ -147,7 +147,71 @@ export async function prepareTemplate(
 
 const HEALTH_REQUEST_TIMEOUT_MS = 5000;
 
+const NO_DATABASE = "3D000";
+const NO_TABLE = "42P01";
+
+function quoteIdent(name: string): string {
+  return `"${name.replaceAll('"', '""')}"`;
+}
+
+// The running engine registers its queues in the DBOS queues table once, at launch. A queue whose row disappears
+// is treated as deleted and is never dispatched again for the life of the process, so a reset that recreates the
+// engine database from a template without that row leaves every new run queued. Copy the rows into the template
+// before the drop, so the recreated database already holds them. Both pools close before the drop, because a
+// session on the template blocks CREATE DATABASE ... TEMPLATE.
+async function carryQueueRegistrations(deps: ResetDeps): Promise<void> {
+  const queues = `${quoteIdent(DBOS_SCHEMA)}."queues"`;
+  const engine = createPool(
+    { url: databaseUrl(deps.ownerUrl, ENGINE_DATABASE), password: { reveal: () => deps.ownerPassword } },
+    { max: 1, applicationName: "ursitoare-stack-reset" },
+  );
+  let fields: string[] = [];
+  let rows: Record<string, unknown>[] = [];
+  try {
+    const result = await engine.query(`SELECT * FROM ${queues}`);
+    fields = result.fields.map((field) => field.name);
+    rows = result.rows as Record<string, unknown>[];
+  } catch (error) {
+    const reason = reasonOf(error);
+    if (reason !== NO_DATABASE && reason !== NO_TABLE) {
+      throw new ResetError("template", reason);
+    }
+  } finally {
+    await engine.end().catch(() => undefined);
+  }
+  if (rows.length === 0) {
+    return;
+  }
+
+  const columns = fields.map(quoteIdent).join(", ");
+  const values = fields.map((_, index) => `$${index + 1}`).join(", ");
+  const updates = fields
+    .filter((field) => field !== "queue_id" && field !== "name")
+    .map((field) => `${quoteIdent(field)} = EXCLUDED.${quoteIdent(field)}`)
+    .join(", ");
+  const upsert =
+    `INSERT INTO ${queues} (${columns}) VALUES (${values}) ` +
+    (updates === "" ? `ON CONFLICT ("name") DO NOTHING` : `ON CONFLICT ("name") DO UPDATE SET ${updates}`);
+  const template = createPool(
+    { url: databaseUrl(deps.ownerUrl, TEMPLATE_DATABASE), password: { reveal: () => deps.ownerPassword } },
+    { max: 1, applicationName: "ursitoare-stack-reset" },
+  );
+  try {
+    for (const row of rows) {
+      await template.query(
+        upsert,
+        fields.map((field) => row[field]),
+      );
+    }
+  } catch (error) {
+    throw new ResetError("template", reasonOf(error));
+  } finally {
+    await template.end().catch(() => undefined);
+  }
+}
+
 export async function resetEngineDatabase(deps: ResetDeps): Promise<{ engineRestarted: boolean }> {
+  await carryQueueRegistrations(deps);
   const admin = createPool(
     { url: deps.adminUrl, password: { reveal: () => deps.adminPassword } },
     { max: 2, applicationName: "ursitoare-stack-reset" },
