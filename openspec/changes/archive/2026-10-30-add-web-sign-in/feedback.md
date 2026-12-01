@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | web/src/auth/session-fetch.ts:23 | A write fails in one tab after the same session loads a page in another tab |
+| FB-001 | addressed | behaviour | web/src/auth/session-fetch.ts:23 | A write fails in one tab after the same session loads a page in another tab |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: A write fails in one tab after the same session loads a page in another tab
 
-- **Status:** submitted
+- **Status:** addressed
 - **Kind:** behaviour
 - **Where:** `web/src/auth/session-fetch.ts:23-46`
 - **Lesson:** no
@@ -59,3 +59,4 @@ Browser repro 2026-11-26 at 96cfab9a on the fake e2e stack (carol, /admin/roles-
 
 ### Outcome
 <!-- written by the harness -->
+Addressed in round 2 at 788417b53c: web/src/auth/session-fetch.ts adds withCsrfRetry, which on a 403 CSRF_INVALID/OIDC_CSRF_INVALID reloads GET /api/v1/me once and repeats the same state-changing request once with the new token; only a second refusal is returned; web/src/auth/session-client.ts wires it into the api and logout clien...
