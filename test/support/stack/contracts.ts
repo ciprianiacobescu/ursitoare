@@ -10,6 +10,7 @@ import type { EgressContractTarget } from "../fake-egress/contract.ts";
 import { callVault, putCredential } from "../fake-egress/vault-client.ts";
 import { oidcContract } from "../fake-oidc/index.ts";
 import type { OidcContractCredentials } from "../fake-oidc/index.ts";
+import { runDirectory } from "./conformance.ts";
 import type { Env, MainIo } from "./conformance.ts";
 import type { OverlayUser } from "./project.ts";
 
@@ -89,7 +90,7 @@ export const STACK_EXTRA_CHECKS: readonly string[] = [
   "a call to a name that resolves to loopback is refused",
 ];
 
-export const STACK_CONTRACT_REPORT: string = "";
+export const STACK_CONTRACT_REPORT: string = "contracts.json";
 
 export const EXIT_ROWS: Readonly<
   Record<12 | 19, readonly { suite: "egress" | "extra"; names: readonly string[] }[]>
@@ -340,21 +341,142 @@ export async function floodCheck(
   throw new Error("not implemented");
 }
 
+const FLOOD_CHECK = "the vault serves after a wrong-token flood";
+const CANARY_CHECK = "a call to a name that resolves to loopback is refused";
+
+const OIDC_SUITE_NAMES: readonly string[] = oidcContract("http://127.0.0.1:1", {
+  clientId: "",
+  clientSecret: "",
+  redirectUri: "",
+  username: "",
+  password: "",
+  organization: "",
+  groups: [],
+}).map((check) => check.name);
+
+const EGRESS_SUITE_NAMES: readonly string[] = egressContract({
+  brokerUrl: "",
+  proxyUrl: "",
+  vaultUrl: "",
+  brokerServiceToken: "",
+  vaultAdmin: { identity: "", token: "" },
+  vaultDenied: { identity: "", token: "" },
+  tenantId: "",
+  echo: { serviceId: "", targetUrl: "" },
+}).map((check) => check.name);
+
+const EXTRA_SUITE_NAMES: readonly string[] = STACK_EXTRA_CHECKS.filter(
+  (name) => name !== FLOOD_CHECK && name !== CANARY_CHECK,
+);
+
+function suiteNames(suite: ContractRow["suite"]): readonly string[] {
+  if (suite === "oidc") return OIDC_SUITE_NAMES;
+  if (suite === "egress") return EGRESS_SUITE_NAMES;
+  return EXTRA_SUITE_NAMES;
+}
+
 export function contractProblems(
-  _rows: readonly ContractRow[],
-  _wants: readonly { suite: ContractRow["suite"]; names?: readonly string[] }[],
+  rows: readonly ContractRow[],
+  wants: readonly { suite: ContractRow["suite"]; names?: readonly string[] }[],
 ): string[] {
-  throw new Error("not implemented");
+  const problems: string[] = [];
+  for (const want of wants) {
+    for (const name of want.names ?? suiteNames(want.suite)) {
+      let last: ContractRow | undefined;
+      for (const row of rows) {
+        if (row.suite === want.suite && row.name === name) last = row;
+      }
+      if (last === undefined) problems.push(`${name}: no row`);
+      else if (!last.ok) problems.push(`${name}: ${last.detail}`);
+    }
+  }
+  return problems;
 }
 
 export function summaryLines(_rows: readonly ContractRow[]): string[] {
   throw new Error("not implemented");
 }
 
+const RUN_MODES = ["run", "flood", "bracket", "summary", "checks"] as const;
+const VERDICT_NAMES = ["oidc", "egress", "exit12", "exit19", "c4"] as const;
+const GENERAL_USAGE = "usage: contracts.ts run, flood, bracket, summary, checks or verdict <name>\n";
+const VERDICT_USAGE = "usage: contracts.ts verdict oidc, egress, exit12, exit19 or c4\n";
+
+type RunMode = (typeof RUN_MODES)[number];
+type VerdictName = (typeof VERDICT_NAMES)[number];
+
+function isRunMode(mode: string | undefined): mode is RunMode {
+  return mode !== undefined && (RUN_MODES as readonly string[]).includes(mode);
+}
+
+function isVerdictName(name: string | undefined): name is VerdictName {
+  return name !== undefined && (VERDICT_NAMES as readonly string[]).includes(name);
+}
+
+function isContractRow(value: unknown): value is ContractRow {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const row = value as Record<string, unknown>;
+  return (
+    (row["suite"] === "oidc" || row["suite"] === "egress" || row["suite"] === "extra") &&
+    typeof row["name"] === "string" &&
+    typeof row["ok"] === "boolean" &&
+    typeof row["detail"] === "string"
+  );
+}
+
+function readContractReport(dir: string): ContractRow[] {
+  const path = join(dir, STACK_CONTRACT_REPORT);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    throw new Error(`${path}: not a readable contract report`);
+  }
+  if (!Array.isArray(parsed) || !parsed.every(isContractRow)) {
+    throw new Error(`${path}: not a readable contract report`);
+  }
+  return parsed as ContractRow[];
+}
+
 export async function contractsMain(
-  _argv: readonly string[],
-  _io: MainIo,
-  _opts?: { env?: Env; runChecks?: typeof runStackContracts; flood?: typeof floodCheck },
+  argv: readonly string[],
+  io: MainIo,
+  opts?: { env?: Env; runChecks?: typeof runStackContracts; flood?: typeof floodCheck },
 ): Promise<number> {
+  const env = opts?.env ?? process.env;
+  const mode = argv[0];
+  if (mode === "verdict") {
+    const name = argv[1];
+    if (!isVerdictName(name)) {
+      io.stderr(VERDICT_USAGE);
+      return 64;
+    }
+    const dir = runDirectory(env);
+    if (dir === null) {
+      io.stderr("verdict: STACK_OUT and STACK_RUN are not set\n");
+      return 1;
+    }
+    let rows: ContractRow[];
+    try {
+      rows = readContractReport(dir);
+    } catch (error) {
+      io.stderr(`verdict: ${error instanceof Error ? error.message : "not a readable contract report"}\n`);
+      return 1;
+    }
+    if (name === "oidc" || name === "egress") {
+      const problems = contractProblems(rows, [{ suite: name }]);
+      if (problems.length === 0) {
+        io.stdout(`${name}: ok\n`);
+        return 0;
+      }
+      for (const problem of problems) io.stdout(`${name}: ${problem}\n`);
+      return 1;
+    }
+    throw new Error("not implemented");
+  }
+  if (!isRunMode(mode)) {
+    io.stderr(GENERAL_USAGE);
+    return 64;
+  }
   throw new Error("not implemented");
 }
