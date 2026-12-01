@@ -65,3 +65,10 @@ The three placeholders that U57's `init-secrets` fills (`KC_URSITOARE_CLIENT_SEC
 #### Scenario: Each deviation of the init script gives its own problem
 - **WHEN** each of the 11 edits of `test-plan-data.md` § Script rows is applied to the committed text and `scriptProblems` runs on it
 - **THEN** the answer is exactly the row's list: for example a literal password gives the statements text and the secret-file text; removing `-v ON_ERROR_STOP=1` gives `script: psql is not run with -v ON_ERROR_STOP=1`; adding `exit 0` gives `script: changes shell options or exits`; every row of the table holds
+
+### Requirement: The first user changes the init-secrets password at first sign-in — feedback FB-001
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: The first user changes the init-secrets password at first sign-in
+- **WHEN** the first user signs in for the first time with the password that init-secrets wrote
+- **THEN** Keycloak asks for a new password before the app opens, and afterwards the init-secrets password no longer signs in
