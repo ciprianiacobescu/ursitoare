@@ -1,0 +1,351 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "docs/decisions/0002",
+      "http://keycloak",
+      "test/support/fake-oidc/contract.ts",
+      "test/support/stack/snapshot.test.ts",
+      "test/support/stack/conformance.ts",
+      "test/support/stack/exit10.test.ts",
+      "test/deploy/compose.ts",
+      "test/support/fake-oidc/contract-form.test.ts",
+      "test/support/stack/contracts-target.test.ts",
+      "test/deploy/realm.ts",
+      "test/support/stack/contracts.ts",
+      "test/support/stack/contracts-failure.test.ts",
+      "test/support/stack/contracts-verdict.test.ts",
+      "test/support/stack/exit19.test.ts",
+      "test/support/stack/keycloak-overlay.ts",
+      "test/support/stack/exit12.test.ts",
+      "test/support/stack/canary.test.ts",
+      "test/support/stack/restart.test.ts",
+      "test/support/stack/sink-probe.test.ts",
+      "src/audit/sink-event.ts",
+      "test/support/stack/sink-probe.ts",
+      "test/support/stack/credential-probe.test.ts",
+      "test/support/stack/credential-probe.ts",
+      "test/support/stack/conformance-steps.test.ts",
+      "scripts/stack-e2e.d/05-snapshot.sh",
+      "e2e/test_stack_conformance.py",
+      "**/contracts.json",
+      "**/MINTKEY_*",
+      "**/index.ts",
+      "**/[]",
+      "**/contract.ts",
+      "**/before.json",
+      "**/after.json",
+      "**/summary.txt",
+      "**/contract.test.ts",
+      "**/EXIT_ROWS[19]",
+      "**/EXIT_ROWS[12]",
+      "module audit",
+      "module docs",
+      "module e2e",
+      "module http:",
+      "module scripts",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_stack_conformance.py",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "changed by human commit 2ffdc8d233"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261130T2251Z-0e01.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T0109Z-83d4.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T0247Z-327d.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T0322Z-c41c.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T0541Z-9b0a.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T0834Z-afd5.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T1100Z-a907.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T1452Z-35d8.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T1456Z-359a.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T1640Z-bae9.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/.l4/ledger/r-20261201T1642Z-8a94.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-stack-conformance/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "scripts/stack-e2e.d/05-snapshot.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "scripts/stack-e2e.d/40-contracts.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "module `scripts` is named in the spec"
+      },
+      {
+        "path": "scripts/stack-e2e.d/60-conformance.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "module `scripts` is named in the spec"
+      },
+      {
+        "path": "scripts/stack-e2e.d/90-checks.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "module `scripts` is named in the spec"
+      },
+      {
+        "path": "test/support/README.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/fake-oidc/contract-form.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-oidc/contract.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/canary.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/conformance-steps.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/conformance.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/contracts-failure.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/contracts-target.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/contracts-verdict.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/contracts.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/credential-probe.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/credential-probe.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/exit10.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/exit12.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/exit19.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/restart.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/sink-probe.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/sink-probe.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/snapshot.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: scripts/stack-e2e.d/05-snapshot.sh, scripts/stack-e2e.d/40-contracts.sh, scripts/stack-e2e.d/60-conformance.sh, scripts/stack-e2e.d/90-checks.sh, test/support/fake-oidc/contract.ts and 4 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "scripts/stack-e2e.d/05-snapshot.sh",
+      "scripts/stack-e2e.d/40-contracts.sh",
+      "scripts/stack-e2e.d/60-conformance.sh",
+      "scripts/stack-e2e.d/90-checks.sh",
+      "test/support/fake-oidc/contract.ts",
+      "test/support/stack/conformance.ts",
+      "test/support/stack/contracts.ts",
+      "test/support/stack/credential-probe.ts",
+      "test/support/stack/sink-probe.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3553,
+      "passed": 3553,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 52,
+      "new_passed": 52,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
