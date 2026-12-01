@@ -11,14 +11,14 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1 | technical | src/interpreter/failed-decision-rows.test.ts:251-286 replay test cannot pass: positional replay feeds pay run:finish |
+| Q-001 | accepted | 1.1 | technical | src/interpreter/failed-decision-rows.test.ts:251-286 replay test cannot pass: positional replay feeds pay run:finish |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: src/interpreter/failed-decision-rows.test.ts:251-286 replay test cannot pass: positional replay feeds pay run:finish
 
-- **Status:** open
+- **Status:** accepted
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-12-01T21:28Z by claude-sonnet, run r-20261201T2006Z-219c, task 1.1
