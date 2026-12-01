@@ -247,3 +247,5 @@
 {"at":"2026-12-01T14:52:38Z","by":"harness","reason":"the cause is gone: openspec:add-stack-conformance is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-01T14:52:39Z","attempt":1,"cost_usd":7.696183,"runs":9,"type":"plan.charged","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T14:52:39Z","run":"r-20261201T1452Z-35d8","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
+{"at":"2026-12-01T14:57:02Z","attempt":1,"cost_usd":9.439451,"runs":10,"type":"plan.charged","unit":"openspec:add-stack-conformance"}
+{"at":"2026-12-01T14:57:02Z","run":"r-20261201T1456Z-359a","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
