@@ -252,3 +252,5 @@
 {"at":"2026-12-01T16:39:53Z","attempt":1,"cost_usd":10.284426,"runs":10,"type":"plan.charged","unit":"openspec:add-stack-conformance"}
 {"at":"2026-12-01T16:39:53Z","detail":"task 6.1: max_task_attempts (3) reached in green on deepseek-free (2), claude-sonnet (3); last failure: red tests still failing: test.support.stack.conformance-steps.test.ts::C-538f6b35 the Python file defines the eight stack tests and obeys its rules","reason":"unit_halted","type":"plan.stopped","unit":"openspec:add-stack-conformance"}
 {"actor":"agent","at":"2026-12-01T16:41:15Z","by":"the+github@ciprianiacobescu.com","extend":{},"harness_version":"0.4.62","marker":"CLAUDECODE","reason":"delegate: task 6.1 halted because green may not add a test path; the person commit 2ffdc8d2 adds e2e/test_stack_conformance.py from the reviewed Python rows; unit retried","type":"plan.resumed"}
+{"at":"2026-12-01T16:42:43Z","attempt":1,"cost_usd":10.284426,"runs":11,"type":"plan.charged","unit":"openspec:add-stack-conformance"}
+{"at":"2026-12-01T16:42:43Z","run":"r-20261201T1642Z-8a94","type":"unit.dispatched","unit":"openspec:add-stack-conformance"}
