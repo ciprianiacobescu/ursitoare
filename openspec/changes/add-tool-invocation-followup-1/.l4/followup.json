@@ -1,0 +1,13 @@
+{
+  "schema": "l4/followup@1",
+  "parent": "openspec:add-tool-invocation",
+  "items": [
+    {
+      "id": "FB-001",
+      "sha256": "56887c0683109acf701aff8771e7b3427831722c14dd431b4750c7c56f33c997"
+    }
+  ],
+  "chores": [],
+  "test_chores": [],
+  "refactors": []
+}

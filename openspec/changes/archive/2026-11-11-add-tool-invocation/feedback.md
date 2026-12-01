@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | src/interpreter/runtimes/block.ts:95 | A failed call keeps its allow decision on the step row |
+| FB-001 | taken | behaviour | src/interpreter/runtimes/block.ts:95 | A failed call keeps its allow decision on the step row |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: A failed call keeps its allow decision on the step row
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** behaviour
 - **Where:** `src/interpreter/runtimes/block.ts:95-201`
 - **Lesson:** no
@@ -77,3 +77,4 @@ Found by the crypto smoke on the real stack: Hyperliquid answered 500 for GRT; t
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-tool-invocation-followup-1
