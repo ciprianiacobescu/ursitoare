@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 3.1 | technical | Allow file writes for the red step |
-| Q-002 | open | 3.1 | technical | test/support/stack/contracts-target.test.ts:257 — the missing-secret case never removes mk_issue_token |
+| Q-002 | accepted | 3.1 | technical | test/support/stack/contracts-target.test.ts:257 — the missing-secret case never removes mk_issue_token |
 <!-- l4:index:end -->
 
 ---
@@ -44,7 +44,8 @@ File writes inside the worktree are allowed; nothing needs granting. The impleme
 
 ## Q-002: test/support/stack/contracts-target.test.ts:257 — the missing-secret case never removes mk_issue_token
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 3.1
 - **Kind:** technical
 - **Asked:** 2026-12-01T03:19Z by claude-sonnet, run r-20261201T0247Z-327d, task 3.1
