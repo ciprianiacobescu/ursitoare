@@ -19,6 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 ## Q-001: Allow file writes for the red step
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The question asks the harness to grant Write/Edit (and Bash) permission so the red step of task 3.1 can create its test file. Nothing in the repository settles a tool-permission mode; I cannot verify the denial, cannot change the permission mode, and no answer from the code would unblock the implementer. The only repository-checkable fact is that the lint-failing file named in the harness note (test/support/stack/contracts-target.test.ts) is absent from the unit's head, consistent with the rejected attempt having been restored, so the file still has to be written. Granting tool permissions is a harness operator decision, so a person must handle it.
 - **Blocking tasks:** 3.1
 - **Kind:** technical
 - **Asked:** 2026-12-01T02:19Z by claude-sonnet, run r-20261201T0109Z-83d4, task 3.1
