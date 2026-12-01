@@ -1,7 +1,7 @@
 // The contract runner and the exit rows (change add-stack-conformance).
 
 import { randomBytes, randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { chmodSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { REALM_CLIENTS } from "../../deploy/realm.ts";
@@ -10,8 +10,9 @@ import type { EgressContractTarget } from "../fake-egress/contract.ts";
 import { callVault, putCredential } from "../fake-egress/vault-client.ts";
 import { oidcContract } from "../fake-oidc/index.ts";
 import type { OidcContractCredentials } from "../fake-oidc/index.ts";
-import { runDirectory } from "./conformance.ts";
-import type { Env, MainIo } from "./conformance.ts";
+import { limitSummary, readSnapshot, restartProblems, runDirectory, writeRunFile } from "./conformance.ts";
+import type { ContainerSnapshot, Env, MainIo } from "./conformance.ts";
+import { readClients, readUsers } from "./project.ts";
 import type { OverlayUser } from "./project.ts";
 
 export interface StackContractTarget {
@@ -345,6 +346,20 @@ export async function runStackContracts(
     });
   }
   for (const name of STACK_EXTRA_CHECKS) {
+    if (name === FLOOD_CHECK) {
+      if (opts?.flood === true) {
+        checks.push({
+          suite: "extra",
+          name,
+          run: () =>
+            floodCheck(target.egress.vaultUrl, {
+              identity: target.egress.vaultAdmin.identity,
+              token: target.egress.vaultAdmin.token,
+            }),
+        });
+      }
+      continue;
+    }
     const runner = EXTRA_RUNNERS[name];
     if (runner === undefined) continue;
     checks.push({ suite: "extra", name, run: () => runner(target, extra) });
@@ -358,12 +373,83 @@ export async function runStackContracts(
   return rows;
 }
 
+const VAULT_HEALTH_PATH = "/grpc.health.v1.Health/Check";
+const FLOOD_TENANT = "4b8a2c1e-0000-8000-8000-0000000000c8";
+
+function healthServing(body: Buffer): boolean {
+  if (body.length < 7) return false;
+  const length = body.readUInt32BE(1);
+  const payload = body.subarray(5, 5 + length);
+  return payload[0] === 0x08 && payload[1] === 1;
+}
+
+function pause(ms: number): Promise<void> {
+  return new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
 export async function floodCheck(
-  _vaultUrl: string,
-  _who: { identity: string; token: string },
-  _opts?: { calls?: number; concurrency?: number; healthWaitMs?: number },
+  vaultUrl: string,
+  who: { identity: string; token: string },
+  opts?: { calls?: number; concurrency?: number; healthWaitMs?: number },
 ): Promise<{ ok: boolean; detail: string }> {
-  throw new Error("not implemented");
+  const calls = opts?.calls ?? 200;
+  const concurrency = opts?.concurrency ?? 8;
+  const healthWaitMs = opts?.healthWaitMs ?? 5000;
+  let next = 0;
+  const put = async (): Promise<void> => {
+    try {
+      await putCredential(
+        vaultUrl,
+        { identity: who.identity, token: `wrong-${randomBytes(8).toString("hex")}` },
+        {
+          tenantId: FLOOD_TENANT,
+          serviceId: randomUUID(),
+          authScheme: 1,
+          value: Buffer.from("flood"),
+          headerName: "x-flood-key",
+          callerActorId: "flood-probe",
+          targetUrl: "http://flood.fake.test",
+        },
+      );
+    } catch {
+      // A wrong token may be refused, or the call may fail: the check only measures the vault after the load.
+    }
+  };
+  const workers: Promise<void>[] = [];
+  for (let i = 0; i < Math.min(concurrency, calls); i += 1) {
+    workers.push(
+      (async () => {
+        for (;;) {
+          const index = next;
+          next += 1;
+          if (index >= calls) return;
+          await put();
+        }
+      })(),
+    );
+  }
+  await Promise.all(workers);
+
+  const deadline = Date.now() + healthWaitMs;
+  let reason: string | undefined;
+  for (;;) {
+    try {
+      const answer = await callVault(vaultUrl, null, Buffer.alloc(0), { path: VAULT_HEALTH_PATH });
+      if (answer.grpcStatus === 0 && healthServing(answer.body)) {
+        return { ok: true, detail: `serving after ${calls} wrong-token calls` };
+      }
+      reason = "health did not report SERVING";
+    } catch {
+      reason = "health unreachable";
+    }
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break;
+    await pause(Math.min(50, remaining));
+  }
+  const finalReason = reason ?? "health did not report SERVING";
+  return { ok: false, detail: `not serving within ${healthWaitMs} ms (${finalReason})` };
 }
 
 const FLOOD_CHECK = "the vault serves after a wrong-token flood";
@@ -465,6 +551,195 @@ function readContractReport(dir: string): ContractRow[] {
   return parsed as ContractRow[];
 }
 
+const STACK_DIR_DEFAULT = "/run/stack-e2e";
+const KEYCLOAK_BACKCHANNEL = "http://keycloak:8080";
+const FLOOD_VAULT_URL = "http://mintkey-vault:8084";
+const FLOOD_IDENTITY = "svcid_ursitoare";
+const FLOOD_WRONG_TOKEN = "wrong";
+const CHECKS_EXCLUDED: readonly string[] = ["ursitoare"];
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function reportPath(dir: string): string {
+  return join(dir, STACK_CONTRACT_REPORT);
+}
+
+function replaceFloodRow(rows: ContractRow[], row: ContractRow): void {
+  const index = rows.findIndex((entry) => entry.suite === "extra" && entry.name === FLOOD_CHECK);
+  if (index < 0) rows.push(row);
+  else rows[index] = row;
+}
+
+function stateDirectory(env: Env): string {
+  return env["STACK_DIR"] ?? STACK_DIR_DEFAULT;
+}
+
+async function runMode(
+  env: Env,
+  io: MainIo,
+  runChecks: typeof runStackContracts,
+): Promise<number> {
+  const dir = runDirectory(env);
+  if (dir === null) {
+    io.stderr("run: STACK_OUT and STACK_RUN are not set\n");
+    return 1;
+  }
+  const stack = stateDirectory(env);
+  let target: StackContractTarget;
+  let extra: ExtraCheckDeps;
+  try {
+    target = stackContractTarget(stack, readUsers(stack));
+    extra = { keycloakBackchannel: KEYCLOAK_BACKCHANNEL, callerSecrets: readClients(stack) };
+  } catch {
+    io.stderr("run: the state directory is unreadable\n");
+    return 1;
+  }
+  const rows = await runChecks(target, extra, { flood: false });
+  const notOk = rows.filter((row) => !row.ok).length;
+  io.stdout(`contracts: ${rows.length} rows, ${notOk} not ok\n`);
+  writeRunFile(reportPath(dir), JSON.stringify(rows));
+  return 0;
+}
+
+async function floodMode(
+  env: Env,
+  io: MainIo,
+  flood: typeof floodCheck,
+): Promise<number> {
+  const dir = runDirectory(env);
+  if (dir === null) {
+    io.stderr("flood: STACK_OUT and STACK_RUN are not set\n");
+    return 1;
+  }
+  try {
+    readUsers(stateDirectory(env));
+  } catch {
+    io.stderr("flood: the state directory is unreadable\n");
+    return 1;
+  }
+  let rows: ContractRow[];
+  try {
+    rows = readContractReport(dir);
+  } catch (error) {
+    io.stderr(`flood: ${errorMessage(error)}\n`);
+    return 1;
+  }
+  const outcome = await flood(FLOOD_VAULT_URL, { identity: FLOOD_IDENTITY, token: FLOOD_WRONG_TOKEN });
+  replaceFloodRow(rows, { suite: "extra", name: FLOOD_CHECK, ok: outcome.ok, detail: outcome.detail });
+  writeRunFile(reportPath(dir), JSON.stringify(rows));
+  io.stdout(`contracts: flood row ${outcome.ok ? "ok" : "not ok"}\n`);
+  return 0;
+}
+
+function bracketMode(env: Env, io: MainIo): number {
+  const dir = runDirectory(env);
+  if (dir === null) {
+    io.stderr("bracket: STACK_OUT and STACK_RUN are not set\n");
+    return 1;
+  }
+  let rows: ContractRow[];
+  try {
+    rows = readContractReport(dir);
+  } catch (error) {
+    io.stderr(`bracket: ${errorMessage(error)}\n`);
+    return 1;
+  }
+  const index = rows.findIndex((entry) => entry.suite === "extra" && entry.name === FLOOD_CHECK);
+  if (index < 0) {
+    io.stderr("bracket: the report has no flood row\n");
+    return 1;
+  }
+  let before: ContainerSnapshot[];
+  let after: ContainerSnapshot[];
+  try {
+    before = readSnapshot(join(dir, "flood-before.json"));
+    after = readSnapshot(join(dir, "flood-after.json"));
+  } catch (error) {
+    io.stderr(`bracket: ${errorMessage(error)}\n`);
+    return 1;
+  }
+  const problems = restartProblems(before, after, { exclude: [] });
+  if (problems.length > 0) {
+    rows[index] = {
+      suite: "extra",
+      name: FLOOD_CHECK,
+      ok: false,
+      detail: `restart or OOM kill: ${problems.join("; ")}`,
+    };
+  }
+  writeRunFile(reportPath(dir), JSON.stringify(rows));
+  io.stdout(`contracts: bracket ${problems.length} problems\n`);
+  return 0;
+}
+
+function summaryMode(env: Env, io: MainIo): number {
+  const dir = runDirectory(env);
+  if (dir === null) {
+    io.stderr("summary: STACK_OUT and STACK_RUN are not set\n");
+    return 1;
+  }
+  let rows: ContractRow[];
+  try {
+    rows = readContractReport(dir);
+  } catch (error) {
+    io.stderr(`summary: ${errorMessage(error)}\n`);
+    return 1;
+  }
+  for (const line of summaryLines(rows)) io.stdout(`${line}\n`);
+  return 0;
+}
+
+function checksMode(env: Env, io: MainIo): number {
+  const dir = runDirectory(env);
+  if (dir === null) {
+    io.stderr("checks: STACK_OUT and STACK_RUN are not set\n");
+    return 1;
+  }
+  const lines: string[] = [];
+  let failed = false;
+  try {
+    lines.push(...summaryLines(readContractReport(dir)));
+  } catch (error) {
+    lines.push(`contracts: ${errorMessage(error)}`);
+    failed = true;
+  }
+  let before: ContainerSnapshot[] | undefined;
+  let after: ContainerSnapshot[] | undefined;
+  try {
+    before = readSnapshot(join(dir, "before.json"));
+    after = readSnapshot(join(dir, "after.json"));
+  } catch (error) {
+    lines.push(`snapshot: ${errorMessage(error)}`);
+    failed = true;
+  }
+  if (before !== undefined) lines.push(limitSummary(before));
+  if (before !== undefined && after !== undefined) {
+    const problems = restartProblems(before, after, { exclude: CHECKS_EXCLUDED });
+    if (problems.length === 0) {
+      lines.push("restarts: none; no OOM kill");
+    } else {
+      lines.push(`restarts: ${problems.join("; ")}`);
+      failed = true;
+    }
+  }
+  try {
+    writeRunFile(join(dir, "summary.txt"), `${lines.join("\n")}\n`);
+  } catch {
+    failed = true;
+  }
+  try {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isFile()) chmodSync(join(dir, entry.name), 0o600);
+    }
+  } catch {
+    failed = true;
+  }
+  for (const line of lines) io.stdout(`${line}\n`);
+  return failed ? 1 : 0;
+}
+
 export async function contractsMain(
   argv: readonly string[],
   io: MainIo,
@@ -535,5 +810,11 @@ export async function contractsMain(
     io.stderr(GENERAL_USAGE);
     return 64;
   }
-  throw new Error("not implemented");
+  const runChecks = opts?.runChecks ?? runStackContracts;
+  const flood = opts?.flood ?? floodCheck;
+  if (mode === "run") return runMode(env, io, runChecks);
+  if (mode === "flood") return floodMode(env, io, flood);
+  if (mode === "bracket") return bracketMode(env, io);
+  if (mode === "summary") return summaryMode(env, io);
+  return checksMode(env, io);
 }

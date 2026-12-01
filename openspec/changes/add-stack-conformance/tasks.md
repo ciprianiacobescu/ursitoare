@@ -20,7 +20,7 @@ Tests follow `test-plan.md` and `test-plan-rows.md`; step texts are in `test-pla
 
 ## 4. Restarts and the flood
 
-- [ ] 4.1 Write `test/support/stack/restart.test.ts` first (`C-b208781f restarts, OOM kills and the flood`), then replace `restartProblems` and `floodCheck`, add `opts.flood` to `runStackContracts` and the `run`, `flood`, `bracket`, `summary` and `checks` modes of `contractsMain` (decisions 5 and 6). Run `pnpm run test test/support/stack/restart.test.ts`
+- [x] 4.1 Write `test/support/stack/restart.test.ts` first (`C-b208781f restarts, OOM kills and the flood`), then replace `restartProblems` and `floodCheck`, add `opts.flood` to `runStackContracts` and the `run`, `flood`, `bracket`, `summary` and `checks` modes of `contractsMain` (decisions 5 and 6). Run `pnpm run test test/support/stack/restart.test.ts`
 
 ## 5. The probes
 

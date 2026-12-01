@@ -173,11 +173,30 @@ export function exit12EnvProblems(snap: readonly ContainerSnapshot[]): string[] 
 }
 
 export function restartProblems(
-  _before: readonly ContainerSnapshot[],
-  _after: readonly ContainerSnapshot[],
-  _opts: { exclude: readonly string[] },
+  before: readonly ContainerSnapshot[],
+  after: readonly ContainerSnapshot[],
+  opts: { exclude: readonly string[] },
 ): string[] {
-  throw new Error("not implemented");
+  const problems: string[] = [];
+  const excluded = new Set(opts.exclude);
+  for (const service of STACK_SERVICES) {
+    const afterRecord = after.find((record) => record.service === service);
+    if (afterRecord?.oomKilled === true) problems.push(`${service}: OOM killed`);
+    if (excluded.has(service)) continue;
+    const beforeRecord = before.find((record) => record.service === service);
+    if (beforeRecord === undefined) {
+      problems.push(`${service}: missing from the before snapshot`);
+      continue;
+    }
+    if (afterRecord === undefined) {
+      problems.push(`${service}: missing from the after snapshot`);
+      continue;
+    }
+    if (afterRecord.restartCount > beforeRecord.restartCount) {
+      problems.push(`${service}: restarted ${afterRecord.restartCount - beforeRecord.restartCount} time(s)`);
+    }
+  }
+  return problems;
 }
 
 export function writeRunFile(path: string, text: string): void {
