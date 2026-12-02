@@ -7,6 +7,7 @@ import {
   FLOW_RESERVED_CODES,
   FLOW_WARNING_CODES,
 } from "../validate/codes.ts";
+import { EXPECTED_ERROR_CODES } from "../../../test/support/error-codes.ts";
 import { DIAGNOSTICS, diagnosticLink } from "../validate/diagnostics.ts";
 import { HOOK_ERROR_CODES, HOOK_WARNING_CODES, HOOKLESS_KINDS } from "./index.ts";
 
@@ -35,7 +36,7 @@ test("C-d672ebad C-8919e1d9: the hook lists are exact and apart from the flow li
   );
   assert.deepEqual([...HOOK_WARNING_CODES], ["W_NO_MATCH"]);
   assert.deepEqual([...HOOKLESS_KINDS], ["agent", "foreach", "human.form", "subflow"]);
-  assert.equal(FLOW_ERROR_CODES.length, 47);
+  assert.equal(FLOW_ERROR_CODES.length, EXPECTED_ERROR_CODES.length);
   assert.deepEqual([...FLOW_RESERVED_CODES], ["INTERNAL_ERROR"]);
   for (const code of [...HOOK_ERROR_CODES, ...HOOK_WARNING_CODES]) {
     assert.ok(!FLOW_ERROR_CODES.includes(code), code);

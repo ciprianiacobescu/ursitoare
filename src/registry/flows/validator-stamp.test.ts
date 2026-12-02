@@ -16,6 +16,7 @@ import type { FlowActor } from "./flows.ts";
 import { validateVersion } from "./validate.ts";
 import { getVersion } from "./versions.ts";
 import { validatorVersionOf } from "./validator-version.ts";
+import { VALIDATOR_VERSION } from "../../authoring/validate/version.ts";
 
 const NOW = "2026-11-02T10:00:00Z";
 
@@ -77,7 +78,7 @@ test("C-5d4bb443 validateVersion stamps a passing validation and keeps the stamp
       const read = (hash: string) =>
         withTenantTx(db.appPool, a, (tx) => validatorVersionOf(tx, a, "pay-once", hash));
       assert.equal(await read(draft), null);
-      assert.equal(await read(v), 2);
+      assert.equal(await read(v), VALIDATOR_VERSION);
 
       // V2, V3
       assert.deepEqual(await run(db, a, draft, emptyCatalogue), {
@@ -88,20 +89,20 @@ test("C-5d4bb443 validateVersion stamps a passing validation and keeps the stamp
       assert.deepEqual(await run(db, a, draft, payOnceCatalogue()), {
         state: "validated",
         validationOk: true,
-        stamp: 2,
+        stamp: VALIDATOR_VERSION,
       });
 
       // V5
-      await force(db, a, v, "validated", 1);
+      await force(db, a, v, "validated", VALIDATOR_VERSION - 1);
       assert.deepEqual(await run(db, a, v, emptyCatalogue), {
         state: "draft",
         validationOk: false,
-        stamp: 1,
+        stamp: VALIDATOR_VERSION - 1,
       });
       assert.deepEqual(await run(db, a, v, payOnceCatalogue()), {
         state: "validated",
         validationOk: true,
-        stamp: 2,
+        stamp: VALIDATOR_VERSION,
       });
 
       // V5b

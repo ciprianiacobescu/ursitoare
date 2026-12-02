@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { fixedClock } from "../core/index.ts";
+import { VALIDATOR_VERSION } from "../authoring/validate/version.ts";
 import { getVersion } from "../registry/flows/versions.ts";
 import type { TenantContext } from "../tenancy/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
@@ -73,16 +74,16 @@ test("C-2ebc322b the loader marks NULL and older rows and only those", async () 
       const l2 = await loader(a, "pay-once", seed.validated);
       assert.deepEqual(l2, { ...base, stale: true }, "L2 a NULL stamp is stale");
 
-      await setStamp(db, a, seed.validated, 1);
+      await setStamp(db, a, seed.validated, VALIDATOR_VERSION - 1);
       const l3 = await loader(a, "pay-once", seed.validated);
       assert.deepEqual(l3, { ...base, stale: true }, "L3 an older stamp is stale");
 
-      await setStamp(db, a, seed.validated, 2);
+      await setStamp(db, a, seed.validated, VALIDATOR_VERSION);
       const l4 = await loader(a, "pay-once", seed.validated);
       assert.deepEqual(l4, base, "L4 the current stamp is current");
       assert.equal(Object.hasOwn(l4 ?? {}, "stale"), false, "L4 carries no stale member");
 
-      await setStamp(db, a, seed.validated, 3);
+      await setStamp(db, a, seed.validated, VALIDATOR_VERSION + 1);
       const l5 = await loader(a, "pay-once", seed.validated);
       assert.deepEqual(l5, base, "L5 a newer stamp is current");
       assert.equal(Object.hasOwn(l5 ?? {}, "stale"), false, "L5 carries no stale member");

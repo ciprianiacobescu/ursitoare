@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { emptyCatalogue } from "../authoring/index.ts";
+import { VALIDATOR_VERSION } from "../authoring/validate/version.ts";
 import { fixedClock, sequentialIds } from "../core/index.ts";
 import { InterpreterError, startRun, testRunInvokers } from "../interpreter/index.ts";
 import type { InterpreterDeps, LoadedVersion } from "../interpreter/index.ts";
@@ -146,7 +147,7 @@ test("C-b8043656 a tested version that fails validation is still refused and a p
       assert.deepEqual(await validate(h, payOnceCatalogue()), {
         state: "tested",
         validationOk: true,
-        stamp: 2,
+        stamp: VALIDATOR_VERSION,
       }, "H3 stamps the passing validation");
       const h3 = await load(h);
       assert.ok(h3 !== null, "H3 loads the version");

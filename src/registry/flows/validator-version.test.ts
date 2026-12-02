@@ -1,21 +1,22 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { VALIDATOR_VERSION } from "../../authoring/validate/version.ts";
 import { isValidationStale } from "./validator-version.ts";
 import type { VersionState } from "./flows.ts";
 
 test("C-565b53f2 isValidationStale answers the staleness table", () => {
   const rows: Array<[VersionState, number | null, boolean]> = [
     ["draft", null, false],
-    ["draft", 1, false],
-    ["draft", 2, false],
+    ["draft", VALIDATOR_VERSION - 1, false],
+    ["draft", VALIDATOR_VERSION, false],
     ["validated", null, true],
-    ["validated", 1, true],
-    ["validated", 2, false],
-    ["validated", 3, false],
+    ["validated", VALIDATOR_VERSION - 1, true],
+    ["validated", VALIDATOR_VERSION, false],
+    ["validated", VALIDATOR_VERSION + 1, false],
     ["tested", null, true],
-    ["reviewed", 1, true],
-    ["published", 2, false],
+    ["reviewed", VALIDATOR_VERSION - 1, true],
+    ["published", VALIDATOR_VERSION, false],
     ["deprecated", null, true],
   ];
   assert.doesNotThrow(() => {

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { emptyCatalogue } from "../index.ts";
+import { EXPECTED_ERROR_CODES } from "../../../test/support/error-codes.ts";
 import { FLOW_ERROR_CODES } from "./codes.ts";
 import { validateFlow } from "./index.ts";
 import { MAX_NODE_ID_LENGTH, VALIDATOR_VERSION } from "./version.ts";
@@ -61,7 +62,7 @@ function tooLong(n: number): string[] {
 test("C-02627857 the constants are 2 and 128 and the codes stay at 47", () => {
   assert.equal(VALIDATOR_VERSION, 2);
   assert.equal(MAX_NODE_ID_LENGTH, 128);
-  assert.equal(FLOW_ERROR_CODES.length, 47);
+  assert.equal(FLOW_ERROR_CODES.length, EXPECTED_ERROR_CODES.length);
 });
 
 test("C-02627857 lengths 1, 127 and 128 validate", () => {

@@ -8,6 +8,7 @@ import { loadTestCatalogue } from "../../../test/support/catalogue/loader.ts";
 import { loadTestFlow } from "../../../test/support/catalogue/flows.ts";
 import { caseCatalogue, flowCases } from "../../../test/support/flow-cases/index.ts";
 import type { CaseGroup } from "../../../test/support/flow-cases/index.ts";
+import { EXPECTED_ERROR_CODES } from "../../../test/support/error-codes.ts";
 import { FLOW_ERROR_CODES, FLOW_WARNING_CODES } from "./codes.ts";
 import type { jsonSchemaProblem, validateFlow, validateFlowText } from "./index.ts";
 
@@ -127,7 +128,7 @@ test("C-7dd08673 each invalid case yields exactly its codes", () => {
     for (const code of c.expect) seen.add(code);
   }
   assert.deepEqual([...seen].sort(), [...FLOW_ERROR_CODES].sort());
-  assert.equal(FLOW_ERROR_CODES.length, 47);
+  assert.equal(FLOW_ERROR_CODES.length, EXPECTED_ERROR_CODES.length);
 });
 
 test("C-9d912054 valid cases have no issue", () => {

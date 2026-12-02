@@ -8,6 +8,7 @@ service in the stack tier (`docs/testing.md`).
 | Path | Owner change | What |
 |---|---|---|
 | `global-setup.ts` | `add-db-foundation` | Starts the shared embedded-Postgres cluster for the test run |
+| `error-codes.ts` | `add-flow-validator` | `EXPECTED_ERROR_CODES`: the error codes of `codes.md` in order; `codes.test.ts` pins the list, other tests compare `FLOW_ERROR_CODES.length` with it |
 | `pg.ts` | `add-db-foundation` | `withTestDatabase()`: a fresh migrated database with owner and app-role pools |
 | `tenants.ts` | `add-tenancy-foundation` | Two seeded tenants for isolation tests |
 | `e2e-stack/` | `add-e2e-stack` | The offline stack the e2e gate serves; it grows only through part files that other changes add (discovered in file-name order) |

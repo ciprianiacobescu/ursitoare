@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import type { FastifyInstance } from "fastify";
 
+import { VALIDATOR_VERSION } from "../authoring/validate/version.ts";
 import { fixedClock, sequentialIds } from "../core/index.ts";
 import type { InterpreterDeps } from "../interpreter/index.ts";
 import { testRunInvokers } from "../interpreter/index.ts";
@@ -198,7 +199,7 @@ test("C-d9e1c4a3 stale versions are refused by both routes until the author vali
     assert.equal(await runCount(h), 1, "R1 R2 store no run");
     assert.equal(h.enqueued.length, 1, "R1 R2 enqueue nothing");
 
-    await setStamp(h, 1);
+    await setStamp(h, VALIDATOR_VERSION - 1);
     assertRefused(await post(h, "test", testBody), "R3 test");
     assertRefused(await post(h, "dry-run", dryBody), "R3 dry-run");
     assert.equal(await runCount(h), 1, "R3 stores no run");
@@ -208,7 +209,7 @@ test("C-d9e1c4a3 stale versions are refused by both routes until the author vali
     const version = (r4.json() as { version: { state: string; validationOk: boolean } }).version;
     assert.equal(version.state, "validated", "R4 state");
     assert.equal(version.validationOk, true, "R4 validationOk");
-    assert.equal(await stampOf(h), 2, "R4 stamps the current validator");
+    assert.equal(await stampOf(h), VALIDATOR_VERSION, "R4 stamps the current validator");
 
     const r5 = await post(h, "test", testBody);
     assert.equal(r5.statusCode, 202, "R5");
