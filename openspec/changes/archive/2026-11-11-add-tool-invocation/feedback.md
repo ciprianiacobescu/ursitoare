@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | src/interpreter/runtimes/block.ts:95 | A failed call keeps its allow decision on the step row |
+| FB-001 | addressed | behaviour | src/interpreter/runtimes/block.ts:95 | A failed call keeps its allow decision on the step row |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: A failed call keeps its allow decision on the step row
 
-- **Status:** submitted
+- **Status:** addressed
 - **Kind:** behaviour
 - **Where:** `src/interpreter/runtimes/block.ts:95-201`
 - **Lesson:** no
@@ -77,3 +77,4 @@ Found by the crypto smoke on the real stack: Hyperliquid answered 500 for GRT; t
 
 ### Outcome
 <!-- written by the harness -->
+Addressed in round 1 at e9bc0ebed7: src/interpreter/runtimes/block.ts adds rememberDecision(answer?.decisionId) immediately after authorizeOf (readCall hunk + effect authorize hunk) so the decision is recorded before the call, and src.interpreter.failed-decision-rows.test.ts::C-197127ad tests all passed on the gate report.
