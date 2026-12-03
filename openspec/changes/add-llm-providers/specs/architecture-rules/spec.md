@@ -1,0 +1,8 @@
+## ADDED Requirements
+
+### Requirement: The llm module may import audit and nothing above it
+`test/arch/modules.ts` SHALL list `audit` in `MODULES.llm.allowed`, after `tenancy`, so the `llm` store appends its own audit events in the transaction it writes in. `llm` SHALL still not be allowed `grants`, `runs`, `durable`, `interpreter`, `authoring`, `authority` or `identity`, a type-only import included. `checkGraphIntegrity()` SHALL stay `[]` (`audit` allows only `core`, `db`, `tenancy` and `observability`, so no cycle forms).
+
+#### Scenario: The llm row lists audit, the layers above stay refused and the store uses the edge
+- **WHEN** `test/arch/llm-edges.test.ts` reads `MODULES.llm.allowed`, runs `checkGraphIntegrity()`, runs `checkModuleGraph(snapshotOf(files))` on the nine synthetic files of `test-plan-routes.md` § Architecture rows, runs `checkModuleGraph(readSnapshot())`, and calls `collectImports` on `src/llm/providers.ts` in `readSnapshot()`
+- **THEN** `allowed` is `["core","db","tenancy","audit","gateway","pdp","credentials","registry","tools","observability"]` and `checkGraphIntegrity()` is `[]`; the synthetic files give no violation for `a.ts` and exactly eight violations: `ARCH_MODULE_EDGE` at line 1 for `b.ts` (`grants`), `c.ts` (`runs`), `d.ts` (`durable`), `e.ts` (`interpreter`), `f.ts` (`authoring`), `g.ts` (`authority`) and `h.ts` (`identity`), message `llm may not import <module>; allowed: core, db, tenancy, audit, gateway, pdp, credentials, registry, tools, observability (test/arch/modules.ts)`, and `ARCH_DEEP_IMPORT` at line 1 for `i.ts` (`import audit through src/audit/index.ts`); the real tree gives `[]`; `src/llm/providers.ts` has an import with specifier `../audit/index.ts` and `typeOnly` false

@@ -1,0 +1,12 @@
+## MODIFIED Requirements
+
+### Requirement: The catalogue is an interface with a versioned-reference helper
+The module SHALL define `Catalogue` as five required synchronous lookups that return a definition or `undefined` (a later unit may add optional members only), `emptyCatalogue` SHALL answer `undefined` to all of them, and `parseVersionedRef` SHALL split `name@major` or return `undefined`. `parseProfileRef(text, field)` SHALL read a `profile` text as `name@alias` (`^[a-z][a-z0-9_-]{0,63}@[a-z][a-z0-9_-]{0,31}$`) and a `model_profile` text as a bare name (`^[a-z][a-z0-9_-]{0,63}$`) and give `undefined` otherwise; `profileRefKey` SHALL give `name@alias`, or `name@production` for a `model_profile`; `effectiveProfileRef(node)` SHALL take the node's `profile` when it is a string, else its `model_profile` when it is a string, else `default@production`, and answer `{ field, text, key }`, `key` being the key of the parse or the raw text when it does not parse.
+
+#### Scenario: Empty catalogue and versioned references
+- **WHEN** the test calls `emptyCatalogue.block("invoices.get@1")`, `.modelProfile("default")`, `.role("approver")`, `.delegateTarget("n8n", "archive-invoice")` and `.flow("notify-customer", 1)`; and `parseVersionedRef` on `invoices.get@1`, `notify-customer@12`, `x@0`, `invoices.get`, `@1`, `a@`, `A@1`, `a@01`, `a@-1`, `a@1@2`, `a@1 ` and `a@1234567890`
+- **THEN** the five lookups return `undefined`; the first three refs give `{ name: "invoices.get", major: 1 }`, `{ name: "notify-customer", major: 12 }` and `{ name: "x", major: 0 }`; the other nine give `undefined`
+
+#### Scenario: Profile references parse to one key on every vector
+- **WHEN** rows V1 to V21 and W1 to W9 of `test-plan.md` § Vector rows run through `parseProfileRef`, `profileRefKey` and `effectiveProfileRef`
+- **THEN** every parse equals the row's `parsed` (`invoice-extract@production` is `{ kind: "profile_alias", name: "invoice-extract", alias: "production" }`, `fast` as `model_profile` is `{ kind: "model_profile", name: "fast" }`, a 64-character name and a 32-character alias parse, and a bare `fast` as `profile`, `A@b`, `a@b@c`, `a@1`, a trailing newline, a 65-character name and a 33-character alias give `undefined`); every key equals the row's (`fast@production` for `fast` as `model_profile`); every effective row gives its `{ field, text, key }` (neither field gives `default@production`, both fields give the `profile`, a `profile` of 5 is ignored); a non-string text gives `undefined`; `emptyCatalogue.modelProfile("default@production")` is `undefined`

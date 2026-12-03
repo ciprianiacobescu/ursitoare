@@ -1,0 +1,17 @@
+Values: `test-plan.md`; steps: `test-plan-browser.md`. No `src/`, API, migration or OpenAPI change: no ledger literal moves. Each task writes its tests first (red), then the code (green), and runs `pnpm run test <path>`. Each Node test file holds one `test()` per scenario, and the rows of that scenario are asserted in sequence inside it, so no row can pass at red on its own. Each Node test begins with `assert.equal(typeof <function>, "function")` for the names it imports from the file its Interfaces header names (`web/src/llm/pages.ts`, `providers.ts`, `models.ts`, `messages.ts`), wraps a call that reaches a stub in `assert.doesNotThrow` (`assert.doesNotReject` for a promise, or `settle`), uses `node:assert/strict`, records every argument in its fakes, is named with the C-id of its scenario then the scenario name (no `.`, `[` or `::` in the name) and imports nothing from an `index.ts`. No existing test changes.
+
+## 1. Model aliases
+
+- [ ] 1.1 Write `web/src/llm/models.test.ts` ("A model alias is read, its body has no region and a move result may have no from" (`C-f2e88092`), rows A1 to A7) first, then create `web/src/llm/models.ts` with `parseModelAlias`, `modelBody`, `moveBody`, `parseMoveResult`, `moveText`, `moveLines`, `aliasRows` and `versionDraft`; `loadModels`, `createModel`, `addModelVersion` and `moveModel` stay stubs; run `pnpm run test web/src/llm/models.test.ts`
+
+## 2. Region
+
+- [ ] 2.1 Write `web/src/llm/region.test.ts` ("A region is checked, sent and reported" (`C-28452763`), rows G1 to G5) first, then implement `regionBody`, `parseRegionResult`, `regionResultText` and `changeProviderRegion` in `web/src/llm/providers.ts`; run `pnpm run test web/src/llm/region.test.ts`
+
+## 3. Calls and messages
+
+- [ ] 3.1 Write `web/src/llm/alias-calls.test.ts` ("The alias calls use their routes and each alias refusal has its fixed text" (`C-eded972b`), rows C1 to C5, X1 to X5, E1 to E5) first, then implement `loadModels`, `createModel`, `addModelVersion` and `moveModel` and add the three branches of `llmErrorMessage` in `web/src/llm/messages.ts`; run `pnpm run test web/src/llm/alias-calls.test.ts`
+
+## 4. Names and the page
+
+- [ ] 4.1 Write `web/src/llm/alias-pages.test.ts` and `web/src/llm/alias-sources.test.ts` ("The alias names are fixed and the sources hold the markup the rules require" (`C-2b2b3e6e`), rows N1 to N4; the second reads `AliasesSection.tsx`, `ProviderPanel.tsx` and `ModelsPage.tsx` through `existsSync(p) ? readFileSync(p, "utf8") : ""`, so a missing file fails by assertion) first, and `e2e/test_m9_llm_aliases.py` in the same red step (a red step cannot run `e2e/`: four tests of test-plan-browser.md, proving "An admin adds an alias, and its row shows the provider's region read-only" (`C-23b5ca6e`), "Aliases need edit_profile and the region form needs manage_credentials" (`C-5d967ac2`), "A region change is confirmed before it is sent and lists the flows it touches" (`C-28a20897`) and "An alias gets a version and moves, and the result lists each flow with its flags" (`C-b3162759`); their criteria stay out of `criteria_ids`, the verifier checks them), then add `aliasFromSearch` and the entry `aliases` of `LLM_TABLES` in `pages.ts`, the 26 keys of `LLM_NAMES`, create `web/src/llm/AliasesSection.tsx` and edit `ModelsPage.tsx` and `ProviderPanel.tsx` (design 1, 3 and 4); every test of U70 stays green; run `pnpm run test web/src/llm/alias-pages.test.ts` and `pnpm run test web/src/llm/alias-sources.test.ts`
