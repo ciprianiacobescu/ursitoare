@@ -2,8 +2,8 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 
 import type { Catalogue, Flow, FlowNode, JsonSchema, JsonValue } from "../authoring/index.ts";
 import { augmentedSuccessors, hookPlacements } from "../authoring/index.ts";
-import type { RunStore, TenantContext } from "../runs/index.ts";
-import type { InterpreterDeps, ToolInvoker } from "./types.ts";
+import type { RunRecord, RunStore, TenantContext } from "../runs/index.ts";
+import type { EffectMode, InterpreterDeps, LlmPort, ToolInvoker } from "./types.ts";
 import { InterpreterError } from "./errors.ts";
 import { hookStepName } from "./hooks/names.ts";
 
@@ -357,4 +357,13 @@ export function testRunInvokers(store: RunStore): InterpreterDeps["invokerFor"] 
       },
     };
   };
+}
+
+export function createMockLlmPort(_mocks: TestMocks): LlmPort {
+  throw new Error("not implemented");
+}
+
+// The return type is the function type of `InterpreterDeps["llmFor"]`, a member that add-llm-node-runtimes adds.
+export function testRunLlm(_store: RunStore): (mode: EffectMode, run: RunRecord) => Promise<LlmPort> {
+  throw new Error("not implemented");
 }

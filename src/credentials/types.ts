@@ -26,6 +26,10 @@ export interface ServiceResolver {
   resolve(ctx: TenantContext, toolServerId: string): Promise<ServiceTarget | null>;
 }
 
+export interface ProviderServiceResolver {
+  resolveProvider(ctx: TenantContext, llmProviderId: string): Promise<ServiceTarget | null>;
+}
+
 export type CredentialsErrorCode =
   | "CREDENTIALS_INVALID"
   | "CREDENTIALS_NOT_FOUND"

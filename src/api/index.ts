@@ -98,3 +98,4 @@ export { definePublicRoutes } from "./public-group.ts";
 export { checkRouteCoverage } from "./coverage.ts";
 export { listPredicate } from "./list-filter.ts";
 export { buildInternalServer } from "./internal.ts";
+export type { LlmCallView, LlmCallApiDeps } from "./llm-call-routes.ts";

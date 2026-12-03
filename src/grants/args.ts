@@ -150,3 +150,19 @@ export function toCedarArgs(
   }
   return { ok: true, args: result, unconstrained };
 }
+
+export function policyTokens(_texts: readonly string[]): ReadonlySet<string> {
+  throw new Error("not implemented");
+}
+
+export function usesWholeArgs(_texts: readonly string[]): boolean {
+  throw new Error("not implemented");
+}
+
+export function narrowDecimalArgs(
+  _types: Readonly<Record<string, ToolArgType>>,
+  _named: ReadonlySet<string>,
+  _keepAll?: boolean,
+): Readonly<Record<string, ToolArgType>> {
+  throw new Error("not implemented");
+}

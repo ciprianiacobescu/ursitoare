@@ -232,3 +232,7 @@ export async function loadDecisions(
   }
   return { decisions, truncated: true };
 }
+
+export function decisionReasonText(_id: string): string | null {
+  throw new Error("not implemented");
+}

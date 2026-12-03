@@ -201,3 +201,11 @@ export interface EnvelopeStore {
   get(tx: TenantTx, ctx: TenantContext, sha256: string): Promise<StoredPayload | null>;
   referencedBy(tx: TenantTx, ctx: TenantContext, runId: string, sha256: string): Promise<boolean>;
 }
+
+export interface StepLlm {
+  modelAlias: string;
+  snapshotResolved: string;
+  snapshotReported: string | null;
+  costMicros: number | null;
+  currency: string | null;
+}

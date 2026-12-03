@@ -7,6 +7,7 @@ import type {
   Flow,
   FlowNode,
   HookPhase,
+  JsonSchema,
   JsonValue,
   NodeKind,
 } from "../authoring/index.ts";
@@ -150,4 +151,63 @@ export interface StartRunRequest {
 export interface RunScope {
   inputs: JsonValue;
   nodes: ReadonlyMap<string, { output: JsonValue | null; outcome: string | null }>;
+}
+
+export interface LlmPin {
+  ref: string;
+  profileName: string;
+  profileAlias: string;
+  profileVersion: number;
+  modelAlias: string;
+  modelVersion: number;
+  providerId: string;
+  model: string;
+  snapshot: string;
+  region: string;
+  price: { inputMicrosPerMtok: number; outputMicrosPerMtok: number; currency: string };
+  params: { temperature?: number; max_tokens?: number };
+  schemaRetries: number;
+  onJournalMismatch: "fail" | "live";
+}
+
+export interface LlmMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface LlmCall {
+  tenant: TenantContext;
+  runId: string;
+  lineageId: string;
+  flowId: string;
+  ownerTeam: string;
+  nodeId: string;
+  kind: "llm.extract" | "llm.generate" | "llm.decide";
+  mode: EffectMode;
+  principal: RunPrincipal;
+  stepAttempt: number;
+  schemaAttempt: number;
+  pin: LlmPin | null;
+  system: string;
+  messages: readonly LlmMessage[];
+  maxTokens: number;
+  temperature?: number;
+  jsonSchema: JsonSchema;
+  taint: readonly string[];
+}
+
+export interface LlmOutcome {
+  responseRef: string;
+  usage: { inputTokens: number; outputTokens: number } | null;
+  snapshotReported: string | null;
+  costMicros: number | null;
+  currency: string | null;
+  callId: string;
+  decisionId: string | null;
+  reused: boolean;
+}
+
+export interface LlmPort {
+  call(call: LlmCall): Promise<LlmOutcome>;
+  text(tenant: TenantContext, outcome: LlmOutcome): Promise<string>;
 }

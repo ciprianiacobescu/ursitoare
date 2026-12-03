@@ -6,7 +6,7 @@ export type { BlockBinding, BlockImport, NormalizedBlock } from "./block-input.t
 export { normalizeBlockImport, blockContentHash } from "./block-input.ts";
 export type { BlockVersion, ImportReport } from "./block-store.ts";
 export { importCatalogue, getBlockVersion, listBlockVersions } from "./block-store.ts";
-export type { RegistryCatalogue } from "./catalogue.ts";
+export type { RegistryCatalogue, CatalogueExtras, CatalogueExtension } from "./catalogue.ts";
 export { registryCatalogue, loadRegistryCatalogue } from "./catalogue.ts";
 export type { FlowErrorCode, FlowTextDetails } from "./flows/errors.ts";
 export { FlowError } from "./flows/errors.ts";

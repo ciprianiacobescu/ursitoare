@@ -190,3 +190,11 @@ export function rowSyncView(nodes: readonly MockNode[], sync: RowSync): RowSyncV
     blocked,
   };
 }
+
+export function seedMockText(_canonical: unknown, _text: string): string {
+  throw new Error("not implemented");
+}
+
+export function mockNotes(_error: unknown): Record<string, string> {
+  throw new Error("not implemented");
+}

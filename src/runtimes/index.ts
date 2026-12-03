@@ -13,3 +13,4 @@ export {
 } from "./invoke/request.ts";
 export type { CodeRunner } from "./invoke/types.ts";
 export { createCodeRunner } from "./invoke/code.ts";
+export type { LlmPortDeps } from "./llm/port.ts";

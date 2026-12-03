@@ -41,6 +41,7 @@ export type {
   DelegateTargetDef,
   FlowSignature,
   Catalogue,
+  ProfileRef,
 } from "./catalogue.ts";
 export { emptyCatalogue, parseVersionedRef } from "./catalogue.ts";
 export type { FormatErrorCode, ParseError } from "./errors.ts";

@@ -36,6 +36,11 @@ export type {
   InterpreterDeps,
   StartRunRequest,
   RunScope,
+  LlmPin,
+  LlmMessage,
+  LlmCall,
+  LlmOutcome,
+  LlmPort,
 } from "./types.ts";
 export { NO_EFFECT_GATE } from "./gate.ts";
 export type { MemoryWorkflowOps } from "./ops.ts";

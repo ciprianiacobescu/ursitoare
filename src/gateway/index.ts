@@ -9,6 +9,7 @@ export type {
   Gateway,
   GatewayDeps,
 } from "./types.ts";
+export type { StreamLimits } from "./types.ts";
 export { GatewayError, GATEWAY_LIMITS } from "./types.ts";
 export { createGateway, callHeader } from "./client.ts";
 export { bodyDigest, permitMatches } from "./digest.ts";

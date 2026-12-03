@@ -151,3 +151,10 @@ export const SEED_TOOL_SERVER: Readonly<{
   origin: FAKE_TOOLS_ORIGIN,
   refs: ["erp.lookup_vendor@1", "erp.create_payment@1"],
 };
+
+export const SEED_LLM_TOOL_SERVERS: readonly {
+  id: "invoices" | "erp";
+  origin: string;
+  refs: readonly string[];
+  untrustedResult: Readonly<Record<string, boolean>>;
+}[] = [];

@@ -68,3 +68,26 @@ export function parseVersionedRef(ref: string): { name: string; major: number } 
   }
   return { name: match[1] as string, major: Number(match[2]) };
 }
+
+export type ProfileRef =
+  | { kind: "profile_alias"; name: string; alias: string }
+  | { kind: "model_profile"; name: string };
+
+export function parseProfileRef(
+  _text: string,
+  _field: "profile" | "model_profile",
+): ProfileRef | undefined {
+  throw new Error("not implemented");
+}
+
+export function profileRefKey(_ref: ProfileRef): string {
+  throw new Error("not implemented");
+}
+
+export function effectiveProfileRef(_node: { profile?: unknown; model_profile?: unknown }): {
+  field: "profile" | "model_profile";
+  text: string;
+  key: string;
+} {
+  throw new Error("not implemented");
+}

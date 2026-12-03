@@ -8,7 +8,7 @@ import type {
 } from "../authoring/index.ts";
 import { listRoles } from "../identity/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
-import type { TenantContext, TenantPool } from "../tenancy/index.ts";
+import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
 import { listAllBlockVersions } from "./block-store.ts";
 import type { BlockVersion } from "./block-store.ts";
 
@@ -16,6 +16,12 @@ export interface RegistryCatalogue extends Catalogue {
   blockRefs(): string[];
   roleNames(): string[];
 }
+
+export interface CatalogueExtras {
+  readonly profileRefs: readonly string[];
+}
+
+export type CatalogueExtension = (tx: TenantTx, ctx: TenantContext) => Promise<CatalogueExtras>;
 
 export function registryCatalogue(
   blocks: readonly BlockVersion[],

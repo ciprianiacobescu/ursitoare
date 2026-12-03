@@ -48,6 +48,8 @@ function toRecord(row: CredentialRow): CredentialRecord {
   };
 }
 
+export type CredentialOwner = { kind: "tool_server" } | { kind: "llm_provider"; id: string };
+
 export interface CredentialChange {
   authScheme?: VaultAuthScheme;
   headerName?: string;

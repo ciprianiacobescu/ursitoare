@@ -299,3 +299,10 @@ export async function pendingGrantCount(pool: TenantPool, ctx: TenantContext): P
   }
   return pending;
 }
+
+export async function currentExtraSources(
+  _pool: TenantPool,
+  _ctx: TenantContext,
+): Promise<readonly { id: string; text: string }[]> {
+  throw new Error("not implemented");
+}

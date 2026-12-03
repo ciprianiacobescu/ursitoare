@@ -281,3 +281,7 @@ export function fixtureFor(
       throw new RangeError(`unknown fixture: ${ref}`);
   }
 }
+
+export const INJECTED_INVOICE_ID: string = "";
+
+export const UNTRUSTED_MARKER: string = "";

@@ -20,6 +20,7 @@ export type {
   StepHookEntry,
   StepHooksWrite,
   StepHooks,
+  StepLlm,
   RunRepository,
   StepRepository,
   EnvelopeStore,

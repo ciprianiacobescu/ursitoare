@@ -47,3 +47,11 @@ export async function listCredentials(
     return rows.map(toRecord);
   });
 }
+
+export async function listProviderCredentials(
+  _pool: TenantPool,
+  _ctx: TenantContext,
+  _llmProviderId?: string,
+): Promise<CredentialRecord[]> {
+  throw new Error("not implemented");
+}

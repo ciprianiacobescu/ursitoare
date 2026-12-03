@@ -1,6 +1,6 @@
 import type { Clock, IdSource } from "../core/index.ts";
 import { TENANT_ID_PATTERN, withTenantTx } from "../tenancy/index.ts";
-import type { TenantPool, TenantTx } from "../tenancy/index.ts";
+import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
 import { createPolicyEngine } from "../pdp/index.ts";
 import type {
   ActionName,
@@ -18,6 +18,12 @@ export interface PolicyRuntime {
   toolArgs(tenantId: string): Promise<Readonly<Record<string, ToolArgType>>>;
   reload(tenantId: string): Promise<void>;
 }
+
+export interface ExtraPolicySources {
+  (pool: TenantPool, ctx: TenantContext): Promise<readonly { id: string; text: string }[]>;
+}
+
+export const MAX_EXTRA_SOURCES: number = 0;
 
 export interface StoredPolicySet {
   tenantId: string;

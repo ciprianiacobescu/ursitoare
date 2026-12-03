@@ -76,3 +76,24 @@ export const GATEWAY_LIMITS: Readonly<{
   timeoutMs: 30000,
   selfCheckTimeoutMs: 5000,
 };
+
+export interface StreamLimits {
+  headerTimeoutMs: number;
+  streamBudgetMs: number;
+  idleTimeoutMs: number;
+  maxBytes: number;
+}
+
+export const STREAM_LIMITS: Readonly<StreamLimits> = {
+  headerTimeoutMs: 0,
+  streamBudgetMs: 0,
+  idleTimeoutMs: 0,
+  maxBytes: 0,
+};
+
+export interface GatewayStream {
+  readonly status: number;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly body: ReadableStream<Uint8Array>;
+  cancel(): Promise<void>;
+}
