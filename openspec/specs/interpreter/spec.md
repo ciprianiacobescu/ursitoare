@@ -159,3 +159,10 @@ A non-draft version that is stale and fails a new validation SHALL keep its stat
 #### Scenario: A tested version that fails validation is still refused, and a passing validation releases it
 - **WHEN** the rows H0 to H4 of `test-plan.md` § Hole rows run: the `pay-once` version `V` is forced to `tested` with a NULL `validator_version` by owner SQL, `startRun` loads through `registryVersionLoader`, and `validateVersion` runs with `emptyCatalogue` (H1) and then with the test catalogue (H3)
 - **THEN** H0 and H2 reject with `INTERPRETER_VERSION_NOT_RUNNABLE` and `details` `{ reason: "validation_stale" }`; H1 answers `state` `"tested"`, `validationOk` false and `validatorVersionOf` `null`, and the loader record has `state` `"tested"` and `stale: true`; H3 answers `tested`, `validationOk` true and 2, and the loader record has no `stale`; H4 returns a run `queued`
+
+### Requirement: A failed call keeps its allow decision on the step row — feedback FB-001
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: A failed call keeps its allow decision on the step row
+- **WHEN** a block node's call is authorized (an allow decision row is written for it) and the call then fails before the node's step returns: an upstream HTTP 5xx, a not_json body, a token or send failure, or an output that fails the block's schema
+- **THEN** the node's final failed step row carries that node's allow decision id as policyDecisionId, as a completed row and a denied row do; the INTERPRETER_TOOL_FAILED error details stay { stage, reason?, status? } with no decisionId added; a hook decision never becomes the row's id; a replay writes the...
