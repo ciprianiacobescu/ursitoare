@@ -97,11 +97,21 @@ profiles:
   # four tool-capable free Zen models (beam, hy4-flash, mimo-v2.6-flash, nemotron-3.5-lightning) all passed the same
   # two-file test-first task 14/14, twice each, without touching a test; beam was the fastest (71 s, 51 s) and is the
   # largest. It vetoes beam-judge only for the units it implements, where nemotron-judge is tried first anyway.
+  # 2026-12-03 (delegate, under the same owner rule): Zen and Go both dropped beam-free (no longer in
+  # https://opencode.ai/zen/v1/models nor zen/go/v1/models; `opencode run -m opencode/beam-free` answers "Model
+  # unavailable"), so beam and beam-judge are out of every role. Hy4 Flash takes beam's place: of the three free models
+  # that passed the same task 14/14 twice it was the fastest after beam (59 s, 61 s), and it has a 1M context. It vetoes
+  # hy4-judge only for the units it implements; nemotron-judge is tried before it anyway.
   beam:
     adapter: opencode
     auth: api_key
     model: opencode/beam-free
     vendor: reflection
+  hy4:
+    adapter: opencode
+    auth: api_key
+    model: opencode/hy4-flash-free
+    vendor: tencent
   claude-sonnet:
     adapter: claude-code
     auth: subscription
@@ -135,11 +145,17 @@ profiles:
   # reasoning, 1M context, 131k output). 2026-11-07, verified: opencode still asks for min(output limit, 32000) tokens
   # unless OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX is set, and L4 passes no such variable to an agent, so every opencode
   # judge stops at 32k (two M6 readiness runs ended "last reason: length").
+  # 2026-12-03 (delegate): L4 0.4.62 sets the output limit itself (options.max_output_tokens, L4-FAC-023), so each
+  # opencode judge asks for its model's own maximum (https://opencode.ai/zen/v1/models and zen/go/v1/models) instead
+  # of OpenCode 1's 32k, the cause of every "last reason: length" stop since M6. mimo-judge stays at 32k: that is the
+  # free model's own limit.
   nemotron-judge:
     adapter: opencode
     auth: api_key
     model: opencode/nemotron-3.5-super-vl-free
     vendor: nvidia
+    options:
+      max_output_tokens: 131072
   # The same free model at low reasoning effort (2026-11-07, as the owner's delegate, under the owner's rule "use free
   # models in open go + kiro-cli for judges"): a readiness subject then fits the 32k cap. The custom provider has the
   # id `opencode` and Zen's own URL, so L4 keeps its Zen free-tier tool rule (`agents/opencode.py`, FREE_PREFIX).
@@ -180,6 +196,8 @@ profiles:
     auth: api_key
     model: opencode/hy4-flash-free
     vendor: tencent
+    options:
+      max_output_tokens: 65536
   # Kiro (owner decision 2026-11-01), pinned to an OpenAI model so it is independent of every implementer (Kiro's
   # `auto` may route to anthropic, minimax or zhipu, and would be vetoed for claude-sonnet's units). Secret
   # KIRO_API_KEY in the GitHub environment `l4`; until it is set the profile is skipped. Kiro meters plan credits.
@@ -194,6 +212,8 @@ profiles:
     auth: api_key
     model: opencode-go/mimo-v2.6-flash
     vendor: xiaomi
+    options:
+      max_output_tokens: 131072
   # The owner's next choice (2026-10-27), added 2026-10-31: on add-admin-api both MiMo judges ended at their 32k output
   # limit on part 1 of 4 and nemotron's hello failed, so the unit had no judge. Last of the opencode judges, so the free
   # ones still judge first; $2/$6 per million tokens on Go, 131k output.
@@ -217,7 +237,7 @@ profiles:
 roles:
   implementer:
   - deepseek-free
-  - beam
+  - hy4
   - claude-sonnet
   # A judge of an implementer's vendor is vetoed for that implementer. Judges are tried in order and one whose hello
   # fails is skipped. Owner decision 2026-11-01: free models and Kiro judge; claude-judge only when none of them can
@@ -272,10 +292,28 @@ roles:
   # 2026-12-03 (delegate): for the m9 readiness review only: kiro first (its credit floor ended 2026-12-01; L4 skips it
   # if still under), then beam, mimo and hy4 as hello fallbacks; nemotron out (it length-stops on large subjects).
   # RESTORE kiro, nemotron, beam, mimo, hy4, mimo-go, claude in the push before m9 activates.
+  # 2026-12-03 21:00Z (delegate): restored for unit verification, without beam (dropped by Zen and Go, see the beam
+  # profile). L4 0.4.62 reads the readiness review's own chain from roles.plan_judges (L4-YOLO-095), so this list no
+  # longer changes for a review. Review run 47181012152: kiro's hello was refused ("User is not authorized to make
+  # this call"; an owner item, it stays first and is skipped while refused), beam's hello failed.
   - kiro-judge
-  - beam-judge
+  - nemotron-judge
   - mimo-judge
   - hy4-judge
+  - mimo-go-judge
+  - claude-judge
+  # The readiness review's chain (L4 0.4.62, L4-YOLO-095/096): each call walks it, a length stop goes to the next
+  # judge, and a judge that failed a subject before is asked last for it. 2026-12-03 (delegate), after run 47181012152
+  # (4 of 30 subjects recorded; mimo-judge length-stopped twice at its 32k limit and timed out once, which ends a run):
+  # hy4 first (it answered every M8 subject it got), then nemotron with its full 131k output, mimo on Go (131k,
+  # $0.14/$0.28 per million tokens), the free mimo (32k) and kiro while refused. Free judges first, as the owner ruled;
+  # claude-judge only by a later delegate decision if a free one misreads the whole-batch subject again.
+  plan_judges:
+  - hy4-judge
+  - nemotron-judge
+  - mimo-go-judge
+  - mimo-judge
+  - kiro-judge
   s1_judge:
   - jev
   - laya
@@ -286,7 +324,7 @@ roles:
   verifier_agent:
   - claude-sonnet
   - nemotron-judge
-  - beam-judge
+  - hy4-judge
   - mimo-judge
   - mimo-go-judge
   # Unattended runs: the delegate answers implementer questions read-only and escalates what it cannot check. It runs
@@ -354,6 +392,10 @@ yolo:
   # Units here run 35-45k; each proposal lists the interfaces it gives, so 30k shows those and the whole spec.
   review:
     max_dependency_chars: 30000
+    # 2026-12-03 (delegate): a timed-out call ends the whole review run (L4-YOLO-099), and the default 15m ended run
+    # 47181012152 on add-gateway-streaming after 4 of 30 subjects. 30m still leaves 150 of the job's 180 minutes for
+    # calls (a call starts only while the job has at least this long left).
+    timeout: 30m
 
 ## The delegate (on, owner decision 2026-10-25: unattended plans): a strong model answers the units' questions in CI,
 ## read-only, and escalates what it cannot check. Only units of an active plan (scope yolo).
