@@ -19,7 +19,7 @@ fake-egress/index.ts:68,119 interface FakeEgress { brokerUrl; proxyUrl; vaultUrl
 fake-egress/vault-client.ts:60 async function putCredential(vaultUrl, who: { identity; token } | null, input: VaultPutInput): Promise<{ grpcStatus: number; grpcMessage: string; keyVersion: number | null }>   // wire.ts:3 VaultPutInput { tenantId; serviceId; authScheme: number; value: Uint8Array; headerName; callerActorId; targetUrl }; authScheme 1 = API_KEY_HEADER; a denied identity answers grpcStatus 7
 // src (merged)
 gateway/client.ts:174 createGateway(config: EgressConfig, deps: GatewayDeps): Gateway; gateway/digest.ts:6 bodyDigest(body: Uint8Array | null): string; gateway/tenant.ts:3 mintkeyTenantId(tenantId: string): string; gateway/types.ts:7 CallTag { tenantId; runId; nodeId; attempt (>= 1) } (edited by U63a: callId?); :42 GatewayError { code; details: Readonly<Record<string, string>> }
-config/egress.ts:6 interface EgressConfig { readonly brokerUrl; readonly proxyUrl; readonly brokerToken: Secret; readonly agentId: string; readonly vault: … | null }; config/secret.ts:10 class Secret { constructor(value: string); reveal(): string }
+config/egress.ts:6 interface EgressConfig { readonly brokerUrl; readonly proxyUrl; readonly brokerToken: Secret; readonly agentId: string; readonly vault: { readonly url; readonly identity; readonly token: Secret } | null } (the gateway client reads no `vault`); config/secret.ts:10 class Secret { constructor(value: string); reveal(): string }
 core/clock.ts:5 systemClock; observability/logger.ts:47 createLogger(opts: { level; destination?; clock? }): Logger
 ```
 
