@@ -1,0 +1,259 @@
+{
+  "schema": "l4/delivery-plan@1",
+  "plan_id": "m9",
+  "target": "main",
+  "merge": "auto",
+  "limits": {
+    "max_cost_usd": 400,
+    "max_unit_attempts": 3,
+    "max_runs": 240
+  },
+  "external_dependencies": [],
+  "exclude": [],
+  "batches": [
+    {
+      "id": "m9-llm",
+      "acceptance_profile": "none",
+      "depends_on": [],
+      "units": [
+        {
+          "id": "openspec:add-arg-precision",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-fake-llm-provider",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-fake-llm-cassettes",
+          "depends_on": [
+            "openspec:add-fake-llm-provider"
+          ]
+        },
+        {
+          "id": "openspec:add-authority-differ",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-gateway-streaming",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-fake-llm-stack",
+          "depends_on": [
+            "openspec:add-fake-llm-provider"
+          ]
+        },
+        {
+          "id": "openspec:add-exit11-ladder",
+          "depends_on": [
+            "openspec:add-fake-llm-provider",
+            "openspec:add-gateway-streaming",
+            "openspec:add-fake-llm-stack"
+          ]
+        },
+        {
+          "id": "openspec:add-llm-providers",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-llm-call-path",
+          "depends_on": [
+            "openspec:add-arg-precision",
+            "openspec:add-fake-llm-provider",
+            "openspec:add-gateway-streaming",
+            "openspec:add-llm-providers"
+          ]
+        },
+        {
+          "id": "openspec:add-llm-openai-ollama",
+          "depends_on": [
+            "openspec:add-fake-llm-provider",
+            "openspec:add-gateway-streaming",
+            "openspec:add-exit11-ladder",
+            "openspec:add-llm-providers",
+            "openspec:add-llm-call-path"
+          ]
+        },
+        {
+          "id": "openspec:add-call-journal",
+          "depends_on": [
+            "openspec:add-gateway-streaming",
+            "openspec:add-llm-providers"
+          ]
+        },
+        {
+          "id": "openspec:add-model-profiles",
+          "depends_on": [
+            "openspec:add-llm-providers",
+            "openspec:add-call-journal"
+          ]
+        },
+        {
+          "id": "openspec:add-profile-validation",
+          "depends_on": [
+            "openspec:add-llm-providers",
+            "openspec:add-model-profiles"
+          ]
+        },
+        {
+          "id": "openspec:add-model-grants",
+          "depends_on": [
+            "openspec:add-arg-precision",
+            "openspec:add-llm-providers",
+            "openspec:add-llm-call-path",
+            "openspec:add-call-journal",
+            "openspec:add-model-profiles"
+          ]
+        },
+        {
+          "id": "openspec:add-models-seed",
+          "depends_on": [
+            "openspec:add-fake-llm-stack",
+            "openspec:add-llm-providers",
+            "openspec:add-model-profiles",
+            "openspec:add-profile-validation",
+            "openspec:add-model-grants"
+          ]
+        },
+        {
+          "id": "openspec:add-profile-editing",
+          "depends_on": [
+            "openspec:add-arg-precision",
+            "openspec:add-authority-differ",
+            "openspec:add-llm-providers",
+            "openspec:add-call-journal",
+            "openspec:add-model-profiles",
+            "openspec:add-profile-validation"
+          ]
+        },
+        {
+          "id": "openspec:add-profile-routes",
+          "depends_on": [
+            "openspec:add-authority-differ",
+            "openspec:add-model-profiles",
+            "openspec:add-profile-editing"
+          ]
+        },
+        {
+          "id": "openspec:add-llm-node-runtimes",
+          "depends_on": [
+            "openspec:add-llm-providers",
+            "openspec:add-model-profiles",
+            "openspec:add-profile-validation"
+          ]
+        },
+        {
+          "id": "openspec:add-llm-mock-runs",
+          "depends_on": [
+            "openspec:add-llm-node-runtimes"
+          ]
+        },
+        {
+          "id": "openspec:add-llm-port",
+          "depends_on": [
+            "openspec:add-fake-llm-provider",
+            "openspec:add-llm-providers",
+            "openspec:add-llm-call-path",
+            "openspec:add-llm-openai-ollama",
+            "openspec:add-call-journal",
+            "openspec:add-model-profiles",
+            "openspec:add-profile-editing",
+            "openspec:add-llm-node-runtimes",
+            "openspec:add-llm-mock-runs"
+          ]
+        },
+        {
+          "id": "openspec:add-llm-decide",
+          "depends_on": [
+            "openspec:add-fake-llm-provider",
+            "openspec:add-fake-llm-stack",
+            "openspec:add-profile-validation",
+            "openspec:add-llm-node-runtimes"
+          ]
+        },
+        {
+          "id": "openspec:add-trifecta-gate",
+          "depends_on": [
+            "openspec:add-arg-precision",
+            "openspec:add-llm-node-runtimes",
+            "openspec:add-llm-mock-runs",
+            "openspec:add-llm-decide"
+          ]
+        },
+        {
+          "id": "openspec:add-llm-base-path",
+          "depends_on": [
+            "openspec:add-fake-llm-provider",
+            "openspec:add-llm-providers",
+            "openspec:add-llm-call-path",
+            "openspec:add-llm-openai-ollama",
+            "openspec:add-model-profiles",
+            "openspec:add-profile-editing",
+            "openspec:add-profile-routes"
+          ]
+        },
+        {
+          "id": "openspec:add-web-llm-admin",
+          "depends_on": [
+            "openspec:add-llm-providers",
+            "openspec:add-profile-editing",
+            "openspec:add-llm-base-path"
+          ]
+        },
+        {
+          "id": "openspec:add-web-llm-models",
+          "depends_on": [
+            "openspec:add-llm-providers",
+            "openspec:add-profile-editing",
+            "openspec:add-profile-routes",
+            "openspec:add-llm-base-path",
+            "openspec:add-web-llm-admin"
+          ]
+        },
+        {
+          "id": "openspec:add-web-llm-profiles",
+          "depends_on": [
+            "openspec:add-profile-editing",
+            "openspec:add-profile-routes",
+            "openspec:add-web-llm-admin",
+            "openspec:add-web-llm-models"
+          ]
+        },
+        {
+          "id": "openspec:add-web-llm-grants",
+          "depends_on": [
+            "openspec:add-model-grants",
+            "openspec:add-web-llm-admin",
+            "openspec:add-web-llm-models",
+            "openspec:add-web-llm-profiles"
+          ]
+        },
+        {
+          "id": "openspec:add-web-llm-mocks",
+          "depends_on": [
+            "openspec:add-llm-node-runtimes",
+            "openspec:add-llm-mock-runs"
+          ]
+        },
+        {
+          "id": "openspec:add-web-llm-runs",
+          "depends_on": [
+            "openspec:add-fake-llm-cassettes",
+            "openspec:add-fake-llm-stack",
+            "openspec:add-call-journal",
+            "openspec:add-models-seed",
+            "openspec:add-llm-port",
+            "openspec:add-llm-decide",
+            "openspec:add-trifecta-gate",
+            "openspec:add-web-llm-admin",
+            "openspec:add-web-llm-models",
+            "openspec:add-web-llm-profiles",
+            "openspec:add-web-llm-grants",
+            "openspec:add-web-llm-mocks"
+          ]
+        }
+      ]
+    }
+  ]
+}
