@@ -269,13 +269,13 @@ roles:
   # within 60 s" or "reported an error"), while from this Mac all of them, and mimo-go, answered in 5-10 s at 21:35Z.
   # The owner's 2026-10-27 decision keeps mimo-go-judge "for when the free one is past its limit"; it was out only while
   # the Go balance was empty, and it answers on Go again. $0.14/$0.28 per million tokens; the free judges stay first.
+  # 2026-12-03 (delegate): for the m9 readiness review only: kiro first (its credit floor ended 2026-12-01; L4 skips it
+  # if still under), then beam, mimo and hy4 as hello fallbacks; nemotron out (it length-stops on large subjects).
+  # RESTORE kiro, nemotron, beam, mimo, hy4, mimo-go, claude in the push before m9 activates.
   - kiro-judge
-  - nemotron-judge
   - beam-judge
   - mimo-judge
   - hy4-judge
-  - mimo-go-judge
-  - claude-judge
   s1_judge:
   - jev
   - laya
