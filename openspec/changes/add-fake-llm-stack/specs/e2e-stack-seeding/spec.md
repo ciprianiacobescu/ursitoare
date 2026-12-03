@@ -5,7 +5,7 @@
 
 #### Scenario: The seed plan in order
 - **WHEN** `seedPlan(STACK_SEED, "http://localhost:8180/realms/ursitoare")` runs twice, and `seedPlan({ ...STACK_SEED, tenants: [], tenantMaps: [] }, "i")` once
-- **THEN** the full plans deep-equal the 18 steps (the 14 of `test-plan-rows.md` § Seed plan of the archived change `add-stack-seeding`, then the four of this change's test-plan.md § Seed rows), the `surface` equal to `fixtureSurface(["erp.lookup_vendor@1", "erp.create_payment@1"], { untrustedResult: { "erp.lookup_vendor@1": false, "erp.create_payment@1": false } })` and the last body `{ toolServerId: "acme", authScheme: "API_KEY_HEADER", headerName: "x-fake-tools-key", value: "stack-seed-key" }`; only the sixth holds a `tenantIdOf`; the reduced plan holds ten `api` steps and no `cli`
+- **THEN** the full plans deep-equal the 18 steps (the 14 of `test-plan-rows.md` § Seed plan of the archived change `add-stack-seeding`, then the four of this change's test-plan.md § Seed rows), the thirteenth step's `surface` (`acme`) equal to `fixtureSurface(["erp.lookup_vendor@1", "erp.create_payment@1"], { untrustedResult: { "erp.lookup_vendor@1": false, "erp.create_payment@1": false } })` and the fourteenth step's body `{ toolServerId: "acme", authScheme: "API_KEY_HEADER", headerName: "x-fake-tools-key", value: "stack-seed-key" }`; only the sixth holds a `tenantIdOf`; the reduced plan holds ten `api` steps and no `cli`
 
 #### Scenario: The plan ends with the register and credential steps of invoices and erp
 - **WHEN** `seedPlan(STACK_SEED, "http://localhost:8180/realms/ursitoare")` runs and its last four steps are read (rows S1 to S4 of test-plan.md)

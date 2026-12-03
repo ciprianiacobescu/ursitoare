@@ -124,7 +124,8 @@
             "openspec:add-llm-providers",
             "openspec:add-call-journal",
             "openspec:add-model-profiles",
-            "openspec:add-profile-validation"
+            "openspec:add-profile-validation",
+            "openspec:add-model-grants"
           ]
         },
         {
@@ -132,6 +133,7 @@
           "depends_on": [
             "openspec:add-authority-differ",
             "openspec:add-model-profiles",
+            "openspec:add-profile-validation",
             "openspec:add-profile-editing"
           ]
         },
@@ -140,7 +142,8 @@
           "depends_on": [
             "openspec:add-llm-providers",
             "openspec:add-model-profiles",
-            "openspec:add-profile-validation"
+            "openspec:add-profile-validation",
+            "openspec:add-profile-editing"
           ]
         },
         {
@@ -190,7 +193,8 @@
             "openspec:add-llm-openai-ollama",
             "openspec:add-model-profiles",
             "openspec:add-profile-editing",
-            "openspec:add-profile-routes"
+            "openspec:add-profile-routes",
+            "openspec:add-llm-node-runtimes"
           ]
         },
         {
