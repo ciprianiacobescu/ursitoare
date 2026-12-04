@@ -151,18 +151,144 @@ export function toCedarArgs(
   return { ok: true, args: result, unconstrained };
 }
 
-export function policyTokens(_texts: readonly string[]): ReadonlySet<string> {
-  throw new Error("not implemented");
+const WORD_PATTERN = /[A-Za-z0-9_]/;
+
+function isWordChar(ch: string): boolean {
+  return WORD_PATTERN.test(ch);
 }
 
-export function usesWholeArgs(_texts: readonly string[]): boolean {
-  throw new Error("not implemented");
+function isGap(ch: string): boolean {
+  return ch === " " || ch === "\t" || ch === "\r" || ch === "\n";
+}
+
+function skipGap(text: string, pos: number): number {
+  let index = pos;
+  while (index < text.length && isGap(text.charAt(index))) index += 1;
+  return index;
+}
+
+function wordAt(text: string, pos: number): string {
+  let end = pos;
+  while (end < text.length && isWordChar(text.charAt(end))) end += 1;
+  return text.slice(pos, end);
+}
+
+function matchesHas(text: string, pos: number): boolean {
+  if (text.slice(pos, pos + 3) !== "has") return false;
+  const after = text.charAt(pos + 3);
+  return after === "" || !isWordChar(after);
+}
+
+interface CleanedText {
+  readonly text: string;
+  readonly terminated: boolean;
+}
+
+function cleanText(text: string): CleanedText {
+  let result = "";
+  let index = 0;
+  while (index < text.length) {
+    const ch = text.charAt(index);
+    if (ch === '"') {
+      let end = index + 1;
+      while (end < text.length && text.charAt(end) !== '"') end += 1;
+      if (end >= text.length) return { text: result, terminated: false };
+      result += text.slice(index + 1, end) === "args" ? '"args"' : '""';
+      index = end + 1;
+    } else if (ch === "/" && text.charAt(index + 1) === "/") {
+      result += "//";
+      while (index < text.length && text.charAt(index) !== "\n") index += 1;
+    } else {
+      result += ch;
+      index += 1;
+    }
+  }
+  return { text: result, terminated: true };
+}
+
+function stringEnd(text: string, pos: number): number {
+  let end = pos + 1;
+  while (end < text.length && text.charAt(end) !== '"') end += 1;
+  return end;
+}
+
+function argsFollowIsValid(text: string, pos: number): boolean {
+  const start = skipGap(text, pos);
+  if (start >= text.length) return false;
+  const ch = text.charAt(start);
+  if (ch === ".") {
+    return wordAt(text, skipGap(text, start + 1)) !== "";
+  }
+  if (ch === "[") {
+    return text.charAt(skipGap(text, start + 1)) === '"';
+  }
+  return matchesHas(text, start);
+}
+
+function contextFollowIsValid(text: string, end: number): boolean {
+  const start = skipGap(text, end);
+  if (matchesHas(text, start)) return true;
+  const ch = text.charAt(start);
+  if (ch === ".") {
+    const nameStart = skipGap(text, start + 1);
+    const name = wordAt(text, nameStart);
+    if (name === "") return false;
+    if (name === "args") return argsFollowIsValid(text, nameStart + name.length);
+    return true;
+  }
+  if (ch === "[") {
+    const quote = skipGap(text, start + 1);
+    if (text.charAt(quote) !== '"') return false;
+    const close = stringEnd(text, quote);
+    if (close >= text.length) return false;
+    const name = text.slice(quote + 1, close);
+    const bracket = skipGap(text, close + 1);
+    if (text.charAt(bracket) !== "]") return false;
+    if (name === "args") return argsFollowIsValid(text, bracket + 1);
+    return true;
+  }
+  return false;
+}
+
+export function policyTokens(texts: readonly string[]): ReadonlySet<string> {
+  const result = new Set<string>();
+  for (const text of texts) {
+    for (const match of text.matchAll(/[A-Za-z0-9_]+/g)) {
+      const token = match[0];
+      if (token !== undefined) result.add(token);
+    }
+  }
+  return result;
+}
+
+export function usesWholeArgs(texts: readonly string[]): boolean {
+  for (const text of texts) {
+    if (text.includes("\\")) return true;
+  }
+  for (const raw of texts) {
+    const cleaned = cleanText(raw);
+    if (!cleaned.terminated) return true;
+    const text = cleaned.text;
+    for (const match of text.matchAll(/[A-Za-z0-9_]+/g)) {
+      const token = match[0];
+      const start = match.index;
+      if (token === "context" && start !== undefined && !contextFollowIsValid(text, start + token.length)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function narrowDecimalArgs(
-  _types: Readonly<Record<string, ToolArgType>>,
-  _named: ReadonlySet<string>,
-  _keepAll?: boolean,
+  types: Readonly<Record<string, ToolArgType>>,
+  named: ReadonlySet<string>,
+  keepAll?: boolean,
 ): Readonly<Record<string, ToolArgType>> {
-  throw new Error("not implemented");
+  const result: Record<string, ToolArgType> = {};
+  for (const [name, type] of Object.entries(types)) {
+    if (type === "decimal" && keepAll !== true && !named.has(name)) continue;
+    result[name] = type;
+  }
+  return result;
 }
