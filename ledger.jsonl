@@ -43,3 +43,4 @@
 {"at":"2026-12-04T20:50:45Z","branch":"l4/archive/openspec/add-fake-llm-provider","head":"4f4be94ad6226bda4a0634c3617455726d81833e","type":"unit.branch_deleted","unit":"openspec:add-fake-llm-provider"}
 {"at":"2026-12-04T20:50:47Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-fake-llm-cassettes"}
 {"at":"2026-12-04T20:50:47Z","run":"r-20261204T2050Z-22ab","type":"unit.dispatched","unit":"openspec:add-fake-llm-cassettes"}
+{"at":"2026-12-04T21:59:23Z","detail":"awaiting_human: no new answers (open: Q-001) (escalated to a person: Q-001)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-fake-llm-cassettes"}
