@@ -2,7 +2,7 @@ Tests follow `test-plan.md`, `test-plan-recorder.md` and `test-plan-transcripts.
 
 ## 1. The key
 
-- [ ] 1.1 Proves scenario "Keys ignore layout and follow every value". Write `test/support/fake-llm/cassette.test.ts` first (rows K1 to K4), then replace the `cassetteKey` and `replayCassette` stubs in `test/support/fake-llm/cassette.ts` (the local canonical writer; `cassetteOf` stays a stub until 3.2) and create `test/support/fake-llm/events.ts` holding the shape list `SHAPES` only (internal; types only from `index.ts`). Run `pnpm run test test/support/fake-llm/cassette.test.ts`
+- [x] 1.1 Proves scenario "Keys ignore layout and follow every value". Write `test/support/fake-llm/cassette.test.ts` first (rows K1 to K4), then replace the `cassetteKey` and `replayCassette` stubs in `test/support/fake-llm/cassette.ts` (the local canonical writer; `cassetteOf` stays a stub until 3.2) and create `test/support/fake-llm/events.ts` holding the shape list `SHAPES` only (internal; types only from `index.ts`). Run `pnpm run test test/support/fake-llm/cassette.test.ts`
 
 ## 2. The sanitiser
 
