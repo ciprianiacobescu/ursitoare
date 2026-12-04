@@ -2,7 +2,7 @@ Tests follow `test-plan.md` and `test-plan-wire.md` (constants, bodies and build
 
 ## 1. The refusal pipeline
 
-- [ ] 1.1 Proves scenario "Refusals come in the fixed order and each has its own body". Write `test/support/fake-llm/transport.test.ts` first (rows T1 to T15, every passing request on F1 so it answers 404 `fake_llm_no_rule`; the `calls()` parts of T1, T5, T10, T11 and T12 are task 4.1's), then replace the constants and the `startFakeLlm` stub in `test/support/fake-llm/index.ts` (listener on port 0 opened last, `close()` memoised; `calls`, `addRule`, `setDefaults` and `reset` still throw) and create `test/support/fake-llm/server.ts` (checks 1 to 6, the two diagnostic headers, 404 `fake_llm_no_rule` for everything that passes) and `test/support/fake-llm/shapes.ts` (`parseRequest` only: the strict body rules of the first requirement). Run `pnpm run test test/support/fake-llm/transport.test.ts`
+- [x] 1.1 Proves scenario "Refusals come in the fixed order and each has its own body". Write `test/support/fake-llm/transport.test.ts` first (rows T1 to T15, every passing request on F1 so it answers 404 `fake_llm_no_rule`; the `calls()` parts of T1, T5, T10, T11 and T12 are task 4.1's), then replace the constants and the `startFakeLlm` stub in `test/support/fake-llm/index.ts` (listener on port 0 opened last, `close()` memoised; `calls`, `addRule`, `setDefaults` and `reset` still throw) and create `test/support/fake-llm/server.ts` (checks 1 to 6, the two diagnostic headers, 404 `fake_llm_no_rule` for everything that passes) and `test/support/fake-llm/shapes.ts` (`parseRequest` only: the strict body rules of the first requirement). Run `pnpm run test test/support/fake-llm/transport.test.ts`
 
 ## 2. Anthropic Messages
 

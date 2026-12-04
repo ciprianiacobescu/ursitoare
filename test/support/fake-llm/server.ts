@@ -1,0 +1,234 @@
+import http from "node:http";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import type { Socket } from "node:net";
+
+import type { FakeLlmOptions, LlmShape } from "./index.ts";
+import { FAKE_LLM_HOST, SHAPE_PATHS } from "./index.ts";
+import { parseRequest } from "./shapes.ts";
+
+const MAX_BODY_BYTES = 1048576;
+
+export interface FakeLlmServer {
+  readonly origin: string;
+  close(): Promise<void>;
+}
+
+type AuthSeen = "x-api-key" | "authorization" | "none";
+
+interface BodyRead {
+  body: Buffer;
+  tooLarge: boolean;
+}
+
+interface Refusal {
+  status: number;
+  body: { error: string };
+}
+
+function rawHeader(req: IncomingMessage, name: string): string | null {
+  const value = req.headers[name];
+  if (value === undefined) {
+    return null;
+  }
+  return Array.isArray(value) ? (value[0] ?? null) : value;
+}
+
+function pathOf(url: string): string {
+  const query = url.indexOf("?");
+  return query === -1 ? url : url.slice(0, query);
+}
+
+function shapeForPath(path: string): LlmShape | undefined {
+  for (const shape of Object.keys(SHAPE_PATHS) as LlmShape[]) {
+    if (SHAPE_PATHS[shape] === path) {
+      return shape;
+    }
+  }
+  return undefined;
+}
+
+function authSeenOf(req: IncomingMessage): AuthSeen {
+  if (req.headers["x-api-key"] !== undefined) {
+    return "x-api-key";
+  }
+  if (req.headers.authorization !== undefined) {
+    return "authorization";
+  }
+  return "none";
+}
+
+function credentialRefusal(shape: LlmShape, req: IncomingMessage): Refusal | null {
+  const apiKey = rawHeader(req, "x-api-key");
+  const authorization = rawHeader(req, "authorization");
+  if (apiKey !== null && authorization !== null) {
+    return { status: 400, body: { error: "two_credentials" } };
+  }
+  if (shape === "anthropic_messages") {
+    if (apiKey === null || apiKey === "") {
+      return { status: 401, body: { error: "missing_credential" } };
+    }
+    const version = rawHeader(req, "anthropic-version");
+    if (version === null || version === "") {
+      return { status: 400, body: { error: "missing_anthropic_version" } };
+    }
+    return null;
+  }
+  if (shape === "openai_responses" || shape === "openai_chat") {
+    if (authorization === null || !/^bearer\s+\S/i.test(authorization)) {
+      return { status: 401, body: { error: "missing_credential" } };
+    }
+    return null;
+  }
+  return null;
+}
+
+function readBody(req: IncomingMessage): Promise<BodyRead | null> {
+  return new Promise((resolve) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    let settled = false;
+    const finish = (result: BodyRead | null): void => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      resolve(result);
+    };
+    req.on("data", (chunk: Buffer) => {
+      size += chunk.length;
+      if (size <= MAX_BODY_BYTES) {
+        chunks.push(chunk);
+      }
+    });
+    req.on("end", () => {
+      const tooLarge = size > MAX_BODY_BYTES;
+      finish({ body: tooLarge ? Buffer.alloc(0) : Buffer.concat(chunks), tooLarge });
+    });
+    req.on("aborted", () => finish(null));
+    req.on("error", () => finish(null));
+    req.on("close", () => {
+      if (!req.complete) {
+        finish(null);
+      }
+    });
+  });
+}
+
+function respond(
+  res: ServerResponse,
+  status: number,
+  body: unknown,
+  headers: Record<string, string> = {},
+): void {
+  if (res.destroyed || res.writableEnded) {
+    return;
+  }
+  const text = JSON.stringify(body);
+  res.writeHead(status, {
+    "content-type": "application/json; charset=utf-8",
+    "content-length": String(Buffer.byteLength(text)),
+    ...headers,
+  });
+  res.end(text);
+}
+
+function diagnosticHeaders(req: IncomingMessage): Record<string, string> {
+  const headers: Record<string, string> = { "x-fake-llm-auth": authSeenOf(req) };
+  const call = rawHeader(req, "x-ursitoare-call");
+  if (call !== null) {
+    headers["x-fake-llm-call"] = call;
+  }
+  return headers;
+}
+
+export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLlmServer> {
+  const strict = opts.strict ?? true;
+  let port = 0;
+  const sockets = new Set<Socket>();
+
+  async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
+    const diagnostics = diagnosticHeaders(req);
+    const host = (rawHeader(req, "host") ?? "").toLowerCase();
+    if (host !== FAKE_LLM_HOST && host !== `127.0.0.1:${port}`) {
+      req.resume();
+      respond(res, 421, { error: "misdirected_request" }, diagnostics);
+      return;
+    }
+
+    const path = pathOf(req.url ?? "/");
+    const shape = shapeForPath(path);
+    if (shape === undefined) {
+      req.resume();
+      respond(res, 404, { error: "not_found" }, diagnostics);
+      return;
+    }
+
+    if (req.method !== "POST") {
+      req.resume();
+      respond(res, 405, { error: "method_not_allowed" }, { ...diagnostics, allow: "POST" });
+      return;
+    }
+
+    const read = await readBody(req);
+    if (read === null) {
+      return;
+    }
+
+    const refusal = credentialRefusal(shape, req);
+    if (refusal !== null) {
+      respond(res, refusal.status, refusal.body, diagnostics);
+      return;
+    }
+
+    if (read.tooLarge) {
+      respond(res, 413, { error: "body_too_large" }, diagnostics);
+      return;
+    }
+
+    if (parseRequest(shape, read.body, strict) === null) {
+      respond(res, 400, { error: "invalid_body" }, diagnostics);
+      return;
+    }
+
+    respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
+  }
+
+  const server = http.createServer((req, res) => {
+    handle(req, res).catch(() => {
+      if (!res.headersSent) {
+        respond(res, 500, { error: "internal" }, diagnosticHeaders(req));
+      } else {
+        res.destroy();
+      }
+    });
+  });
+  server.on("connection", (socket: Socket) => {
+    sockets.add(socket);
+    socket.on("close", () => sockets.delete(socket));
+  });
+
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", () => resolve());
+  });
+  const address = server.address();
+  if (address === null || typeof address === "string") {
+    server.close();
+    throw new Error("fake llm listener has no port");
+  }
+  port = address.port;
+
+  let closing: Promise<void> | undefined;
+  return {
+    origin: `http://127.0.0.1:${port}`,
+    close(): Promise<void> {
+      closing ??= new Promise<void>((resolve) => {
+        server.close(() => resolve());
+        for (const socket of sockets) {
+          socket.destroy();
+        }
+      });
+      return closing;
+    },
+  };
+}
