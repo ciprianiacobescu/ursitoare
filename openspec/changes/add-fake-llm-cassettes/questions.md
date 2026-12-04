@@ -11,14 +11,14 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
+| Q-001 | answered | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: test/support/fake-llm/sanitise.test.ts:47
 
-- **Status:** open
+- **Status:** answered
 - **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The implementer is right that line 47 (sanitise(S1, []) === S1) contradicts the requirement and Z2: S1 holds string values of id/request_id/organization/account and msg_/req_/chatcmpl-/resp_ tokens, which sanitise replaces whatever the secrets list. But the clarifier suggestion (expect S1_SANITISED) is also wrong: S1_SANITISED has "note":"echo REDACTED", and the key "k-rec-6d2f41a7" is only removed as a secret; it matches none of the four token prefixes, so with [] it stays and the corrected assertion would still fail on note. The right fix is option 2 or 3 (a plain text with nothing to redact, as the plan's Z3 "sanitise(text, [])" means), which changes a frozen test file; an answer from me cannot open it and I cannot accept an incorrect suggestion, so a person must apply option 2 or 3.
 - **Blocking tasks:** 2.1
 - **Kind:** technical
@@ -39,3 +39,6 @@ Edit `test/support/fake-llm/sanitise.test.ts`: replace line 47 `assert.equal(san
 
 ### Answer
 <!-- write below this line -->
+Take option 2. Edit `test/support/fake-llm/sanitise.test.ts`: replace line 47 `assert.equal(sanitised(S1, []), S1);` with `assert.equal(sanitised('{"a":"b"}', []), '{"a":"b"}');` and change nothing else in that file.
+
+Why (verified against the spec on this branch): the sanitiser requirement replaces the string values of id, request_id, organization and account and the msg_/chatcmpl-/resp_/req_ tokens whatever the secrets list, and Z2 asserts that with an empty list, so sanitise(S1, []) can never equal S1. test-plan-recorder.md Z3 says sanitise(text, []) of a text with nothing to redact returns it unchanged; option 2 is that row. Option 1 (the clarifier's suggestion) is also wrong: with no secrets the key in "note" is not removed (it matches none of the four token prefixes), so the result is not S1_SANITISED. Option 3 drops the Z3 empty-list check altogether. Z1, Z2, Z4 and Z5/L1 keep the id and token coverage.
