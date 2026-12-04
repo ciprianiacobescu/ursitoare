@@ -204,7 +204,7 @@ export function resolveReply(
   request: JsonObject,
   reply: FakeLlmReply,
 ): ResolvedReply {
-  const text = reply.text ?? "";
+  const text = reply.text ?? (reply.json === undefined ? "" : JSON.stringify(reply.json));
   const prompt = flattenPrompt(shape, request);
   const usage = reply.usage ?? {
     input: Math.ceil((prompt.system.length + prompt.user.length) / 4),

@@ -20,7 +20,7 @@ Tests follow `test-plan.md` and `test-plan-wire.md` (constants, bodies and build
 
 ## 5. Rules
 
-- [ ] 5.1 Proves scenario "Rule order, lists, retirement and added rules" and the `json` half of "Structured replies, default and explicit usage, model and stop". Write `test/support/fake-llm/rules.test.ts` first (S1 to S5; `addRule` throws at red), then implement the `rules` option, matching, reply lists, `times`, `addRule`, the rule-id checks (pattern and uniqueness, `RangeError`, for `startFakeLlm` and `addRule`) and `json` (`ruleId` in the records). Run `pnpm run test test/support/fake-llm/rules.test.ts`
+- [x] 5.1 Proves scenario "Rule order, lists, retirement and added rules" and the `json` half of "Structured replies, default and explicit usage, model and stop". Write `test/support/fake-llm/rules.test.ts` first (S1 to S5; `addRule` throws at red), then implement the `rules` option, matching, reply lists, `times`, `addRule`, the rule-id checks (pattern and uniqueness, `RangeError`, for `startFakeLlm` and `addRule`) and `json` (`ruleId` in the records). Run `pnpm run test test/support/fake-llm/rules.test.ts`
 
 ## 6. Stream knobs and errors
 

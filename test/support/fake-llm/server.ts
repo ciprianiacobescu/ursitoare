@@ -3,7 +3,7 @@ import http from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Socket } from "node:net";
 
-import type { FakeLlmCall, FakeLlmOptions, LlmShape } from "./index.ts";
+import type { FakeLlmCall, FakeLlmOptions, FakeLlmReply, FakeLlmRule, LlmShape } from "./index.ts";
 import { FAKE_LLM_HOST, SHAPE_PATHS } from "./index.ts";
 import {
   anthropicBuffered,
@@ -26,7 +26,111 @@ const MAX_BODY_BYTES = 1048576;
 export interface FakeLlmServer {
   readonly origin: string;
   calls(filter?: { shape?: LlmShape; callHeader?: string }): FakeLlmCall[];
+  addRule(rule: FakeLlmRule): void;
   close(): Promise<void>;
+}
+
+interface RuleState {
+  id: string;
+  when: FakeLlmRule["when"];
+  reply: FakeLlmRule["reply"];
+  times: number | undefined;
+  matches: number;
+}
+
+const RULE_ID_PATTERN = /^[a-z][a-z0-9_-]{0,63}$/;
+
+function invalidRule(message: string): RangeError {
+  return new RangeError(message);
+}
+
+function checkRuleId(id: unknown): asserts id is string {
+  if (typeof id !== "string" || !RULE_ID_PATTERN.test(id)) {
+    throw invalidRule(`rule id ${JSON.stringify(id)} is not a valid id`);
+  }
+}
+
+function ruleStateOf(rule: FakeLlmRule): RuleState {
+  checkRuleId(rule.id);
+  return {
+    id: rule.id,
+    when: rule.when,
+    reply: rule.reply,
+    times: rule.times,
+    matches: 0,
+  };
+}
+
+function ruleStateList(rules: readonly FakeLlmRule[]): RuleState[] {
+  const states = rules.map(ruleStateOf);
+  const ids = new Set<string>();
+  for (const state of states) {
+    if (ids.has(state.id)) {
+      throw invalidRule(`rule id ${state.id} is already live`);
+    }
+    ids.add(state.id);
+  }
+  return states;
+}
+
+interface PromptText {
+  system: string;
+  user: string;
+}
+
+function ruleMatches(
+  rule: RuleState,
+  shape: LlmShape,
+  model: string,
+  prompt: PromptText,
+  schemaKeys: readonly string[],
+): boolean {
+  if (rule.times !== undefined && rule.matches >= rule.times) {
+    return false;
+  }
+  const when = rule.when;
+  if (when.shape !== undefined && when.shape !== shape) {
+    return false;
+  }
+  if (when.model !== undefined && when.model !== model) {
+    return false;
+  }
+  if (when.systemIncludes !== undefined && !prompt.system.includes(when.systemIncludes)) {
+    return false;
+  }
+  if (when.userIncludes !== undefined && !prompt.user.includes(when.userIncludes)) {
+    return false;
+  }
+  if (when.schemaHasKey !== undefined && !schemaKeys.includes(when.schemaHasKey)) {
+    return false;
+  }
+  return true;
+}
+
+function replyForMatch(rule: RuleState): FakeLlmReply {
+  const reply = rule.reply;
+  if (!Array.isArray(reply)) {
+    return reply as FakeLlmReply;
+  }
+  const index = Math.min(rule.matches, reply.length - 1);
+  return (reply[index] ?? {}) as FakeLlmReply;
+}
+
+function selectRule(
+  rules: readonly RuleState[],
+  shape: LlmShape,
+  model: string,
+  prompt: PromptText,
+  schemaKeys: readonly string[],
+): { id: string; reply: FakeLlmReply } | null {
+  for (const rule of rules) {
+    if (ruleMatches(rule, shape, model, prompt, schemaKeys)) {
+      const reply = replyForMatch(rule);
+      rule.matches += 1;
+      return { id: rule.id, reply };
+    }
+  }
+  return null;
 }
 
 type AuthSeen = "x-api-key" | "authorization" | "none";
@@ -201,10 +305,15 @@ function diagnosticHeaders(req: IncomingMessage): Record<string, string> {
 
 export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLlmServer> {
   const strict = opts.strict ?? true;
+  const rules = ruleStateList(opts.rules ?? []);
   let port = 0;
   let nextSeq = 0;
   const records: FakeLlmCall[] = [];
   const sockets = new Set<Socket>();
+
+  function liveRuleIds(): Set<string> {
+    return new Set(rules.map((rule) => rule.id));
+  }
 
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const diagnostics = diagnosticHeaders(req);
@@ -282,14 +391,22 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     call.user = prompt.user;
     call.schemaKeys = schemaKeysOf(shape, body);
 
-    const fallback = opts.fallback;
-    if (fallback === undefined || fallback === null) {
-      record(404);
-      respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
-      return;
+    const selected = selectRule(rules, shape, call.model, prompt, call.schemaKeys);
+    let replySource: FakeLlmReply;
+    if (selected !== null) {
+      call.ruleId = selected.id;
+      replySource = selected.reply;
+    } else {
+      const fallback = opts.fallback;
+      if (fallback === undefined || fallback === null) {
+        record(404);
+        respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
+        return;
+      }
+      replySource = fallback;
     }
 
-    const reply = resolveReply(shape, body, fallback);
+    const reply = resolveReply(shape, body, replySource);
     record(200);
     if (shape === "anthropic_messages") {
       if (body.stream === true) {
@@ -365,6 +482,13 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
         .filter((call) => filter?.shape === undefined || call.shape === filter.shape)
         .filter((call) => filter?.callHeader === undefined || call.callHeader === filter.callHeader)
         .map((call) => ({ ...call, schemaKeys: [...call.schemaKeys] }));
+    },
+    addRule(rule: FakeLlmRule): void {
+      const state = ruleStateOf(rule);
+      if (liveRuleIds().has(state.id)) {
+        throw invalidRule(`rule id ${state.id} is already live`);
+      }
+      rules.push(state);
     },
     close(): Promise<void> {
       closing ??= new Promise<void>((resolve) => {
