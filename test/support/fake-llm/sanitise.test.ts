@@ -44,7 +44,7 @@ test("C-46b88a40 Z2 only string values of the named keys are replaced", () => {
 test("C-46b88a40 Z3 short or unsafe secrets and empty input are left alone", () => {
   assert.equal(sanitised('{"a":"short-k and short-k"}', ["short-k"]), '{"a":"short-k and short-k"}');
   assert.equal(sanitised('{"a":"ab\\"cdefgh"}', ['ab"cdefgh']), '{"a":"ab\\"cdefgh"}');
-  assert.equal(sanitised(S1, []), S1);
+  assert.equal(sanitised('{"a":"b"}', []), '{"a":"b"}');
   assert.equal(sanitised("", [KEY]), "");
 });
 

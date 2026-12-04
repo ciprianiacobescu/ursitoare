@@ -6,7 +6,7 @@ Tests follow `test-plan.md`, `test-plan-recorder.md` and `test-plan-transcripts.
 
 ## 2. The sanitiser
 
-- [ ] 2.1 Proves scenario "Secrets, ids and tokens go and the structure stays" (rows Z1 to Z4; Z5 is task 3.1's). Write `test/support/fake-llm/sanitise.test.ts` first, then replace the `sanitise` stub in `test/support/fake-llm/transcripts.ts`. Run `pnpm run test test/support/fake-llm/sanitise.test.ts`
+- [x] 2.1 Proves scenario "Secrets, ids and tokens go and the structure stays" (rows Z1 to Z4; Z5 is task 3.1's). Write `test/support/fake-llm/sanitise.test.ts` first, then replace the `sanitise` stub in `test/support/fake-llm/transcripts.ts`. Run `pnpm run test test/support/fake-llm/sanitise.test.ts`
 
 ## 3. Transcripts and cassettes from them
 

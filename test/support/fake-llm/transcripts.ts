@@ -28,6 +28,26 @@ export function replyOfTranscript(_t: Transcript): FakeLlmReply {
   throw new Error("not implemented");
 }
 
-export function sanitise(_text: string, _secrets: readonly string[]): string {
-  throw new Error("not implemented");
+export function sanitise(text: string, secrets: readonly string[]): string {
+  let result = text;
+  const usable = secrets
+    .filter(
+      (secret) =>
+        secret.length >= 8 &&
+        ![...secret].some((ch) => {
+          const code = ch.codePointAt(0) ?? 0;
+          return ch === '"' || ch === "'" || ch === "\\" || code < 0x20 || code === 0x7f;
+        }),
+    )
+    .slice()
+    .sort((a, b) => b.length - a.length);
+  for (const secret of usable) {
+    result = result.split(secret).join("REDACTED");
+  }
+  result = result.replace(
+    /("(?:id|request_id|organization|account)"\s*:\s*)"(?:[^"\\]|\\.)*"/g,
+    '$1"REDACTED"',
+  );
+  result = result.replace(/\b(?:msg_|chatcmpl-|resp_|req_)[A-Za-z0-9_-]+/g, "REDACTED");
+  return result;
 }
