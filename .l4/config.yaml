@@ -311,9 +311,9 @@ roles:
   # 2026-12-04 00:20Z (delegate): that happened twice (hy4 at ee1352d2: "base-path depends_on []", false; nemotron at
   # 6f7317ff: "a dry run uses the mock port", false: a dry run is mode stub and only mock uses the mock port). The
   # round at the next push re-reads only add-web-llm-runs and batch:m9-llm, so claude-judge goes first for it (the
-  # M8 precedent, rounds 6-7). RESTORE free-first (drop this claude-judge line) once the review records.
+  # M8 precedent, rounds 6-7). Restored free-first 2026-12-04 00:30Z: round 5 recorded 30/30 READY at 66fc1e9d
+  # (claude-judge read add-web-llm-runs and the batch, $8.68).
   plan_judges:
-  - claude-judge
   - hy4-judge
   - nemotron-judge
   - mimo-go-judge
