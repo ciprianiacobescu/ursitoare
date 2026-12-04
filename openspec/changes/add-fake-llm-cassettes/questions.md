@@ -19,6 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 ## Q-001: test/support/fake-llm/sanitise.test.ts:47
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The implementer is right that line 47 (sanitise(S1, []) === S1) contradicts the requirement and Z2: S1 holds string values of id/request_id/organization/account and msg_/req_/chatcmpl-/resp_ tokens, which sanitise replaces whatever the secrets list. But the clarifier suggestion (expect S1_SANITISED) is also wrong: S1_SANITISED has "note":"echo REDACTED", and the key "k-rec-6d2f41a7" is only removed as a secret; it matches none of the four token prefixes, so with [] it stays and the corrected assertion would still fail on note. The right fix is option 2 or 3 (a plain text with nothing to redact, as the plan's Z3 "sanitise(text, [])" means), which changes a frozen test file; an answer from me cannot open it and I cannot accept an incorrect suggestion, so a person must apply option 2 or 3.
 - **Blocking tasks:** 2.1
 - **Kind:** technical
 - **Asked:** 2026-12-04T21:56Z by deepseek-free, run r-20261204T2050Z-22ab, task 2.1
