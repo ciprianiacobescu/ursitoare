@@ -360,7 +360,8 @@ function eventText(event: FakeLlmEvent, mode: "sse" | "ndjson"): string {
     return `${JSON.stringify(event.data)}\n`;
   }
   const eventLine = event.event === null ? "" : `event: ${event.event}\n`;
-  return `${eventLine}data: ${JSON.stringify(event.data)}\n\n`;
+  const data = typeof event.data === "string" ? event.data : JSON.stringify(event.data);
+  return `${eventLine}data: ${data}\n\n`;
 }
 
 function writeFlushed(res: ServerResponse, text: string): Promise<void> {
