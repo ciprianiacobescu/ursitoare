@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | none | verdict | Criterion C-69aa2085 (policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › A deploy stores, audits and swaps the tenant's engine): accept as satisfied? |
 | Q-002 | answered | none | verdict | Criterion C-c43f4f58 (policy-deploy › A tenant's set loads lazily and a failed load denies with an error without being cached › Load failures deny with an error and are not cached): accept as satisfie |
 | Q-003 | answered | none | verdict | Criterion C-7d079efc (policy-deploy › The policy routes require deploy_policy and answer with the module's results › The policy routes): accept as satisfied? |
-| Q-004 | open | none | verdict | Criterion C-40162b00 (tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing): accept as satisf |
+| Q-004 | answered | none | verdict | Criterion C-40162b00 (tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing): accept as satisf |
 <!-- l4:index:end -->
 
 ---
@@ -120,7 +120,8 @@ accept The scenario is held by the four frozen tests src/api/policy-routes.test.
 
 ## Q-004: Criterion C-40162b00 (tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing): accept as satisf
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -147,3 +148,4 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The scenario is held by the three frozen tests src/runtimes/invoke/adapter-authorize.test.ts::C-40162b00, which this unit does not edit, so no red record exists by design. They assert rows Q1 to Q3 throw INTERPRETER_TOOL_DENIED adapter_unavailable with check 0 and gateway 0 for an http, mcp and code binding without its adapter; row Q4, a code call with services null, reaches the check once and ends decision_unrecorded with 0 services calls and 0 gateway calls; rows Q5 and Q6 throw INTERPRETER_TOOL_FAILED with details { stage: request, reason } for refused_args, adapter_reason and adapter_error, with no secret_text in the error JSON and 0 check and gateway calls. The judge passed them.
