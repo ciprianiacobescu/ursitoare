@@ -82,7 +82,7 @@ export async function startFakeLlm(opts: FakeLlmOptions = {}): Promise<FakeLlm> 
     origin: server.origin,
     calls: (filter) => server.calls(filter),
     addRule: (rule) => server.addRule(rule),
-    setDefaults: notImplemented,
+    setDefaults: (value) => server.setDefaults(value),
     reset: notImplemented,
     close: () => server.close(),
   };

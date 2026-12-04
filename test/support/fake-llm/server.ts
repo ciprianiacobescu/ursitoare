@@ -27,7 +27,20 @@ export interface FakeLlmServer {
   readonly origin: string;
   calls(filter?: { shape?: LlmShape; callHeader?: string }): FakeLlmCall[];
   addRule(rule: FakeLlmRule): void;
+  setDefaults(defaults: { headerDelayMs?: number; cadenceMs?: number }): void;
   close(): Promise<void>;
+}
+
+interface WriteKnobs {
+  headerDelayMs: number;
+  cadenceMs: number;
+  dropAfterEvents: number | undefined;
+}
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 }
 
 interface RuleState {
@@ -256,40 +269,68 @@ function respond(
   res.end(text);
 }
 
-function respondSse(
-  res: ServerResponse,
-  events: readonly FakeLlmEvent[],
-  headers: Record<string, string>,
-): void {
-  if (res.destroyed || res.writableEnded) {
-    return;
+function eventText(event: FakeLlmEvent, mode: "sse" | "ndjson"): string {
+  if (mode === "ndjson") {
+    return `${JSON.stringify(event.data)}\n`;
   }
-  res.writeHead(200, {
-    "content-type": "text/event-stream; charset=utf-8",
-    "cache-control": "no-cache",
-    ...headers,
-  });
-  for (const event of events) {
-    const eventLine = event.event === null ? "" : `event: ${event.event}\n`;
-    res.write(`${eventLine}data: ${JSON.stringify(event.data)}\n\n`);
-  }
-  res.end();
+  const eventLine = event.event === null ? "" : `event: ${event.event}\n`;
+  return `${eventLine}data: ${JSON.stringify(event.data)}\n\n`;
 }
 
-function respondNdjson(
+function writeFlushed(res: ServerResponse, text: string): Promise<void> {
+  return new Promise((resolve) => {
+    if (res.destroyed) {
+      resolve();
+      return;
+    }
+    const settle = (): void => {
+      res.off("close", settle);
+      res.off("error", settle);
+      resolve();
+    };
+    res.once("close", settle);
+    res.once("error", settle);
+    res.write(text, settle);
+  });
+}
+
+async function writeEvents(
   res: ServerResponse,
   events: readonly FakeLlmEvent[],
+  mode: "sse" | "ndjson",
   headers: Record<string, string>,
-): void {
+  knobs: WriteKnobs,
+): Promise<void> {
+  if (knobs.headerDelayMs > 0) {
+    await delay(knobs.headerDelayMs);
+  }
   if (res.destroyed || res.writableEnded) {
     return;
   }
+  if (knobs.dropAfterEvents === 0 && events.length > 0) {
+    res.destroy();
+    return;
+  }
   res.writeHead(200, {
-    "content-type": "application/x-ndjson; charset=utf-8",
+    "content-type":
+      mode === "sse" ? "text/event-stream; charset=utf-8" : "application/x-ndjson; charset=utf-8",
+    ...(mode === "sse" ? { "cache-control": "no-cache" } : {}),
     ...headers,
   });
-  for (const event of events) {
-    res.write(`${JSON.stringify(event.data)}\n`);
+  for (let index = 0; index < events.length; index += 1) {
+    if (index > 0 && knobs.cadenceMs > 0) {
+      await delay(knobs.cadenceMs);
+    }
+    if (res.destroyed) {
+      return;
+    }
+    const text = eventText(events[index] as FakeLlmEvent, mode);
+    if (knobs.dropAfterEvents === index + 1 && events.length > index + 1) {
+      await writeFlushed(res, text);
+      res.destroy();
+      return;
+    }
+    res.write(text);
   }
   res.end();
 }
@@ -306,6 +347,7 @@ function diagnosticHeaders(req: IncomingMessage): Record<string, string> {
 export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLlmServer> {
   const strict = opts.strict ?? true;
   const rules = ruleStateList(opts.rules ?? []);
+  const defaults: { headerDelayMs?: number; cadenceMs?: number } = {};
   let port = 0;
   let nextSeq = 0;
   const records: FakeLlmCall[] = [];
@@ -407,11 +449,19 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     }
 
     const reply = resolveReply(shape, body, replySource);
+    const knobs: WriteKnobs = {
+      headerDelayMs: replySource.headerDelayMs ?? defaults.headerDelayMs ?? 0,
+      cadenceMs: replySource.cadenceMs ?? defaults.cadenceMs ?? 0,
+      dropAfterEvents: replySource.dropAfterEvents,
+    };
     record(200);
     if (shape === "anthropic_messages") {
       if (body.stream === true) {
-        respondSse(res, anthropicStream(seq, reply), diagnostics);
+        await writeEvents(res, anthropicStream(seq, reply), "sse", diagnostics, knobs);
       } else {
+        if (knobs.headerDelayMs > 0) {
+          await delay(knobs.headerDelayMs);
+        }
         respond(res, 200, anthropicBuffered(seq, reply), diagnostics);
       }
       return;
@@ -424,25 +474,34 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
           streamOptions !== null &&
           !Array.isArray(streamOptions) &&
           (streamOptions as Record<string, unknown>).include_usage === true;
-        respondSse(res, chatStream(seq, reply, includeUsage), diagnostics);
+        await writeEvents(res, chatStream(seq, reply, includeUsage), "sse", diagnostics, knobs);
       } else {
+        if (knobs.headerDelayMs > 0) {
+          await delay(knobs.headerDelayMs);
+        }
         respond(res, 200, chatBuffered(seq, reply), diagnostics);
       }
       return;
     }
     if (shape === "openai_responses") {
       if (body.stream === true) {
-        respondSse(res, responsesStream(seq, reply), diagnostics);
+        await writeEvents(res, responsesStream(seq, reply), "sse", diagnostics, knobs);
       } else {
+        if (knobs.headerDelayMs > 0) {
+          await delay(knobs.headerDelayMs);
+        }
         respond(res, 200, responsesBuffered(seq, reply), diagnostics);
       }
       return;
     }
     if (shape === "ollama_chat") {
       if (body.stream === false) {
+        if (knobs.headerDelayMs > 0) {
+          await delay(knobs.headerDelayMs);
+        }
         respond(res, 200, ollamaBuffered(reply), diagnostics);
       } else {
-        respondNdjson(res, ollamaStream(reply), diagnostics);
+        await writeEvents(res, ollamaStream(reply), "ndjson", diagnostics, knobs);
       }
       return;
     }
@@ -489,6 +548,14 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
         throw invalidRule(`rule id ${state.id} is already live`);
       }
       rules.push(state);
+    },
+    setDefaults(value: { headerDelayMs?: number; cadenceMs?: number }): void {
+      if (value.headerDelayMs !== undefined) {
+        defaults.headerDelayMs = value.headerDelayMs;
+      }
+      if (value.cadenceMs !== undefined) {
+        defaults.cadenceMs = value.cadenceMs;
+      }
     },
     close(): Promise<void> {
       closing ??= new Promise<void>((resolve) => {

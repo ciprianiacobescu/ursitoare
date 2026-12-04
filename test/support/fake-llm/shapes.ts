@@ -62,6 +62,7 @@ export interface ResolvedReply {
   usage: { input: number; output: number };
   model: string;
   stop: string;
+  chunks: number;
 }
 
 export interface FakeLlmEvent {
@@ -211,7 +212,7 @@ export function resolveReply(
     output: Math.ceil(text.length / 4),
   };
   const model = reply.model ?? (typeof request.model === "string" ? request.model : "");
-  return { text, usage, model, stop: reply.stop ?? defaultStop(shape) };
+  return { text, usage, model, stop: reply.stop ?? defaultStop(shape), chunks: reply.chunks ?? 3 };
 }
 
 export function splitText(text: string, chunks: number): string[] {
@@ -278,7 +279,7 @@ export function anthropicStream(seq: number, reply: ResolvedReply): FakeLlmEvent
     { event: "ping", data: { type: "ping" } },
   ];
 
-  for (const text of splitText(reply.text, 3)) {
+  for (const text of splitText(reply.text, reply.chunks)) {
     events.push({
       event: "content_block_delta",
       data: {
@@ -354,7 +355,7 @@ export function chatStream(
     },
   ];
 
-  for (const text of splitText(reply.text, 3)) {
+  for (const text of splitText(reply.text, reply.chunks)) {
     events.push({
       event: null,
       data: withUsage({
@@ -432,7 +433,7 @@ export function responsesStream(seq: number, reply: ResolvedReply): FakeLlmEvent
     output: [],
     usage: null,
   };
-  const deltas = splitText(reply.text, 3);
+  const deltas = splitText(reply.text, reply.chunks);
   const events: FakeLlmEvent[] = [
     {
       event: "response.created",
@@ -548,7 +549,7 @@ export function ollamaBuffered(reply: ResolvedReply): JsonObject {
 
 export function ollamaStream(reply: ResolvedReply): FakeLlmEvent[] {
   const events: FakeLlmEvent[] = [];
-  for (const text of splitText(reply.text, 3)) {
+  for (const text of splitText(reply.text, reply.chunks)) {
     events.push({
       event: null,
       data: {
