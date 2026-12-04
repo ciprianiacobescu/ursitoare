@@ -36,3 +36,4 @@
 {"at":"2026-12-04T18:19:22Z","run":"r-20261204T1819Z-878d","type":"unit.dispatched","unit":"openspec:add-fake-llm-provider"}
 {"at":"2026-12-04T20:42:14Z","head":"e48e4c229d08efb546a6610c2ee3ba1d8810eed0","pr":223,"target_before":"8edda6e4da8120882d8b029b0d7659819a0b4a7e","type":"unit.merge_requested","unit":"openspec:add-fake-llm-provider"}
 {"at":"2026-12-04T20:42:19Z","ci":"not_run","head":"e48e4c229d08efb546a6610c2ee3ba1d8810eed0","merge_commit":"3d937ed78a3c49aa643a0c173e85fde6f16344c6","method":"squash","pr":223,"raced":false,"type":"unit.merged","unit":"openspec:add-fake-llm-provider"}
+{"at":"2026-12-04T20:42:24Z","branch":"l4/openspec/add-fake-llm-provider","head":"e48e4c229d08efb546a6610c2ee3ba1d8810eed0","type":"unit.branch_deleted","unit":"openspec:add-fake-llm-provider"}
