@@ -1,4 +1,4 @@
-# Verification: openspec:add-arg-precision: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-arg-precision: PASS (round 2)
 
 traceability: 13/17 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 13/17 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.9 | base main@bcaa041ad0 contained |
-| 1 | integrity | ok | 1537.2 | 11 sub-checks; scope: 19 changed file(s) |
-| 2 | build | ok | 57.9 |  |
-| 3 | tests | ok | 786.2 |  |
-| 4 | traceability | ok | 0.5 | 13/17 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python |
 | 5 | ui test generation | not_run | 0.0 | the unit changed no file under verifier.playwright.ui_paths |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: src/api/policy-routes.ts, src/grants/args.ts, src/grants/index.ts, src/grants/policy-runtime.ts, src/grants/policy-sets.ts and 1 more |
-| 8 | s1 judge | ok | 1.0 | 17/17 criteria judged by jev |
-| 9 | judge | ok | 365.4 | 1 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -141,6 +141,13 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-40162b00 | ok | 0.070 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-cec72ed8 | ok | 0.930 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-001 accept C-69aa2085 by the delegate (claude-fable-5-1 via claude-code): The scenario is explicitly held by the frozen test src/grants/policy-deploy.test.ts::C-69aa2085, which this unit only edited in place to compute VBASE with policySetVersionOf (task 1.2), so no red record exists by design. The test asserts everything the scenario lists: the record R1 deep-equals the ...
+- Q-002 accept C-c43f4f58 by the delegate (claude-fable-5-1 via claude-code): The scenario is held by the frozen test src/grants/policy-runtime.test.ts::C-c43f4f58, edited in place by task 1.2 only to compute VBASE and VA, so no red record exists by design. The test runs the five steps over a counting pool (reads asserted once per tenant and not for cached checks), a store th...
+- Q-003 accept C-7d079efc by the delegate (claude-fable-5-1 via claude-code): The scenario is held by the four frozen tests src/api/policy-routes.test.ts::C-7d079efc, which the proposal lists as held and not edited by this unit, so no red record exists by design. Together the four tests assert every row: alice 403 on the three routes, the list's pendingGrants 2 then 0 after a...
+- Q-004 accept C-40162b00 by the delegate (claude-fable-5-1 via claude-code): The scenario is held by the three frozen tests src/runtimes/invoke/adapter-authorize.test.ts::C-40162b00, which this unit does not edit, so no red record exists by design. They assert rows Q1 to Q3 throw INTERPRETER_TOOL_DENIED adapter_unavailable with check 0 and gateway 0 for an http, mcp and code...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -152,15 +159,15 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-6cd4d580 | policy-deploy › A runtime and a deploy take extra tenant sources from an optional provider › A failing provider stores nothing | pass | pass | the judge passed it and a discriminating test passes |
 | C-16a1929f | policy-deploy › A runtime and a deploy take extra tenant sources from an optional provider › Without a provider nothing changes | pass | pass | the judge passed it and a discriminating test passes |
 | C-e141164f | policy-deploy › currentExtraSources lists the extra sources of the current set › The extra sources of the current set | pass | pass | the judge passed it and a discriminating test passes |
-| C-69aa2085 | policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › A deploy stores, audits and swaps the tenant's engine | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-69aa2085 | policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › A deploy stores, audits and swaps the tenant's engine | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The scenario is explicitly held by the frozen test src/grants/policy-deploy.test.ts::C-69aa2085, which this unit only edited in place to compute VBASE with policySetVersionOf (task 1.2), so no red record exists by design. The test asserts ... |
 | C-651b4b97 | policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › The audit payload names the extra sources only when there are some | pass | pass | the judge passed it and a discriminating test passes |
-| C-c43f4f58 | policy-deploy › A tenant's set loads lazily and a failed load denies with an error without being cached › Load failures deny with an error and are not cached | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-c43f4f58 | policy-deploy › A tenant's set loads lazily and a failed load denies with an error without being cached › Load failures deny with an error and are not cached | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The scenario is held by the frozen test src/grants/policy-runtime.test.ts::C-c43f4f58, edited in place by task 1.2 only to compute VBASE and VA, so no red record exists by design. The test runs the five steps over a counting pool (reads as... |
 | C-76e24d18 | policy-deploy › A tenant's set loads lazily and a failed load denies with an error without being cached › toolArgs leaves out a decimal no policy names | pass | pass | the judge passed it and a discriminating test passes |
-| C-7d079efc | policy-deploy › The policy routes require deploy_policy and answer with the module's results › The policy routes | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-7d079efc | policy-deploy › The policy routes require deploy_policy and answer with the module's results › The policy routes | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The scenario is held by the four frozen tests src/api/policy-routes.test.ts::C-7d079efc, which the proposal lists as held and not edited by this unit, so no red record exists by design. Together the four tests assert every row: alice 403 o... |
 | C-c10bb497 | policy-deploy › The policy routes require deploy_policy and answer with the module's results › The pending count includes the extra sources | pass | pass | the judge passed it and a discriminating test passes |
 | C-0f4a3213 | policy-deploy › The policy routes require deploy_policy and answer with the module's results › The list counts extra sources and a failing provider is a 500 | pass | pass | the judge passed it and a discriminating test passes |
 | C-c28f570f | tool-invocation › A refusal before the policy point records and sends nothing › Each refusal reason, in order | pass | pass | the judge passed it and a discriminating test passes |
-| C-40162b00 | tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-40162b00 | tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The scenario is held by the three frozen tests src/runtimes/invoke/adapter-authorize.test.ts::C-40162b00, which this unit does not edit, so no red record exists by design. They assert rows Q1 to Q3 throw INTERPRETER_TOOL_DENIED adapter_una... |
 | C-cec72ed8 | tool-invocation › A refusal before the policy point records and sends nothing › An unconvertible argument is named and an unnamed decimal is not checked | pass | pass | the judge passed it and a discriminating test passes |
 
 ## Findings
