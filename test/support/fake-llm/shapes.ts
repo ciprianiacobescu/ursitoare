@@ -151,7 +151,7 @@ function promptFor(shape: LlmShape, request: JsonObject): { system: string; user
   if (shape === "openai_responses") {
     return responsesPrompt(request);
   }
-  if (shape === "openai_chat") {
+  if (shape === "openai_chat" || shape === "ollama_chat") {
     return chatPrompt(request);
   }
   return { system: "", user: "" };
@@ -491,5 +491,42 @@ export function responsesStream(seq: number, reply: ResolvedReply): FakeLlmEvent
       },
     },
   );
+  return events;
+}
+
+function ollamaFinal(reply: ResolvedReply, content: string): JsonObject {
+  return {
+    model: reply.model,
+    created_at: "2026-01-01T00:00:00Z",
+    message: { role: "assistant", content },
+    done: true,
+    done_reason: reply.stop,
+    total_duration: 1,
+    load_duration: 1,
+    prompt_eval_count: reply.usage.input,
+    prompt_eval_duration: 1,
+    eval_count: reply.usage.output,
+    eval_duration: 1,
+  };
+}
+
+export function ollamaBuffered(reply: ResolvedReply): JsonObject {
+  return ollamaFinal(reply, reply.text);
+}
+
+export function ollamaStream(reply: ResolvedReply): FakeLlmEvent[] {
+  const events: FakeLlmEvent[] = [];
+  for (const text of splitText(reply.text, 3)) {
+    events.push({
+      event: null,
+      data: {
+        model: reply.model,
+        created_at: "2026-01-01T00:00:00Z",
+        message: { role: "assistant", content: text },
+        done: false,
+      },
+    });
+  }
+  events.push({ event: null, data: ollamaFinal(reply, "") });
   return events;
 }

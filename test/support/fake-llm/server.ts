@@ -9,6 +9,8 @@ import {
   anthropicStream,
   chatBuffered,
   chatStream,
+  ollamaBuffered,
+  ollamaStream,
   parseRequest,
   resolveReply,
   responsesBuffered,
@@ -162,6 +164,24 @@ function respondSse(
   res.end();
 }
 
+function respondNdjson(
+  res: ServerResponse,
+  events: readonly FakeLlmEvent[],
+  headers: Record<string, string>,
+): void {
+  if (res.destroyed || res.writableEnded) {
+    return;
+  }
+  res.writeHead(200, {
+    "content-type": "application/x-ndjson; charset=utf-8",
+    ...headers,
+  });
+  for (const event of events) {
+    res.write(`${JSON.stringify(event.data)}\n`);
+  }
+  res.end();
+}
+
 function diagnosticHeaders(req: IncomingMessage): Record<string, string> {
   const headers: Record<string, string> = { "x-fake-llm-auth": authSeenOf(req) };
   const call = rawHeader(req, "x-ursitoare-call");
@@ -257,6 +277,14 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
         respondSse(res, responsesStream(seq, reply), diagnostics);
       } else {
         respond(res, 200, responsesBuffered(seq, reply), diagnostics);
+      }
+      return;
+    }
+    if (shape === "ollama_chat") {
+      if (body.stream === false) {
+        respond(res, 200, ollamaBuffered(reply), diagnostics);
+      } else {
+        respondNdjson(res, ollamaStream(reply), diagnostics);
       }
       return;
     }
