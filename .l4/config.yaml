@@ -308,7 +308,12 @@ roles:
   # hy4 first (it answered every M8 subject it got), then nemotron with its full 131k output, mimo on Go (131k,
   # $0.14/$0.28 per million tokens), the free mimo (32k) and kiro while refused. Free judges first, as the owner ruled;
   # claude-judge only by a later delegate decision if a free one misreads the whole-batch subject again.
+  # 2026-12-04 00:20Z (delegate): that happened twice (hy4 at ee1352d2: "base-path depends_on []", false; nemotron at
+  # 6f7317ff: "a dry run uses the mock port", false: a dry run is mode stub and only mock uses the mock port). The
+  # round at the next push re-reads only add-web-llm-runs and batch:m9-llm, so claude-judge goes first for it (the
+  # M8 precedent, rounds 6-7). RESTORE free-first (drop this claude-judge line) once the review records.
   plan_judges:
+  - claude-judge
   - hy4-judge
   - nemotron-judge
   - mimo-go-judge
