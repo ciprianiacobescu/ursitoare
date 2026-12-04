@@ -6,7 +6,7 @@ Tests follow `test-plan.md` and `test-plan-wire.md` (constants, bodies and build
 
 ## 2. Anthropic Messages
 
-- [ ] 2.1 Proves scenario "Buffered and streaming Anthropic answers" and the Anthropic part of "Structured replies, default and explicit usage, model and stop" (S6 to S8 on `RQ_A0`). Write `test/support/fake-llm/anthropic.test.ts` first (A1 to A3, plus S6 to S8 for this shape through `fallback`), then add the reply resolution (text, default usage, model, stop, fixed `chunks` 3), the SSE writer and the Anthropic builders to `shapes.ts` and `server.ts`. Run `pnpm run test test/support/fake-llm/anthropic.test.ts`
+- [x] 2.1 Proves scenario "Buffered and streaming Anthropic answers" and the Anthropic part of "Structured replies, default and explicit usage, model and stop" (S6 to S8 on `RQ_A0`). Write `test/support/fake-llm/anthropic.test.ts` first (A1 to A3, plus S6 to S8 for this shape through `fallback`), then add the reply resolution (text, default usage, model, stop, fixed `chunks` 3), the SSE writer and the Anthropic builders to `shapes.ts` and `server.ts`. Run `pnpm run test test/support/fake-llm/anthropic.test.ts`
 
 ## 3. Chat Completions, Responses, Ollama
 

@@ -4,7 +4,8 @@ import type { Socket } from "node:net";
 
 import type { FakeLlmOptions, LlmShape } from "./index.ts";
 import { FAKE_LLM_HOST, SHAPE_PATHS } from "./index.ts";
-import { parseRequest } from "./shapes.ts";
+import { anthropicBuffered, anthropicStream, parseRequest, resolveReply } from "./shapes.ts";
+import type { FakeLlmEvent } from "./shapes.ts";
 
 const MAX_BODY_BYTES = 1048576;
 
@@ -132,6 +133,25 @@ function respond(
   res.end(text);
 }
 
+function respondSse(
+  res: ServerResponse,
+  events: readonly FakeLlmEvent[],
+  headers: Record<string, string>,
+): void {
+  if (res.destroyed || res.writableEnded) {
+    return;
+  }
+  res.writeHead(200, {
+    "content-type": "text/event-stream; charset=utf-8",
+    "cache-control": "no-cache",
+    ...headers,
+  });
+  for (const event of events) {
+    res.write(`event: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`);
+  }
+  res.end();
+}
+
 function diagnosticHeaders(req: IncomingMessage): Record<string, string> {
   const headers: Record<string, string> = { "x-fake-llm-auth": authSeenOf(req) };
   const call = rawHeader(req, "x-ursitoare-call");
@@ -144,6 +164,7 @@ function diagnosticHeaders(req: IncomingMessage): Record<string, string> {
 export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLlmServer> {
   const strict = opts.strict ?? true;
   let port = 0;
+  let nextSeq = 0;
   const sockets = new Set<Socket>();
 
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -173,6 +194,7 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     if (read === null) {
       return;
     }
+    const seq = (nextSeq += 1);
 
     const refusal = credentialRefusal(shape, req);
     if (refusal !== null) {
@@ -185,12 +207,29 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
       return;
     }
 
-    if (parseRequest(shape, read.body, strict) === null) {
+    const body = parseRequest(shape, read.body, strict);
+    if (body === null) {
       respond(res, 400, { error: "invalid_body" }, diagnostics);
       return;
     }
 
-    respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
+    const fallback = opts.fallback;
+    if (fallback === undefined || fallback === null) {
+      respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
+      return;
+    }
+
+    if (shape !== "anthropic_messages") {
+      respond(res, 500, { error: "internal" }, diagnostics);
+      return;
+    }
+
+    const reply = resolveReply(shape, body, fallback);
+    if (body.stream === true) {
+      respondSse(res, anthropicStream(seq, reply), diagnostics);
+    } else {
+      respond(res, 200, anthropicBuffered(seq, reply), diagnostics);
+    }
   }
 
   const server = http.createServer((req, res) => {
