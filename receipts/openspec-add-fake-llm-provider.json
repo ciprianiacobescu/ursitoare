@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-04T20:48:32Z",
+  "integrated_revision": "3d937ed78a3c49aa643a0c173e85fde6f16344c6",
+  "merge_commit": "3d937ed78a3c49aa643a0c173e85fde6f16344c6",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 223,
+  "receipt_id": "m9/openspec:add-fake-llm-provider/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "e48e4c229d08efb546a6610c2ee3ba1d8810eed0",
+  "spec_digest": "7e49851546893578",
+  "target": "main",
+  "unit_id": "openspec:add-fake-llm-provider"
+}
