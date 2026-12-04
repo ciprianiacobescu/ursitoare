@@ -80,7 +80,7 @@ export async function startFakeLlm(opts: FakeLlmOptions = {}): Promise<FakeLlm> 
   };
   return {
     origin: server.origin,
-    calls: notImplemented,
+    calls: (filter) => server.calls(filter),
     addRule: notImplemented,
     setDefaults: notImplemented,
     reset: notImplemented,

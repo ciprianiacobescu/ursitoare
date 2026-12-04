@@ -110,7 +110,7 @@ function chatPrompt(body: JsonObject): { system: string; user: string } {
       if (!isObject(message)) {
         continue;
       }
-      if (message.role === "system") {
+      if (message.role === "system" || message.role === "developer") {
         system.push(contentText(message.content));
       } else if (message.role === "user") {
         user.push(contentText(message.content));
@@ -144,7 +144,7 @@ function responsesPrompt(body: JsonObject): { system: string; user: string } {
   return { system: system.join("\n"), user: user.join("\n") };
 }
 
-function promptFor(shape: LlmShape, request: JsonObject): { system: string; user: string } {
+export function flattenPrompt(shape: LlmShape, request: JsonObject): { system: string; user: string } {
   if (shape === "anthropic_messages") {
     return anthropicPrompt(request);
   }
@@ -155,6 +155,38 @@ function promptFor(shape: LlmShape, request: JsonObject): { system: string; user
     return chatPrompt(request);
   }
   return { system: "", user: "" };
+}
+
+function schemaProperties(schema: unknown): string[] {
+  if (!isObject(schema)) {
+    return [];
+  }
+  const properties = schema.properties;
+  if (!isObject(properties)) {
+    return [];
+  }
+  return Object.keys(properties).sort();
+}
+
+export function schemaKeysOf(shape: LlmShape, request: JsonObject): string[] {
+  if (shape === "openai_chat") {
+    const responseFormat = request.response_format;
+    if (isObject(responseFormat) && isObject(responseFormat.json_schema)) {
+      return schemaProperties(responseFormat.json_schema.schema);
+    }
+    return [];
+  }
+  if (shape === "openai_responses") {
+    const text = request.text;
+    if (isObject(text) && isObject(text.format)) {
+      return schemaProperties(text.format.schema);
+    }
+    return [];
+  }
+  if (shape === "ollama_chat") {
+    return schemaProperties(request.format);
+  }
+  return [];
 }
 
 function defaultStop(shape: LlmShape): string {
@@ -173,7 +205,7 @@ export function resolveReply(
   reply: FakeLlmReply,
 ): ResolvedReply {
   const text = reply.text ?? "";
-  const prompt = promptFor(shape, request);
+  const prompt = flattenPrompt(shape, request);
   const usage = reply.usage ?? {
     input: Math.ceil((prompt.system.length + prompt.user.length) / 4),
     output: Math.ceil(text.length / 4),

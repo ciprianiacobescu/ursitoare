@@ -16,7 +16,7 @@ Tests follow `test-plan.md` and `test-plan-wire.md` (constants, bodies and build
 
 ## 4. Records and the fake egress
 
-- [ ] 4.1 Proves scenarios "Records hold the facts, the flattened prompts and none of the secrets" and "Three credentialed services reach the fake through the fake egress". Write `test/support/fake-llm/records.test.ts` first (Q1 to Q7 and the `calls()` parts of T1, T5, T10, T11, T12 from `test-plan.md`) and `test/support/fake-llm/egress.test.ts` (X1 to X4; it imports `startFakeEgress` from `test/support/fake-egress/index.ts` and `putCredential` from `test/support/fake-egress/vault-client.ts`), then implement `calls()` and the records in `index.ts` and `server.ts` (the flattening and `schemaKeys` are in `parseRequest`). Run `pnpm run test test/support/fake-llm/records.test.ts` and `pnpm run test test/support/fake-llm/egress.test.ts`
+- [x] 4.1 Proves scenarios "Records hold the facts, the flattened prompts and none of the secrets" and "Three credentialed services reach the fake through the fake egress". Write `test/support/fake-llm/records.test.ts` first (Q1 to Q7 and the `calls()` parts of T1, T5, T10, T11, T12 from `test-plan.md`) and `test/support/fake-llm/egress.test.ts` (X1 to X4; it imports `startFakeEgress` from `test/support/fake-egress/index.ts` and `putCredential` from `test/support/fake-egress/vault-client.ts`), then implement `calls()` and the records in `index.ts` and `server.ts` (the flattening and `schemaKeys` are in `parseRequest`). Run `pnpm run test test/support/fake-llm/records.test.ts` and `pnpm run test test/support/fake-llm/egress.test.ts`
 
 ## 5. Rules
 

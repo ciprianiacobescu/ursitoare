@@ -1,20 +1,23 @@
+import { createHash } from "node:crypto";
 import http from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Socket } from "node:net";
 
-import type { FakeLlmOptions, LlmShape } from "./index.ts";
+import type { FakeLlmCall, FakeLlmOptions, LlmShape } from "./index.ts";
 import { FAKE_LLM_HOST, SHAPE_PATHS } from "./index.ts";
 import {
   anthropicBuffered,
   anthropicStream,
   chatBuffered,
   chatStream,
+  flattenPrompt,
   ollamaBuffered,
   ollamaStream,
   parseRequest,
   resolveReply,
   responsesBuffered,
   responsesStream,
+  schemaKeysOf,
 } from "./shapes.ts";
 import type { FakeLlmEvent } from "./shapes.ts";
 
@@ -22,6 +25,7 @@ const MAX_BODY_BYTES = 1048576;
 
 export interface FakeLlmServer {
   readonly origin: string;
+  calls(filter?: { shape?: LlmShape; callHeader?: string }): FakeLlmCall[];
   close(): Promise<void>;
 }
 
@@ -43,6 +47,10 @@ function rawHeader(req: IncomingMessage, name: string): string | null {
     return null;
   }
   return Array.isArray(value) ? (value[0] ?? null) : value;
+}
+
+function bodyDigest(body: Buffer): string {
+  return createHash("sha256").update(body).digest("hex");
 }
 
 function pathOf(url: string): string {
@@ -195,6 +203,7 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
   const strict = opts.strict ?? true;
   let port = 0;
   let nextSeq = 0;
+  const records: FakeLlmCall[] = [];
   const sockets = new Set<Socket>();
 
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -225,31 +234,63 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
       return;
     }
     const seq = (nextSeq += 1);
+    const call: FakeLlmCall = {
+      seq,
+      shape,
+      path,
+      host,
+      model: "",
+      stream: false,
+      callHeader: rawHeader(req, "x-ursitoare-call"),
+      authSeen: diagnostics["x-fake-llm-auth"] as AuthSeen,
+      bodySha256: bodyDigest(read.body),
+      system: "",
+      user: "",
+      schemaKeys: [],
+      ruleId: null,
+      status: 0,
+    };
+    const record = (status: number): void => {
+      call.status = status;
+      records.push({ ...call, schemaKeys: [...call.schemaKeys] });
+    };
 
     const refusal = credentialRefusal(shape, req);
     if (refusal !== null) {
+      record(refusal.status);
       respond(res, refusal.status, refusal.body, diagnostics);
       return;
     }
 
     if (read.tooLarge) {
+      record(413);
       respond(res, 413, { error: "body_too_large" }, diagnostics);
       return;
     }
 
     const body = parseRequest(shape, read.body, strict);
     if (body === null) {
+      record(400);
       respond(res, 400, { error: "invalid_body" }, diagnostics);
       return;
     }
 
+    const prompt = flattenPrompt(shape, body);
+    call.model = typeof body.model === "string" ? body.model : "";
+    call.stream = body.stream === true || (shape === "ollama_chat" && body.stream !== false);
+    call.system = prompt.system;
+    call.user = prompt.user;
+    call.schemaKeys = schemaKeysOf(shape, body);
+
     const fallback = opts.fallback;
     if (fallback === undefined || fallback === null) {
+      record(404);
       respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
       return;
     }
 
     const reply = resolveReply(shape, body, fallback);
+    record(200);
     if (shape === "anthropic_messages") {
       if (body.stream === true) {
         respondSse(res, anthropicStream(seq, reply), diagnostics);
@@ -319,6 +360,12 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
   let closing: Promise<void> | undefined;
   return {
     origin: `http://127.0.0.1:${port}`,
+    calls(filter?: { shape?: LlmShape; callHeader?: string }): FakeLlmCall[] {
+      return records
+        .filter((call) => filter?.shape === undefined || call.shape === filter.shape)
+        .filter((call) => filter?.callHeader === undefined || call.callHeader === filter.callHeader)
+        .map((call) => ({ ...call, schemaKeys: [...call.schemaKeys] }));
+    },
     close(): Promise<void> {
       closing ??= new Promise<void>((resolve) => {
         server.close(() => resolve());
