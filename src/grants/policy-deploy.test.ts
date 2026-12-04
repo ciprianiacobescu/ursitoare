@@ -8,7 +8,8 @@ import { listAuditEvents } from "../audit/index.ts";
 import { fixedClock, sequentialIds } from "../core/index.ts";
 import type { Clock } from "../core/index.ts";
 import { createLogger } from "../observability/index.ts";
-import { entityRef, toDecimal, userEntity } from "../pdp/index.ts";
+import { PLATFORM_SOURCE, buildSchema, entityRef, loadPolicyFragments, toDecimal, userEntity } from "../pdp/index.ts";
+import { policySetVersionOf } from "../pdp/digest.ts";
 import type { Decision, Entity, PolicyRequest, PrincipalEntity } from "../pdp/index.ts";
 import { importCatalogue } from "../registry/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
@@ -28,7 +29,6 @@ const LATER2 = "2026-11-06T11:00:00.000Z";
 const AT = "2026-11-06T09:00:00.000000Z";
 const AT2 = "2026-11-06T10:00:00.000000Z";
 const AT3 = "2026-11-06T11:00:00.000000Z";
-const VBASE = "2433057edffa0f02146bff18284251d9b23a0b1005ea151bcb6bf91d55bbda64";
 const CAROL = { kind: "user", id: "carol" } as const;
 const FP1 = "nf1_" + "a1".repeat(32);
 const FP2 = "nf1_" + "b2".repeat(32);
@@ -73,6 +73,17 @@ const ARGT = {
   vendor_id: "String",
   vendor_name: "String",
 };
+const QUOTE = {
+  "acme.quote@1": {
+    effect: "read",
+    input: { type: "object", properties: { price: { type: "number" } } },
+    output: { type: "object" },
+  },
+};
+
+async function baseVersion(srcDir: string): Promise<string> {
+  return policySetVersionOf(buildSchema(), [PLATFORM_SOURCE, ...(await loadPolicyFragments(srcDir))]);
+}
 const MEMO = {
   "acme.memo@1": {
     effect: "read",
@@ -296,8 +307,9 @@ async function events(f: Fixture): Promise<number> {
 }
 
 test("C-69aa2085: a deploy stores, audits and swaps the tenant's engine", async () => {
-  await withFixture({}, async (f) => {
+  await withFixture({ blocks: { ...ACME, ...QUOTE } }, async (f) => {
     const rt = await makeRuntime(f, f.db.appPool);
+    const VBASE = await baseVersion(f.srcDir);
     const requests: [string, PolicyRequest][] = [
       ["L", L()],
       ["P1000", P(1000, FP1)],
@@ -337,7 +349,7 @@ test("C-69aa2085: a deploy stores, audits and swaps the tenant's engine", async 
     );
     assert.equal(stored.rows.length, 1, "one row");
     assert.equal(stored.rows[0]?.current, true);
-    assert.deepEqual(stored.rows[0]?.tool_args, ARGT);
+    assert.deepEqual(stored.rows[0]?.tool_args, { ...ARGT, price: "decimal" });
     assert.deepEqual(
       stored.rows[0]?.tenant_sources.map((s) => s.id),
       [`grants/${G(0)}`, `grants/${G(1)}`, `grants/${G(2)}`, "tenant/source"],
@@ -535,9 +547,10 @@ test("C-29fb3606: a failing reload rejects, keeps the row and the next check all
 });
 
 test("C-29fb3606: a repeat on a runtime holding an older engine reloads it", async () => {
-  await withFixture({}, async (f) => {
+  await withFixture({ blocks: { ...ACME, ...QUOTE } }, async (f) => {
     const ra = await makeRuntime(f, f.db.appPool);
     const rb = await makeRuntime(f, f.db.appPool);
+    const VBASE = await baseVersion(f.srcDir);
     assert.deepEqual(dec(await rb.engine.check(L())), ["deny", [], [], VBASE]);
     const r = await deploy(ra, f.db.appPool, f.t, "");
     assert.deepEqual(dec(await rb.engine.check(L())), ["deny", [], [], VBASE], "rb is still old");
@@ -546,6 +559,7 @@ test("C-29fb3606: a repeat on a runtime holding an older engine reloads it", asy
     assert.equal((await rows(f)).length, 1);
     assert.equal(await events(f), 1);
     assert.deepEqual(dec(await rb.engine.check(L())), ["allow", [G(0)], [], r.version]);
+    assert.deepEqual(await rb.toolArgs(T), ARGT, "the reloaded entry leaves out the decimal no policy names");
   });
 });
 

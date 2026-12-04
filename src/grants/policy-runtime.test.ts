@@ -9,14 +9,18 @@ import { createLogger } from "../observability/index.ts";
 import {
   ACTION_NAMES,
   PLATFORM_POLICY_IDS,
+  PLATFORM_SOURCE,
   PdpError,
+  buildSchema,
   entityRef,
+  loadPolicyFragments,
   userEntity,
   type Decision,
   type Entity,
   type PolicyRequest,
   type PrincipalEntity,
 } from "../pdp/index.ts";
+import { policySetVersionOf } from "../pdp/digest.ts";
 import { withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import { withTestDatabase } from "../../test/support/pg.ts";
@@ -27,12 +31,17 @@ import { createPolicyRuntime, type PolicyRuntime } from "./policy-runtime.ts";
 const T = "tenant_a";
 const U = "tenant_b";
 const CLOCK = fixedClock("2026-11-06T09:00:00.000Z");
-const VBASE = "2433057edffa0f02146bff18284251d9b23a0b1005ea151bcb6bf91d55bbda64";
-const VA = "e276cfc292ab396ea64d315bfad4b0797339397667d86c70dabff9ef8a48df55";
-const VB = "f1283864ef4a5aee732f00c0b216956676c5be6ad050bd3530e2805b5cdb14c0";
 
 const SRC_R = `@id("t-a-read-all")\npermit (principal, action == Action::"invoke_tool", resource is Block)\nwhen { context.tool.effect == "read" };\n`;
 const SRC_S = `@id("t-b-send")\npermit (principal, action == Action::"invoke_tool", resource is Block)\nwhen { context.tool.effect == "send" };\n`;
+
+async function versionOf(srcDir: string, tenantText?: string): Promise<string> {
+  const layers = [PLATFORM_SOURCE, ...(await loadPolicyFragments(srcDir))];
+  if (tenantText !== undefined) {
+    layers.push({ id: "tenant/source", layer: "tenant", text: tenantText });
+  }
+  return policySetVersionOf(buildSchema(), layers);
+}
 const SRC_DUP = `@id("platform-read-self")\npermit (principal, action == Action::"read_self", resource);\n`;
 
 const tempDirs: string[] = [];
@@ -240,6 +249,9 @@ async function withFixture(run: (db: TestDatabase, a: TenantContext, b: TenantCo
 test("C-19bf37d2: a tenant's layer never decides another tenant's request", async () => {
   await withFixture(async (db, a, b) => {
     const srcDir = await emptySrcDir();
+    const VBASE = await versionOf(srcDir);
+    const VA = await versionOf(srcDir, SRC_R);
+    const VB = await versionOf(srcDir, SRC_S);
     const state: PoolState = { reads: [], down: false };
     const rt = await startedRuntime(countingPool(db.appPool, state), srcDir);
 
@@ -324,12 +336,18 @@ test("C-19bf37d2: a tenant's layer never decides another tenant's request", asyn
       "allowedActions outside the pattern answers nothing",
     );
     assert.deepEqual(state.reads.slice(readsBefore), [], "a malformed identifier reads no row");
+
+    await seedSet(db.appPool, a, "e".repeat(64), SRC_R, { limit: "Long", price: "decimal" });
+    await rt.reload(T);
+    assert.deepEqual(await rt.toolArgs(T), { limit: "Long" }, "a decimal that no policy names is left out");
   });
 });
 
 test("C-c43f4f58: load failures deny with an error and are not cached", async () => {
   await withFixture(async (db, a, b) => {
     const srcDir = await emptySrcDir();
+    const VBASE = await versionOf(srcDir);
+    const VA = await versionOf(srcDir, SRC_R);
     const state: PoolState = { reads: [], down: false };
     const rt = await startedRuntime(countingPool(db.appPool, state), srcDir);
     await seedSet(db.appPool, a, "a".repeat(64), SRC_R);
@@ -427,5 +445,9 @@ test("C-c43f4f58: load failures deny with an error and are not cached", async ()
       ACTION_NAMES.length,
       "the base engine serves every action",
     );
+
+    await seedSet(db.appPool, a, "e".repeat(64), SRC_R, { limit: "Long", price: "decimal" });
+    await rt.reload(T);
+    assert.deepEqual(await rt.toolArgs(T), { limit: "Long" }, "a decimal that no policy names is left out");
   });
 });

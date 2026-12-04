@@ -11,8 +11,8 @@ import { withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import { toolArgTypes } from "./args.ts";
 import { compileGrant } from "./compile.ts";
-import { readCurrentSet, runtimeInternals } from "./policy-runtime.ts";
-import type { PolicyRuntime, RuntimeInternals, StoredPolicySet } from "./policy-runtime.ts";
+import { MAX_EXTRA_SOURCES, readCurrentSet, runtimeInternals } from "./policy-runtime.ts";
+import type { ExtraPolicySources, PolicyRuntime, RuntimeInternals, StoredPolicySet } from "./policy-runtime.ts";
 import { listGrants } from "./store.ts";
 import type { GrantRecord } from "./types.ts";
 
@@ -48,6 +48,7 @@ const MAX_ACTIVE_GRANTS = 500;
 const MAX_MESSAGE_CHARS = 300;
 const PAGE = 201;
 const SOURCE_ID = "tenant/source";
+const EXTRA_ID_PATTERN = /^[a-z][a-z0-9_-]{0,63}$/;
 const LONE_SURROGATE_TEXT = "the source holds U+0000 or a lone surrogate";
 
 type Problem = PolicyValidation["problems"][number];
@@ -100,6 +101,7 @@ interface Candidate {
   sources: PolicySource[];
   grantIds: string[];
   argTypes: Readonly<Record<string, ToolArgType>>;
+  extraIds: string[];
 }
 
 function internalsOf(runtime: PolicyRuntime): RuntimeInternals {
@@ -130,18 +132,30 @@ async function buildCandidate(
     sources: [],
     grantIds: [],
     argTypes: {},
+    extraIds: [],
   });
 
   const grants = await readAllGrants(pool, ctx);
   const active = grants.filter((grant) => grant.state === "active").sort((a, b) => codeUnitOrder(a.id, b.id));
 
+  const extras =
+    internals.extraSources === undefined ? [] : [...(await internals.extraSources(pool, ctx))];
+
   const limited: string[] = [];
   if ([...source].length > MAX_SOURCE_CHARS) limited.push(SOURCE_ID);
   if (active.length > MAX_ACTIVE_GRANTS) limited.push("grants");
+  if (extras.length > MAX_EXTRA_SOURCES) limited.push("extra");
   if (limited.length > 0) return none([{ stage: "limit", ids: limited, message: "" }]);
 
   if (!source.isWellFormed() || source.includes("\u0000")) {
     return none([{ stage: "parse", ids: [SOURCE_ID], message: LONE_SURROGATE_TEXT }]);
+  }
+
+  const seenExtra = new Set<string>();
+  const badExtra = new Set<string>();
+  for (const extra of extras) {
+    if (!EXTRA_ID_PATTERN.test(extra.id) || seenExtra.has(extra.id)) badExtra.add(extra.id);
+    seenExtra.add(extra.id);
   }
 
   const argTypes = toolArgTypes(await readAllBlocks(pool, ctx));
@@ -162,14 +176,23 @@ async function buildCandidate(
   }
   if (refused.length > 0) return none([{ stage: "compile", ids: refused, message: "" }]);
 
+  const extraSorted = [...extras].sort((a, b) => codeUnitOrder(a.id, b.id));
+  const extraIds = extraSorted.map((extra) => extra.id);
+  for (const extra of extraSorted) {
+    sources.push({ id: `extra/${extra.id}`, layer: "tenant", text: extra.text });
+  }
   if (source !== "") sources.push({ id: SOURCE_ID, layer: "tenant", text: source });
 
   const problems: Problem[] = [];
   const reserved = (policyIdsOf(source) ?? [])
-    .filter((id) => id.startsWith("grant_"))
+    .filter((id) => id.startsWith("grant_") || id.startsWith("alias_grant_"))
     .filter((id, index, all) => all.indexOf(id) === index)
     .sort(codeUnitOrder);
   if (reserved.length > 0) problems.push({ stage: "reserved", ids: reserved, message: "" });
+  if (badExtra.size > 0) {
+    problems.push({ stage: "extra", ids: [...badExtra].sort(codeUnitOrder), message: "" });
+    return { validation: invalid(problems), sources, grantIds, argTypes, extraIds };
+  }
 
   let version: string | null = null;
   try {
@@ -188,15 +211,15 @@ async function buildCandidate(
     const stage = String(error.details["stage"] ?? "load");
     const rawIds = error.details["ids"];
     let ids = Array.isArray(rawIds) ? [...(rawIds as string[])] : [];
-    if (stage === "policy") ids = ids.filter((id) => !id.startsWith("grant_"));
+    if (stage === "policy") ids = ids.filter((id) => !id.startsWith("grant_") && !id.startsWith("alias_grant_"));
     const message = stage === "parse" || stage === "validate" ? reduceDiagnostic(error.diagnostic) : "";
     if (!(stage === "policy" && ids.length === 0 && reserved.length > 0)) {
       problems.push({ stage, ids, message });
     }
   }
 
-  if (problems.length > 0) return { validation: invalid(problems), sources, grantIds, argTypes };
-  return { validation: { ok: true, policySetVersion: version, problems: [] }, sources, grantIds, argTypes };
+  if (problems.length > 0) return { validation: invalid(problems), sources, grantIds, argTypes, extraIds };
+  return { validation: { ok: true, policySetVersion: version, problems: [] }, sources, grantIds, argTypes, extraIds };
 }
 
 function toRecord(stored: StoredPolicySet): PolicySetRecord {
@@ -259,7 +282,10 @@ export async function deployPolicySet(
         eventType: "policy.deployed",
         actor,
         target: { kind: "policy_set", id: version },
-        payload: { version, grantIds: candidate.grantIds },
+        payload:
+          candidate.extraIds.length > 0
+            ? { version, grantIds: candidate.grantIds, extraIds: candidate.extraIds }
+            : { version, grantIds: candidate.grantIds },
       },
       { clock },
     );
@@ -276,33 +302,58 @@ export async function currentPolicySet(pool: TenantPool, ctx: TenantContext): Pr
   return stored === null ? null : toRecord(stored);
 }
 
-export async function pendingGrantCount(pool: TenantPool, ctx: TenantContext): Promise<number> {
+export async function pendingGrantCount(
+  pool: TenantPool,
+  ctx: TenantContext,
+  extra?: ExtraPolicySources,
+): Promise<number> {
   const grants = await readAllGrants(pool, ctx);
   const current = await withTenantTx(pool, ctx, (tx) => readCurrentSet(tx, ctx.tenantId));
-  if (current === null) return grants.filter((grant) => grant.state === "active").length;
-  const inSet = new Set(current.grantIds);
-  const storedText = new Map(current.tenantSources.map((entry) => [entry.id, entry.text]));
+  const provided = extra === undefined ? [] : await extra(pool, ctx);
   let pending = 0;
-  for (const grant of grants) {
-    if (grant.state === "revoked") {
-      if (inSet.has(grant.id)) pending += 1;
-    } else if (!inSet.has(grant.id)) {
-      pending += 1;
-    } else {
-      try {
-        const compiled = compileGrant(ctx.tenantId, grant, current.toolArgs);
-        if (compiled === null || compiled.text !== storedText.get(`grants/${grant.id}`)) pending += 1;
-      } catch {
+  if (current === null) {
+    pending += grants.filter((grant) => grant.state === "active").length;
+  } else {
+    const inSet = new Set(current.grantIds);
+    const storedText = new Map(current.tenantSources.map((entry) => [entry.id, entry.text]));
+    for (const grant of grants) {
+      if (grant.state === "revoked") {
+        if (inSet.has(grant.id)) pending += 1;
+      } else if (!inSet.has(grant.id)) {
         pending += 1;
+      } else {
+        try {
+          const compiled = compileGrant(ctx.tenantId, grant, current.toolArgs);
+          if (compiled === null || compiled.text !== storedText.get(`grants/${grant.id}`)) pending += 1;
+        } catch {
+          pending += 1;
+        }
       }
+    }
+    if (extra !== undefined) {
+      for (const entry of current.tenantSources) {
+        if (entry.id.startsWith("extra/") && !provided.some((source) => `extra/${source.id}` === entry.id)) {
+          pending += 1;
+        }
+      }
+    }
+  }
+  if (extra !== undefined) {
+    const storedText = new Map((current?.tenantSources ?? []).map((entry) => [entry.id, entry.text]));
+    for (const source of provided) {
+      if (current === null || storedText.get(`extra/${source.id}`) !== source.text) pending += 1;
     }
   }
   return pending;
 }
 
 export async function currentExtraSources(
-  _pool: TenantPool,
-  _ctx: TenantContext,
+  pool: TenantPool,
+  ctx: TenantContext,
 ): Promise<readonly { id: string; text: string }[]> {
-  throw new Error("not implemented");
+  const current = await withTenantTx(pool, ctx, (tx) => readCurrentSet(tx, ctx.tenantId));
+  if (current === null) return [];
+  return current.tenantSources
+    .filter((entry) => entry.id.startsWith("extra/"))
+    .map((entry) => ({ id: entry.id.slice("extra/".length), text: entry.text }));
 }

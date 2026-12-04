@@ -6,7 +6,8 @@ import { after, test } from "node:test";
 
 import { fixedClock, sequentialIds } from "../core/index.ts";
 import { createLogger } from "../observability/index.ts";
-import { entityRef, tenantEntity, userEntity } from "../pdp/index.ts";
+import { PLATFORM_SOURCE, buildSchema, entityRef, loadPolicyFragments, tenantEntity, userEntity } from "../pdp/index.ts";
+import { policySetVersionOf } from "../pdp/digest.ts";
 import type { Decision, Entity, PolicyRequest, PrincipalEntity } from "../pdp/index.ts";
 import { importCatalogue } from "../registry/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
@@ -21,7 +22,6 @@ import type { PolicySetRecord } from "./policy-sets.ts";
 const T = "tenant_a";
 const CLOCK = fixedClock("2026-11-06T09:00:00.000Z");
 const CAROL = { kind: "user", id: "carol" } as const;
-const VG = "22bd3183868a700bae617f38600042d780338e02c66534e6e50037e7378fef44";
 const GRANTS_CEDAR = `@id("grants-deploy-admin") permit (principal in Role::"tenant_admin", action == Action::"deploy_policy", resource);\n`;
 const G0 = "grant_00000000-0000-7000-8000-000000000000";
 
@@ -106,7 +106,7 @@ test("C-606aa711: a tenant's set can neither take deploying away nor give it awa
       {
         "acme.lookup_vendor@1": {
           effect: "read",
-          input: { type: "object", properties: { limit: { type: "integer" } } },
+          input: { type: "object", properties: { limit: { type: "integer" }, price: { type: "number" } } },
           output: { type: "object" },
         },
       } as never,
@@ -143,6 +143,7 @@ test("C-606aa711: a tenant's set can neither take deploying away nor give it awa
       assert.ok(record !== undefined);
       return record;
     };
+    const VG = policySetVersionOf(buildSchema(), [PLATFORM_SOURCE, ...(await loadPolicyFragments(srcDir))]);
     const allowCarol = ["allow", ["grants-deploy-admin"], [], VG];
 
     // D1
@@ -167,6 +168,7 @@ test("C-606aa711: a tenant's set can neither take deploying away nor give it awa
     await deploy(rtG, "", "2026-11-06T12:00:00.000Z");
     const allowed = await rtG.engine.check(lookup());
     assert.deepEqual([allowed.decision, allowed.reasons], ["allow", [G0]]);
+    assert.deepEqual(await rtG.toolArgs(T), { limit: "Long" }, "a decimal that no policy names is left out");
 
     // D4
     await deploy(rtG, SRC_ESC, "2026-11-06T13:00:00.000Z");

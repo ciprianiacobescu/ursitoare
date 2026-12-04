@@ -1,0 +1,223 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/grants/policy-runtime.ts",
+      "src/runtimes/invoke/path.ts",
+      "src/grants/compile.ts:39-47",
+      "extra",
+      "extra/<id>",
+      "src/grants/policy-validate.test.ts",
+      "test/support/invoke-runs/harness.ts",
+      "src/grants/index.ts",
+      "src/api/policy-routes.ts",
+      "src/grants/policy-runtime.test.ts",
+      "src/grants/policy-deploy.test.ts",
+      "src/grants/policy-deploy-stays.test.ts",
+      "src/runtimes/invoke/authorize.db.test.ts",
+      "src/api/policy-routes.test.ts",
+      "src",
+      "test/arch",
+      "test/deploy",
+      "test/tooling",
+      "test/journeys",
+      "web",
+      "src/grants/args-names.test.ts",
+      "src/grants/args.ts",
+      "src/grants/policy-narrow.test.ts",
+      "src/grants/policy-extra.test.ts",
+      "src/grants/policy-sets.ts",
+      "src/grants/policy-pending.test.ts",
+      "src/api/policy-routes-extra.test.ts",
+      "src/runtimes/invoke/arg-precision.db.test.ts",
+      "**/[A-Za-z0-9_]",
+      "**/context.args[\"<name>\"]",
+      "**/[context.args].contains",
+      "**/[\"string\"]",
+      "**/[\"",
+      "**/^[a-z][a-z0-9_-]{0,63}$",
+      "**/index.ts",
+      "**/[]",
+      "**/[\"name\"]",
+      "**/[",
+      "**/extraSources?",
+      "module api",
+      "module extra",
+      "module grants",
+      "module runtimes",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-arg-precision/.l4/ledger/r-20261204T0029Z-9bef.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-arg-precision/.l4/ledger/r-20261204T0259Z-5955.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-arg-precision/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/policy-routes-extra.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/policy-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/args-names.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/grants/args.ts",
+        "module": "grants",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/index.ts",
+        "module": "grants",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-deploy-stays.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-deploy.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-extra.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/grants/policy-narrow.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/grants/policy-pending.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/grants/policy-runtime.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-runtime.ts",
+        "module": "grants",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/grants/policy-sets.ts",
+        "module": "grants",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/invoke/arg-precision.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/invoke/authorize.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/invoke/path.ts",
+        "module": "runtimes",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/policy-routes.ts, src/grants/args.ts, src/grants/index.ts, src/grants/policy-runtime.ts, src/grants/policy-sets.ts and 1 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/policy-routes.ts",
+      "src/grants/args.ts",
+      "src/grants/index.ts",
+      "src/grants/policy-runtime.ts",
+      "src/grants/policy-sets.ts",
+      "src/runtimes/invoke/path.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3575,
+      "passed": 3575,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 12,
+      "new_passed": 12,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
