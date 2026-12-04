@@ -4,7 +4,16 @@ import type { Socket } from "node:net";
 
 import type { FakeLlmOptions, LlmShape } from "./index.ts";
 import { FAKE_LLM_HOST, SHAPE_PATHS } from "./index.ts";
-import { anthropicBuffered, anthropicStream, chatBuffered, chatStream, parseRequest, resolveReply } from "./shapes.ts";
+import {
+  anthropicBuffered,
+  anthropicStream,
+  chatBuffered,
+  chatStream,
+  parseRequest,
+  resolveReply,
+  responsesBuffered,
+  responsesStream,
+} from "./shapes.ts";
 import type { FakeLlmEvent } from "./shapes.ts";
 
 const MAX_BODY_BYTES = 1048576;
@@ -240,6 +249,14 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
         respondSse(res, chatStream(seq, reply, includeUsage), diagnostics);
       } else {
         respond(res, 200, chatBuffered(seq, reply), diagnostics);
+      }
+      return;
+    }
+    if (shape === "openai_responses") {
+      if (body.stream === true) {
+        respondSse(res, responsesStream(seq, reply), diagnostics);
+      } else {
+        respond(res, 200, responsesBuffered(seq, reply), diagnostics);
       }
       return;
     }

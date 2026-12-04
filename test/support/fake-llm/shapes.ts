@@ -120,9 +120,36 @@ function chatPrompt(body: JsonObject): { system: string; user: string } {
   return { system: system.join("\n"), user: user.join("\n") };
 }
 
+function responsesPrompt(body: JsonObject): { system: string; user: string } {
+  const system: string[] = [];
+  const user: string[] = [];
+  if (typeof body.instructions === "string") {
+    system.push(body.instructions);
+  }
+  const input = body.input;
+  if (typeof input === "string") {
+    user.push(input);
+  } else if (Array.isArray(input)) {
+    for (const item of input) {
+      if (!isObject(item)) {
+        continue;
+      }
+      if (item.role === "system" || item.role === "developer") {
+        system.push(contentText(item.content));
+      } else if (item.role === "user") {
+        user.push(contentText(item.content));
+      }
+    }
+  }
+  return { system: system.join("\n"), user: user.join("\n") };
+}
+
 function promptFor(shape: LlmShape, request: JsonObject): { system: string; user: string } {
   if (shape === "anthropic_messages") {
     return anthropicPrompt(request);
+  }
+  if (shape === "openai_responses") {
+    return responsesPrompt(request);
   }
   if (shape === "openai_chat") {
     return chatPrompt(request);
@@ -329,5 +356,140 @@ export function chatStream(
   }
 
   events.push({ event: null, data: "[DONE]" });
+  return events;
+}
+
+function responsesItem(seq: number, text: string, status: string): JsonObject {
+  return {
+    type: "message",
+    id: `msg_fake_${seq}`,
+    status,
+    role: "assistant",
+    content: [{ type: "output_text", text, annotations: [], logprobs: [] }],
+  };
+}
+
+export function responsesBuffered(seq: number, reply: ResolvedReply): JsonObject {
+  const response: JsonObject = {
+    id: `resp_fake_${seq}`,
+    object: "response",
+    created_at: 1700000000,
+    status: reply.stop === "completed" ? "completed" : "incomplete",
+    model: reply.model,
+    output: [responsesItem(seq, reply.text, "completed")],
+    usage: {
+      input_tokens: reply.usage.input,
+      output_tokens: reply.usage.output,
+      total_tokens: reply.usage.input + reply.usage.output,
+    },
+  };
+  if (reply.stop !== "completed") {
+    response.incomplete_details = { reason: reply.stop };
+  }
+  return response;
+}
+
+export function responsesStream(seq: number, reply: ResolvedReply): FakeLlmEvent[] {
+  const itemId = `msg_fake_${seq}`;
+  const inProgress: JsonObject = {
+    id: `resp_fake_${seq}`,
+    object: "response",
+    created_at: 1700000000,
+    status: "in_progress",
+    model: reply.model,
+    output: [],
+    usage: null,
+  };
+  const deltas = splitText(reply.text, 3);
+  const events: FakeLlmEvent[] = [
+    {
+      event: "response.created",
+      data: { type: "response.created", sequence_number: 1, response: { ...inProgress } },
+    },
+    {
+      event: "response.in_progress",
+      data: { type: "response.in_progress", sequence_number: 2, response: { ...inProgress } },
+    },
+    {
+      event: "response.output_item.added",
+      data: {
+        type: "response.output_item.added",
+        sequence_number: 3,
+        output_index: 0,
+        item: { type: "message", id: itemId, status: "in_progress", role: "assistant", content: [] },
+      },
+    },
+    {
+      event: "response.content_part.added",
+      data: {
+        type: "response.content_part.added",
+        sequence_number: 4,
+        item_id: itemId,
+        output_index: 0,
+        content_index: 0,
+        part: { type: "output_text", text: "", annotations: [] },
+      },
+    },
+  ];
+
+  deltas.forEach((delta, index) => {
+    events.push({
+      event: "response.output_text.delta",
+      data: {
+        type: "response.output_text.delta",
+        sequence_number: 5 + index,
+        item_id: itemId,
+        output_index: 0,
+        content_index: 0,
+        delta,
+        logprobs: [],
+      },
+    });
+  });
+
+  const n = deltas.length;
+  const terminal = reply.stop === "completed" ? "response.completed" : "response.incomplete";
+  events.push(
+    {
+      event: "response.output_text.done",
+      data: {
+        type: "response.output_text.done",
+        sequence_number: 5 + n,
+        item_id: itemId,
+        output_index: 0,
+        content_index: 0,
+        text: reply.text,
+        logprobs: [],
+      },
+    },
+    {
+      event: "response.content_part.done",
+      data: {
+        type: "response.content_part.done",
+        sequence_number: 6 + n,
+        item_id: itemId,
+        output_index: 0,
+        content_index: 0,
+        part: { type: "output_text", text: reply.text, annotations: [] },
+      },
+    },
+    {
+      event: "response.output_item.done",
+      data: {
+        type: "response.output_item.done",
+        sequence_number: 7 + n,
+        output_index: 0,
+        item: responsesItem(seq, reply.text, "completed"),
+      },
+    },
+    {
+      event: terminal,
+      data: {
+        type: terminal,
+        sequence_number: 8 + n,
+        response: responsesBuffered(seq, reply),
+      },
+    },
+  );
   return events;
 }
