@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-69aa2085 (policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › A deploy stores, audits and swaps the tenant's engine): accept as satisfied? |
 | Q-002 | answered | none | verdict | Criterion C-c43f4f58 (policy-deploy › A tenant's set loads lazily and a failed load denies with an error without being cached › Load failures deny with an error and are not cached): accept as satisfie |
-| Q-003 | open | none | verdict | Criterion C-7d079efc (policy-deploy › The policy routes require deploy_policy and answer with the module's results › The policy routes): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-7d079efc (policy-deploy › The policy routes require deploy_policy and answer with the module's results › The policy routes): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-40162b00 (tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing): accept as satisf |
 <!-- l4:index:end -->
 
@@ -87,7 +87,8 @@ accept The scenario is held by the frozen test src/grants/policy-runtime.test.ts
 
 ## Q-003: Criterion C-7d079efc (policy-deploy › The policy routes require deploy_policy and answer with the module's results › The policy routes): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -114,6 +115,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The scenario is held by the four frozen tests src/api/policy-routes.test.ts::C-7d079efc, which the proposal lists as held and not edited by this unit, so no red record exists by design. Together the four tests assert every row: alice 403 on the three routes, the list's pendingGrants 2 then 0 after a deploy and 1 after a confirmed fingerprint, deploy 201 and its idempotent replay, a changed body 422 IDEMPOTENCY_KEY_REUSED, an invalid source 422 OPERATION_REFUSED with only the done key remaining, four 400 VALIDATION_FAILED bodies, mallory's own tenant list, a failing reload 500 INTERNAL with the committed row and event staying and the retry 201, a failing store 500, and 503 AUTHZ_UNAVAILABLE for a null pool or runtime. The judge passed them, and the production route still passes the stored results of the module.
 ---
 
 ## Q-004: Criterion C-40162b00 (tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing): accept as satisf
