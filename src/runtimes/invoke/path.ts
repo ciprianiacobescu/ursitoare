@@ -134,7 +134,9 @@ export function createInvokePath(deps: InvokePathDeps): InvokePath {
 
       const types = await look(deps.policy.toolArgs(tenantId));
       const cedar = toCedarArgs(call.args, types);
-      if (!cedar.ok) throw denied(call, ctx, "args_unconvertible");
+      if (!cedar.ok) {
+        throw denied(call, ctx, "args_unconvertible", { arg: cedar.arg, cause: cedar.reason });
+      }
 
       const { version, catalogue } = await look(loaded(ctx));
       const fingerprint =
