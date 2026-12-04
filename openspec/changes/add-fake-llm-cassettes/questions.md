@@ -12,6 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
+| Q-002 | open | 3.1 | ambiguous | Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry |
 <!-- l4:index:end -->
 
 ---
@@ -42,3 +43,25 @@ Edit `test/support/fake-llm/sanitise.test.ts`: replace line 47 `assert.equal(san
 Take option 2. Edit `test/support/fake-llm/sanitise.test.ts`: replace line 47 `assert.equal(sanitised(S1, []), S1);` with `assert.equal(sanitised('{"a":"b"}', []), '{"a":"b"}');` and change nothing else in that file.
 
 Why (verified against the spec on this branch): the sanitiser requirement replaces the string values of id, request_id, organization and account and the msg_/chatcmpl-/resp_/req_ tokens whatever the secrets list, and Z2 asserts that with an empty list, so sanitise(S1, []) can never equal S1. test-plan-recorder.md Z3 says sanitise(text, []) of a text with nothing to redact returns it unchanged; option 2 is that row. Option 1 (the clarifier's suggestion) is also wrong: with no secrets the key in "note" is not removed (it matches none of the four token prefixes), so the result is not S1_SANITISED. Option 3 drops the Z3 empty-list check altogether. Z1, Z2, Z4 and Z5/L1 keep the id and token coverage.
+
+---
+
+## Q-002: Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry
+
+- **Status:** open
+- **Blocking tasks:** 3.1
+- **Kind:** ambiguous
+- **Asked:** 2026-12-04T22:51Z by hy4, run r-20261204T2206Z-a724, task 3.1
+- **Criteria:** C-412aa765 (test-fake-llm › The loader names the member it rejects › A malformed file is rejected by member)
+
+### Context
+The red step of task 3.1 did not assert this clause of C-412aa765, and listed it in `unasserted`:
+
+> the recorded file loads and gives a `recorded` cassette entry
+
+Its reason: The loaded transcript's provenance is asserted, but the cassette entry comes from cassetteOf, which stays a signature stub until task 3.2; asserting it here would fail at task 3.1's green.
+
+The step was not kept. Answer with what the clause means for this task: the value or behaviour the code must have, or that it stays unasserted. The next step of the task reads the answer, and the judge checks the code against it.
+
+### Answer
+<!-- write below this line -->
