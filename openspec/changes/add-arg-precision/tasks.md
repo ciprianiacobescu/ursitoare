@@ -12,7 +12,7 @@ Tests follow `test-plan.md`. Every test file starts, inside each test body, with
 
 ## 3. The list route
 
-- [ ] 3.1 Write `src/api/policy-routes-extra.test.ts` first (scenario "The list counts extra sources and a failing provider is a 500": the test `C-0f4a3213 The list counts extra sources and a failing provider is a 500`, steps R1 to R6 of `test-plan.md` § Route rows, on the fixture of `src/api/policy-routes.test.ts` copied into the new file), then add `extraSources?` to `PolicyApiDeps` in `src/api/policy-routes.ts` and pass `deps.extraSources` to `pendingGrantCount` in the list handler; import the type from `../grants/index.ts`. Run `pnpm run test src/api/policy-routes-extra.test.ts` and `pnpm run test src/api/policy-routes.test.ts`
+- [x] 3.1 Write `src/api/policy-routes-extra.test.ts` first (scenario "The list counts extra sources and a failing provider is a 500": the test `C-0f4a3213 The list counts extra sources and a failing provider is a 500`, steps R1 to R6 of `test-plan.md` § Route rows, on the fixture of `src/api/policy-routes.test.ts` copied into the new file), then add `extraSources?` to `PolicyApiDeps` in `src/api/policy-routes.ts` and pass `deps.extraSources` to `pendingGrantCount` in the list handler; import the type from `../grants/index.ts`. Run `pnpm run test src/api/policy-routes-extra.test.ts` and `pnpm run test src/api/policy-routes.test.ts`
 
 ## 4. The refusal
 

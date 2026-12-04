@@ -8,7 +8,7 @@ import {
   pendingGrantCount,
   validatePolicySet,
 } from "../grants/index.ts";
-import type { PolicyRuntime } from "../grants/index.ts";
+import type { ExtraPolicySources, PolicyRuntime } from "../grants/index.ts";
 import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import { ApiError } from "./errors.ts";
 import { IDEMPOTENCY_HEADER_SCHEMA, respondIdempotent } from "./idempotency.ts";
@@ -18,6 +18,7 @@ export interface PolicyApiDeps {
   pool: TenantPool | null;
   runtime: PolicyRuntime | null;
   clock: Clock;
+  extraSources?: ExtraPolicySources;
 }
 
 const BODY_SCHEMA = {
@@ -103,7 +104,7 @@ export function registerPolicyRoutes(server: FastifyInstance, deps: PolicyApiDep
     handler: async (request) => {
       const { pool, tenant } = contextOf(request, deps);
       const current = await currentPolicySet(pool, tenant);
-      const pendingGrants = await pendingGrantCount(pool, tenant);
+      const pendingGrants = await pendingGrantCount(pool, tenant, deps.extraSources);
       return { current, pendingGrants };
     },
   });
