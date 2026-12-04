@@ -1,7 +1,8 @@
 import type { Clock, IdSource } from "../core/index.ts";
 import { TENANT_ID_PATTERN, withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
-import { createPolicyEngine } from "../pdp/index.ts";
+import { createPolicyEngine, loadPolicyFragments, PLATFORM_SOURCE } from "../pdp/index.ts";
+import { narrowDecimalArgs, policyTokens, usesWholeArgs } from "./args.ts";
 import type {
   ActionName,
   Decision,
@@ -134,7 +135,12 @@ export async function createPolicyRuntime(deps: {
       logger: deps.logger,
       instanceId: `${instance}/live/${tenantId}`,
     });
-    return { engine, toolArgs: stored.toolArgs };
+    const fragments = await loadPolicyFragments(deps.srcDir);
+    const texts = [PLATFORM_SOURCE.text, ...fragments.map((f) => f.text), ...stored.tenantSources.map((s) => s.text)];
+    return {
+      engine,
+      toolArgs: narrowDecimalArgs(stored.toolArgs, policyTokens(texts), usesWholeArgs(texts)),
+    };
   }
 
   function enqueue(tenantId: string): Promise<Entry> {
