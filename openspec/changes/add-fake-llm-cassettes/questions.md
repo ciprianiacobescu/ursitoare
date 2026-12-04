@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
-| Q-002 | open | 3.1 | ambiguous | Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry |
+| Q-002 | answered | 3.1 | ambiguous | Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry |
 <!-- l4:index:end -->
 
 ---
@@ -48,7 +48,8 @@ Why (verified against the spec on this branch): the sanitiser requirement replac
 
 ## Q-002: Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 3.1
 - **Kind:** ambiguous
 - **Asked:** 2026-12-04T22:51Z by hy4, run r-20261204T2206Z-a724, task 3.1
@@ -65,3 +66,4 @@ The step was not kept. Answer with what the clause means for this task: the valu
 
 ### Answer
 <!-- write below this line -->
+For task 3.1 the clause means only its loader half: loadTranscriptsFrom accepts "recorded" as a valid provenance (the provenance check rejects a value that is neither "documented" nor "recorded", and nothing else), and the returned Transcript carries provenance "recorded" unchanged, so that the file loads to one transcript whose provenance is "recorded". That half is what the red step asserts, and the green of task 3.1 must make it true. The second half, that cassetteOf of that transcript has an entry with provenance "recorded", stays unasserted in task 3.1: tasks.md says cassetteOf stays a stub until task 3.2, and that task replaces the stub with the implementation that copies the transcript's shape and provenance into the entry (spec requirement "A cassette is built from transcripts, one entry each"). Task 3.2's new cassette-of test asserts the cassetteOf half of row L3 beside rows O1 and O2, so the whole clause is proved once task 3.2 is green. Task 3.1 changes nothing in cassette.ts.
