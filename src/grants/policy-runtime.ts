@@ -16,6 +16,7 @@ import type {
 
 export interface PolicyRuntime {
   readonly engine: PolicyEngine;
+  readonly extraSources?: ExtraPolicySources;
   toolArgs(tenantId: string): Promise<Readonly<Record<string, ToolArgType>>>;
   reload(tenantId: string): Promise<void>;
 }
@@ -24,7 +25,7 @@ export interface ExtraPolicySources {
   (pool: TenantPool, ctx: TenantContext): Promise<readonly { id: string; text: string }[]>;
 }
 
-export const MAX_EXTRA_SOURCES: number = 0;
+export const MAX_EXTRA_SOURCES: number = 256;
 
 export interface StoredPolicySet {
   tenantId: string;
@@ -43,6 +44,7 @@ export interface RuntimeInternals {
   ids: IdSource;
   logger: PolicyEngineOptions["logger"];
   instance: string;
+  extraSources?: ExtraPolicySources;
 }
 
 export const runtimeInternals = new WeakMap<PolicyRuntime, RuntimeInternals>();
@@ -102,6 +104,7 @@ export async function createPolicyRuntime(deps: {
   clock: Clock;
   ids: IdSource;
   logger: PolicyEngineOptions["logger"];
+  extraSources?: ExtraPolicySources;
 }): Promise<PolicyRuntime> {
   const instance = `policy-runtime-${runtimeCounter++}`;
   const base = await createPolicyEngine({
@@ -237,6 +240,7 @@ export async function createPolicyRuntime(deps: {
 
   const runtime: PolicyRuntime = {
     engine,
+    ...(deps.extraSources === undefined ? {} : { extraSources: deps.extraSources }),
     async toolArgs(tenantId: string): Promise<Readonly<Record<string, ToolArgType>>> {
       if (pool === null || !TENANT_ID_PATTERN.test(tenantId)) return {};
       return (await entryFor(tenantId)).toolArgs;
@@ -253,6 +257,7 @@ export async function createPolicyRuntime(deps: {
     ids: deps.ids,
     logger: deps.logger,
     instance,
+    ...(deps.extraSources === undefined ? {} : { extraSources: deps.extraSources }),
   });
   return runtime;
 }
