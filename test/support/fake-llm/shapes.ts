@@ -65,7 +65,7 @@ export interface ResolvedReply {
 }
 
 export interface FakeLlmEvent {
-  event: string;
+  event: string | null;
   data: unknown;
 }
 
@@ -101,6 +101,35 @@ function anthropicPrompt(body: JsonObject): { system: string; user: string } {
   return { system, user: user.join("\n") };
 }
 
+function chatPrompt(body: JsonObject): { system: string; user: string } {
+  const system: string[] = [];
+  const user: string[] = [];
+  const messages = body.messages;
+  if (Array.isArray(messages)) {
+    for (const message of messages) {
+      if (!isObject(message)) {
+        continue;
+      }
+      if (message.role === "system") {
+        system.push(contentText(message.content));
+      } else if (message.role === "user") {
+        user.push(contentText(message.content));
+      }
+    }
+  }
+  return { system: system.join("\n"), user: user.join("\n") };
+}
+
+function promptFor(shape: LlmShape, request: JsonObject): { system: string; user: string } {
+  if (shape === "anthropic_messages") {
+    return anthropicPrompt(request);
+  }
+  if (shape === "openai_chat") {
+    return chatPrompt(request);
+  }
+  return { system: "", user: "" };
+}
+
 function defaultStop(shape: LlmShape): string {
   if (shape === "anthropic_messages") {
     return "end_turn";
@@ -117,7 +146,7 @@ export function resolveReply(
   reply: FakeLlmReply,
 ): ResolvedReply {
   const text = reply.text ?? "";
-  const prompt = anthropicPrompt(request);
+  const prompt = promptFor(shape, request);
   const usage = reply.usage ?? {
     input: Math.ceil((prompt.system.length + prompt.user.length) / 4),
     output: Math.ceil(text.length / 4),
@@ -216,5 +245,89 @@ export function anthropicStream(seq: number, reply: ResolvedReply): FakeLlmEvent
     },
     { event: "message_stop", data: { type: "message_stop" } },
   );
+  return events;
+}
+
+export function chatBuffered(seq: number, reply: ResolvedReply): JsonObject {
+  return {
+    id: `chatcmpl-fake-${seq}`,
+    object: "chat.completion",
+    created: 1700000000,
+    model: reply.model,
+    choices: [
+      {
+        index: 0,
+        message: { role: "assistant", content: reply.text, refusal: null },
+        finish_reason: reply.stop,
+      },
+    ],
+    usage: {
+      prompt_tokens: reply.usage.input,
+      completion_tokens: reply.usage.output,
+      total_tokens: reply.usage.input + reply.usage.output,
+    },
+  };
+}
+
+export function chatStream(
+  seq: number,
+  reply: ResolvedReply,
+  includeUsage: boolean,
+): FakeLlmEvent[] {
+  const base = {
+    id: `chatcmpl-fake-${seq}`,
+    object: "chat.completion.chunk",
+    created: 1700000000,
+    model: reply.model,
+  };
+  const withUsage = (fields: JsonObject): JsonObject =>
+    includeUsage ? { ...fields, usage: null } : fields;
+
+  const events: FakeLlmEvent[] = [
+    {
+      event: null,
+      data: withUsage({
+        ...base,
+        choices: [
+          { index: 0, delta: { role: "assistant", content: "" }, finish_reason: null },
+        ],
+      }),
+    },
+  ];
+
+  for (const text of splitText(reply.text, 3)) {
+    events.push({
+      event: null,
+      data: withUsage({
+        ...base,
+        choices: [{ index: 0, delta: { content: text }, finish_reason: null }],
+      }),
+    });
+  }
+
+  events.push({
+    event: null,
+    data: withUsage({
+      ...base,
+      choices: [{ index: 0, delta: {}, finish_reason: reply.stop }],
+    }),
+  });
+
+  if (includeUsage) {
+    events.push({
+      event: null,
+      data: {
+        ...base,
+        choices: [],
+        usage: {
+          prompt_tokens: reply.usage.input,
+          completion_tokens: reply.usage.output,
+          total_tokens: reply.usage.input + reply.usage.output,
+        },
+      },
+    });
+  }
+
+  events.push({ event: null, data: "[DONE]" });
   return events;
 }

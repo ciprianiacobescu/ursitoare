@@ -10,7 +10,7 @@ Tests follow `test-plan.md` and `test-plan-wire.md` (constants, bodies and build
 
 ## 3. Chat Completions, Responses, Ollama
 
-- [ ] 3.1 Proves scenario "Chat answers with and without the usage chunk" and the Chat part of S6 to S8. Write `test/support/fake-llm/chat.test.ts` first (C1 to C4), then add the Chat builders. Run `pnpm run test test/support/fake-llm/chat.test.ts`
+- [x] 3.1 Proves scenario "Chat answers with and without the usage chunk" and the Chat part of S6 to S8. Write `test/support/fake-llm/chat.test.ts` first (C1 to C4), then add the Chat builders. Run `pnpm run test test/support/fake-llm/chat.test.ts`
 - [ ] 3.2 Proves scenario "Responses answers and their terminal event" and the Responses part of S6 to S8. Write `test/support/fake-llm/responses.test.ts` first (R1 to R3), then add the Responses builders. Run `pnpm run test test/support/fake-llm/responses.test.ts`
 - [ ] 3.3 Proves scenario "Ollama streams by default" and the Ollama part of S6 to S8. Write `test/support/fake-llm/ollama.test.ts` first (O1 to O3), then add the NDJSON writer and the Ollama builders. Run `pnpm run test test/support/fake-llm/ollama.test.ts`
 

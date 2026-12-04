@@ -4,7 +4,7 @@ import type { Socket } from "node:net";
 
 import type { FakeLlmOptions, LlmShape } from "./index.ts";
 import { FAKE_LLM_HOST, SHAPE_PATHS } from "./index.ts";
-import { anthropicBuffered, anthropicStream, parseRequest, resolveReply } from "./shapes.ts";
+import { anthropicBuffered, anthropicStream, chatBuffered, chatStream, parseRequest, resolveReply } from "./shapes.ts";
 import type { FakeLlmEvent } from "./shapes.ts";
 
 const MAX_BODY_BYTES = 1048576;
@@ -147,7 +147,8 @@ function respondSse(
     ...headers,
   });
   for (const event of events) {
-    res.write(`event: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`);
+    const eventLine = event.event === null ? "" : `event: ${event.event}\n`;
+    res.write(`${eventLine}data: ${JSON.stringify(event.data)}\n\n`);
   }
   res.end();
 }
@@ -219,17 +220,30 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
       return;
     }
 
-    if (shape !== "anthropic_messages") {
-      respond(res, 500, { error: "internal" }, diagnostics);
+    const reply = resolveReply(shape, body, fallback);
+    if (shape === "anthropic_messages") {
+      if (body.stream === true) {
+        respondSse(res, anthropicStream(seq, reply), diagnostics);
+      } else {
+        respond(res, 200, anthropicBuffered(seq, reply), diagnostics);
+      }
       return;
     }
-
-    const reply = resolveReply(shape, body, fallback);
-    if (body.stream === true) {
-      respondSse(res, anthropicStream(seq, reply), diagnostics);
-    } else {
-      respond(res, 200, anthropicBuffered(seq, reply), diagnostics);
+    if (shape === "openai_chat") {
+      if (body.stream === true) {
+        const streamOptions = body.stream_options;
+        const includeUsage =
+          typeof streamOptions === "object" &&
+          streamOptions !== null &&
+          !Array.isArray(streamOptions) &&
+          (streamOptions as Record<string, unknown>).include_usage === true;
+        respondSse(res, chatStream(seq, reply, includeUsage), diagnostics);
+      } else {
+        respond(res, 200, chatBuffered(seq, reply), diagnostics);
+      }
+      return;
     }
+    respond(res, 500, { error: "internal" }, diagnostics);
   }
 
   const server = http.createServer((req, res) => {
