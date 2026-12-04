@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | none | verdict | Criterion C-69aa2085 (policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › A deploy stores, audits and swaps the tenant's engine): accept as satisfied? |
+| Q-001 | answered | none | verdict | Criterion C-69aa2085 (policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › A deploy stores, audits and swaps the tenant's engine): accept as satisfied? |
 | Q-002 | open | none | verdict | Criterion C-c43f4f58 (policy-deploy › A tenant's set loads lazily and a failed load denies with an error without being cached › Load failures deny with an error and are not cached): accept as satisfie |
 | Q-003 | open | none | verdict | Criterion C-7d079efc (policy-deploy › The policy routes require deploy_policy and answer with the module's results › The policy routes): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-40162b00 (tool-invocation › A refusal before the policy point records and sends nothing › A call binding without its adapter is refused and a build failure sends nothing): accept as satisf |
@@ -21,7 +21,8 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Criterion C-69aa2085 (policy-deploy › deployPolicySet stores the set, audits it and swaps the tenant's engine › A deploy stores, audits and swaps the tenant's engine): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -48,6 +49,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The scenario is explicitly held by the frozen test src/grants/policy-deploy.test.ts::C-69aa2085, which this unit only edited in place to compute VBASE with policySetVersionOf (task 1.2), so no red record exists by design. The test asserts everything the scenario lists: the record R1 deep-equals the expected record carrying the validated version v1, exactly one policy_set row with the stored tool_args and tenant_sources, exactly one policy.deployed audit event with payload { version, grantIds }, toolArgs(tenant_a) equal to ARGT after the deploy, the five decisions each carrying v1, and rt.engine.policySetVersion staying VBASE. The judge passed it; the only gap is the missing red proof, which a frozen held test cannot have.
 ---
 
 ## Q-002: Criterion C-c43f4f58 (policy-deploy › A tenant's set loads lazily and a failed load denies with an error without being cached › Load failures deny with an error and are not cached): accept as satisfie
