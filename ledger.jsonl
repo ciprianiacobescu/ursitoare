@@ -18,3 +18,6 @@
 {"at":"2026-12-04T06:26:28Z","head":"7ed3dc886012a65050acb1e710fcbd0ec8b4a6e1","pr":221,"target_before":"bcaa041ad0d0eef514b93b945cabb1c6ec366cd1","type":"unit.merge_requested","unit":"openspec:add-arg-precision"}
 {"at":"2026-12-04T06:26:33Z","ci":"not_run","head":"7ed3dc886012a65050acb1e710fcbd0ec8b4a6e1","merge_commit":"02cf6a03bb379785a245386cea5a59ec9e49faa7","method":"squash","pr":221,"raced":false,"type":"unit.merged","unit":"openspec:add-arg-precision"}
 {"at":"2026-12-04T06:26:39Z","branch":"l4/openspec/add-arg-precision","head":"7ed3dc886012a65050acb1e710fcbd0ec8b4a6e1","type":"unit.branch_deleted","unit":"openspec:add-arg-precision"}
+{"at":"2026-12-04T06:33:46Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"02cf6a03bb379785a245386cea5a59ec9e49faa7","status":"pass","type":"unit.postcheck","unit":"openspec:add-arg-precision"}
+{"at":"2026-12-04T06:33:46Z","revision":"02cf6a03bb379785a245386cea5a59ec9e49faa7","type":"unit.integrated","unit":"openspec:add-arg-precision"}
+{"at":"2026-12-04T06:33:46Z","attempt":1,"cost_usd":3.946324,"runs":4,"type":"plan.charged","unit":"openspec:add-arg-precision"}

@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-04T06:33:46Z",
+  "integrated_revision": "02cf6a03bb379785a245386cea5a59ec9e49faa7",
+  "merge_commit": "02cf6a03bb379785a245386cea5a59ec9e49faa7",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 221,
+  "receipt_id": "m9/openspec:add-arg-precision/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "7ed3dc886012a65050acb1e710fcbd0ec8b4a6e1",
+  "spec_digest": "167d98d20ebb5703",
+  "target": "main",
+  "unit_id": "openspec:add-arg-precision"
+}
