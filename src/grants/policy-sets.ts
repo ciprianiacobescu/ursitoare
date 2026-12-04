@@ -12,7 +12,7 @@ import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import { toolArgTypes } from "./args.ts";
 import { compileGrant } from "./compile.ts";
 import { MAX_EXTRA_SOURCES, readCurrentSet, runtimeInternals } from "./policy-runtime.ts";
-import type { PolicyRuntime, RuntimeInternals, StoredPolicySet } from "./policy-runtime.ts";
+import type { ExtraPolicySources, PolicyRuntime, RuntimeInternals, StoredPolicySet } from "./policy-runtime.ts";
 import { listGrants } from "./store.ts";
 import type { GrantRecord } from "./types.ts";
 
@@ -302,33 +302,58 @@ export async function currentPolicySet(pool: TenantPool, ctx: TenantContext): Pr
   return stored === null ? null : toRecord(stored);
 }
 
-export async function pendingGrantCount(pool: TenantPool, ctx: TenantContext): Promise<number> {
+export async function pendingGrantCount(
+  pool: TenantPool,
+  ctx: TenantContext,
+  extra?: ExtraPolicySources,
+): Promise<number> {
   const grants = await readAllGrants(pool, ctx);
   const current = await withTenantTx(pool, ctx, (tx) => readCurrentSet(tx, ctx.tenantId));
-  if (current === null) return grants.filter((grant) => grant.state === "active").length;
-  const inSet = new Set(current.grantIds);
-  const storedText = new Map(current.tenantSources.map((entry) => [entry.id, entry.text]));
+  const provided = extra === undefined ? [] : await extra(pool, ctx);
   let pending = 0;
-  for (const grant of grants) {
-    if (grant.state === "revoked") {
-      if (inSet.has(grant.id)) pending += 1;
-    } else if (!inSet.has(grant.id)) {
-      pending += 1;
-    } else {
-      try {
-        const compiled = compileGrant(ctx.tenantId, grant, current.toolArgs);
-        if (compiled === null || compiled.text !== storedText.get(`grants/${grant.id}`)) pending += 1;
-      } catch {
+  if (current === null) {
+    pending += grants.filter((grant) => grant.state === "active").length;
+  } else {
+    const inSet = new Set(current.grantIds);
+    const storedText = new Map(current.tenantSources.map((entry) => [entry.id, entry.text]));
+    for (const grant of grants) {
+      if (grant.state === "revoked") {
+        if (inSet.has(grant.id)) pending += 1;
+      } else if (!inSet.has(grant.id)) {
         pending += 1;
+      } else {
+        try {
+          const compiled = compileGrant(ctx.tenantId, grant, current.toolArgs);
+          if (compiled === null || compiled.text !== storedText.get(`grants/${grant.id}`)) pending += 1;
+        } catch {
+          pending += 1;
+        }
       }
+    }
+    if (extra !== undefined) {
+      for (const entry of current.tenantSources) {
+        if (entry.id.startsWith("extra/") && !provided.some((source) => `extra/${source.id}` === entry.id)) {
+          pending += 1;
+        }
+      }
+    }
+  }
+  if (extra !== undefined) {
+    const storedText = new Map((current?.tenantSources ?? []).map((entry) => [entry.id, entry.text]));
+    for (const source of provided) {
+      if (current === null || storedText.get(`extra/${source.id}`) !== source.text) pending += 1;
     }
   }
   return pending;
 }
 
 export async function currentExtraSources(
-  _pool: TenantPool,
-  _ctx: TenantContext,
+  pool: TenantPool,
+  ctx: TenantContext,
 ): Promise<readonly { id: string; text: string }[]> {
-  throw new Error("not implemented");
+  const current = await withTenantTx(pool, ctx, (tx) => readCurrentSet(tx, ctx.tenantId));
+  if (current === null) return [];
+  return current.tenantSources
+    .filter((entry) => entry.id.startsWith("extra/"))
+    .map((entry) => ({ id: entry.id.slice("extra/".length), text: entry.text }));
 }

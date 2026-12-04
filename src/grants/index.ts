@@ -32,4 +32,5 @@ export {
   deployPolicySet,
   currentPolicySet,
   pendingGrantCount,
+  currentExtraSources,
 } from "./policy-sets.ts";
