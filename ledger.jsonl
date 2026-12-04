@@ -40,3 +40,4 @@
 {"at":"2026-12-04T20:48:32Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"3d937ed78a3c49aa643a0c173e85fde6f16344c6","status":"pass","type":"unit.postcheck","unit":"openspec:add-fake-llm-provider"}
 {"at":"2026-12-04T20:48:32Z","revision":"3d937ed78a3c49aa643a0c173e85fde6f16344c6","type":"unit.integrated","unit":"openspec:add-fake-llm-provider"}
 {"at":"2026-12-04T20:48:32Z","attempt":1,"cost_usd":1.47021,"runs":6,"type":"plan.charged","unit":"openspec:add-fake-llm-provider"}
+{"at":"2026-12-04T20:50:45Z","branch":"l4/archive/openspec/add-fake-llm-provider","head":"4f4be94ad6226bda4a0634c3617455726d81833e","type":"unit.branch_deleted","unit":"openspec:add-fake-llm-provider"}
