@@ -215,6 +215,35 @@ export function resolveReply(
   return { text, usage, model, stop: reply.stop ?? defaultStop(shape), chunks: reply.chunks ?? 3 };
 }
 
+function anthropicErrorType(status: number): string {
+  if (status === 400) return "invalid_request_error";
+  if (status === 401) return "authentication_error";
+  if (status === 403) return "permission_error";
+  if (status === 404) return "not_found_error";
+  if (status === 429) return "rate_limit_error";
+  if (status === 529) return "overloaded_error";
+  return "api_error";
+}
+
+function openaiErrorType(status: number): string {
+  if (status === 400 || status === 401 || status === 403 || status === 404) {
+    return "invalid_request_error";
+  }
+  if (status === 429) return "rate_limit_error";
+  return "server_error";
+}
+
+export function errorBody(shape: LlmShape, status: number): JsonObject {
+  const message = `fake llm error ${status}`;
+  if (shape === "anthropic_messages") {
+    return { type: "error", error: { type: anthropicErrorType(status), message } };
+  }
+  if (shape === "openai_chat" || shape === "openai_responses") {
+    return { error: { message, type: openaiErrorType(status), param: null, code: null } };
+  }
+  return { error: message };
+}
+
 export function splitText(text: string, chunks: number): string[] {
   const codePoints = Array.from(text);
   const count = Math.max(1, Math.min(chunks, codePoints.length));

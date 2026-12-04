@@ -10,6 +10,7 @@ import {
   anthropicStream,
   chatBuffered,
   chatStream,
+  errorBody,
   flattenPrompt,
   ollamaBuffered,
   ollamaStream,
@@ -454,6 +455,15 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
       cadenceMs: replySource.cadenceMs ?? defaults.cadenceMs ?? 0,
       dropAfterEvents: replySource.dropAfterEvents,
     };
+    const status = replySource.status;
+    if (status !== undefined) {
+      record(status);
+      if (knobs.headerDelayMs > 0) {
+        await delay(knobs.headerDelayMs);
+      }
+      respond(res, status, errorBody(shape, status), diagnostics);
+      return;
+    }
     record(200);
     if (shape === "anthropic_messages") {
       if (body.stream === true) {

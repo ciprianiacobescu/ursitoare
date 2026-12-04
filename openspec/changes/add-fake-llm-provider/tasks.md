@@ -25,7 +25,7 @@ Tests follow `test-plan.md` and `test-plan-wire.md` (constants, bodies and build
 ## 6. Stream knobs and errors
 
 - [x] 6.1 Proves scenario "Chunks, cadence, header delay and a dropped connection". Write `test/support/fake-llm/knobs.test.ts` first (K1 to K7; `setDefaults` throws at red; the tests read events as they arrive and only assert lower bounds), then implement `chunks`, `cadenceMs`, `headerDelayMs`, `dropAfterEvents` and `setDefaults`. Run `pnpm run test test/support/fake-llm/knobs.test.ts`
-- [ ] 6.2 Proves scenario "Errors in each shape". Write `test/support/fake-llm/errors.test.ts` first (E1 to E6), then implement `status` replies and the error bodies. Run `pnpm run test test/support/fake-llm/errors.test.ts`
+- [x] 6.2 Proves scenario "Errors in each shape". Write `test/support/fake-llm/errors.test.ts` first (E1 to E6), then implement `status` replies and the error bodies. Run `pnpm run test test/support/fake-llm/errors.test.ts`
 
 ## 7. Lifecycle and the contract suite
 
