@@ -29,6 +29,7 @@ export interface FakeLlmServer {
   calls(filter?: { shape?: LlmShape; callHeader?: string }): FakeLlmCall[];
   addRule(rule: FakeLlmRule): void;
   setDefaults(defaults: { headerDelayMs?: number; cadenceMs?: number }): void;
+  reset(): void;
   close(): Promise<void>;
 }
 
@@ -36,12 +37,6 @@ interface WriteKnobs {
   headerDelayMs: number;
   cadenceMs: number;
   dropAfterEvents: number | undefined;
-}
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
 }
 
 interface RuleState {
@@ -64,8 +59,98 @@ function checkRuleId(id: unknown): asserts id is string {
   }
 }
 
-function ruleStateOf(rule: FakeLlmRule): RuleState {
+const WHEN_MEMBERS = new Set([
+  "shape",
+  "model",
+  "systemIncludes",
+  "userIncludes",
+  "schemaHasKey",
+]);
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function checkRange(value: unknown, member: string, min: number, max: number): void {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < min || value > max) {
+    throw invalidRule(`${member} must be an integer between ${min} and ${max}`);
+  }
+}
+
+function validateReply(reply: FakeLlmReply): void {
+  if (!isRecord(reply)) {
+    throw invalidRule("reply must be an object");
+  }
+  if (reply.text !== undefined && reply.json !== undefined) {
+    throw invalidRule("text cannot be combined with json");
+  }
+  if (reply.model === "") {
+    throw invalidRule("model must not be empty");
+  }
+  if (reply.stop === "") {
+    throw invalidRule("stop must not be empty");
+  }
+  if (reply.usage !== undefined) {
+    if (!isRecord(reply.usage)) {
+      throw invalidRule("usage must be an object");
+    }
+    checkRange(reply.usage.input, "usage", 0, 10000000);
+    checkRange(reply.usage.output, "usage", 0, 10000000);
+  }
+  if (reply.chunks !== undefined) {
+    checkRange(reply.chunks, "chunks", 1, 1000);
+  }
+  if (reply.cadenceMs !== undefined) {
+    checkRange(reply.cadenceMs, "cadenceMs", 0, 10000);
+  }
+  if (reply.headerDelayMs !== undefined) {
+    checkRange(reply.headerDelayMs, "headerDelayMs", 0, 120000);
+  }
+  if (reply.dropAfterEvents !== undefined) {
+    checkRange(reply.dropAfterEvents, "dropAfterEvents", 0, 100000);
+  }
+  if (reply.status !== undefined) {
+    checkRange(reply.status, "status", 400, 599);
+  }
+}
+
+function validateWhen(when: FakeLlmRule["when"]): void {
+  if (!isRecord(when)) {
+    throw invalidRule("when must be an object");
+  }
+  for (const member of Object.keys(when)) {
+    if (!WHEN_MEMBERS.has(member)) {
+      throw invalidRule(`when member ${member} is unknown`);
+    }
+  }
+  if (when.shape !== undefined && !(when.shape in SHAPE_PATHS)) {
+    throw invalidRule("when shape is unknown");
+  }
+  for (const member of ["model", "systemIncludes", "userIncludes", "schemaHasKey"] as const) {
+    const value = when[member];
+    if (value !== undefined && typeof value !== "string") {
+      throw invalidRule(`when member ${member} must be a string`);
+    }
+  }
+}
+
+function validateRule(rule: FakeLlmRule): void {
   checkRuleId(rule.id);
+  validateWhen(rule.when);
+  if (rule.times !== undefined) {
+    checkRange(rule.times, "times", 1, 1000000);
+  }
+  const replies: readonly unknown[] = Array.isArray(rule.reply) ? rule.reply : [rule.reply];
+  if (replies.length === 0) {
+    throw invalidRule("reply list must not be empty");
+  }
+  for (const reply of replies) {
+    validateReply(reply as FakeLlmReply);
+  }
+}
+
+function ruleStateOf(rule: FakeLlmRule): RuleState {
+  validateRule(rule);
   return {
     id: rule.id,
     when: rule.when,
@@ -301,9 +386,10 @@ async function writeEvents(
   mode: "sse" | "ndjson",
   headers: Record<string, string>,
   knobs: WriteKnobs,
+  pause: (ms: number) => Promise<boolean>,
 ): Promise<void> {
-  if (knobs.headerDelayMs > 0) {
-    await delay(knobs.headerDelayMs);
+  if (knobs.headerDelayMs > 0 && !(await pause(knobs.headerDelayMs))) {
+    return;
   }
   if (res.destroyed || res.writableEnded) {
     return;
@@ -319,8 +405,8 @@ async function writeEvents(
     ...headers,
   });
   for (let index = 0; index < events.length; index += 1) {
-    if (index > 0 && knobs.cadenceMs > 0) {
-      await delay(knobs.cadenceMs);
+    if (index > 0 && knobs.cadenceMs > 0 && !(await pause(knobs.cadenceMs))) {
+      return;
     }
     if (res.destroyed) {
       return;
@@ -347,12 +433,43 @@ function diagnosticHeaders(req: IncomingMessage): Record<string, string> {
 
 export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLlmServer> {
   const strict = opts.strict ?? true;
-  const rules = ruleStateList(opts.rules ?? []);
-  const defaults: { headerDelayMs?: number; cadenceMs?: number } = {};
+  const startRules = ruleStateList(opts.rules ?? []);
+  if (opts.fallback !== undefined && opts.fallback !== null) {
+    validateReply(opts.fallback);
+  }
+  let rules = startRules.map((state) => ({ ...state }));
+  const defaults: { headerDelayMs: number | undefined; cadenceMs: number | undefined } = {
+    headerDelayMs: undefined,
+    cadenceMs: undefined,
+  };
   let port = 0;
   let nextSeq = 0;
   const records: FakeLlmCall[] = [];
   const sockets = new Set<Socket>();
+  const waiting = new Set<() => void>();
+  let closed = false;
+
+  function wait(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      const state: { timer: NodeJS.Timeout | undefined } = { timer: undefined };
+      const wake = (): void => {
+        if (state.timer !== undefined) {
+          clearTimeout(state.timer);
+        }
+        waiting.delete(wake);
+        resolve();
+      };
+      state.timer = setTimeout(wake, ms);
+      waiting.add(wake);
+    });
+  }
+
+  async function pause(ms: number): Promise<boolean> {
+    if (ms > 0) {
+      await wait(ms);
+    }
+    return !closed;
+  }
 
   function liveRuleIds(): Set<string> {
     return new Set(rules.map((rule) => rule.id));
@@ -458,8 +575,8 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     const status = replySource.status;
     if (status !== undefined) {
       record(status);
-      if (knobs.headerDelayMs > 0) {
-        await delay(knobs.headerDelayMs);
+      if (knobs.headerDelayMs > 0 && !(await pause(knobs.headerDelayMs))) {
+        return;
       }
       respond(res, status, errorBody(shape, status), diagnostics);
       return;
@@ -467,10 +584,10 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     record(200);
     if (shape === "anthropic_messages") {
       if (body.stream === true) {
-        await writeEvents(res, anthropicStream(seq, reply), "sse", diagnostics, knobs);
+        await writeEvents(res, anthropicStream(seq, reply), "sse", diagnostics, knobs, pause);
       } else {
-        if (knobs.headerDelayMs > 0) {
-          await delay(knobs.headerDelayMs);
+        if (knobs.headerDelayMs > 0 && !(await pause(knobs.headerDelayMs))) {
+          return;
         }
         respond(res, 200, anthropicBuffered(seq, reply), diagnostics);
       }
@@ -484,10 +601,10 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
           streamOptions !== null &&
           !Array.isArray(streamOptions) &&
           (streamOptions as Record<string, unknown>).include_usage === true;
-        await writeEvents(res, chatStream(seq, reply, includeUsage), "sse", diagnostics, knobs);
+        await writeEvents(res, chatStream(seq, reply, includeUsage), "sse", diagnostics, knobs, pause);
       } else {
-        if (knobs.headerDelayMs > 0) {
-          await delay(knobs.headerDelayMs);
+        if (knobs.headerDelayMs > 0 && !(await pause(knobs.headerDelayMs))) {
+          return;
         }
         respond(res, 200, chatBuffered(seq, reply), diagnostics);
       }
@@ -495,10 +612,10 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     }
     if (shape === "openai_responses") {
       if (body.stream === true) {
-        await writeEvents(res, responsesStream(seq, reply), "sse", diagnostics, knobs);
+        await writeEvents(res, responsesStream(seq, reply), "sse", diagnostics, knobs, pause);
       } else {
-        if (knobs.headerDelayMs > 0) {
-          await delay(knobs.headerDelayMs);
+        if (knobs.headerDelayMs > 0 && !(await pause(knobs.headerDelayMs))) {
+          return;
         }
         respond(res, 200, responsesBuffered(seq, reply), diagnostics);
       }
@@ -506,12 +623,12 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     }
     if (shape === "ollama_chat") {
       if (body.stream === false) {
-        if (knobs.headerDelayMs > 0) {
-          await delay(knobs.headerDelayMs);
+        if (knobs.headerDelayMs > 0 && !(await pause(knobs.headerDelayMs))) {
+          return;
         }
         respond(res, 200, ollamaBuffered(reply), diagnostics);
       } else {
-        await writeEvents(res, ollamaStream(reply), "ndjson", diagnostics, knobs);
+        await writeEvents(res, ollamaStream(reply), "ndjson", diagnostics, knobs, pause);
       }
       return;
     }
@@ -561,14 +678,31 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     },
     setDefaults(value: { headerDelayMs?: number; cadenceMs?: number }): void {
       if (value.headerDelayMs !== undefined) {
+        checkRange(value.headerDelayMs, "headerDelayMs", 0, 120000);
+      }
+      if (value.cadenceMs !== undefined) {
+        checkRange(value.cadenceMs, "cadenceMs", 0, 10000);
+      }
+      if (value.headerDelayMs !== undefined) {
         defaults.headerDelayMs = value.headerDelayMs;
       }
       if (value.cadenceMs !== undefined) {
         defaults.cadenceMs = value.cadenceMs;
       }
     },
+    reset(): void {
+      records.length = 0;
+      nextSeq = 0;
+      rules = startRules.map((state) => ({ ...state }));
+      defaults.headerDelayMs = undefined;
+      defaults.cadenceMs = undefined;
+    },
     close(): Promise<void> {
       closing ??= new Promise<void>((resolve) => {
+        closed = true;
+        for (const wake of Array.from(waiting)) {
+          wake();
+        }
         server.close(() => resolve());
         for (const socket of sockets) {
           socket.destroy();

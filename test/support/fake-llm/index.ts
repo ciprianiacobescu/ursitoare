@@ -75,15 +75,12 @@ export interface FakeLlm {
 
 export async function startFakeLlm(opts: FakeLlmOptions = {}): Promise<FakeLlm> {
   const server = await startFakeServer(opts);
-  const notImplemented = (): never => {
-    throw new Error("not implemented");
-  };
   return {
     origin: server.origin,
     calls: (filter) => server.calls(filter),
     addRule: (rule) => server.addRule(rule),
     setDefaults: (value) => server.setDefaults(value),
-    reset: notImplemented,
+    reset: () => server.reset(),
     close: () => server.close(),
   };
 }
