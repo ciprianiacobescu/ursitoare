@@ -1,0 +1,245 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src",
+      "https://docs.anthropic.com/en/docs/build-with-claude/streaming",
+      "https://developers.openai.com/api/docs/guides/streaming-responses",
+      "https://developers.openai.com/api/reference/resources/responses/streaming-events",
+      "https://docs.ollama.com/api/chat",
+      "docs/testing.md",
+      "docs/roadmap.md",
+      "test/support/readme.test.ts",
+      "docs/decisions/0002",
+      "specs/test-fake-llm/spec.md",
+      "node:assert/strict",
+      "test/support/fake-llm/index.ts",
+      "test/support/fake-llm/transport.test.ts",
+      "test/support/fake-llm/server.ts",
+      "test/support/fake-llm/shapes.ts",
+      "test/support/fake-llm/anthropic.test.ts",
+      "test/support/fake-llm/chat.test.ts",
+      "test/support/fake-llm/responses.test.ts",
+      "test/support/fake-llm/ollama.test.ts",
+      "test/support/fake-llm/records.test.ts",
+      "test/support/fake-llm/egress.test.ts",
+      "test/support/fake-egress/index.ts",
+      "test/support/fake-egress/vault-client.ts",
+      "test/support/fake-llm/rules.test.ts",
+      "test/support/fake-llm/knobs.test.ts",
+      "test/support/fake-llm/errors.test.ts",
+      "test/support/fake-llm/lifecycle.test.ts",
+      "test/support/fake-llm/contract.test.ts",
+      "test/support/fake-llm/contract.ts",
+      "**/index.ts",
+      "**/contract.ts",
+      "**/server.ts",
+      "**/shapes.ts",
+      "**/[DONE]",
+      "**/output[].content[]",
+      "module docs",
+      "module https:",
+      "module node:assert",
+      "module specs",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-fake-llm-provider/.l4/ledger/r-20261204T0635Z-2a7f.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-provider/.l4/ledger/r-20261204T0913Z-10e0.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-provider/.l4/ledger/r-20261204T1114Z-b84a.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-provider/.l4/ledger/r-20261204T1336Z-ac12.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-provider/.l4/ledger/r-20261204T1557Z-713b.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-provider/.l4/ledger/r-20261204T1819Z-878d.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-provider/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/fake-llm/anthropic.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/chat.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/contract.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/contract.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/egress.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/errors.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/index.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/knobs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/lifecycle.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/ollama.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/records.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/responses.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/rules.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/server.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/shapes.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/transport.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: test/support/fake-llm/contract.ts, test/support/fake-llm/index.ts, test/support/fake-llm/server.ts, test/support/fake-llm/shapes.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "test/support/fake-llm/contract.ts",
+      "test/support/fake-llm/index.ts",
+      "test/support/fake-llm/server.ts",
+      "test/support/fake-llm/shapes.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": false,
+    "summary": {
+      "total": 3645,
+      "passed": 3644,
+      "failed": 1,
+      "errored": 0,
+      "skipped": 0,
+      "new": 70,
+      "new_passed": 70,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
