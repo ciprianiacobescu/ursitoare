@@ -1,16 +1,19 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
+import { startFakeServer } from "./server.ts";
 
-export const FAKE_LLM_HOST: string = "";
+export const FAKE_LLM_HOST: string = "llm.fake.test";
 
-export const FAKE_LLM_ORIGIN: string = "";
+export const FAKE_LLM_ORIGIN: string = "https://llm.fake.test";
 
-export const FAKE_LLM_KEY_HEADER: string = "";
+export const FAKE_LLM_KEY_HEADER: string = "x-fake-llm-key";
 
 export type LlmShape = "anthropic_messages" | "openai_responses" | "openai_chat" | "ollama_chat";
 
-export const SHAPE_PATHS: Readonly<Record<LlmShape, string>> = {} as unknown as Readonly<
-  Record<LlmShape, string>
->;
+export const SHAPE_PATHS: Readonly<Record<LlmShape, string>> = {
+  anthropic_messages: "/v1/messages",
+  openai_responses: "/v1/responses",
+  openai_chat: "/v1/chat/completions",
+  ollama_chat: "/api/chat",
+};
 
 export interface FakeLlmReply {
   text?: string;
@@ -70,6 +73,14 @@ export interface FakeLlm {
   close(): Promise<void>;
 }
 
-export async function startFakeLlm(_opts?: FakeLlmOptions): Promise<FakeLlm> {
-  throw new Error("not implemented");
+export async function startFakeLlm(opts: FakeLlmOptions = {}): Promise<FakeLlm> {
+  const server = await startFakeServer(opts);
+  return {
+    origin: server.origin,
+    calls: (filter) => server.calls(filter),
+    addRule: (rule) => server.addRule(rule),
+    setDefaults: (value) => server.setDefaults(value),
+    reset: () => server.reset(),
+    close: () => server.close(),
+  };
 }
