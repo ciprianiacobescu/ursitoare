@@ -430,7 +430,11 @@ test("C-c28f570f each refusal reason in order, rows R1 to R10 R13 and R14", asyn
     { principals: async () => ({ ...ALICE, tenantId: "tenant_b" }) },
     { reason: "principal_unknown" },
   );
-  await expectRefusal({}, { reason: "args_unconvertible" }, { ...LOOKUP, args: { vendor_name: 5 } });
+  await expectRefusal(
+    {},
+    { reason: "args_unconvertible", arg: "vendor_name", cause: "type" },
+    { ...LOOKUP, args: { vendor_name: 5 } },
+  );
   await expectRefusal({}, { reason: "fingerprint_unavailable" }, { ...LOOKUP, nodeId: "ghost" });
   await expectRefusal({}, { reason: "decision_unrecorded" });
   await expectRefusal(
