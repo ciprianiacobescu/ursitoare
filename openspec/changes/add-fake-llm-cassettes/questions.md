@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
 | Q-002 | answered | 3.1 | ambiguous | Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry |
-| Q-003 | open | 4.1 | technical | test/support/fake-llm/fake-cassette.test.ts:336 |
+| Q-003 | accepted | 4.1 | technical | test/support/fake-llm/fake-cassette.test.ts:336 |
 <!-- l4:index:end -->
 
 ---
@@ -73,7 +73,8 @@ For task 3.1 the clause means only its loader half: loadTranscriptsFrom accepts 
 
 ## Q-003: test/support/fake-llm/fake-cassette.test.ts:336
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 4.1
 - **Kind:** technical
 - **Asked:** 2026-12-05T02:20Z by hy4, run r-20261205T0038Z-3941, task 4.1
