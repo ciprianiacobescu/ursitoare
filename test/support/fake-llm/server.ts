@@ -5,6 +5,7 @@ import type { Socket } from "node:net";
 
 import type { FakeLlmCall, FakeLlmOptions, FakeLlmReply, FakeLlmRule, LlmShape } from "./index.ts";
 import { FAKE_LLM_HOST, SHAPE_PATHS } from "./index.ts";
+import { cassetteKey, replayCassette, type Cassette, type CassetteEntry } from "./cassette.ts";
 import {
   anthropicBuffered,
   anthropicStream,
@@ -147,6 +148,59 @@ function validateRule(rule: FakeLlmRule): void {
   for (const reply of replies) {
     validateReply(reply as FakeLlmReply);
   }
+}
+
+const CASSETTE_KEY = /^[0-9a-f]{64}$/;
+
+function validateCassette(value: unknown): CassetteEntry[] {
+  if (!isRecord(value) || value["version"] !== 1 || !Array.isArray(value["entries"])) {
+    throw invalidRule("cassette must be { version: 1, entries: [...] }");
+  }
+  const entries = value["entries"] as readonly unknown[];
+  const seen = new Set<string>();
+  const copy: CassetteEntry[] = [];
+  for (let index = 0; index < entries.length; index += 1) {
+    const raw = entries[index];
+    const member = `cassette.entries[${index}]`;
+    if (!isRecord(raw)) {
+      throw invalidRule(`${member} must be an object`);
+    }
+    const key = raw["key"];
+    if (typeof key !== "string" || !CASSETTE_KEY.test(key)) {
+      throw invalidRule(`${member} key is not 64 lowercase hex digits`);
+    }
+    const shape = raw["shape"];
+    if (typeof shape !== "string" || !(shape in SHAPE_PATHS)) {
+      throw invalidRule(`${member} shape is not an LlmShape`);
+    }
+    const model = raw["model"];
+    if (typeof model !== "string" || model === "") {
+      throw invalidRule(`${member} model is empty`);
+    }
+    const provenance = raw["provenance"];
+    if (provenance !== "documented" && provenance !== "recorded") {
+      throw invalidRule(`${member} provenance is neither documented nor recorded`);
+    }
+    const identity = `${shape}\u0000${key}`;
+    if (seen.has(identity)) {
+      throw invalidRule(`${member} repeats the shape and key of an earlier entry`);
+    }
+    seen.add(identity);
+    try {
+      validateReply(raw["reply"] as FakeLlmReply);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw invalidRule(`${member}.reply: ${message}`);
+    }
+    copy.push({
+      key,
+      shape: shape as LlmShape,
+      model,
+      reply: raw["reply"] as FakeLlmReply,
+      provenance,
+    });
+  }
+  return copy;
 }
 
 function ruleStateOf(rule: FakeLlmRule): RuleState {
@@ -438,6 +492,12 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
   if (opts.fallback !== undefined && opts.fallback !== null) {
     validateReply(opts.fallback);
   }
+  const cassetteEntries = opts.cassette === undefined ? [] : validateCassette(opts.cassette);
+  if (opts.cassetteOnly !== undefined && typeof opts.cassetteOnly !== "boolean") {
+    throw invalidRule("cassetteOnly must be a boolean");
+  }
+  const cassetteOnly = opts.cassetteOnly ?? false;
+  const cassette: Cassette = { version: 1, entries: cassetteEntries };
   let rules = startRules.map((state) => ({ ...state }));
   const defaults: { headerDelayMs: number | undefined; cadenceMs: number | undefined } = {
     headerDelayMs: undefined,
@@ -552,19 +612,35 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     call.user = prompt.user;
     call.schemaKeys = schemaKeysOf(shape, body);
 
-    const selected = selectRule(rules, shape, call.model, prompt, call.schemaKeys);
+    const hit = replayCassette(cassette, shape, read.body);
     let replySource: FakeLlmReply;
-    if (selected !== null) {
-      call.ruleId = selected.id;
-      replySource = selected.reply;
+    if (hit !== null) {
+      replySource = hit.reply;
     } else {
-      const fallback = opts.fallback;
-      if (fallback === undefined || fallback === null) {
-        record(404);
-        respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
+      if (cassetteOnly) {
+        let key: string | null;
+        try {
+          key = cassetteKey(shape, read.body);
+        } catch {
+          key = null;
+        }
+        record(409);
+        respond(res, 409, { error: "cassette_miss", key }, diagnostics);
         return;
       }
-      replySource = fallback;
+      const selected = selectRule(rules, shape, call.model, prompt, call.schemaKeys);
+      if (selected !== null) {
+        call.ruleId = selected.id;
+        replySource = selected.reply;
+      } else {
+        const fallback = opts.fallback;
+        if (fallback === undefined || fallback === null) {
+          record(404);
+          respond(res, 404, { error: "fake_llm_no_rule" }, diagnostics);
+          return;
+        }
+        replySource = fallback;
+      }
     }
 
     const reply = resolveReply(shape, body, replySource);

@@ -1,3 +1,4 @@
+import type { Cassette } from "./cassette.ts";
 import { startFakeServer } from "./server.ts";
 
 export const FAKE_LLM_HOST: string = "llm.fake.test";
@@ -62,6 +63,8 @@ export interface FakeLlmOptions {
   rules?: readonly FakeLlmRule[];
   fallback?: FakeLlmReply | null;
   strict?: boolean;
+  cassette?: Cassette;
+  cassetteOnly?: boolean;
 }
 
 export interface FakeLlm {

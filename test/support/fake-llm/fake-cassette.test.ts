@@ -333,7 +333,7 @@ test("C-9d505c1f F3 a hit answers ahead of a matching rule", async () => {
       BODY_A.replace("Say hello.", "Say bye."),
     );
     assert.equal(miss.status, 200);
-    assert.equal(anthropicText(miss.body), "from-rule");
+    assert.deepEqual(anthropicDeltas(miss.body).join(""), "from-rule");
 
     const calls = fake.calls();
     assert.equal(calls.length, 2);
