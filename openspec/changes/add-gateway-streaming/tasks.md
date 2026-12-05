@@ -22,7 +22,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 6. The cap, cancel and the caller's signal
 
-- [ ] 6.1 Write `src/gateway/stream-bounds.test.ts` first (scenarios "The byte cap is exact and the effective cap follows the option, the config, then the default" (`C-c5f637f4`) and "Cancel, the caller's signal and a read error end the stream and leave nothing behind" (`C-a2aa6376`), rows Z1 to Z7, X1, K1 to K3, C1 to C7), then add the cap, the declared-length check, the `options.signal` handling and the read-error stage to `sendStream` in `src/gateway/client.ts` (design decisions 5 to 7). Run `pnpm run test src/gateway/stream-bounds.test.ts` and `pnpm run test src/gateway/stream-timers.test.ts`
+- [x] 6.1 Write `src/gateway/stream-bounds.test.ts` first (scenarios "The byte cap is exact and the effective cap follows the option, the config, then the default" (`C-c5f637f4`) and "Cancel, the caller's signal and a read error end the stream and leave nothing behind" (`C-a2aa6376`), rows Z1 to Z7, X1, K1 to K3, C1 to C7), then add the cap, the declared-length check, the `options.signal` handling and the read-error stage to `sendStream` in `src/gateway/client.ts` (design decisions 5 to 7). Run `pnpm run test src/gateway/stream-bounds.test.ts` and `pnpm run test src/gateway/stream-timers.test.ts`
 
 ## 7. The logs
 

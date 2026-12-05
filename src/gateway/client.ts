@@ -80,6 +80,12 @@ function responseTooLarge(): GatewayError {
   });
 }
 
+function streamTooLarge(cap: number): GatewayError {
+  return new GatewayError("GATEWAY_RESPONSE_TOO_LARGE", "gateway response is too large", {
+    limit: String(cap),
+  });
+}
+
 async function readBounded(
   response: Response,
   limit: number,
@@ -335,6 +341,9 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
 
     state.used = true;
 
+    const callerSignal = options.signal;
+    if (callerSignal?.aborted) throw unavailableSend();
+
     const controller = new AbortController();
     const fetchImpl = deps.fetch ?? fetch;
     const fetchCall = fetchImpl(`${config.proxyUrl}/${permit.serviceId}${request.path}`, {
@@ -350,6 +359,8 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
     });
 
     let headerExpired = false;
+    let callerExpired = false;
+    let beforeStatusAbort: (() => void) | undefined;
     let headerTimer: ReturnType<typeof setTimeout> | undefined;
     const headerWait = new Promise<never>((_resolve, reject) => {
       headerTimer = setTimeout(() => {
@@ -358,14 +369,27 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
         controller.abort();
       }, options.limits?.headerTimeoutMs ?? STREAM_LIMITS.headerTimeoutMs);
     });
+    const signalWait =
+      callerSignal === undefined
+        ? undefined
+        : new Promise<never>((_resolve, reject) => {
+            beforeStatusAbort = (): void => {
+              callerExpired = true;
+              reject(unavailableSend());
+              controller.abort();
+            };
+            callerSignal.addEventListener("abort", beforeStatusAbort, { once: true });
+          });
 
     let response: Response;
     try {
-      response = await Promise.race([fetchCall, headerWait]);
+      const racers: Promise<Response>[] = [fetchCall, headerWait];
+      if (signalWait !== undefined) racers.push(signalWait);
+      response = await Promise.race(racers);
     } catch (error) {
       fetchCall.then(
         (late): void => {
-          if (headerExpired) void late.body?.cancel().catch(() => undefined);
+          if (headerExpired || callerExpired) void late.body?.cancel().catch(() => undefined);
         },
         (): void => undefined,
       );
@@ -374,6 +398,9 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       throw unavailableSend();
     } finally {
       clearTimeout(headerTimer);
+      if (callerSignal !== undefined && beforeStatusAbort !== undefined) {
+        callerSignal.removeEventListener("abort", beforeStatusAbort);
+      }
     }
 
     const headers: Record<string, string> = {};
@@ -381,17 +408,17 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       headers[name] = value;
     });
 
+    const cap = options.limits?.maxBytes ?? config.streamMaxBytes ?? STREAM_LIMITS.maxBytes;
+    const declared = response.headers.get("content-length");
+    const declaredTooLarge =
+      declared !== null && /^[0-9]+$/.test(declared) && Number(declared) > cap;
+
     let finished = false;
     let streamController: ReadableStreamDefaultController<Uint8Array> | undefined;
     let budgetTimer: ReturnType<typeof setTimeout> | undefined;
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    let callerAbortListener: (() => void) | undefined;
     const upstream = response.body?.getReader();
-
-    function finish(): boolean {
-      if (finished) return false;
-      finished = true;
-      return true;
-    }
 
     function clearTimers(): void {
       if (budgetTimer !== undefined) {
@@ -404,9 +431,19 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       }
     }
 
+    function finish(): boolean {
+      if (finished) return false;
+      finished = true;
+      clearTimers();
+      if (callerSignal !== undefined && callerAbortListener !== undefined) {
+        callerSignal.removeEventListener("abort", callerAbortListener);
+        callerAbortListener = undefined;
+      }
+      return true;
+    }
+
     function fail(error: GatewayError): void {
       if (!finish()) return;
-      clearTimers();
       controller.abort();
       try {
         streamController?.error(error);
@@ -418,7 +455,6 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
 
     async function stop(): Promise<void> {
       if (!finish()) return;
-      clearTimers();
       controller.abort();
       try {
         streamController?.close();
@@ -432,7 +468,7 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       start(c) {
         streamController = c;
         if (upstream === undefined) {
-          finished = true;
+          finish();
           c.close();
         }
       },
@@ -441,7 +477,9 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       },
     });
 
-    if (upstream !== undefined) {
+    if (declaredTooLarge) {
+      fail(streamTooLarge(cap));
+    } else if (upstream !== undefined) {
       budgetTimer = setTimeout(() => {
         fail(unavailableBudget());
       }, options.limits?.streamBudgetMs ?? STREAM_LIMITS.streamBudgetMs);
@@ -454,6 +492,15 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       };
       armIdle();
 
+      if (callerSignal !== undefined) {
+        callerAbortListener = (): void => {
+          fail(unavailableBody());
+        };
+        if (callerSignal.aborted) callerAbortListener();
+        else callerSignal.addEventListener("abort", callerAbortListener, { once: true });
+      }
+
+      let total = 0;
       void (async (): Promise<void> => {
         try {
           for (;;) {
@@ -461,8 +508,12 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
             if (finished) return;
             if (done) {
               if (!finish()) return;
-              clearTimers();
               streamController?.close();
+              return;
+            }
+            total += value.byteLength;
+            if (total > cap) {
+              fail(streamTooLarge(cap));
               return;
             }
             armIdle();
