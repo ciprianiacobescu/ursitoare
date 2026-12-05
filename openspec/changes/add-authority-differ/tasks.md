@@ -22,7 +22,7 @@ Every test file starts with `assert.equal(typeof <function under test>, "functio
 
 ## 6. The guards of a flow
 
-- [ ] 6.1 Write `src/authority/facts-guards.test.ts` first (scenarios "`rf-1-core` gives four tools, three effects, two consequential nodes, one guard and one pair": row X1, which reads `loadTestFlow("rf-1-core")` from `test/support/catalogue/flows.ts`; and "Reach through a switch and through a hook route, no guard for a read, a write or a loop, and the digest rule": rows X3 and M1 to M8), then implement the guard walk and the digest in `authorityFactsOf` (design decision 6)
+- [x] 6.1 Write `src/authority/facts-guards.test.ts` first (scenarios "`rf-1-core` gives four tools, three effects, two consequential nodes, one guard and one pair": row X1, which reads `loadTestFlow("rf-1-core")` from `test/support/catalogue/flows.ts`; and "Reach through a switch and through a hook route, no guard for a read, a write or a loop, and the digest rule": rows X3 and M1 to M8), then implement the guard walk and the digest in `authorityFactsOf` (design decision 6)
 
 ## 7. The module
 

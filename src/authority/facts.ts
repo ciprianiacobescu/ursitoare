@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
+
 import type { Catalogue, Flow } from "../authoring/index.ts";
-import { hookPlacements } from "../authoring/index.ts";
-import type { AuthorityFacts, FactResolvers, LlmNodeView, Residency } from "./types.ts";
+import { augmentedSuccessors, hookPlacements, stableStringify, valueFields } from "../authoring/index.ts";
+import type { AuthorityFacts, FactResolvers, GuardFact, LlmNodeView, Residency } from "./types.ts";
 
 type EffectName = AuthorityFacts["effects"][number];
 
@@ -107,6 +109,51 @@ export function authorityFactsOf(
     (a, b) => byCodeUnit(a.provider, b.provider) || byCodeUnit(a.region, b.region),
   );
 
+  const successors = augmentedSuccessors(flow, catalogue);
+  const nodeById = new Map(entries);
+  const reachesSendOrPay = (node: Record<string, unknown>): boolean => {
+    if (!isObject(node.cases)) return false;
+    const stack: string[] = [];
+    for (const target of Object.values(node.cases)) {
+      if (typeof target === "string" && nodeById.has(target)) stack.push(target);
+    }
+    const seen = new Set<string>();
+    while (stack.length > 0) {
+      const id = stack.pop() as string;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const current = nodeById.get(id);
+      if (current !== undefined && current.kind === "block" && typeof current.uses === "string") {
+        const effect = effectOf.get(current.uses);
+        if (effect === "send" || effect === "pay") return true;
+      }
+      for (const next of successors.get(id) ?? []) if (!seen.has(next)) stack.push(next);
+    }
+    return false;
+  };
+  const guards: GuardFact[] = [];
+  for (const view of views) {
+    const node = nodeById.get(view.nodeId);
+    if (node === undefined || view.kind !== "llm.decide" || !reachesSendOrPay(node)) continue;
+    const behaviour = resolvers.behaviourOf({ ...view });
+    const digest = createHash("sha256")
+      .update(
+        stableStringify({
+          instructions: node.instructions,
+          outcomes: node.outcomes,
+          cases: node.cases,
+          input: valueFields(node),
+          profile: view.profile,
+          modelProfile: view.modelProfile,
+          behaviour,
+        }),
+        "utf8",
+      )
+      .digest("hex");
+    guards.push({ nodeId: view.nodeId, digest });
+  }
+  guards.sort((a, b) => byCodeUnit(a.nodeId, b.nodeId));
+
   return {
     tools: toolList,
     effects: [...effects].sort(byCodeUnit),
@@ -115,6 +162,6 @@ export function authorityFactsOf(
     credentials: sortedUnique(credentials),
     skillsAndContext: sortedUnique(tokens),
     residency,
-    guards: [],
+    guards,
   };
 }
