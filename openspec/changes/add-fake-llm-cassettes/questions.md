@@ -14,6 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
 | Q-002 | answered | 3.1 | ambiguous | Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry |
 | Q-003 | accepted | 4.1 | technical | test/support/fake-llm/fake-cassette.test.ts:336 |
+| Q-004 | open | 6.1 | harness | Task 6.1: the pre-satisfied check could not decide |
 <!-- l4:index:end -->
 
 ---
@@ -90,6 +91,100 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `test/support/fake-llm/fake-cassette.test.ts`: replace line 336 `assert.equal(anthropicText(miss.body), "from-rule");` with `assert.deepEqual(anthropicDeltas(miss.body).join(""), "from-rule");`
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-004: Task 6.1: the pre-satisfied check could not decide
+
+- **Status:** open
+- **Blocking tasks:** 6.1
+- **Kind:** harness
+- **Asked:** 2026-12-05T04:05Z by deepseek-free, run r-20261205T0223Z-8bdd, task 6.1
+- **Criteria:** C-ede0c325 (test-fake-llm › No gate reads a key from the environment › A text scan finds no environment read)
+
+### Context
+L4 could not run the pre-satisfied check of task 6.1, so it does not count the failure against the agent: no attempt was used and no profile was escalated.
+Why: the zero-value run varies Python files only, and test/support/fake-llm/record-start.test.ts is not a Python file; the base run: its new tests fail against the unit base code only by an error, not by assertion
+Runs: test-base-run
+Kept real: nothing
+Tests: test.support.fake-llm.record-start.test.ts::C-ede0c325 N1 the fake files hold no environment read or API_KEY, test.support.fake-llm.record-start.test.ts::C-ede0c325 N2 the scan names a process env read and an API_KEY
+
+Changes the replay applies (1 files):
+    added test/support/fake-llm/record-start.test.ts
+
+Source of the tests (redacted; at most 40 lines each):
+test.support.fake-llm.record-start.test.ts::C-ede0c325 N1 the fake files hold no environment read or API_KEY:
+    test("C-ede0c325 N1 the fake files hold no environment read or API_KEY", () => {
+      assert.deepEqual(envProblems(allSources()), []);
+    });
+test.support.fake-llm.record-start.test.ts::C-ede0c325 N2 the scan names a process env read and an API_KEY:
+    test("C-ede0c325 N2 the scan names a process env read and an API_KEY", () => {
+      const files = allSources();
+      const cassetteText = `${files["cassette.ts"] ?? ""}\nconst k = process.env.ANTHROPIC_API_KEY;\n`;
+      const recordText = `${files["record.ts"] ?? ""}\nconst z = process.env.HOME;\n`;
+    
+      assert.deepEqual(envProblems({ ...files, "cassette.ts": cassetteText }), [
+        "cassette.ts: process.env",
+        "cassette.ts: API_KEY",
+      ]);
+      assert.deepEqual(envProblems({ ...files, "record.ts": recordText }), [
+        "record.ts: process.env",
+      ]);
+    });
+
+Diff of test/support/fake-llm/record-start.test.ts (redacted; at most 40 lines of at most 400 characters shown; a cut says so):
+    diff --git a/test/support/fake-llm/record-start.test.ts b/test/support/fake-llm/record-start.test.ts
+    new file mode 100644
+    index 00000000..8e73da03
+    --- /dev/null
+    +++ b/test/support/fake-llm/record-start.test.ts
+    @@ -0,0 +1,253 @@
+    +import assert from "node:assert/strict";
+    +import { spawnSync } from "node:child_process";
+    +import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+    +import http from "node:http";
+    +import { tmpdir } from "node:os";
+    +import { join } from "node:path";
+    +import { test } from "node:test";
+    +import { fileURLToPath } from "node:url";
+    +
+    +import { recordMain } from "./record.ts";
+    +
+    +const FOLDER = fileURLToPath(new URL("./", import.meta.url));
+    +const RECORD_PATH = fileURLToPath(new URL("./record.ts", import.meta.url));
+    +const ENTRY_GUARD = "process.argv[1] === fileURLToPath(import.meta.url)";
+    +const KEY = "k-" + "rec-" + "6d2f41a7";
+    +
+    +const FILES = [
+    +  "index.ts",
+    +  "server.ts",
+    +  "contract.ts",
+    +  "cassette.ts",
+    +  "transcripts.ts",
+    +  "events.ts",
+    +  "record.ts",
+    +] as const;
+    +
+    +interface RunResult {
+    +  code: number;
+    +  stdout: string;
+    +  stderr: string;
+    +}
+    +
+    +interface Case {
+    +  label: string;
+    [cut: 219 more lines; the cut lines are replayed too: the whole change is in `openspec/changes/add-fake-llm-cassettes/.l4/held/6.1-pre_satisfied.patch` on the unit branch]
+
+`accept: <why>` replays exactly the saved change of 1 files (the whole patch is in `openspec/changes/add-fake-llm-cassettes/.l4/held/6.1-pre_satisfied.patch` on the unit branch): the next run applies it, with every guard and gate an agent's changes get, instead of starting an agent. The accept takes effect only through that replay: if the replay fails a gate or the check refutes a criterion, the accept is used up, and a later step that meets the same inconclusive check is held again with a new question. When the check cannot decide again during the replay, the claim is taken (the verifier and the judge see that it was accepted). A criterion that the check shows not to discriminate still fails the attempt.
+`retry: <note>` runs the check again, for example after an L4 upgrade; the note reaches the agent.
+A person answers; an agent only where `clarifier.answer_by_agents` is true on the base branch.
+
+### Options
+1. accept: count these on the evidence of the real run
+2. retry: run the check again (after an L4 upgrade or a fix)
 
 ### Answer
 <!-- write below this line -->
