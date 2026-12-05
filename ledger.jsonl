@@ -76,3 +76,4 @@
 {"at":"2026-12-05T13:30:02Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"4500c101521a08c9430d6956e5840378939f2b85","status":"pass","type":"unit.postcheck","unit":"openspec:add-authority-differ"}
 {"at":"2026-12-05T13:30:02Z","revision":"4500c101521a08c9430d6956e5840378939f2b85","type":"unit.integrated","unit":"openspec:add-authority-differ"}
 {"at":"2026-12-05T13:30:02Z","attempt":1,"cost_usd":2.268153,"runs":3,"type":"plan.charged","unit":"openspec:add-authority-differ"}
+{"at":"2026-12-05T13:31:37Z","branch":"l4/archive/openspec/add-authority-differ","head":"9dbecc579dce140459b4491d834fdab04b959891","type":"unit.branch_deleted","unit":"openspec:add-authority-differ"}
