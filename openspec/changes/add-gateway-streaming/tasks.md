@@ -10,7 +10,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 3. The stream cap variable
 
-- [ ] 3.1 Write `src/config/egress-stream.test.ts` first (scenarios "The stream cap variable is read as a bounded integer and absent when unset" (`C-351b5bcd`) and "A stream cap outside the range is refused and the variable alone switches nothing on" (`C-ed970a29`), rows V1 to V7, R1 to R13, O1 to O5), then add `readonly streamMaxBytes?: number` to `EgressConfig` and read `URSITOARE_EGRESS_STREAM_MAX_BYTES` last in `loadEgressConfig` in `src/config/egress.ts`, adding the key only when the variable is set (design decision 11). Run `pnpm run test src/config/egress-stream.test.ts` and `pnpm run test src/config/egress.test.ts` (frozen)
+- [x] 3.1 Write `src/config/egress-stream.test.ts` first (scenarios "The stream cap variable is read as a bounded integer and absent when unset" (`C-351b5bcd`) and "A stream cap outside the range is refused and the variable alone switches nothing on" (`C-ed970a29`), rows V1 to V7, R1 to R13, O1 to O5), then add `readonly streamMaxBytes?: number` to `EgressConfig` and read `URSITOARE_EGRESS_STREAM_MAX_BYTES` last in `loadEgressConfig` in `src/config/egress.ts`, adding the key only when the variable is set (design decision 11). Run `pnpm run test src/config/egress-stream.test.ts` and `pnpm run test src/config/egress.test.ts` (frozen)
 
 ## 4. sendStream: checks, forward, status line, chunks
 
