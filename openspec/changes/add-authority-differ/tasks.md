@@ -14,7 +14,7 @@ Every test file starts with `assert.equal(typeof <function under test>, "functio
 
 ## 4. Guards, and the whole diff
 
-- [ ] 4.1 Write `src/authority/diff-guards.test.ts` (scenario "A changed digest, a new guard, a removed guard and an id with two digests": rows U1 to U5), `src/authority/diff-whole.test.ts` (scenarios "The ten names, the two reserved flags and a diff that widens everything": the constants and row ALL; "Equal facts, narrowed facts and an empty before": rows A1, T4 and E1) and `src/authority/diff-order.test.ts` (scenario "Permuted and duplicated inputs give byte-equal outputs, frozen inputs are untouched, the subject changes only the hash": rows O1 to O4) first, then implement `guards_consequential` in `diffAuthority` (design decision 7)
+- [x] 4.1 Write `src/authority/diff-guards.test.ts` (scenario "A changed digest, a new guard, a removed guard and an id with two digests": rows U1 to U5), `src/authority/diff-whole.test.ts` (scenarios "The ten names, the two reserved flags and a diff that widens everything": the constants and row ALL; "Equal facts, narrowed facts and an empty before": rows A1, T4 and E1) and `src/authority/diff-order.test.ts` (scenario "Permuted and duplicated inputs give byte-equal outputs, frozen inputs are untouched, the subject changes only the hash": rows O1 to O4) first, then implement `guards_consequential` in `diffAuthority` (design decision 7)
 
 ## 5. The facts walk
 

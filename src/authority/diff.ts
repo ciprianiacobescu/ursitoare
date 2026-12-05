@@ -43,6 +43,15 @@ function addedResidency(before: readonly Residency[], after: readonly Residency[
   return [...new Set(additions)].sort(compareStrings);
 }
 
+function consequentialGuards(before: AuthorityFacts, after: AuthorityFacts): string[] {
+  const beforeSet = new Set(before.guards.map((guard) => `${guard.nodeId}\u0000${guard.digest}`));
+  const ids = new Set<string>();
+  for (const guard of after.guards) {
+    if (!beforeSet.has(`${guard.nodeId}\u0000${guard.digest}`)) ids.add(guard.nodeId);
+  }
+  return [...ids].sort(compareStrings);
+}
+
 function addedGrants(
   before: AuthorityFacts,
   after: AuthorityFacts,
@@ -80,7 +89,7 @@ export function diffAuthority(input: {
     widens_credentials: addedItems(before.credentials, after.credentials),
     widens_skills_or_context: addedItems(before.skillsAndContext, after.skillsAndContext),
     widens_residency: addedResidency(before.residency, after.residency),
-    guards_consequential: [],
+    guards_consequential: consequentialGuards(before, after),
     widens_exposure: [],
     widens_run_as: [],
   };
