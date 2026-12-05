@@ -98,3 +98,4 @@
 {"at":"2026-12-05T22:34:36Z","run":"r-20261205T2234Z-b8cd","type":"unit.dispatched","unit":"openspec:add-gateway-streaming"}
 {"at":"2026-12-05T23:32:31Z","head":"5096c225469aefed95f03cab8fd76f89e18edf44","pr":229,"target_before":"9dbecc579dce140459b4491d834fdab04b959891","type":"unit.merge_requested","unit":"openspec:add-gateway-streaming"}
 {"at":"2026-12-05T23:32:36Z","ci":"not_run","head":"5096c225469aefed95f03cab8fd76f89e18edf44","merge_commit":"2c203641adfe4ab2721dbf6165cc0cda2006f342","method":"squash","pr":229,"raced":false,"type":"unit.merged","unit":"openspec:add-gateway-streaming"}
+{"at":"2026-12-05T23:32:42Z","branch":"l4/openspec/add-gateway-streaming","head":"5096c225469aefed95f03cab8fd76f89e18edf44","type":"unit.branch_deleted","unit":"openspec:add-gateway-streaming"}
