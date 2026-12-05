@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-05T13:30:02Z",
+  "integrated_revision": "4500c101521a08c9430d6956e5840378939f2b85",
+  "merge_commit": "4500c101521a08c9430d6956e5840378939f2b85",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 227,
+  "receipt_id": "m9/openspec:add-authority-differ/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "566e3a5abdd4e9fa02e076c4bf804248ef91c5c0",
+  "spec_digest": "41ebaf2e0e04efae",
+  "target": "main",
+  "unit_id": "openspec:add-authority-differ"
+}
