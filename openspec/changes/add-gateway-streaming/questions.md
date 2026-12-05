@@ -44,6 +44,7 @@ Edit `src/gateway/stream-timers.test.ts`: in the two C-07d28d81 idle tests, keep
 ## Q-002: src/gateway/stream-timers.test.ts:226-232 and :256-262: the C-13a77ae9 tests await a settle snapshot taken before the header outcome
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The defect is real: settle (stream-timers.test.ts:65-74) races the call against two setImmediate flushes, and H1 (lines 226-228) and H2 (lines 256-260) run two or more flushes before the answer or timeout, so the race is already {state:"pending"}. But option 1 is not a safe fix. (1) It leaves the headerTimeoutMs 1000 sub-case (lines 237-245) untouched, which has the same defect: `short` is settled at 237, then flush (240) and tick(999) (241) consume both immediates before the abort at 243, so line 245 would still fail. (2) In H2 it removes the only early handler on the sendStream promise: the timer rejection fires inside tick(1) at line 260 and the promise sits unhandled across a setImmediate before settle(call) at 262 attaches one, which node:test reports as an unhandledRejection failure. The frozen send-limits.test.ts:345-353 attaches a then(onFulfilled, onRejected) before ticking for exactly this reason. I cannot run the tests to confirm, and an answer naming the frozen file is refu … [cut at 1000 of 1037 characters]
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-05T18:54Z by deepseek-free, run r-20261205T1831Z-8b14, task 5.1
