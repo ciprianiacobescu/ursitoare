@@ -2,7 +2,7 @@ Every test file starts with `assert.equal(typeof <function under test>, "functio
 
 ## 1. The hash
 
-- [ ] 1.1 Write `src/authority/diff-hash.test.ts` (scenario "Prefix, swapped hashes, the four kinds, member order and the diff's own hash": rows H1 to H5) first, then implement `diffHash` in `src/authority/diff.ts` (design decision 9)
+- [x] 1.1 Write `src/authority/diff-hash.test.ts` (scenario "Prefix, swapped hashes, the four kinds, member order and the diff's own hash": rows H1 to H5) first, then implement `diffHash` in `src/authority/diff.ts` (design decision 9)
 
 ## 2. The addition flags and the output shape
 
