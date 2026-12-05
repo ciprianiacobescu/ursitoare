@@ -89,3 +89,4 @@
 {"at":"2026-12-05T18:31:59Z","attempt":1,"cost_usd":4.201475,"runs":4,"type":"plan.charged","unit":"openspec:add-gateway-streaming"}
 {"at":"2026-12-05T18:31:59Z","run":"r-20261205T1831Z-8b14","type":"unit.dispatched","unit":"openspec:add-gateway-streaming"}
 {"at":"2026-12-05T19:00:24Z","detail":"awaiting_human: no new answers (open: Q-002) (escalated to a person: Q-002)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-gateway-streaming"}
+{"at":"2026-12-05T19:11:16Z","by":"harness","reason":"the cause is gone: openspec:add-gateway-streaming is awaiting_human","type":"plan.resumed"}
