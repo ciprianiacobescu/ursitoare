@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 5.1 | technical | src/gateway/stream-timers.test.ts:307-311 and :324-326: a settled race is awaited again |
+| Q-001 | accepted | 5.1 | technical | src/gateway/stream-timers.test.ts:307-311 and :324-326: a settled race is awaited again |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: src/gateway/stream-timers.test.ts:307-311 and :324-326: a settled race is awaited again
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-05T18:28Z by claude-sonnet, run r-20261205T1650Z-a841, task 5.1
