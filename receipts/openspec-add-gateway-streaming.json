@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-05T23:38:38Z",
+  "integrated_revision": "2c203641adfe4ab2721dbf6165cc0cda2006f342",
+  "merge_commit": "2c203641adfe4ab2721dbf6165cc0cda2006f342",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 229,
+  "receipt_id": "m9/openspec:add-gateway-streaming/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "5096c225469aefed95f03cab8fd76f89e18edf44",
+  "spec_digest": "c94290b3160958f4",
+  "target": "main",
+  "unit_id": "openspec:add-gateway-streaming"
+}
