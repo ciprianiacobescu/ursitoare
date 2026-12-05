@@ -1,5 +1,3 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import type { Reconfirmation } from "../grants/index.ts";
 
 export const AUTHORITY_FLAG_NAMES: readonly [
@@ -13,7 +11,7 @@ export const AUTHORITY_FLAG_NAMES: readonly [
   "guards_consequential",
   "widens_exposure",
   "widens_run_as",
-] = [] as unknown as readonly [
+] = [
   "widens_tools",
   "widens_effects",
   "widens_egress",
@@ -30,8 +28,10 @@ export type AuthorityFlag = (typeof AUTHORITY_FLAG_NAMES)[number];
 
 export type AuthorityFlags = Readonly<Record<AuthorityFlag, boolean>>;
 
-export const RESERVED_AUTHORITY_FLAGS: readonly ["widens_exposure", "widens_run_as"] =
-  [] as unknown as readonly ["widens_exposure", "widens_run_as"];
+export const RESERVED_AUTHORITY_FLAGS: readonly ["widens_exposure", "widens_run_as"] = [
+  "widens_exposure",
+  "widens_run_as",
+];
 
 export interface Residency {
   provider: string;

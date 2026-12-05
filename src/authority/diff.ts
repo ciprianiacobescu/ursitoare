@@ -1,20 +1,89 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import { createHash } from "node:crypto";
 
 import { stableStringify } from "../authoring/index.ts";
 import type { Reconfirmation } from "../grants/index.ts";
-import type { AuthorityDiff, AuthorityFacts, DiffSubject } from "./types.ts";
+import { AUTHORITY_FLAG_NAMES } from "./types.ts";
+import type { AuthorityDiff, AuthorityFacts, AuthorityFlags, AuthorityFlag, DiffSubject } from "./types.ts";
 
 export function diffHash(subject: DiffSubject): string {
   return "adh1_" + createHash("sha256").update(stableStringify(subject), "utf8").digest("hex");
 }
 
-export function diffAuthority(_input: {
+function compareStrings(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function compareNullable(a: string | null, b: string | null): number {
+  if (a === b) return 0;
+  if (a === null) return -1;
+  if (b === null) return 1;
+  return compareStrings(a, b);
+}
+
+function addedItems(before: readonly string[], after: readonly string[]): string[] {
+  const beforeSet = new Set(before);
+  const additions: string[] = [];
+  for (const item of new Set(after)) {
+    if (!beforeSet.has(item)) additions.push(item);
+  }
+  return additions.sort(compareStrings);
+}
+
+function copiedReconfirmations(recs: readonly Reconfirmation[]): Reconfirmation[] {
+  return recs
+    .map((rec) => ({ grantId: rec.grantId, nodeId: rec.nodeId, from: rec.from, to: rec.to }))
+    .sort(
+      (a, b) =>
+        compareStrings(a.grantId, b.grantId) ||
+        compareStrings(a.nodeId, b.nodeId) ||
+        compareNullable(a.from, b.from) ||
+        compareNullable(a.to, b.to),
+    );
+}
+
+export function diffAuthority(input: {
   before: AuthorityFacts;
   after: AuthorityFacts;
   reconfirmations: readonly Reconfirmation[];
   subject: DiffSubject;
 }): AuthorityDiff {
-  throw new Error("not implemented");
+  const { before, after } = input;
+  const itemsByFlag: Record<AuthorityFlag, readonly string[]> = {
+    widens_tools: addedItems(before.tools, after.tools),
+    widens_effects: addedItems(before.effects, after.effects).filter((effect) => effect !== "read"),
+    widens_egress: addedItems(before.egressHosts, after.egressHosts),
+    widens_grants: [],
+    widens_credentials: addedItems(before.credentials, after.credentials),
+    widens_skills_or_context: addedItems(before.skillsAndContext, after.skillsAndContext),
+    widens_residency: [],
+    guards_consequential: [],
+    widens_exposure: [],
+    widens_run_as: [],
+  };
+  const flags: AuthorityFlags = {
+    widens_tools: itemsByFlag.widens_tools.length > 0,
+    widens_effects: itemsByFlag.widens_effects.length > 0,
+    widens_egress: itemsByFlag.widens_egress.length > 0,
+    widens_grants: itemsByFlag.widens_grants.length > 0,
+    widens_credentials: itemsByFlag.widens_credentials.length > 0,
+    widens_skills_or_context: itemsByFlag.widens_skills_or_context.length > 0,
+    widens_residency: itemsByFlag.widens_residency.length > 0,
+    guards_consequential: itemsByFlag.guards_consequential.length > 0,
+    widens_exposure: false,
+    widens_run_as: false,
+  };
+  const details = AUTHORITY_FLAG_NAMES.filter((flag) => flags[flag]).map((flag) => ({
+    flag,
+    items: itemsByFlag[flag],
+  }));
+  const widens = AUTHORITY_FLAG_NAMES.some((flag) => flag.startsWith("widens_") && flags[flag]);
+
+  return {
+    diffHash: diffHash(input.subject),
+    flags,
+    details,
+    reconfirmations: copiedReconfirmations(input.reconfirmations),
+    widens,
+    needsOwnerConfirmation: flags.widens_residency || flags.guards_consequential,
+  };
 }

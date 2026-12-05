@@ -6,7 +6,7 @@ Every test file starts with `assert.equal(typeof <function under test>, "functio
 
 ## 2. The addition flags and the output shape
 
-- [ ] 2.1 Write `src/authority/diff-flags.test.ts` first (scenario "Each flag takes the added items, sorted, and a removed or read item sets nothing": rows T1 to T9; each row also asserts `Object.keys(flags)` against the literal ten names), then give the two constants their values in `src/authority/types.ts` and implement in `diffAuthority` (`src/authority/diff.ts`) the flags `widens_tools`, `widens_effects`, `widens_egress`, `widens_credentials` and `widens_skills_or_context`, the ten-key `flags`, `details`, `widens`, `needsOwnerConfirmation`, the copied sorted `reconfirmations` and `diffHash` (design decisions 2, 7 and 8)
+- [x] 2.1 Write `src/authority/diff-flags.test.ts` first (scenario "Each flag takes the added items, sorted, and a removed or read item sets nothing": rows T1 to T9; each row also asserts `Object.keys(flags)` against the literal ten names), then give the two constants their values in `src/authority/types.ts` and implement in `diffAuthority` (`src/authority/diff.ts`) the flags `widens_tools`, `widens_effects`, `widens_egress`, `widens_credentials` and `widens_skills_or_context`, the ten-key `flags`, `details`, `widens`, `needsOwnerConfirmation`, the copied sorted `reconfirmations` and `diffHash` (design decisions 2, 7 and 8)
 
 ## 3. Residency and grants
 
