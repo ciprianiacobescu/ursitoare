@@ -12,6 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 5.1 | technical | src/gateway/stream-timers.test.ts:307-311 and :324-326: a settled race is awaited again |
+| Q-002 | open | 5.1 | technical | src/gateway/stream-timers.test.ts:226-232 and :256-262: the C-13a77ae9 tests await a settle snapshot taken before the header outcome |
 <!-- l4:index:end -->
 
 ---
@@ -34,6 +35,29 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/gateway/stream-timers.test.ts`: in the two C-07d28d81 idle tests, keep the raw `reader.read()` promise in a variable and, after the final `tick`, call `settle(thatPromise)` afresh for `expectError`, instead of re-awaiting the earlier `settle` result.
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-002: src/gateway/stream-timers.test.ts:226-232 and :256-262: the C-13a77ae9 tests await a settle snapshot taken before the header outcome
+
+- **Status:** open
+- **Blocking tasks:** 5.1
+- **Kind:** technical
+- **Asked:** 2026-12-05T18:54Z by deepseek-free, run r-20261205T1831Z-8b14, task 5.1
+
+### Context
+H1 creates `const pending = settle(sendStream(...))` at line 226 and expects it to be `value` at line 232 after answering the fetch at 44999; H2 creates the same snapshot at line 256 and expects it to be `error` at line 262 after the 45000 timeout. `settle` races `done` against a `flush().then(flush).then(pending)` branch, and the test's own `await flush()` plus `await tick(...)` run that branch to completion before the answer/timeout, so the returned Promise.race is already settled to `{state:"pending"}` and can never change. This is the same defect Q-001 fixed for the two C-07d28d81 idle tests; sendStream itself does resolve with status 200 at 44999 and does reject `GATEWAY_UNAVAILABLE {stage:"header"}` at 45000, cancels the late body and spends the token (verified directly).
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/gateway/stream-timers.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-gateway-streaming`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/gateway/stream-timers.test.ts`: in H1 replace `const pending = settle(a.gateway.sendStream(a.permit, REQ, a.token, TAG));` with `const call = a.gateway.sendStream(a.permit, REQ, a.token, TAG);` and replace `const result = await pending;` with `const result = await settle(call);`; in H2 replace `const pending = settle(r.gateway.sendStream(r.permit, REQ, r.token, TAG));` with `const call = r.gateway.sendStream(r.permit, REQ, r.token, TAG);` and replace `expectError(await pending, "GATEWAY_UNAVAILABLE", { stage: "header" });` with `expectError(await settle(call), "GATEWAY_UNAVAILABLE", { stage: "header" });`.
+
+### Clarifier suggestion
+Edit `src/gateway/stream-timers.test.ts`: in H1 replace `const pending = settle(a.gateway.sendStream(a.permit, REQ, a.token, TAG));` with `const call = a.gateway.sendStream(a.permit, REQ, a.token, TAG);` and replace `const result = await pending;` with `const result = await settle(call);`; in H2 replace `const pending = settle(r.gateway.sendStream(r.permit, REQ, r.token, TAG));` with `const call = r.gateway.sendStream(r.permit, REQ, r.token, TAG);` and replace `expectError(await pending, "GATEWAY_UNAVAILABLE", { stage: "header" });` with `expectError(await settle(call), "GATEWAY_UNAVAILABLE", { stage: "header" });`.
 
 ### Answer
 <!-- write below this line -->
