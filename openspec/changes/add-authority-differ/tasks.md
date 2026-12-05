@@ -18,7 +18,7 @@ Every test file starts with `assert.equal(typeof <function under test>, "functio
 
 ## 5. The facts walk
 
-- [ ] 5.1 Write `src/authority/facts.test.ts` first (scenario "Hooks, agent tools, skills and context are walked and the node kinds that take no hooks add none": row X2; scenario "Empty and malformed flows, an unknown tool, and a throwing lookup": rows X4 to X6), then implement `authorityFactsOf` in `src/authority/facts.ts` with `guards` always `[]` (design decisions 3 to 5)
+- [x] 5.1 Write `src/authority/facts.test.ts` first (scenario "Hooks, agent tools, skills and context are walked and the node kinds that take no hooks add none": row X2; scenario "Empty and malformed flows, an unknown tool, and a throwing lookup": rows X4 to X6), then implement `authorityFactsOf` in `src/authority/facts.ts` with `guards` always `[]` (design decisions 3 to 5)
 
 ## 6. The guards of a flow
 
