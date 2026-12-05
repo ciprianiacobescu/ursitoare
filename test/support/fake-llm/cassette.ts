@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 
 import type { FakeLlmReply, LlmShape } from "./index.ts";
-import type { Transcript } from "./transcripts.ts";
+import { replyOfTranscript, type Transcript } from "./transcripts.ts";
 import { SHAPES } from "./events.ts";
 
 export interface CassetteEntry {
@@ -107,6 +107,31 @@ export function replayCassette(
   return null;
 }
 
-export function cassetteOf(_transcripts: readonly Transcript[]): Cassette {
-  throw new Error("not implemented");
+const encoder = new TextEncoder();
+
+export function cassetteOf(transcripts: readonly Transcript[]): Cassette {
+  const entries: CassetteEntry[] = [];
+  const seen = new Map<string, string>();
+  for (const transcript of transcripts) {
+    const key = cassetteKey(
+      transcript.shape,
+      encoder.encode(JSON.stringify(transcript.request.body)),
+    );
+    const identity = `${transcript.shape}\u0000${key}`;
+    const earlier = seen.get(identity);
+    if (earlier !== undefined) {
+      throw new RangeError(
+        `cassetteOf: ${earlier} and ${transcript.name} have the same request`,
+      );
+    }
+    seen.set(identity, transcript.name);
+    entries.push({
+      key,
+      shape: transcript.shape,
+      model: transcript.request.model,
+      reply: replyOfTranscript(transcript),
+      provenance: transcript.provenance,
+    });
+  }
+  return { version: 1, entries };
 }
