@@ -174,6 +174,9 @@ async function createHarness(opts: CreateOptions = {}): Promise<Harness> {
       async send() {
         throw new GatewayError("GATEWAY_UNAVAILABLE", "down");
       },
+      async sendStream() {
+        throw new GatewayError("GATEWAY_UNAVAILABLE", "down");
+      },
     } as Gateway;
   } else if (opts.gateway === undefined) {
     gateway = createGateway(

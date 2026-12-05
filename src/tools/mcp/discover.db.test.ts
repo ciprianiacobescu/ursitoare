@@ -4,7 +4,15 @@ import { after, test } from "node:test";
 
 import { fixedClock, sequentialIds } from "../../core/index.ts";
 import { GatewayError } from "../../gateway/index.ts";
-import type { BrokerToken, CallTag, Gateway, GatewayResponse, OutboundRequest } from "../../gateway/index.ts";
+import type {
+  BrokerToken,
+  CallTag,
+  Gateway,
+  GatewayResponse,
+  GatewayStream,
+  OutboundRequest,
+  StreamLimits,
+} from "../../gateway/index.ts";
 import { createLogger } from "../../observability/index.ts";
 import { createPolicyEngine, defaultSrcDir, tenantEntity, userEntity } from "../../pdp/index.ts";
 import type { Decision, Egress, PolicyRequest, PrincipalEntity } from "../../pdp/index.ts";
@@ -188,6 +196,16 @@ function denied(req: PolicyRequest): Decision {
   return { ...rest, decision: "deny", reasons: [] };
 }
 
+type StreamingGateway = Omit<Gateway, "sendStream"> & {
+  sendStream(
+    permit: Egress,
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+    options?: { signal?: AbortSignal; limits?: Partial<StreamLimits> },
+  ): Promise<GatewayStream>;
+};
+
 async function rig(
   answers: Answer[],
   opts: {
@@ -202,12 +220,13 @@ async function rig(
   const checks: PolicyRequest[] = [];
   const state = { tokens: 0 };
   const queue = [...answers];
-  const gateway: Gateway = {
+  const gateway: StreamingGateway = {
     async requestToken(): Promise<BrokerToken> {
       if (opts.tokenError !== undefined) throw opts.tokenError;
       state.tokens += 1;
       return { serviceId: S_ID, expiresAt: 4102444800 };
     },
+    sendStream: () => Promise.reject(new Error("sendStream is not used here")),
     async send(permit, request, _token, tag): Promise<GatewayResponse> {
       sent.push({ permit, request, tag });
       const next = queue.shift();
