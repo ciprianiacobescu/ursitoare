@@ -19,7 +19,7 @@ Tests follow `test-plan.md`, `test-plan-recorder.md` and `test-plan-transcripts.
 
 ## 5. The transcript contract
 
-- [ ] 5.1 Proves scenario "The contract passes a cassette fake and fails by check elsewhere". Write `test/support/fake-llm/transcript-contract.test.ts` first (rows C1 to C6; the forwarder and the closed port close in `finally`), then replace the `transcriptContract` stub in `test/support/fake-llm/contract.ts` (its own use of `node:http` and `node:https`, a 15 s limit per request as `fakeLlmContract` has). Run `pnpm run test test/support/fake-llm/transcript-contract.test.ts`
+- [x] 5.1 Proves scenario "The contract passes a cassette fake and fails by check elsewhere". Write `test/support/fake-llm/transcript-contract.test.ts` first (rows C1 to C6; the forwarder and the closed port close in `finally`), then replace the `transcriptContract` stub in `test/support/fake-llm/contract.ts` (its own use of `node:http` and `node:https`, a 15 s limit per request as `fakeLlmContract` has). Run `pnpm run test test/support/fake-llm/transcript-contract.test.ts`
 
 ## 6. The recorder
 

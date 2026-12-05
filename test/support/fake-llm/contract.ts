@@ -3,6 +3,8 @@ import https from "node:https";
 
 import { SHAPE_PATHS } from "./index.ts";
 import type { LlmShape } from "./index.ts";
+import { parseWire, readEvents, type Usage } from "./events.ts";
+import { loadTranscripts, type Transcript } from "./transcripts.ts";
 
 type ContractTarget = {
   origin: string;
@@ -305,6 +307,73 @@ export async function fakeLlmContract(target: ContractTarget): Promise<ContractR
   return rows;
 }
 
-export async function transcriptContract(_target: ContractTarget): Promise<ContractRow[]> {
-  throw new Error("not implemented");
+function sameUsage(actual: Usage | null, expected: Usage | null): boolean {
+  if (actual === null || expected === null) {
+    return actual === expected;
+  }
+  return actual.input === expected.input && actual.output === expected.output;
+}
+
+function sameOutline(actual: readonly string[], expected: readonly string[]): boolean {
+  return actual.length === expected.length && actual.every((token, index) => token === expected[index]);
+}
+
+function expectedContentType(shape: LlmShape): string {
+  return shape === "ollama_chat" ? "application/x-ndjson" : "text/event-stream";
+}
+
+async function transcriptRow(target: ContractTarget, transcript: Transcript): Promise<ContractRow> {
+  const name = `replay ${transcript.name}`;
+  const shape = transcript.shape;
+  const body = JSON.stringify(transcript.request.body);
+  let answer: Answer;
+  try {
+    answer = await send(target, SHAPE_PATHS[shape], target.credential(shape), body);
+  } catch (error) {
+    return unreachableRow(name, error);
+  }
+  if (answer.status !== 200) {
+    return { name, ok: false, detail: `status: ${answer.status}, not 200` };
+  }
+  const expectedType = expectedContentType(shape);
+  const type = String(answer.headers["content-type"] ?? "");
+  if (!type.startsWith(expectedType)) {
+    return { name, ok: false, detail: `content-type: ${type === "" ? "missing" : type}, not ${expectedType}` };
+  }
+  const events = parseWire(shape, answer.body);
+  if (events === null) {
+    return { name, ok: false, detail: "events: no readable event" };
+  }
+  const actual = readEvents(shape, events);
+  const expected = readEvents(shape, transcript.response.events);
+  if (!sameOutline(actual.outline, expected.outline)) {
+    return {
+      name,
+      ok: false,
+      detail: `order: ${JSON.stringify(actual.outline)}, not ${JSON.stringify(expected.outline)}`,
+    };
+  }
+  if (actual.text !== expected.text) {
+    return {
+      name,
+      ok: false,
+      detail: `text: ${JSON.stringify(actual.text)}, not ${JSON.stringify(expected.text)}`,
+    };
+  }
+  if (!sameUsage(actual.usage, expected.usage)) {
+    return {
+      name,
+      ok: false,
+      detail: `usage: ${JSON.stringify(actual.usage)}, not ${JSON.stringify(expected.usage)}`,
+    };
+  }
+  return { name, ok: true, detail: `${events.length} events` };
+}
+
+export async function transcriptContract(target: ContractTarget): Promise<ContractRow[]> {
+  const rows: ContractRow[] = [];
+  for (const transcript of loadTranscripts()) {
+    rows.push(await transcriptRow(target, transcript));
+  }
+  return rows;
 }
