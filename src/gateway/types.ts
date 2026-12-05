@@ -85,10 +85,10 @@ export interface StreamLimits {
 }
 
 export const STREAM_LIMITS: Readonly<StreamLimits> = {
-  headerTimeoutMs: 0,
-  streamBudgetMs: 0,
-  idleTimeoutMs: 0,
-  maxBytes: 0,
+  headerTimeoutMs: 45000,
+  streamBudgetMs: 150000,
+  idleTimeoutMs: 30000,
+  maxBytes: 8388608,
 };
 
 export interface GatewayStream {

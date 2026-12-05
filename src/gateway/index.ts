@@ -9,8 +9,8 @@ export type {
   Gateway,
   GatewayDeps,
 } from "./types.ts";
-export type { StreamLimits } from "./types.ts";
-export { GatewayError, GATEWAY_LIMITS } from "./types.ts";
+export type { GatewayStream, StreamLimits } from "./types.ts";
+export { GatewayError, GATEWAY_LIMITS, STREAM_LIMITS } from "./types.ts";
 export { createGateway, callHeader } from "./client.ts";
 export { bodyDigest, permitMatches } from "./digest.ts";
 export { mintkeyTenantId } from "./tenant.ts";

@@ -2,7 +2,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 1. The stream records beside the buffered ones
 
-- [ ] 1.1 Write `src/gateway/limits-beside.test.ts` first (scenario "The stream limits sit beside the buffered ones and the stream cap leaves send alone" (`C-79fef437`), row W1), then give `STREAM_LIMITS` its values in `src/gateway/types.ts` (fill the scaffold stub) and add `GatewayStream`, `StreamLimits` and `STREAM_LIMITS` to the export lines of `src/gateway/index.ts`. Run `pnpm run test src/gateway/limits-beside.test.ts` and `pnpm run test src/gateway/send-limits.test.ts` (frozen)
+- [x] 1.1 Write `src/gateway/limits-beside.test.ts` first (scenario "The stream limits sit beside the buffered ones and the stream cap leaves send alone" (`C-79fef437`), row W1), then give `STREAM_LIMITS` its values in `src/gateway/types.ts` (fill the scaffold stub) and add `GatewayStream`, `StreamLimits` and `STREAM_LIMITS` to the export lines of `src/gateway/index.ts`. Run `pnpm run test src/gateway/limits-beside.test.ts` and `pnpm run test src/gateway/send-limits.test.ts` (frozen)
 
 ## 2. The call id
 
