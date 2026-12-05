@@ -15,6 +15,7 @@ import type {
 
 const SERVICE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const TAG_PART_PATTERN = /^[A-Za-z0-9._:-]{1,256}$/;
+const CALL_ID_PATTERN = /^[A-Za-z0-9._:-]{1,512}$/;
 const TOKEN_VALUE_PATTERN = /^[A-Za-z0-9._-]{1,8192}$/;
 const TOKEN_TTL_SLACK_SECONDS = 30;
 const HEADER_NAME_PATTERN = /^[a-z0-9!#$%&'*+.^_`|~-]+$/;
@@ -108,7 +109,9 @@ function validTag(tag: CallTag): boolean {
     typeof tag.nodeId === "string" &&
     TAG_PART_PATTERN.test(tag.nodeId) &&
     Number.isSafeInteger(tag.attempt) &&
-    tag.attempt >= 1
+    tag.attempt >= 1 &&
+    (tag.callId === undefined ||
+      (typeof tag.callId === "string" && CALL_ID_PATTERN.test(tag.callId)))
   );
 }
 
@@ -364,5 +367,6 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
 }
 
 export function callHeader(tag: CallTag): string {
+  if (typeof tag.callId === "string") return tag.callId;
   return `${tag.runId}:${tag.nodeId}:${tag.attempt}`;
 }

@@ -9,6 +9,7 @@ export interface CallTag {
   runId: string;
   nodeId: string;
   attempt: number;
+  callId?: string;
 }
 
 export interface OutboundRequest {

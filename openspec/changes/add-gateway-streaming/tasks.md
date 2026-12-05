@@ -6,7 +6,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 2. The call id
 
-- [ ] 2.1 Write `src/gateway/call-id.test.ts` first (scenario "A call id is the call header and an invalid one is refused before the network" (`C-e61d9e78`), parts A and B, rows I1 to I10), then add `callId?: string` to `CallTag` in `src/gateway/types.ts`, make `validTag` refuse a present `callId` that is not a string matching `/^[A-Za-z0-9._:-]{1,512}$/` and `callHeader` return a string `callId` (design decision 8). Run `pnpm run test src/gateway/call-id.test.ts`, `pnpm run test src/gateway/helpers.test.ts` (frozen, `C-187a76ab`) and `pnpm run test src/gateway/send-refusals.test.ts` (frozen)
+- [x] 2.1 Write `src/gateway/call-id.test.ts` first (scenario "A call id is the call header and an invalid one is refused before the network" (`C-e61d9e78`), parts A and B, rows I1 to I10), then add `callId?: string` to `CallTag` in `src/gateway/types.ts`, make `validTag` refuse a present `callId` that is not a string matching `/^[A-Za-z0-9._:-]{1,512}$/` and `callHeader` return a string `callId` (design decision 8). Run `pnpm run test src/gateway/call-id.test.ts`, `pnpm run test src/gateway/helpers.test.ts` (frozen, `C-187a76ab`) and `pnpm run test src/gateway/send-refusals.test.ts` (frozen)
 
 ## 3. The stream cap variable
 
