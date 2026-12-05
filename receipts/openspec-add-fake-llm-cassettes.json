@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-05T07:24:39Z",
+  "integrated_revision": "97df8c138a219dba96381bd9b345948426283dd2",
+  "merge_commit": "97df8c138a219dba96381bd9b345948426283dd2",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 225,
+  "receipt_id": "m9/openspec:add-fake-llm-cassettes/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "8d4733b61d55ddce5bd864977a5190dd2799e8d5",
+  "spec_digest": "b5e490732b9ab8f3",
+  "target": "main",
+  "unit_id": "openspec:add-fake-llm-cassettes"
+}

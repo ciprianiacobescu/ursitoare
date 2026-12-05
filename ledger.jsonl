@@ -60,3 +60,6 @@
 {"at":"2026-12-05T07:18:38Z","head":"8d4733b61d55ddce5bd864977a5190dd2799e8d5","pr":225,"target_before":"4f4be94ad6226bda4a0634c3617455726d81833e","type":"unit.merge_requested","unit":"openspec:add-fake-llm-cassettes"}
 {"at":"2026-12-05T07:18:43Z","ci":"not_run","head":"8d4733b61d55ddce5bd864977a5190dd2799e8d5","merge_commit":"97df8c138a219dba96381bd9b345948426283dd2","method":"squash","pr":225,"raced":false,"type":"unit.merged","unit":"openspec:add-fake-llm-cassettes"}
 {"at":"2026-12-05T07:18:50Z","branch":"l4/openspec/add-fake-llm-cassettes","head":"8d4733b61d55ddce5bd864977a5190dd2799e8d5","type":"unit.branch_deleted","unit":"openspec:add-fake-llm-cassettes"}
+{"at":"2026-12-05T07:24:39Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"97df8c138a219dba96381bd9b345948426283dd2","status":"pass","type":"unit.postcheck","unit":"openspec:add-fake-llm-cassettes"}
+{"at":"2026-12-05T07:24:39Z","revision":"97df8c138a219dba96381bd9b345948426283dd2","type":"unit.integrated","unit":"openspec:add-fake-llm-cassettes"}
+{"at":"2026-12-05T07:24:39Z","attempt":1,"cost_usd":4.53807,"runs":7,"type":"plan.charged","unit":"openspec:add-fake-llm-cassettes"}
