@@ -1,0 +1,201 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/authority",
+      "test/arch/modules.ts",
+      "test/arch/modules.test.ts:60-106",
+      "test/arch",
+      "test/arch/rules.ts",
+      "test/support/catalogue/flows/rf-1-core.yaml",
+      "docs/decisions/0002",
+      "src/authority/index.ts",
+      "test/arch/modules.test.ts",
+      "test/arch/imports.test.ts",
+      "src/authority/diff-hash.test.ts",
+      "src/authority/diff.ts",
+      "src/authority/diff-flags.test.ts",
+      "src/authority/types.ts",
+      "src/authority/diff-residency-grants.test.ts",
+      "src/authority/diff-guards.test.ts",
+      "src/authority/diff-whole.test.ts",
+      "src/authority/diff-order.test.ts",
+      "src/authority/facts.test.ts",
+      "src/authority/facts.ts",
+      "src/authority/facts-guards.test.ts",
+      "test/support/catalogue/flows.ts",
+      "src/authority/module.test.ts",
+      "test/arch/sources.ts",
+      "**/llm.*",
+      "**/[\"z9\",\"a1\"]",
+      "**/[]",
+      "**/tsconfig.json",
+      "**/index.ts",
+      "**/[",
+      "**/types.ts",
+      "**/facts.ts",
+      "**/diff.ts",
+      "**/module.test.ts",
+      "module authority",
+      "module docs",
+      "module llm",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-authority-differ/.l4/ledger/r-20261205T0726Z-455d.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-authority-differ/.l4/ledger/r-20261205T0954Z-651c.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-authority-differ/.l4/ledger/r-20261205T1216Z-4ef5.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-authority-differ/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/authority/diff-flags.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/diff-guards.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/diff-hash.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/diff-order.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/diff-residency-grants.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/diff-whole.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/diff.ts",
+        "module": "authority",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authority/facts-guards.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/facts.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/facts.ts",
+        "module": "authority",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authority/index.ts",
+        "module": "authority",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authority/module.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authority/types.ts",
+        "module": "authority",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/authority/diff.ts, src/authority/facts.ts, src/authority/index.ts, src/authority/types.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/authority/diff.ts",
+      "src/authority/facts.ts",
+      "src/authority/index.ts",
+      "src/authority/types.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": false,
+    "summary": {
+      "total": 3731,
+      "passed": 3730,
+      "failed": 1,
+      "errored": 0,
+      "skipped": 0,
+      "new": 44,
+      "new_passed": 44,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
