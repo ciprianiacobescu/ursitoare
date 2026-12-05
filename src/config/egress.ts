@@ -13,6 +13,7 @@ export interface EgressConfig {
     readonly identity: string;
     readonly token: Secret;
   } | null;
+  readonly streamMaxBytes?: number;
 }
 
 const BROKER_URL_VARIABLE = "URSITOARE_EGRESS_BROKER_URL";
@@ -22,6 +23,7 @@ const AGENT_ID_VARIABLE = "URSITOARE_EGRESS_AGENT_ID";
 const VAULT_URL_VARIABLE = "URSITOARE_EGRESS_VAULT_URL";
 const VAULT_IDENTITY_VARIABLE = "URSITOARE_EGRESS_VAULT_IDENTITY";
 const VAULT_TOKEN_FILE_VARIABLE = "URSITOARE_EGRESS_VAULT_TOKEN_FILE";
+const STREAM_MAX_BYTES_VARIABLE = "URSITOARE_EGRESS_STREAM_MAX_BYTES";
 
 const EGRESS_VARIABLES = [
   BROKER_URL_VARIABLE,
@@ -43,6 +45,10 @@ const AGENT_ID_REASON = "must be 1 to 128 characters of letters, digits, dot, un
 const VAULT_TOGETHER_REASON = "set together with the other URSITOARE_EGRESS_VAULT_ variables or not at all";
 const ORIGIN_REASON = "must be an http or https origin without path, credentials, query or fragment";
 const TOKEN_CHARS_REASON = "must be 1 to 4096 visible ASCII characters";
+const STREAM_MAX_BYTES_REASON = "must be an integer from 1048576 to 67108864";
+const STREAM_MAX_BYTES_MIN = 1048576;
+const STREAM_MAX_BYTES_MAX = 67108864;
+const DECIMAL_DIGITS_PATTERN = /^[0-9]+$/;
 
 function error(variable: string, reason: string): ConfigError {
   return new ConfigError("CONFIG_INVALID", variable, reason);
@@ -78,6 +84,17 @@ function readAgentId(env: Env): string {
   const value = env[AGENT_ID_VARIABLE] as string;
   if (!AGENT_ID_PATTERN.test(value)) throw error(AGENT_ID_VARIABLE, AGENT_ID_REASON);
   return value;
+}
+
+function readStreamMaxBytes(env: Env): number | undefined {
+  if (!isSet(env, STREAM_MAX_BYTES_VARIABLE)) return undefined;
+  const value = env[STREAM_MAX_BYTES_VARIABLE] as string;
+  if (!DECIMAL_DIGITS_PATTERN.test(value)) throw error(STREAM_MAX_BYTES_VARIABLE, STREAM_MAX_BYTES_REASON);
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed < STREAM_MAX_BYTES_MIN || parsed > STREAM_MAX_BYTES_MAX) {
+    throw error(STREAM_MAX_BYTES_VARIABLE, STREAM_MAX_BYTES_REASON);
+  }
+  return parsed;
 }
 
 function readToken(variable: string, path: string, readSecret: SecretReader): Secret {
@@ -132,5 +149,14 @@ export function loadEgressConfig(env: Env, readSecret: SecretReader): EgressConf
           token: readToken(VAULT_TOKEN_FILE_VARIABLE, vaultParts.tokenFile, readSecret),
         };
 
-  return { brokerUrl, proxyUrl, brokerToken, agentId, vault };
+  const streamMaxBytes = readStreamMaxBytes(env);
+
+  return {
+    brokerUrl,
+    proxyUrl,
+    brokerToken,
+    agentId,
+    vault,
+    ...(streamMaxBytes === undefined ? {} : { streamMaxBytes }),
+  };
 }

@@ -271,6 +271,10 @@ export async function invokeHarness(wrap?: HarnessWrap): Promise<InvokeHarness> 
         calls.push({ op: "send", permit, tag });
         return inner.send(permit, request, token, tag);
       },
+      sendStream(permit, request, token, tag, options) {
+        calls.push({ op: "sendStream", permit, tag });
+        return inner.sendStream(permit, request, token, tag, options);
+      },
     };
 
     const runtime = await createPolicyRuntime({

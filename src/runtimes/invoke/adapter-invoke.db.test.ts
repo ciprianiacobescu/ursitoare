@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { ToolCall, ToolInvoker, StepContext } from "../../interpreter/index.ts";
-import type { BrokerToken, Gateway, GatewayResponse } from "../../gateway/index.ts";
+import type {
+  BrokerToken,
+  CallTag,
+  Gateway,
+  GatewayResponse,
+  GatewayStream,
+  OutboundRequest,
+  StreamLimits,
+} from "../../gateway/index.ts";
 import type { TenantContext } from "../../runs/index.ts";
 import type { ToolBinding } from "../../tools/index.ts";
 import type { HarnessWrap, InvokeHarness } from "../../../test/support/invoke-runs/harness.ts";
@@ -90,6 +98,16 @@ function json(status: number, text: string): GatewayResponse {
   return { status, headers: {}, body: new TextEncoder().encode(text) };
 }
 
+type StreamingGateway = Omit<Gateway, "sendStream"> & {
+  sendStream(
+    permit: Parameters<Gateway["send"]>[0],
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+    options?: { signal?: AbortSignal; limits?: Partial<StreamLimits> },
+  ): Promise<GatewayStream>;
+};
+
 async function rig(
   binding: ToolBinding,
   answers: GatewayResponse[],
@@ -97,7 +115,7 @@ async function rig(
 ): Promise<Rig> {
   const sent: Sent[] = [];
   const tokens: unknown[] = [];
-  const gateway = (): Gateway => ({
+  const gateway = (): StreamingGateway => ({
     requestToken: (permit): Promise<BrokerToken> => {
       tokens.push(permit);
       return Promise.resolve({ serviceId: S, expiresAt: 4102444800 });
@@ -106,6 +124,7 @@ async function rig(
       sent.push({ permit, request: request as unknown as Sent["request"] });
       return Promise.resolve(answers.shift() ?? json(500, ""));
     },
+    sendStream: () => Promise.reject(new Error("sendStream is not used here")),
   });
   const wrap: HarnessWrap = {
     tools: () => ({ resolve: async () => binding }),

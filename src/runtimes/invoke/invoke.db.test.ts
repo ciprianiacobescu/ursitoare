@@ -4,7 +4,14 @@ import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 
-import type { Gateway } from "../../gateway/index.ts";
+import type {
+  BrokerToken,
+  CallTag,
+  Gateway,
+  GatewayStream,
+  OutboundRequest,
+  StreamLimits,
+} from "../../gateway/index.ts";
 import type { StepContext, ToolCall, ToolInvoker } from "../../interpreter/index.ts";
 import type { RunRecord } from "../../runs/index.ts";
 import type { ToolBinding } from "../../tools/index.ts";
@@ -278,12 +285,27 @@ test("C-17a3e8b7 a redirect is not followed and a non JSON body fails, rows C4 t
   }
 });
 
+type StreamingGateway = Omit<Gateway, "sendStream"> & {
+  sendStream(
+    permit: Parameters<Gateway["send"]>[0],
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+    options?: { signal?: AbortSignal; limits?: Partial<StreamLimits> },
+  ): Promise<GatewayStream>;
+};
+
 function refusing(over: Partial<Gateway>): NonNullable<HarnessWrap["gateway"]> {
-  return (real) => ({
-    requestToken: (permit, tag) => real.requestToken(permit, tag),
-    send: (permit, request, token, tag) => real.send(permit, request, token, tag),
-    ...over,
-  });
+  return (real): Gateway => {
+    const streaming = real as StreamingGateway;
+    const wrapper: StreamingGateway = {
+      requestToken: (permit, tag) => real.requestToken(permit, tag),
+      send: (permit, request, token, tag) => real.send(permit, request, token, tag),
+      sendStream: (permit, request, token, tag, options) =>
+        streaming.sendStream(permit, request, token, tag, options),
+    };
+    return { ...wrapper, ...over };
+  };
 }
 
 test("C-17a3e8b7 a rejected token request fails at the token stage, row C7", async () => {

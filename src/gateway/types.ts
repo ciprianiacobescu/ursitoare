@@ -9,6 +9,7 @@ export interface CallTag {
   runId: string;
   nodeId: string;
   attempt: number;
+  callId?: string;
 }
 
 export interface OutboundRequest {
@@ -59,6 +60,13 @@ export interface Gateway {
     token: BrokerToken,
     tag: CallTag,
   ): Promise<GatewayResponse>;
+  sendStream(
+    permit: Permit,
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+    options?: { signal?: AbortSignal; limits?: Partial<StreamLimits> },
+  ): Promise<GatewayStream>;
 }
 
 export interface GatewayDeps {
@@ -85,10 +93,10 @@ export interface StreamLimits {
 }
 
 export const STREAM_LIMITS: Readonly<StreamLimits> = {
-  headerTimeoutMs: 0,
-  streamBudgetMs: 0,
-  idleTimeoutMs: 0,
-  maxBytes: 0,
+  headerTimeoutMs: 45000,
+  streamBudgetMs: 150000,
+  idleTimeoutMs: 30000,
+  maxBytes: 8388608,
 };
 
 export interface GatewayStream {
