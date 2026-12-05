@@ -60,6 +60,13 @@ export interface Gateway {
     token: BrokerToken,
     tag: CallTag,
   ): Promise<GatewayResponse>;
+  sendStream(
+    permit: Permit,
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+    options?: { signal?: AbortSignal; limits?: Partial<StreamLimits> },
+  ): Promise<GatewayStream>;
 }
 
 export interface GatewayDeps {

@@ -10,7 +10,9 @@ import type {
   Gateway,
   GatewayDeps,
   GatewayResponse,
+  GatewayStream,
   OutboundRequest,
+  StreamLimits,
 } from "./types.ts";
 
 const SERVICE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -273,6 +275,133 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
     }
   }
 
+  function checkSend(
+    permit: Permit,
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+  ): TokenState {
+    if (!isIssuedPermit(permit)) {
+      throw new GatewayError("GATEWAY_PERMIT_FOREIGN", "permit was not issued by this engine");
+    }
+
+    const field = mismatchField(permit, request);
+    if (field !== undefined) {
+      throw new GatewayError("GATEWAY_PERMIT_MISMATCH", "request does not match the permit", { field });
+    }
+
+    if (!validTag(tag)) throw invalid("tag");
+    if (!SERVICE_ID_PATTERN.test(permit.serviceId)) throw invalid("service");
+    if (unsafePath(request.path)) throw invalid("path");
+    if (unsafeHeaders(request.headers)) throw invalid("header");
+
+    if (token.serviceId !== permit.serviceId) throw invalid("token_service");
+    const state = tokenStates.get(token);
+    if (state === undefined || state.used) throw invalid("token_used");
+    if (token.expiresAt <= Math.floor(deps.clock.now().getTime() / 1000)) throw invalid("token_expired");
+    return state;
+  }
+
+  async function sendStream(
+    permit: Permit,
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+    options: { signal?: AbortSignal; limits?: Partial<StreamLimits> } = {},
+  ): Promise<GatewayStream> {
+    const state = checkSend(permit, request, token, tag);
+    for (const [name, value] of Object.entries(options.limits ?? {})) {
+      const max = name === "maxBytes" ? Number.MAX_SAFE_INTEGER : 2147483647;
+      if (value !== undefined && !(Number.isInteger(value) && value >= 1 && value <= max)) {
+        throw invalid("limits");
+      }
+    }
+
+    state.used = true;
+
+    const controller = new AbortController();
+    const fetchImpl = deps.fetch ?? fetch;
+    let response: Response;
+    try {
+      response = await fetchImpl(`${config.proxyUrl}/${permit.serviceId}${request.path}`, {
+        method: request.method,
+        headers: {
+          ...request.headers,
+          authorization: `Bearer ${state.jwt}`,
+          "x-ursitoare-call": callHeader(tag),
+        },
+        body: request.body,
+        redirect: "manual",
+        signal: controller.signal,
+      });
+    } catch {
+      throw unavailableSend();
+    }
+
+    const headers: Record<string, string> = {};
+    response.headers.forEach((value: string, name: string): void => {
+      headers[name] = value;
+    });
+
+    let finished = false;
+    let streamController: ReadableStreamDefaultController<Uint8Array> | undefined;
+    const upstream = response.body?.getReader();
+
+    function finish(): boolean {
+      if (finished) return false;
+      finished = true;
+      return true;
+    }
+
+    async function stop(): Promise<void> {
+      if (!finish()) return;
+      controller.abort();
+      try {
+        streamController?.close();
+      } catch {
+        // already closed
+      }
+      await upstream?.cancel().catch(() => undefined);
+    }
+
+    const body = new ReadableStream<Uint8Array>({
+      start(c) {
+        streamController = c;
+        if (upstream === undefined) {
+          finished = true;
+          c.close();
+        }
+      },
+      cancel() {
+        return stop();
+      },
+    });
+
+    if (upstream !== undefined) {
+      void (async (): Promise<void> => {
+        try {
+          for (;;) {
+            const { done, value } = await upstream.read();
+            if (finished) return;
+            if (done) {
+              finished = true;
+              streamController?.close();
+              return;
+            }
+            streamController?.enqueue(value);
+          }
+        } catch {
+          if (finish()) {
+            controller.abort();
+            streamController?.error(new GatewayError("GATEWAY_UNAVAILABLE", "gateway stream failed", { stage: "body" }));
+          }
+        }
+      })();
+    }
+
+    return { status: response.status, headers, body, cancel: stop };
+  }
+
   async function send(
     permit: Permit,
     request: OutboundRequest,
@@ -281,25 +410,7 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
   ): Promise<GatewayResponse> {
     const startedAt = deps.clock.now();
     try {
-      if (!isIssuedPermit(permit)) {
-        throw new GatewayError("GATEWAY_PERMIT_FOREIGN", "permit was not issued by this engine");
-      }
-
-      const field = mismatchField(permit, request);
-      if (field !== undefined) {
-        throw new GatewayError("GATEWAY_PERMIT_MISMATCH", "request does not match the permit", { field });
-      }
-
-      if (!validTag(tag)) throw invalid("tag");
-      if (!SERVICE_ID_PATTERN.test(permit.serviceId)) throw invalid("service");
-      if (unsafePath(request.path)) throw invalid("path");
-      if (unsafeHeaders(request.headers)) throw invalid("header");
-
-      if (token.serviceId !== permit.serviceId) throw invalid("token_service");
-      const state = tokenStates.get(token);
-      if (state === undefined || state.used) throw invalid("token_used");
-      if (token.expiresAt <= Math.floor(deps.clock.now().getTime() / 1000)) throw invalid("token_expired");
-
+      const state = checkSend(permit, request, token, tag);
       state.used = true;
 
       const controller = new AbortController();
@@ -363,7 +474,7 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
     }
   }
 
-  return { requestToken, send };
+  return { requestToken, send, sendStream };
 }
 
 export function callHeader(tag: CallTag): string {
