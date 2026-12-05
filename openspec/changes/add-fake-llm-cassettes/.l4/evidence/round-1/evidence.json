@@ -1,0 +1,289 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src",
+      "src/runs/store/canonical.ts",
+      "openspec",
+      "test/support/README.md",
+      "docs/testing.md",
+      "docs/roadmap.md",
+      "seed/README.md",
+      "test/support/stack/entry-points.test.ts",
+      "docs/decisions/0002",
+      "test/support/fake-llm/index.ts",
+      "node:assert/strict",
+      "test/support/fake-llm/transcripts",
+      "test/support/fake-llm/cassette.test.ts",
+      "test/support/fake-llm/cassette.ts",
+      "test/support/fake-llm/events.ts",
+      "test/support/fake-llm/sanitise.test.ts",
+      "test/support/fake-llm/transcripts.ts",
+      "test/support/fake-llm/transcripts.test.ts",
+      "test/support/fake-llm/cassette-of.test.ts",
+      "test/support/fake-llm/fake-cassette.test.ts",
+      "test/support/fake-llm/server.ts",
+      "test/support/fake-llm",
+      "test/support/fake-llm/transcript-contract.test.ts",
+      "test/support/fake-llm/contract.ts",
+      "test/support/fake-llm/record-start.test.ts",
+      "test/support/fake-llm/record.ts",
+      "test/support/fake-llm/record-run.test.ts",
+      "**/cassette.ts",
+      "**/transcripts.ts",
+      "**/record.ts",
+      "**/events.ts",
+      "transcripts/*.json",
+      "**/index.ts",
+      "**/server.ts",
+      "**/contract.ts",
+      "**/canonical.ts",
+      "**/[DONE]",
+      "**/\"[DONE]\"",
+      "**/choices[0].delta.content",
+      "**/choices[0].delta",
+      "**/tsconfig.json",
+      "module docs",
+      "module node:assert",
+      "module runs",
+      "module seed",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/.l4/ledger/r-20261204T2050Z-22ab.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/.l4/ledger/r-20261204T2206Z-a724.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/.l4/ledger/r-20261204T2254Z-e448.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/.l4/ledger/r-20261205T0038Z-3941.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/.l4/ledger/r-20261205T0223Z-8bdd.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/.l4/ledger/r-20261205T0409Z-4bd6.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-cassettes/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/fake-llm/cassette-of.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/cassette.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/cassette.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/contract.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/events.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/fake-cassette.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/index.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/record-run.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/record-start.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/record.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/sanitise.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/server.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/transcript-contract.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/transcripts.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/transcripts.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/transcripts/anthropic_messages-hello.json",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/transcripts/ollama_chat-hello.json",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/transcripts/openai_chat-hello.json",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/transcripts/openai_chat-no-usage.json",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/transcripts/openai_responses-hello.json",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: test/support/fake-llm/cassette.ts, test/support/fake-llm/contract.ts, test/support/fake-llm/events.ts, test/support/fake-llm/index.ts, test/support/fake-llm/record.ts and 2 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "test/support/fake-llm/cassette.ts",
+      "test/support/fake-llm/contract.ts",
+      "test/support/fake-llm/events.ts",
+      "test/support/fake-llm/index.ts",
+      "test/support/fake-llm/record.ts",
+      "test/support/fake-llm/server.ts",
+      "test/support/fake-llm/transcripts.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3687,
+      "passed": 3687,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 42,
+      "new_passed": 42,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "openai_chat-no-usage",
+  "shape": "openai_chat",
+  "provenance": "documented",
+  "request": {"model":"gpt-4o-mini","stream":true,"body":{"model":"gpt-4o-mini","messages":[{"role":"user","content":"Say hello."}],"max_tokens":16,"stream":true}},
+  "response": {
+    "status": 200,
+    "events": [
+      {"id":"REDACTED","object":"chat.completion.chunk","created":1700000000,"model":"gpt-4o-mini-2024-07-18","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]},
+      {"id":"REDACTED","object":"chat.completion.chunk","created":1700000000,"model":"gpt-4o-mini-2024-07-18","choices":[{"index":0,"delta":{"content":"Hi"},"finish_reason":null}]},
+      {"id":"REDACTED","object":"chat.completion.chunk","created":1700000000,"model":"gpt-4o-mini-2024-07-18","choices":[{"index":0,"delta":{"content":"!"},"finish_reason":null}]},
+      {"id":"REDACTED","object":"chat.completion.chunk","created":1700000000,"model":"gpt-4o-mini-2024-07-18","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]},
+      "[DONE]"
+    ],
+    "usage": null,
+    "text": "Hi!"
+  }
+}
