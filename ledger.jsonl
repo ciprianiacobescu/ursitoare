@@ -84,3 +84,5 @@
 {"actor":"agent","at":"2026-12-05T14:18:45Z","by":"the+github@ciprianiacobescu.com","extend":{},"harness_version":"0.4.62","marker":"CLAUDECODE","reason":"add-gateway-streaming halted at task 1.1 red (typecheck, lint, then tests passing at red); retried with an implementer note (one W1 test, spread CFG2, no import() types)","type":"plan.resumed"}
 {"at":"2026-12-05T14:20:14Z","attempt":1,"cost_usd":0.933888,"runs":2,"type":"plan.charged","unit":"openspec:add-gateway-streaming"}
 {"at":"2026-12-05T14:20:14Z","run":"r-20261205T1420Z-e5c7","type":"unit.dispatched","unit":"openspec:add-gateway-streaming"}
+{"at":"2026-12-05T16:50:46Z","attempt":1,"cost_usd":0.933888,"runs":3,"type":"plan.charged","unit":"openspec:add-gateway-streaming"}
+{"at":"2026-12-05T16:50:46Z","run":"r-20261205T1650Z-a841","type":"unit.dispatched","unit":"openspec:add-gateway-streaming"}
