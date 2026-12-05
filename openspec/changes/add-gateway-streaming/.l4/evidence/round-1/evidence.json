@@ -1,0 +1,272 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/gateway/client.ts:273-361",
+      "src/config/egress.ts:26-34",
+      "src/tools/mcp/discover.db.test.ts",
+      "src/runtimes/invoke/adapter-invoke.db.test.ts",
+      "src/runtimes/invoke/invoke.db.test.ts",
+      "src/api/mcp-discover-route.db.test.ts",
+      "test/support/invoke-runs/harness.ts",
+      "src/gateway",
+      "src/config",
+      "src/main.egress.test.ts",
+      "test/arch/egress-sites.test.ts",
+      "src/credentials/echo.test.ts",
+      "web",
+      "docs/decisions/0002",
+      "src/gateway/types.ts",
+      "src/gateway/client.ts",
+      "src/gateway/index.ts",
+      "src/config/egress.ts",
+      "test/support/gateway-kit.ts",
+      "src/gateway/helpers.test.ts",
+      "src/config/egress.test.ts",
+      "test/support",
+      "src/gateway/limits-beside.test.ts",
+      "src/gateway/call-id.test.ts",
+      "src/config/egress-stream.test.ts",
+      "src/gateway/stream-send.test.ts",
+      "src/gateway/stream-timers.test.ts",
+      "src/gateway/stream-bounds.test.ts",
+      "src/gateway/stream-logs.test.ts",
+      "**/^[0-9]+$",
+      "**/types.ts",
+      "**/client.ts",
+      "**/index.ts",
+      "**/egress.ts",
+      "**/logs.test.ts",
+      "**/[",
+      "module api",
+      "module config",
+      "module credentials",
+      "module docs",
+      "module gateway",
+      "module main.egress.test",
+      "module runtimes",
+      "module test",
+      "module tools"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T1331Z-341b.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T1418Z-6206.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T1420Z-e5c7.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T1650Z-a841.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T1831Z-8b14.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T1911Z-1ccf.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T2017Z-5192.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/.l4/ledger/r-20261205T2234Z-b8cd.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-gateway-streaming/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/mcp-discover-route.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/config/egress-stream.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/config/egress.ts",
+        "module": "config",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/gateway/call-id.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/gateway/client.ts",
+        "module": "gateway",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/gateway/index.ts",
+        "module": "gateway",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/gateway/limits-beside.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/gateway/stream-bounds.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/gateway/stream-logs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/gateway/stream-send.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/gateway/stream-timers.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/gateway/types.ts",
+        "module": "gateway",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/invoke/adapter-invoke.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/invoke/invoke.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/tools/mcp/discover.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/invoke-runs/harness.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/config/egress.ts, src/gateway/client.ts, src/gateway/index.ts, src/gateway/types.ts, test/support/invoke-runs/harness.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/config/egress.ts",
+      "src/gateway/client.ts",
+      "src/gateway/index.ts",
+      "src/gateway/types.ts",
+      "test/support/invoke-runs/harness.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": false,
+    "summary": {
+      "total": 3753,
+      "passed": 3752,
+      "failed": 1,
+      "errored": 0,
+      "skipped": 0,
+      "new": 22,
+      "new_passed": 22,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
