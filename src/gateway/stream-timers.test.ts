@@ -223,26 +223,26 @@ test("C-13a77ae9 a status line before the header limit resolves and one at 1000 
   try {
     const first = held(true);
     const a = await rig(first.stream);
-    const pending = settle(a.gateway.sendStream(a.permit, REQ, a.token, TAG));
+    const call = a.gateway.sendStream(a.permit, REQ, a.token, TAG);
+    call.catch(() => {});
     await flush();
     await tick(44999);
     assert.equal(a.signal().aborted, false, "unaborted at 44999");
     first.answer(new Response(new Uint8Array([1]), { status: 200 }));
-    const result = await pending;
+    const result = await settle(call);
     assert.equal(result.state, "value", "a status line at 44999 resolves");
     if (result.state === "value") assert.equal(result.value.status, 200);
 
     const second = held(true);
     const b = await rig(second.stream);
-    const short = settle(
-      b.gateway.sendStream(b.permit, REQ, b.token, TAG, { limits: { headerTimeoutMs: 1000 } }),
-    );
+    const short = b.gateway.sendStream(b.permit, REQ, b.token, TAG, { limits: { headerTimeoutMs: 1000 } });
+    short.catch(() => {});
     await flush();
     await tick(999);
     assert.equal(b.signal().aborted, false, "unaborted at 999");
     await tick(1);
     assert.equal(b.signal().aborted, true, "aborted at 1000");
-    expectError(await short, "GATEWAY_UNAVAILABLE", { stage: "header" });
+    expectError(await settle(short), "GATEWAY_UNAVAILABLE", { stage: "header" });
   } finally {
     mock.timers.reset();
   }
@@ -253,13 +253,14 @@ test("C-13a77ae9 a deaf fetch is rejected at 45000 ms with the token spent and a
   try {
     const h = held(false);
     const r = await rig(h.stream);
-    const pending = settle(r.gateway.sendStream(r.permit, REQ, r.token, TAG));
+    const call = r.gateway.sendStream(r.permit, REQ, r.token, TAG);
+    call.catch(() => {});
     await flush();
     await tick(44999);
     assert.equal(r.signal().aborted, false, "unaborted at 44999");
     await tick(1);
     assert.equal(r.signal().aborted, true, "aborted at 45000");
-    expectError(await pending, "GATEWAY_UNAVAILABLE", { stage: "header" });
+    expectError(await settle(call), "GATEWAY_UNAVAILABLE", { stage: "header" });
 
     await assert.rejects(
       r.gateway.sendStream(r.permit, REQ, r.token, TAG),
@@ -301,14 +302,15 @@ test("C-07d28d81 a chunk resets the idle gap and the next silence of 30000 ms er
     assert.equal(got.state, "value", "the chunk is delivered");
     if (got.state === "value") assert.equal(new TextDecoder().decode(got.value.value), "A");
 
-    const second = settle(reader.read());
+    const secondRead = reader.read();
+    const second = settle(secondRead);
     await tick(29999);
     assert.equal(r.signal().aborted, false, "a chunk restarted the gap");
     assert.equal((await second).state, "pending", "the second read waits");
     await tick(1);
     assert.equal(r.signal().aborted, true, "aborted after 30000 ms of silence");
     assert.equal(src.cancelled(), true, "the upstream body is cancelled");
-    expectError(await second, "GATEWAY_UNAVAILABLE", { stage: "idle" });
+    expectError(await settle(secondRead), "GATEWAY_UNAVAILABLE", { stage: "idle" });
   } finally {
     mock.timers.reset();
   }
@@ -319,11 +321,12 @@ test("C-07d28d81 a body silent from the status line errors at 30000 ms", async (
   try {
     const src = source();
     const { reader } = await opened(src);
-    const pending = settle(reader.read());
+    const pendingRead = reader.read();
+    const pending = settle(pendingRead);
     await tick(29999);
     assert.equal((await pending).state, "pending", "still waiting at 29999");
     await tick(1);
-    expectError(await pending, "GATEWAY_UNAVAILABLE", { stage: "idle" });
+    expectError(await settle(pendingRead), "GATEWAY_UNAVAILABLE", { stage: "idle" });
   } finally {
     mock.timers.reset();
   }

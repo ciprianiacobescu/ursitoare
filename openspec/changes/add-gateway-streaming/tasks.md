@@ -18,7 +18,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 5. The three timers
 
-- [ ] 5.1 Write `src/gateway/stream-timers.test.ts` first (scenarios "The status line is awaited for the header limit and not longer" (`C-13a77ae9`), "A body silent for the idle limit errors and a chunk resets the gap" (`C-07d28d81`) and "The stream budget ends a body that never goes idle" (`C-b571ab32`), rows H, D, B, mock timers), then add the header race, the idle timer and the budget timer to `sendStream` in `src/gateway/client.ts` (design decisions 3 and 4). Run `pnpm run test src/gateway/stream-timers.test.ts` and `pnpm run test src/gateway/stream-send.test.ts`
+- [x] 5.1 Write `src/gateway/stream-timers.test.ts` first (scenarios "The status line is awaited for the header limit and not longer" (`C-13a77ae9`), "A body silent for the idle limit errors and a chunk resets the gap" (`C-07d28d81`) and "The stream budget ends a body that never goes idle" (`C-b571ab32`), rows H, D, B, mock timers), then add the header race, the idle timer and the budget timer to `sendStream` in `src/gateway/client.ts` (design decisions 3 and 4). Run `pnpm run test src/gateway/stream-timers.test.ts` and `pnpm run test src/gateway/stream-send.test.ts`
 
 ## 6. The cap, cancel and the caller's signal
 

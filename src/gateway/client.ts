@@ -3,7 +3,7 @@ import { isIssuedPermit } from "../pdp/index.ts";
 import type { Permit } from "../pdp/index.ts";
 import { bodyDigest } from "./digest.ts";
 import { mintkeyTenantId } from "./tenant.ts";
-import { GATEWAY_LIMITS, GatewayError } from "./types.ts";
+import { GATEWAY_LIMITS, STREAM_LIMITS, GatewayError } from "./types.ts";
 import type {
   BrokerToken,
   CallTag,
@@ -56,6 +56,22 @@ function unavailableToken(): GatewayError {
 
 function unavailableSend(): GatewayError {
   return new GatewayError("GATEWAY_UNAVAILABLE", "gateway send failed", { stage: "send" });
+}
+
+function unavailableHeader(): GatewayError {
+  return new GatewayError("GATEWAY_UNAVAILABLE", "gateway stream header timed out", { stage: "header" });
+}
+
+function unavailableIdle(): GatewayError {
+  return new GatewayError("GATEWAY_UNAVAILABLE", "gateway stream went idle", { stage: "idle" });
+}
+
+function unavailableBudget(): GatewayError {
+  return new GatewayError("GATEWAY_UNAVAILABLE", "gateway stream exceeded its budget", { stage: "budget" });
+}
+
+function unavailableBody(): GatewayError {
+  return new GatewayError("GATEWAY_UNAVAILABLE", "gateway stream failed", { stage: "body" });
 }
 
 function responseTooLarge(): GatewayError {
@@ -321,21 +337,43 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
 
     const controller = new AbortController();
     const fetchImpl = deps.fetch ?? fetch;
+    const fetchCall = fetchImpl(`${config.proxyUrl}/${permit.serviceId}${request.path}`, {
+      method: request.method,
+      headers: {
+        ...request.headers,
+        authorization: `Bearer ${state.jwt}`,
+        "x-ursitoare-call": callHeader(tag),
+      },
+      body: request.body,
+      redirect: "manual",
+      signal: controller.signal,
+    });
+
+    let headerExpired = false;
+    let headerTimer: ReturnType<typeof setTimeout> | undefined;
+    const headerWait = new Promise<never>((_resolve, reject) => {
+      headerTimer = setTimeout(() => {
+        headerExpired = true;
+        reject(unavailableHeader());
+        controller.abort();
+      }, options.limits?.headerTimeoutMs ?? STREAM_LIMITS.headerTimeoutMs);
+    });
+
     let response: Response;
     try {
-      response = await fetchImpl(`${config.proxyUrl}/${permit.serviceId}${request.path}`, {
-        method: request.method,
-        headers: {
-          ...request.headers,
-          authorization: `Bearer ${state.jwt}`,
-          "x-ursitoare-call": callHeader(tag),
+      response = await Promise.race([fetchCall, headerWait]);
+    } catch (error) {
+      fetchCall.then(
+        (late): void => {
+          if (headerExpired) void late.body?.cancel().catch(() => undefined);
         },
-        body: request.body,
-        redirect: "manual",
-        signal: controller.signal,
-      });
-    } catch {
+        (): void => undefined,
+      );
+      if (headerExpired) throw unavailableHeader();
+      if (error instanceof GatewayError) throw error;
       throw unavailableSend();
+    } finally {
+      clearTimeout(headerTimer);
     }
 
     const headers: Record<string, string> = {};
@@ -345,6 +383,8 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
 
     let finished = false;
     let streamController: ReadableStreamDefaultController<Uint8Array> | undefined;
+    let budgetTimer: ReturnType<typeof setTimeout> | undefined;
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
     const upstream = response.body?.getReader();
 
     function finish(): boolean {
@@ -353,8 +393,32 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       return true;
     }
 
+    function clearTimers(): void {
+      if (budgetTimer !== undefined) {
+        clearTimeout(budgetTimer);
+        budgetTimer = undefined;
+      }
+      if (idleTimer !== undefined) {
+        clearTimeout(idleTimer);
+        idleTimer = undefined;
+      }
+    }
+
+    function fail(error: GatewayError): void {
+      if (!finish()) return;
+      clearTimers();
+      controller.abort();
+      try {
+        streamController?.error(error);
+      } catch {
+        // already closed
+      }
+      void upstream?.cancel().catch(() => undefined);
+    }
+
     async function stop(): Promise<void> {
       if (!finish()) return;
+      clearTimers();
       controller.abort();
       try {
         streamController?.close();
@@ -378,23 +442,34 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
     });
 
     if (upstream !== undefined) {
+      budgetTimer = setTimeout(() => {
+        fail(unavailableBudget());
+      }, options.limits?.streamBudgetMs ?? STREAM_LIMITS.streamBudgetMs);
+
+      const armIdle = (): void => {
+        if (idleTimer !== undefined) clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          fail(unavailableIdle());
+        }, options.limits?.idleTimeoutMs ?? STREAM_LIMITS.idleTimeoutMs);
+      };
+      armIdle();
+
       void (async (): Promise<void> => {
         try {
           for (;;) {
             const { done, value } = await upstream.read();
             if (finished) return;
             if (done) {
-              finished = true;
+              if (!finish()) return;
+              clearTimers();
               streamController?.close();
               return;
             }
+            armIdle();
             streamController?.enqueue(value);
           }
         } catch {
-          if (finish()) {
-            controller.abort();
-            streamController?.error(new GatewayError("GATEWAY_UNAVAILABLE", "gateway stream failed", { stage: "body" }));
-          }
+          fail(unavailableBody());
         }
       })();
     }
