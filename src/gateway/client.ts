@@ -331,6 +331,36 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
     tag: CallTag,
     options: { signal?: AbortSignal; limits?: Partial<StreamLimits> } = {},
   ): Promise<GatewayStream> {
+    try {
+      const stream = await openStream(permit, request, token, tag, options);
+      return stream;
+    } catch (error) {
+      const gatewayError = error instanceof GatewayError ? error : unavailableSend();
+      logStreamFailure(tag, gatewayError);
+      throw gatewayError;
+    }
+  }
+
+  function logStreamFailure(tag: CallTag, error: GatewayError): void {
+    deps.logger.warn(
+      {
+        stage: "stream",
+        code: error.code,
+        details: error.details,
+        ...tagFields(tag),
+      },
+      "gateway call failed",
+    );
+  }
+
+  async function openStream(
+    permit: Permit,
+    request: OutboundRequest,
+    token: BrokerToken,
+    tag: CallTag,
+    options: { signal?: AbortSignal; limits?: Partial<StreamLimits> } = {},
+  ): Promise<GatewayStream> {
+    const startedAt = deps.clock.now();
     const state = checkSend(permit, request, token, tag);
     for (const [name, value] of Object.entries(options.limits ?? {})) {
       const max = name === "maxBytes" ? Number.MAX_SAFE_INTEGER : 2147483647;
@@ -403,6 +433,19 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
       }
     }
 
+    deps.logger.info(
+      {
+        stage: "stream",
+        method: request.method,
+        host: permit.host,
+        path: pathWithoutQuery(request.path),
+        status: response.status,
+        ms: deps.clock.now().getTime() - startedAt.getTime(),
+        ...tagFields(tag),
+      },
+      "gateway stream",
+    );
+
     const headers: Record<string, string> = {};
     response.headers.forEach((value: string, name: string): void => {
       headers[name] = value;
@@ -445,6 +488,7 @@ export function createGateway(config: EgressConfig, deps: GatewayDeps): Gateway 
     function fail(error: GatewayError): void {
       if (!finish()) return;
       controller.abort();
+      logStreamFailure(tag, error);
       try {
         streamController?.error(error);
       } catch {

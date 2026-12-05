@@ -258,19 +258,11 @@ test("C-ada5ea25 the stream logs one info line at the status line and one warn p
     errors.push(expectError(await settle(idleRead), "GATEWAY_UNAVAILABLE", { stage: "idle" }, "step 3"));
 
     const four = await step(captured.logger, [tokenAnswer()]);
-    await assert.rejects(
-      four.gateway.sendStream(four.permit, { ...REQ, method: "PUT" }, four.token, TAG),
-      errorIs("GATEWAY_PERMIT_MISMATCH", { field: "method" }),
-      "step 4 the PUT is refused",
-    );
+    errors.push(expectError(await settle(four.gateway.sendStream(four.permit, { ...REQ, method: "PUT" }, four.token, TAG)), "GATEWAY_PERMIT_MISMATCH", { field: "method" }, "step 4"));
     assert.equal(four.calls.length, 1, "step 4 the refused PUT sent nothing");
 
     const five = await step(captured.logger, [tokenAnswer(), new TypeError("fetch failed " + JWT)]);
-    await assert.rejects(
-      five.gateway.sendStream(five.permit, REQ, five.token, TAG),
-      errorIs("GATEWAY_UNAVAILABLE", { stage: "send" }),
-      "step 5 the failed fetch is refused",
-    );
+    errors.push(expectError(await settle(five.gateway.sendStream(five.permit, REQ, five.token, TAG)), "GATEWAY_UNAVAILABLE", { stage: "send" }, "step 5"));
 
     const six = await step(captured.logger, [tokenAnswer(), new Response("abcde", { status: 200 })]);
     const capped = await six.gateway.sendStream(six.permit, REQ, six.token, TAG, {
