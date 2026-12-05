@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 5.1 | technical | src/gateway/stream-timers.test.ts:307-311 and :324-326: a settled race is awaited again |
 | Q-002 | answered | 5.1 | technical | src/gateway/stream-timers.test.ts:226-232 and :256-262: the C-13a77ae9 tests await a settle snapshot taken before the header outcome |
-| Q-003 | open | 7.1 | technical | src/gateway/stream-logs.test.ts:308: errors.length asserted 4 but only two errors are ever pushed |
+| Q-003 | accepted | 7.1 | technical | src/gateway/stream-logs.test.ts:308: errors.length asserted 4 but only two errors are ever pushed |
 <!-- l4:index:end -->
 
 ---
@@ -77,7 +77,8 @@ Why: `settle` races the call against two setImmediate flushes, and `await flush(
 
 ## Q-003: src/gateway/stream-logs.test.ts:308: errors.length asserted 4 but only two errors are ever pushed
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 7.1
 - **Kind:** technical
 - **Asked:** 2026-12-05T22:31Z by hy4, run r-20261205T2017Z-5192, task 7.1
