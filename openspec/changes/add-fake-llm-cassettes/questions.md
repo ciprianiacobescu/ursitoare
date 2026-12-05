@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
 | Q-002 | answered | 3.1 | ambiguous | Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry |
 | Q-003 | accepted | 4.1 | technical | test/support/fake-llm/fake-cassette.test.ts:336 |
-| Q-004 | open | 6.1 | harness | Task 6.1: the pre-satisfied check could not decide |
+| Q-004 | answered | 6.1 | harness | Task 6.1: the pre-satisfied check could not decide |
 <!-- l4:index:end -->
 
 ---
@@ -99,7 +99,8 @@ Edit `test/support/fake-llm/fake-cassette.test.ts`: replace line 336 `assert.equ
 
 ## Q-004: Task 6.1: the pre-satisfied check could not decide
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 6.1
 - **Kind:** harness
 - **Asked:** 2026-12-05T04:05Z by deepseek-free, run r-20261205T0223Z-8bdd, task 6.1
@@ -188,3 +189,4 @@ A person answers; an agent only where `clarifier.answer_by_agents` is true on th
 
 ### Answer
 <!-- write below this line -->
+accept: Count N1 and N2 on the evidence of the real run. The criterion they trace, "No gate reads a key from the environment", is a static text requirement over the seven files of test/support/fake-llm/, and the repository already meets it before task 6.1: a grep of the folder finds process.env only on line 14 of record.ts, inside the scaffold's entry block in the form recordMain(process.argv.slice(2), process.env, that the N rows require, and the text API_KEY in none of the seven files. The scaffold stub of record.ts carried that entry block from the milestone scaffold, so no green of this unit can make N1 true that was not already true, which is exactly the pre-satisfied case the exemption describes. N2 keeps the scan honest by asserting that mutated copies of cassette.ts and record.ts are named, so the test is not vacuous. The base run errors rather than asserts because events.ts and the other files of this unit do not exist on the unit base, so the scan's readFileSync throws before any assertion; that is structural and a retry would end the same way. The replay still goes through every red gate at head, where all seven files exist and the R1 to R3 tests of the same file fail by assertion against the recordMain stub.
