@@ -66,3 +66,5 @@
 {"at":"2026-12-05T07:26:33Z","branch":"l4/archive/openspec/add-fake-llm-cassettes","head":"c6b87dedccafb2b1bd40a824d2f0315f3f3b0467","type":"unit.branch_deleted","unit":"openspec:add-fake-llm-cassettes"}
 {"at":"2026-12-05T07:26:34Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-authority-differ"}
 {"at":"2026-12-05T07:26:34Z","run":"r-20261205T0726Z-455d","type":"unit.dispatched","unit":"openspec:add-authority-differ"}
+{"at":"2026-12-05T09:54:31Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-authority-differ"}
+{"at":"2026-12-05T09:54:31Z","run":"r-20261205T0954Z-651c","type":"unit.dispatched","unit":"openspec:add-authority-differ"}
