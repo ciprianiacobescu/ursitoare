@@ -13,6 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 5.1 | technical | src/gateway/stream-timers.test.ts:307-311 and :324-326: a settled race is awaited again |
 | Q-002 | answered | 5.1 | technical | src/gateway/stream-timers.test.ts:226-232 and :256-262: the C-13a77ae9 tests await a settle snapshot taken before the header outcome |
+| Q-003 | open | 7.1 | technical | src/gateway/stream-logs.test.ts:308: errors.length asserted 4 but only two errors are ever pushed |
 <!-- l4:index:end -->
 
 ---
@@ -71,3 +72,27 @@ Do not take option 1 as written; it misses one case and leaves a rejection unhan
 Change nothing else in the file: every assertion, value, tick and the `failed` case at lines 277-280 (it settles in microtasks after one flush) stay as they are.
 
 Why: `settle` races the call against two setImmediate flushes, and `await flush()` plus `await tick(...)` spend both before the answer or the timer, so a snapshot taken at the call is already `{state:"pending"}` (the Q-001 defect). The 1000 ms case at 237-245 has the same defect, which option 1 leaves in place. Without an early handler, the rejection that the header timer raises inside `tick(1)` sits unhandled across the flush, and node:test fails the test as an unhandledRejection; the frozen send-limits.test.ts:345-353 attaches its handler before ticking for the same reason. The `.catch(() => {})` only marks the promise handled; `settle(call)` still sees the rejection. A late `settle` still races two flushes, so a missing timer fails by assertion, not by the test timeout. I checked this on a stand-in under node:test with mock timers (Node 24.22.2). The current lines fail 3 of 3 cases. Option 1 passes H1 and fails the other two (one by unhandledRejection). This fix passes 3 of 3.
+
+---
+
+## Q-003: src/gateway/stream-logs.test.ts:308: errors.length asserted 4 but only two errors are ever pushed
+
+- **Status:** open
+- **Blocking tasks:** 7.1
+- **Kind:** technical
+- **Asked:** 2026-12-05T22:31Z by hy4, run r-20261205T2017Z-5192, task 7.1
+
+### Context
+The test declares `const errors: GatewayError[] = []` at line 232, calls `errors.push(...)` only at line 258 (step 3 idle error) and at lines 280-287 (step 6 over-cap error), then asserts `assert.equal(errors.length, 4, "the four body errors are captured")` at line 308. Steps 4 (PUT, lines 261-265) and 5 (failed fetch, lines 269-273) use `assert.rejects(..., errorIs(...), ...)`; `errorIs` (lines 152-159) validates and returns true but does not push. `errors` is a local array, so no change to sendStream/requestToken can make its length 4. Observed on the full gate: all 16 captured log lines deep-equal EXPECTED (the implementation is correct), but `errors.length` is 2, so line 308 fails with `2 !== 4`. This contradicts test-plan-streams.md § Logs ('util.inspect of the four errors (steps 3 to 6)') and design.md § Verification ('All 17 pass on it in six runs'), which require the four failures to be checked for leaked secrets. Please unfreeze src/gateway/stream-logs.test.ts with the edit in option 1.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/gateway/stream-logs.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-gateway-streaming`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/gateway/stream-logs.test.ts`: at step 4 replace lines 261-265 with `errors.push(expectError(await settle(four.gateway.sendStream(four.permit, { ...REQ, method: "PUT" }, four.token, TAG)), "GATEWAY_PERMIT_MISMATCH", { field: "method" }, "step 4"));` and at step 5 replace lines 269-273 with `errors.push(expectError(await settle(five.gateway.sendStream(five.permit, REQ, five.token, TAG)), "GATEWAY_UNAVAILABLE", { stage: "send" }, "step 5"));`. Keep line 308's assertion of 4 and change nothing else in the file. `expectError` already runs `errorIs`, so the existing validation is preserved, and `settle` attaches its rejection handler immediately, so neither promise is left unhandled.
+2. Edit `src/gateway/stream-logs.test.ts:308`: change the assertion to `assert.equal(errors.length, 2, "the two body errors are captured")` and leave the rest as is; this drops the no-secret check for the step 4 and step 5 errors.
+
+### Clarifier suggestion
+Edit `src/gateway/stream-logs.test.ts`: at step 4 replace lines 261-265 with `errors.push(expectError(await settle(four.gateway.sendStream(four.permit, { ...REQ, method: "PUT" }, four.token, TAG)), "GATEWAY_PERMIT_MISMATCH", { field: "method" }, "step 4"));` and at step 5 replace lines 269-273 with `errors.push(expectError(await settle(five.gateway.sendStream(five.permit, REQ, five.token, TAG)), "GATEWAY_UNAVAILABLE", { stage: "send" }, "step 5"));`. Keep line 308's assertion of 4 and change nothing else in the file. `expectError` already runs `errorIs`, so the existing validation is preserved, and `settle` attaches its rejection handler immediately, so neither promise is left unhandled.
+
+### Answer
+<!-- write below this line -->
