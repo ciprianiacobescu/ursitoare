@@ -63,3 +63,4 @@
 {"at":"2026-12-05T07:24:39Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"97df8c138a219dba96381bd9b345948426283dd2","status":"pass","type":"unit.postcheck","unit":"openspec:add-fake-llm-cassettes"}
 {"at":"2026-12-05T07:24:39Z","revision":"97df8c138a219dba96381bd9b345948426283dd2","type":"unit.integrated","unit":"openspec:add-fake-llm-cassettes"}
 {"at":"2026-12-05T07:24:39Z","attempt":1,"cost_usd":4.53807,"runs":7,"type":"plan.charged","unit":"openspec:add-fake-llm-cassettes"}
+{"at":"2026-12-05T07:26:33Z","branch":"l4/archive/openspec/add-fake-llm-cassettes","head":"c6b87dedccafb2b1bd40a824d2f0315f3f3b0467","type":"unit.branch_deleted","unit":"openspec:add-fake-llm-cassettes"}
