@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { stableStringify } from "../authoring/index.ts";
 import type { Reconfirmation } from "../grants/index.ts";
 import { AUTHORITY_FLAG_NAMES } from "./types.ts";
-import type { AuthorityDiff, AuthorityFacts, AuthorityFlags, AuthorityFlag, DiffSubject } from "./types.ts";
+import type { AuthorityDiff, AuthorityFacts, AuthorityFlags, AuthorityFlag, DiffSubject, Residency } from "./types.ts";
 
 export function diffHash(subject: DiffSubject): string {
   return "adh1_" + createHash("sha256").update(stableStringify(subject), "utf8").digest("hex");
@@ -29,6 +29,30 @@ function addedItems(before: readonly string[], after: readonly string[]): string
   return additions.sort(compareStrings);
 }
 
+function residencyKey(residency: Residency): string {
+  return `${residency.provider}/${residency.region}`;
+}
+
+function addedResidency(before: readonly Residency[], after: readonly Residency[]): string[] {
+  const beforeSet = new Set(before.map(residencyKey));
+  const additions: string[] = [];
+  for (const pair of after) {
+    const key = residencyKey(pair);
+    if (!beforeSet.has(key)) additions.push(key);
+  }
+  return [...new Set(additions)].sort(compareStrings);
+}
+
+function addedGrants(
+  before: AuthorityFacts,
+  after: AuthorityFacts,
+  recs: readonly Reconfirmation[],
+): string[] {
+  const grantIds = [...new Set(recs.map((rec) => rec.grantId))].sort(compareStrings);
+  const newNodes = addedItems(before.consequentialNodes, after.consequentialNodes);
+  return [...grantIds, ...newNodes];
+}
+
 function copiedReconfirmations(recs: readonly Reconfirmation[]): Reconfirmation[] {
   return recs
     .map((rec) => ({ grantId: rec.grantId, nodeId: rec.nodeId, from: rec.from, to: rec.to }))
@@ -52,10 +76,10 @@ export function diffAuthority(input: {
     widens_tools: addedItems(before.tools, after.tools),
     widens_effects: addedItems(before.effects, after.effects).filter((effect) => effect !== "read"),
     widens_egress: addedItems(before.egressHosts, after.egressHosts),
-    widens_grants: [],
+    widens_grants: addedGrants(before, after, input.reconfirmations),
     widens_credentials: addedItems(before.credentials, after.credentials),
     widens_skills_or_context: addedItems(before.skillsAndContext, after.skillsAndContext),
-    widens_residency: [],
+    widens_residency: addedResidency(before.residency, after.residency),
     guards_consequential: [],
     widens_exposure: [],
     widens_run_as: [],

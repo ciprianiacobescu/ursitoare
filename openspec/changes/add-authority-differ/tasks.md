@@ -10,7 +10,7 @@ Every test file starts with `assert.equal(typeof <function under test>, "functio
 
 ## 3. Residency and grants
 
-- [ ] 3.1 Write `src/authority/diff-residency-grants.test.ts` first (scenarios "A new pair, a replaced region, a removed pair and sorted items": rows R1 to R4, and "Grant ids, new nodes, both groups, and a removed node": rows G1 to G5), then implement `widens_residency` and `widens_grants` in `diffAuthority` (design decision 7)
+- [x] 3.1 Write `src/authority/diff-residency-grants.test.ts` first (scenarios "A new pair, a replaced region, a removed pair and sorted items": rows R1 to R4, and "Grant ids, new nodes, both groups, and a removed node": rows G1 to G5), then implement `widens_residency` and `widens_grants` in `diffAuthority` (design decision 7)
 
 ## 4. Guards, and the whole diff
 
