@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "ollama_chat-hello",
+  "shape": "ollama_chat",
+  "provenance": "documented",
+  "request": {"model":"qwen3:0.6b","stream":true,"body":{"model":"qwen3:0.6b","messages":[{"role":"user","content":"Say hello."}],"stream":true,"options":{"num_predict":16}}},
+  "response": {
+    "status": 200,
+    "events": [
+      {"model":"qwen3:0.6b","created_at":"2026-01-01T00:00:00Z","message":{"role":"assistant","content":"Hello"},"done":false},
+      {"model":"qwen3:0.6b","created_at":"2026-01-01T00:00:00Z","message":{"role":"assistant","content":" there"},"done":false},
+      {"model":"qwen3:0.6b","created_at":"2026-01-01T00:00:00Z","message":{"role":"assistant","content":"!"},"done":false},
+      {"model":"qwen3:0.6b","created_at":"2026-01-01T00:00:00Z","message":{"role":"assistant","content":""},"done":true,"done_reason":"stop","total_duration":1,"load_duration":1,"prompt_eval_count":12,"prompt_eval_duration":1,"eval_count":6,"eval_duration":1}
+    ],
+    "usage": {"input":12,"output":6},
+    "text": "Hello there!"
+  }
+}
