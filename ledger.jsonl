@@ -103,3 +103,5 @@
 {"at":"2026-12-05T23:38:38Z","revision":"2c203641adfe4ab2721dbf6165cc0cda2006f342","type":"unit.integrated","unit":"openspec:add-gateway-streaming"}
 {"at":"2026-12-05T23:38:38Z","attempt":1,"cost_usd":7.171848,"runs":7,"type":"plan.charged","unit":"openspec:add-gateway-streaming"}
 {"at":"2026-12-05T23:40:34Z","branch":"l4/archive/openspec/add-gateway-streaming","head":"21108e4f1c5c549837c3fd15334c5583ad6f9c28","type":"unit.branch_deleted","unit":"openspec:add-gateway-streaming"}
+{"at":"2026-12-05T23:40:35Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-fake-llm-stack"}
+{"at":"2026-12-05T23:40:35Z","run":"r-20261205T2340Z-dcba","type":"unit.dispatched","unit":"openspec:add-fake-llm-stack"}
