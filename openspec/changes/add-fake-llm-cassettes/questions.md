@@ -13,6 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 2.1 | technical | test/support/fake-llm/sanitise.test.ts:47 |
 | Q-002 | answered | 3.1 | ambiguous | Task 3.1 (red) left a clause of C-412aa765 unasserted: the recorded file loads and gives a `recorded` cassette entry |
+| Q-003 | open | 4.1 | technical | test/support/fake-llm/fake-cassette.test.ts:336 |
 <!-- l4:index:end -->
 
 ---
@@ -67,3 +68,27 @@ The step was not kept. Answer with what the clause means for this task: the valu
 ### Answer
 <!-- write below this line -->
 For task 3.1 the clause means only its loader half: loadTranscriptsFrom accepts "recorded" as a valid provenance (the provenance check rejects a value that is neither "documented" nor "recorded", and nothing else), and the returned Transcript carries provenance "recorded" unchanged, so that the file loads to one transcript whose provenance is "recorded". That half is what the red step asserts, and the green of task 3.1 must make it true. The second half, that cassetteOf of that transcript has an entry with provenance "recorded", stays unasserted in task 3.1: tasks.md says cassetteOf stays a stub until task 3.2, and that task replaces the stub with the implementation that copies the transcript's shape and provenance into the entry (spec requirement "A cassette is built from transcripts, one entry each"). Task 3.2's new cassette-of test asserts the cassetteOf half of row L3 beside rows O1 and O2, so the whole clause is proved once task 3.2 is green. Task 3.1 changes nothing in cassette.ts.
+
+---
+
+## Q-003: test/support/fake-llm/fake-cassette.test.ts:336
+
+- **Status:** open
+- **Blocking tasks:** 4.1
+- **Kind:** technical
+- **Asked:** 2026-12-05T02:20Z by hy4, run r-20261205T0038Z-3941, task 4.1
+
+### Context
+F3 posts the rule-miss request with `BODY_A` (line 333), whose body has `"stream":true`, then asserts `anthropicText(miss.body) === "from-rule"` (line 336); `anthropicText` (line 156) JSON.parses a buffered Anthropic message. The same test asserts a cassette hit to the same `stream:true` body is SSE via `anthropicDeltas` (line 327). Per the spec a miss without `cassetteOnly` goes on to the rules, and add-fake-llm-provider answers rules in the request's stream mode (see `anthropic.test.ts:199-206`), so this response must be `text/event-stream`. Two bodies differing only in the prompt text cannot be answered in different modes by any conformant implementation; the observed failure is a SyntaxError on `event: mes...`.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `test/support/fake-llm/fake-cassette.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-fake-llm-cassettes`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `test/support/fake-llm/fake-cassette.test.ts`: replace line 336 `assert.equal(anthropicText(miss.body), "from-rule");` with `assert.deepEqual(anthropicDeltas(miss.body).join(""), "from-rule");`
+2. Edit `test/support/fake-llm/fake-cassette.test.ts`: change line 333 to `BODY_A.replace("Say hello.", "Say bye.").replace('"stream":true', '"stream":false'),` so the miss is a buffered request that `anthropicText` can parse.
+
+### Clarifier suggestion
+Edit `test/support/fake-llm/fake-cassette.test.ts`: replace line 336 `assert.equal(anthropicText(miss.body), "from-rule");` with `assert.deepEqual(anthropicDeltas(miss.body).join(""), "from-rule");`
+
+### Answer
+<!-- write below this line -->
