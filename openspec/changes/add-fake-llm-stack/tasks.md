@@ -23,4 +23,4 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 6. The documents
 
-- [ ] 6.1 Write `test/support/stack/llm-docs.test.ts` first (scenario "The documents name the stack LLM host" (`C-14be1fc3`), rows D1 and D2), then append the sentence of row D1 as a line to the `## Stack profile` section of `docs/testing.md` and the row of D2 to `test/support/README.md`. Run `pnpm run test test/support/stack/llm-docs.test.ts`, `pnpm run test test/support/stack/docs.test.ts` and `pnpm run test test/support/readme.test.ts`
+- [x] 6.1 Write `test/support/stack/llm-docs.test.ts` first (scenario "The documents name the stack LLM host" (`C-14be1fc3`), rows D1 and D2), then append the sentence of row D1 as a line to the `## Stack profile` section of `docs/testing.md` and the row of D2 to `test/support/README.md`. Run `pnpm run test test/support/stack/llm-docs.test.ts`, `pnpm run test test/support/stack/docs.test.ts` and `pnpm run test test/support/readme.test.ts`
