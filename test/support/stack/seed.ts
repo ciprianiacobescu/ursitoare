@@ -26,6 +26,11 @@ export interface StackSeed {
   groupMaps: readonly { group: string; roleId: string | null; teamId: string | null }[];
   tenantMaps: readonly { tenant: string; group: string; roleId: string }[];
   toolServer: { id: "acme"; origin: "https://tools.fake.test" };
+  llmToolServers: readonly {
+    id: "invoices" | "erp";
+    refs: readonly string[];
+    untrustedResult: Readonly<Record<string, boolean>>;
+  }[];
 }
 
 export const STACK_SEED: StackSeed = {
@@ -42,6 +47,14 @@ export const STACK_SEED: StackSeed = {
   ],
   tenantMaps: [{ tenant: "Tenant B", group: "ursitoare-authors", roleId: "author" }],
   toolServer: { id: "acme", origin: "https://tools.fake.test" },
+  llmToolServers: [
+    { id: "invoices", refs: ["invoices.get@1"], untrustedResult: {} },
+    {
+      id: "erp",
+      refs: ["erp.lookup_vendor@1", "erp.create_payment@1"],
+      untrustedResult: { "erp.lookup_vendor@1": false, "erp.create_payment@1": false },
+    },
+  ],
 };
 
 export const STACK_ISSUER: string = "http://localhost:8180/realms/ursitoare";
@@ -118,6 +131,33 @@ export function seedPlan(seed: StackSeed, issuer: string): SeedStep[] {
       value: "stack-seed-key",
     },
   });
+  for (const server of seed.llmToolServers) {
+    steps.push({
+      kind: "api",
+      as: "carol",
+      method: "POST",
+      path: "/api/v1/tool-servers",
+      body: {
+        id: server.id,
+        adapter: "fixture",
+        origin: seed.toolServer.origin,
+        local: false,
+        surface: fixtureSurface(server.refs, { untrustedResult: server.untrustedResult }),
+      },
+    });
+    steps.push({
+      kind: "api",
+      as: "carol",
+      method: "POST",
+      path: "/api/v1/credentials",
+      body: {
+        toolServerId: server.id,
+        authScheme: "API_KEY_HEADER",
+        headerName: "x-fake-tools-key",
+        value: "stack-seed-key",
+      },
+    });
+  }
   return steps;
 }
 
