@@ -1,7 +1,10 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
+import { appendAudit, formatAt } from "../audit/index.ts";
+import type { AuditEventInput } from "../audit/index.ts";
 import type { Clock } from "../core/index.ts";
+import { withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
+import { validateOrigin } from "../tools/index.ts";
+import { LlmError } from "./errors.ts";
 
 export type LlmProviderKind = "anthropic" | "openai_responses" | "openai_chat" | "ollama";
 
@@ -37,39 +40,171 @@ export interface LlmProviderInput {
   noKeyNeeded?: boolean;
 }
 
+interface ProviderRow {
+  llm_provider_id: string;
+  kind: LlmProviderKind;
+  origin: string;
+  local: boolean;
+  region: string;
+  state: "active" | "disabled";
+  no_key_needed: boolean;
+  registered_by: string;
+  registered_at: Date;
+}
+
+const PROVIDER_ID_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
+const REGION_PATTERN = /^[a-z][a-z0-9-]{0,31}$/;
+
+const PROVIDER_COLUMNS = `llm_provider_id, kind, origin, local, region, state, no_key_needed,
+  registered_by, registered_at`;
+
+function toRecord(row: ProviderRow): LlmProviderRecord {
+  return {
+    id: row.llm_provider_id,
+    kind: row.kind,
+    origin: row.origin,
+    local: row.local,
+    region: row.region,
+    state: row.state,
+    noKeyNeeded: row.no_key_needed,
+    registeredBy: row.registered_by,
+    registeredAt: formatAt(row.registered_at),
+  };
+}
+
+function invalid(field: string, reason: string): LlmError {
+  return new LlmError("LLM_REQUEST_INVALID", "llm provider is invalid", { field, reason });
+}
+
+function checkId(value: unknown): string {
+  if (typeof value !== "string" || !PROVIDER_ID_PATTERN.test(value)) {
+    throw invalid("id", "bad_value");
+  }
+  return value;
+}
+
+function checkKind(value: unknown): LlmProviderKind {
+  if (typeof value !== "string" || !LLM_PROVIDER_KINDS.includes(value as LlmProviderKind)) {
+    throw invalid("kind", "bad_value");
+  }
+  return value as LlmProviderKind;
+}
+
+function checkRegion(value: unknown): string {
+  if (typeof value !== "string" || !REGION_PATTERN.test(value)) {
+    throw invalid("region", "bad_value");
+  }
+  return value;
+}
+
+function checkOrigin(value: unknown, local: boolean): string {
+  if (typeof value !== "string") {
+    throw new LlmError("LLM_ORIGIN_REFUSED", "llm provider origin is refused", {
+      reason: "not_url",
+    });
+  }
+  const result = validateOrigin(value, { local });
+  if (!result.ok) {
+    throw new LlmError("LLM_ORIGIN_REFUSED", "llm provider origin is refused", {
+      reason: result.reason,
+    });
+  }
+  return result.origin;
+}
+
 export async function registerLlmProviderTx(
-  _tx: TenantTx,
-  _ctx: TenantContext,
-  _input: LlmProviderInput,
-  _actor: { kind: "user" | "service" | "system"; id: string },
-  _deps: { clock: Clock },
+  tx: TenantTx,
+  ctx: TenantContext,
+  input: LlmProviderInput,
+  actor: AuditEventInput["actor"],
+  deps: { clock: Clock },
 ): Promise<LlmProviderRecord> {
-  throw new Error("not implemented");
+  const id = checkId(input.id);
+  const kind = checkKind(input.kind);
+  const region = checkRegion(input.region);
+  const local = input.local === true;
+  const origin = checkOrigin(input.origin, local);
+  const noKeyNeeded = input.noKeyNeeded === true;
+  if (noKeyNeeded && kind !== "ollama") {
+    throw invalid("noKeyNeeded", "no_key_needs_ollama");
+  }
+
+  const now = deps.clock.now();
+  let row: ProviderRow | undefined;
+  try {
+    const inserted = await tx.query<ProviderRow>(
+      `INSERT INTO ursitoare.llm_provider
+         (tenant_id, llm_provider_id, kind, origin, local, region, state, no_key_needed,
+          registered_by, registered_at)
+       VALUES ($1, $2, $3, $4, $5, $6, 'active', $7, $8, $9)
+       RETURNING ${PROVIDER_COLUMNS}`,
+      [ctx.tenantId, id, kind, origin, local, region, noKeyNeeded, actor.id, now],
+    );
+    row = inserted.rows[0];
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error) {
+      if ((error as { code?: unknown }).code === "23505") {
+        throw new LlmError("LLM_PROVIDER_EXISTS", "llm provider already exists", { id });
+      }
+    }
+    throw error;
+  }
+  if (row === undefined) throw new Error("llm provider insert returned no row");
+
+  await appendAudit(
+    tx,
+    ctx,
+    {
+      eventType: "llm_provider.registered",
+      actor,
+      target: { kind: "llm_provider", id },
+      payload: { kind, origin, region, local },
+    },
+    { clock: deps.clock },
+  );
+
+  return toRecord(row);
 }
 
 export async function registerLlmProvider(
-  _pool: TenantPool,
-  _ctx: TenantContext,
-  _input: LlmProviderInput,
-  _actor: { kind: "user" | "service" | "system"; id: string },
-  _deps: { clock: Clock },
+  pool: TenantPool,
+  ctx: TenantContext,
+  input: LlmProviderInput,
+  actor: AuditEventInput["actor"],
+  deps: { clock: Clock },
 ): Promise<LlmProviderRecord> {
-  throw new Error("not implemented");
+  return withTenantTx(pool, ctx, (tx) => registerLlmProviderTx(tx, ctx, input, actor, deps));
 }
 
 export async function listLlmProviders(
-  _pool: TenantPool,
-  _ctx: TenantContext,
+  pool: TenantPool,
+  ctx: TenantContext,
 ): Promise<LlmProviderRecord[]> {
-  throw new Error("not implemented");
+  return withTenantTx(pool, ctx, async (tx) => {
+    const { rows } = await tx.query<ProviderRow>(
+      `SELECT ${PROVIDER_COLUMNS} FROM ursitoare.llm_provider
+       WHERE tenant_id = $1
+       ORDER BY llm_provider_id COLLATE "C"`,
+      [ctx.tenantId],
+    );
+    return rows.map(toRecord);
+  });
 }
 
 export async function getLlmProvider(
-  _pool: TenantPool,
-  _ctx: TenantContext,
-  _id: string,
+  pool: TenantPool,
+  ctx: TenantContext,
+  id: string,
 ): Promise<LlmProviderRecord | null> {
-  throw new Error("not implemented");
+  return withTenantTx(pool, ctx, async (tx) => {
+    const { rows } = await tx.query<ProviderRow>(
+      `SELECT ${PROVIDER_COLUMNS} FROM ursitoare.llm_provider
+       WHERE tenant_id = $1 AND llm_provider_id = $2`,
+      [ctx.tenantId, id],
+    );
+    const row = rows[0];
+    return row === undefined ? null : toRecord(row);
+  });
 }
 
 export function isValidBasePath(_value: unknown): _value is string {

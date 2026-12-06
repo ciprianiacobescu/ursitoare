@@ -16,10 +16,13 @@ export type LlmErrorCode =
   | "LLM_CAPABILITY_MISSING";
 
 export class LlmError extends Error {
-  declare readonly code: LlmErrorCode;
-  declare readonly details: Readonly<Record<string, string>>;
+  readonly code: LlmErrorCode;
+  readonly details: Readonly<Record<string, string>>;
 
-  constructor(_code: LlmErrorCode, message: string, _details?: Record<string, string>) {
+  constructor(code: LlmErrorCode, message: string, details?: Record<string, string>) {
     super(message);
+    this.name = "LlmError";
+    this.code = code;
+    this.details = details ?? {};
   }
 }
