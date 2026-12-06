@@ -1,0 +1,315 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "scripts/stack-e2e.sh",
+      "test/support",
+      "deploy/compose.e2e.yaml",
+      "src",
+      "test/support/fake-llm",
+      "src/tools/directory.ts",
+      "test/support/catalogue/flows/rf-1-core.yaml",
+      "test/support/README.md",
+      "docs/decisions/0002",
+      "parts/65-llm.ts",
+      "test/support/fake-llm/index.ts",
+      "test/support/e2e-stack/part.ts",
+      "test/support/fake-llm/stack-rules.test.ts",
+      "test/support/fake-llm/stack-rules.ts",
+      "test/support/stack/overlay-llm.test.ts",
+      "test/support/stack/tls-llm.test.ts",
+      "test/support/stack/tls.test.ts",
+      "test/support/stack/overlay.test.ts",
+      "test/support/stack/tls.ts",
+      "test/support/stack/project.ts",
+      "test/support/stack/fakes-llm.test.ts",
+      "test/support/stack/fakes-main.ts",
+      "test/support/e2e-stack/llm-part.test.ts",
+      "test/support/e2e-stack/llm-part.ts",
+      "test/support/e2e-stack/parts/65-llm.ts",
+      "test/support/e2e-stack/tool-servers-llm.test.ts",
+      "test/support/e2e-stack/tool-servers-part.test.ts",
+      "test/support/e2e-stack/tool-servers-part.ts",
+      "test/support/stack/seed-llm.test.ts",
+      "test/support/stack/seed-stack.test.ts",
+      "test/support/stack/seed-plan.test.ts",
+      "test/support/stack/seed.ts",
+      "test/support/stack/llm-docs.test.ts",
+      "docs/testing.md",
+      "**/project.ts",
+      "**/erp.*",
+      "**/test_m6_grants.py",
+      "**/test_m6b_ui.py",
+      "**/test_l4_c_b744f8ee.py",
+      "**/test_m9_llm.py",
+      "test/support/stack/*.test.ts",
+      "**/stack.db.test.ts",
+      "**/discover.test.ts",
+      "**/tls.test.ts",
+      "**/[]",
+      "**/tls.ts",
+      "**/[",
+      "**/index.ts",
+      "module deploy",
+      "module docs",
+      "module llm",
+      "module parts",
+      "module scripts",
+      "module seed",
+      "module test",
+      "module tools"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "deploy/compose.e2e.yaml",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "docs/testing.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-stack/.l4/ledger/r-20261205T2340Z-dcba.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-stack/.l4/ledger/r-20261206T0026Z-c4df.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-stack/.l4/ledger/r-20261206T0253Z-eb2d.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-stack/.l4/ledger/r-20261206T0427Z-2bb8.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-fake-llm-stack/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/README.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/e2e-stack/llm-part.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/llm-part.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/e2e-stack/parts/65-llm.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/e2e-stack/tool-servers-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/tool-servers-part.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/e2e-stack/tool-servers-part.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/server.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/stack-rules.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/stack-rules.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/fakes-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/fakes-main.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/llm-docs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/overlay-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/overlay.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/project.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/seed-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/seed-plan.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/seed-stack.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/seed.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/tls-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/tls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/tls.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: test/support/e2e-stack/llm-part.ts, test/support/e2e-stack/parts/65-llm.ts, test/support/e2e-stack/tool-servers-part.ts, test/support/fake-llm/server.ts, test/support/fake-llm/stack-rules.ts and 4 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "test/support/e2e-stack/llm-part.ts",
+      "test/support/e2e-stack/parts/65-llm.ts",
+      "test/support/e2e-stack/tool-servers-part.ts",
+      "test/support/fake-llm/server.ts",
+      "test/support/fake-llm/stack-rules.ts",
+      "test/support/stack/fakes-main.ts",
+      "test/support/stack/project.ts",
+      "test/support/stack/seed.ts",
+      "test/support/stack/tls.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3773,
+      "passed": 3773,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 20,
+      "new_passed": 20,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
