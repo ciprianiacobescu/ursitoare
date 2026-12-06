@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
 | Q-002 | answered | none | verdict | Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied? |
-| Q-003 | open | none | verdict | Criterion C-82c6f077 (stack-overlay › The fakes sit behind one TLS front that routes by Host or server name › Routing, streaming, a dead upstream and close): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-82c6f077 (stack-overlay › The fakes sit behind one TLS front that routes by Host or server name › Routing, streaming, a dead upstream and close): accept as satisfied? |
 <!-- l4:index:end -->
 
 ---
@@ -86,7 +86,8 @@ accept The criterion is a restated scenario of the archived change add-stack-ove
 
 ## Q-003: Criterion C-82c6f077 (stack-overlay › The fakes sit behind one TLS front that routes by Host or server name › Routing, streaming, a dead upstream and close): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -113,3 +114,4 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is a restated scenario of the archived change add-stack-overlay and is held by the frozen test C-82c6f077 the fakes sit behind one TLS front, which the gate ran and passed. That test runs fakeRoute on the nine rows, starts startStackFakes with a leaf for FAKE_HOSTS on port 0 and checks F1 (200 with headers.host echo.fake.test), F2 (404 not_found), F3 (421 misdirected_request), F4 (the bodySha256 of abc), F5 (one streamed before two) and F6 (502 bad_gateway), then closes the front and asserts that a connection to its port is refused. Every clause of the THEN is asserted, so the criterion is satisfied as it stands; the missing red record is explained by the test being frozen, not written by this unit.
