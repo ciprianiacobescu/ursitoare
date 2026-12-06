@@ -133,3 +133,5 @@
 {"at":"2026-12-06T10:53:12Z","branch":"l4/archive/openspec/add-exit11-ladder","head":"eb9a1339ce96d5c2bbe1e521ff57cff87986b0aa","type":"unit.branch_deleted","unit":"openspec:add-exit11-ladder"}
 {"at":"2026-12-06T10:53:14Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-llm-providers"}
 {"at":"2026-12-06T10:53:14Z","run":"r-20261206T1053Z-559a","type":"unit.dispatched","unit":"openspec:add-llm-providers"}
+{"at":"2026-12-06T13:07:14Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-providers"}
+{"at":"2026-12-06T13:07:14Z","run":"r-20261206T1307Z-8669","type":"unit.dispatched","unit":"openspec:add-llm-providers"}
