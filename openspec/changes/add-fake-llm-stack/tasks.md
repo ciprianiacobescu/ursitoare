@@ -2,7 +2,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 1. The stack rules
 
-- [ ] 1.1 Write `test/support/fake-llm/stack-rules.test.ts` first (scenario "The rules and the fallback answer through a started fake" (`C-572bcbdd`), rows L1 to L8), then fill the scaffold stubs `STACK_LLM_RULES` and `STACK_LLM_FALLBACK` in `test/support/fake-llm/stack-rules.ts` (design decisions 1 and 2). Run `pnpm run test test/support/fake-llm/stack-rules.test.ts`
+- [x] 1.1 Write `test/support/fake-llm/stack-rules.test.ts` first (scenario "The rules and the fallback answer through a started fake" (`C-572bcbdd`), rows L1 to L8), then fill the scaffold stubs `STACK_LLM_RULES` and `STACK_LLM_FALLBACK` in `test/support/fake-llm/stack-rules.ts` (design decisions 1 and 2). Run `pnpm run test test/support/fake-llm/stack-rules.test.ts`
 
 ## 2. The alias, the name, the route and the front
 
