@@ -310,7 +310,9 @@ export function registerCredentialRoutes(server: FastifyInstance, deps: Credenti
         clock: deps.clock,
       };
       return mapped(() =>
-        rotateCredential(domainDeps, tenant, id, body.value, actorOf(principal), change),
+        rotateCredential(domainDeps, tenant, id, body.value, actorOf(principal), change, {
+          kind: "tool_server",
+        }),
       );
     },
   });

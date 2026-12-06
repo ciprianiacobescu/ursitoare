@@ -23,7 +23,7 @@ Tests follow `test-plan.md` and `test-plan-routes.md`. Every test file starts wi
 
 ## 6. The key routes
 
-- [ ] 6.1 Write `src/api/llm-provider-keys.db.test.ts` (scenario "A key is put once, rotated, replayed by key and refused with exact answers": rows K1 to K19) and `src/api/llm-provider-secrets.db.test.ts` (scenario "A canary key and the placeholder are found in no sink": row Z1) first, then add the put and rotate routes to `src/api/llm-provider-routes.ts` and pass `{ kind: "tool_server" }` as the owner in the rotate handler of `src/api/credential-routes.ts`.
+- [x] 6.1 Write `src/api/llm-provider-keys.db.test.ts` (scenario "A key is put once, rotated, replayed by key and refused with exact answers": rows K1 to K19) and `src/api/llm-provider-secrets.db.test.ts` (scenario "A canary key and the placeholder are found in no sink": row Z1) first, then add the put and rotate routes to `src/api/llm-provider-routes.ts` and pass `{ kind: "tool_server" }` as the owner in the rotate handler of `src/api/credential-routes.ts`.
 
 ## 7. Main and the document
 
