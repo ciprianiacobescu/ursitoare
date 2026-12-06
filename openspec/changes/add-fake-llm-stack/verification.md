@@ -1,4 +1,4 @@
-# Verification: openspec:add-fake-llm-stack: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-fake-llm-stack: PASS (round 2)
 
 traceability: 14/17 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 14/17 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base main@21108e4f1c contained |
-| 1 | integrity | ok | 1005.5 | 11 sub-checks; scope: 30 changed file(s) |
-| 2 | build | ok | 36.7 |  |
-| 3 | tests | ok | 581.7 |  |
-| 4 | traceability | ok | 0.3 | 14/17 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python |
 | 5 | ui test generation | not_run | 0.0 | the unit changed no file under verifier.playwright.ui_paths |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: test/support/e2e-stack/llm-part.ts, test/support/e2e-stack/parts/65-llm.ts, test/support/e2e-stack/tool-servers-part.ts, test/support/fake-llm/server.ts, test/support/fake-llm/stack-rules.ts and 4 more |
-| 8 | s1 judge | ok | 1.6 | 17/17 criteria judged by jev |
-| 9 | judge | ok | 163.8 | 1 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -157,6 +157,12 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-8cc5d7ff | ok | 0.960 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-14be1fc3 | ok | 0.930 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-001 accept C-5f0e0f91 by the delegate (claude-fable-5-1 via claude-code): The criterion is a restated scenario of the archived change add-stack-seeding and is held by the frozen test C-5f0e0f91 seedStack failures name steps, which the gate ran and passed. That test runs seedStack over the ten rows E1 to E10 with one dependency changed each time, asserts that each attempt ...
+- Q-002 accept C-5e7430ac by the delegate (claude-fable-5-1 via claude-code): The criterion is a restated scenario of the archived change add-stack-overlay and is held by the frozen test C-5e7430ac the committed overlay merged, which the gate ran and passed. That test merges the committed overlay over the committed base, asserts that overlayProblems answers an empty list, tha...
+- Q-003 accept C-82c6f077 by the delegate (claude-fable-5-1 via claude-code): The criterion is a restated scenario of the archived change add-stack-overlay and is held by the frozen test C-82c6f077 the fakes sit behind one TLS front, which the gate ran and passed. That test runs fakeRoute on the nine rows, starts startStackFakes with a leaf for FAKE_HOSTS on port 0 and checks...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -166,14 +172,14 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-b5c2cb89 | e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The seed plan in order | pass | pass | the judge passed it and a discriminating test passes |
 | C-5ced3221 | e2e-stack-seeding › seedPlan lists the seed in order and holds no secret › The plan ends with the register and credential steps of invoices and erp | pass | pass | the judge passed it and a discriminating test passes |
 | C-dac2edea | e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › A fresh seed, a repeat and two other tenants | pass | pass | the judge passed it and a discriminating test passes |
-| C-5f0e0f91 | e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-5f0e0f91 | e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is a restated scenario of the archived change add-stack-seeding and is held by the frozen test C-5f0e0f91 seedStack failures name steps, which the gate ran and passed. That test runs seedStack over the ten rows E1 to E10 with... |
 | C-d8fca0bb | e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › The seed leaves invoices and erp with their credentials in the E2E tenant only | pass | pass | the judge passed it and a discriminating test passes |
-| C-5e7430ac | stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-5e7430ac | stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is a restated scenario of the archived change add-stack-overlay and is held by the frozen test C-5e7430ac the committed overlay merged, which the gate ran and passed. That test merges the committed overlay over the committed ... |
 | C-f6f4f3ca | stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value | pass | pass | the judge passed it and a discriminating test passes |
 | C-9936ce11 | stack-overlay › The e2e overlay changes only what the stack run needs › The fakes service carries the four aliases and each missing one is named | pass | pass | the judge passed it and a discriminating test passes |
 | C-12a1d6fa | stack-overlay › The test certificates verify as a chain for the fake hosts › Chain, host names and a real handshake | pass | pass | the judge passed it and a discriminating test passes |
 | C-335107e7 | stack-overlay › The test certificates verify as a chain for the fake hosts › The certificate for FAKE_HOSTS verifies each of its four names | pass | pass | the judge passed it and a discriminating test passes |
-| C-82c6f077 | stack-overlay › The fakes sit behind one TLS front that routes by Host or server name › Routing, streaming, a dead upstream and close | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-82c6f077 | stack-overlay › The fakes sit behind one TLS front that routes by Host or server name › Routing, streaming, a dead upstream and close | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is a restated scenario of the archived change add-stack-overlay and is held by the frozen test C-82c6f077 the fakes sit behind one TLS front, which the gate ran and passed. That test runs fakeRoute on the nine rows, starts st... |
 | C-262ca3fb | stack-overlay › The fakes sit behind one TLS front that routes by Host or server name › llm.fake.test reaches the fake LLM by Host or by server name and its stream arrives as written | pass | pass | the judge passed it and a discriminating test passes |
 | C-572bcbdd | test-fake-llm › The stack rules answer the four invoices and the decision, and the fallback streams six chunks › The rules and the fallback answer through a started fake | pass | pass | the judge passed it and a discriminating test passes |
 | C-8cc5d7ff | test-fake-llm › The llm part starts the stack's fake LLM behind the fake egress › The part registers the fake behind the fake egress, resets it and refuses to run without the egress | pass | pass | the judge passed it and a discriminating test passes |
