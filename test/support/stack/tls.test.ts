@@ -52,7 +52,12 @@ test("C-12a1d6fa the test certificates verify", async (t) => {
   const caCert = new X509Certificate(ca.certPem);
   const leafCert = new X509Certificate(leaf.certPem);
 
-  assert.deepEqual(FAKE_HOSTS, ["tools.fake.test", "mcp.fake.test", "echo.fake.test"]);
+  assert.deepEqual(FAKE_HOSTS, [
+    "tools.fake.test",
+    "mcp.fake.test",
+    "echo.fake.test",
+    "llm.fake.test",
+  ]);
   assert.equal(caCert.ca, true, "the CA certificate is a CA");
   assert.equal(leafCert.ca, false, "the leaf certificate is not a CA");
   assert.equal(leafCert.verify(caCert.publicKey), true, "the leaf is signed by the CA");
@@ -61,7 +66,7 @@ test("C-12a1d6fa the test certificates verify", async (t) => {
   assert.equal(leafCert.checkHost("other.fake.test"), undefined);
   assert.equal(
     leafCert.subjectAltName,
-    "DNS:tools.fake.test, DNS:mcp.fake.test, DNS:echo.fake.test",
+    "DNS:tools.fake.test, DNS:mcp.fake.test, DNS:echo.fake.test, DNS:llm.fake.test",
   );
   assert.equal(caCert.validFrom, "Nov 25 09:00:00 2026 GMT");
   assert.equal(caCert.validTo, "Nov 22 10:00:00 2036 GMT");
