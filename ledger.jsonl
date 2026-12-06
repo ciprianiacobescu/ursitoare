@@ -130,3 +130,4 @@
 {"at":"2026-12-06T10:51:35Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"278cebcf1928a913430f9b68414c073922e8ef13","status":"pass","type":"unit.postcheck","unit":"openspec:add-exit11-ladder"}
 {"at":"2026-12-06T10:51:35Z","revision":"278cebcf1928a913430f9b68414c073922e8ef13","type":"unit.integrated","unit":"openspec:add-exit11-ladder"}
 {"at":"2026-12-06T10:51:35Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-exit11-ladder"}
+{"at":"2026-12-06T10:53:12Z","branch":"l4/archive/openspec/add-exit11-ladder","head":"eb9a1339ce96d5c2bbe1e521ff57cff87986b0aa","type":"unit.branch_deleted","unit":"openspec:add-exit11-ladder"}
