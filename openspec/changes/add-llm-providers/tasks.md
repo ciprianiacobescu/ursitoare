@@ -6,7 +6,7 @@ Tests follow `test-plan.md` and `test-plan-routes.md`. Every test file starts wi
 
 ## 2. The error type, the provider store and the graph edge
 
-- [ ] 2.1 Write `src/llm/errors.test.ts` first (scenario "Each of the thirteen codes builds an LlmError": rows E1 to E14; the scaffold's `LlmError` sets nothing, so each assertion fails), then implement `LlmError` in `src/llm/errors.ts`.
+- [x] 2.1 Write `src/llm/errors.test.ts` first (scenario "Each of the thirteen codes builds an LlmError": rows E1 to E14; the scaffold's `LlmError` sets nothing, so each assertion fails), then implement `LlmError` in `src/llm/errors.ts`.
 - [ ] 2.2 [test-infra] Write `src/llm/providers.db.test.ts` (scenarios "A provider is registered with its audit event, rolled back with it and read per tenant" and "A registration is refused with its code and writes nothing": rows S1 to S8, R1 to R13) and `test/arch/llm-edges.test.ts` (scenario "The llm row lists audit, the layers above stay refused and the store uses the edge"; its last assertion, that `src/llm/providers.ts` imports `../audit/index.ts` by value, fails at red) first, and in the same red step edit data file `test/arch/modules.ts` (`llm.allowed` gains `"audit"` after `"tenancy"`; green cannot change it); then in `src/llm/providers.ts` replace the stubs by the implementations of design decision 4 and create `src/llm/index.ts` with the export lines of `errors.ts` and `providers.ts`.
 
 ## 3. A provider's credential
