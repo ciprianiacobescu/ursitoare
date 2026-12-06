@@ -15,7 +15,7 @@ Tests follow `test-plan.md` and `test-plan-routes.md`. Every test file starts wi
 
 ## 4. Rotation, the list and the resolver
 
-- [ ] 4.1 Write `src/credentials/owner-rotate.db.test.ts` first (scenario "Rotation takes an owner and the list and the resolver know providers": rows T1 to T14), then add `CredentialOwner` and the seventh parameter in `src/credentials/rotate.ts`, filter `listCredentials` to tool-server rows and add `listProviderCredentials` in `src/credentials/store.ts`, add `resolveProvider` in `src/credentials/resolver.ts` (return type `ServiceResolver & ProviderServiceResolver`), declare `ProviderServiceResolver` in `src/credentials/types.ts` and add the export lines to `src/credentials/index.ts`.
+- [x] 4.1 Write `src/credentials/owner-rotate.db.test.ts` first (scenario "Rotation takes an owner and the list and the resolver know providers": rows T1 to T14), then add `CredentialOwner` and the seventh parameter in `src/credentials/rotate.ts`, filter `listCredentials` to tool-server rows and add `listProviderCredentials` in `src/credentials/store.ts`, add `resolveProvider` in `src/credentials/resolver.ts` (return type `ServiceResolver & ProviderServiceResolver`), declare `ProviderServiceResolver` in `src/credentials/types.ts` and add the export lines to `src/credentials/index.ts`.
 
 ## 5. The register, list and read routes and the placeholder
 
