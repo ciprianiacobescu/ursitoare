@@ -126,3 +126,4 @@
 {"at":"2026-12-06T08:28:08Z","run":"r-20261206T0828Z-7a86","type":"unit.dispatched","unit":"openspec:add-exit11-ladder"}
 {"at":"2026-12-06T10:41:52Z","head":"e26968f428e6e89283248c8b684c24018390c750","pr":233,"target_before":"550d1af25546576f2cd51ad0759a1c9c4898b829","type":"unit.merge_requested","unit":"openspec:add-exit11-ladder"}
 {"at":"2026-12-06T10:41:57Z","ci":"not_run","head":"e26968f428e6e89283248c8b684c24018390c750","merge_commit":"278cebcf1928a913430f9b68414c073922e8ef13","method":"squash","pr":233,"raced":false,"type":"unit.merged","unit":"openspec:add-exit11-ladder"}
+{"at":"2026-12-06T10:42:02Z","branch":"l4/openspec/add-exit11-ladder","head":"e26968f428e6e89283248c8b684c24018390c750","type":"unit.branch_deleted","unit":"openspec:add-exit11-ladder"}
