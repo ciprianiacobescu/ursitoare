@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-06T10:51:35Z",
+  "integrated_revision": "278cebcf1928a913430f9b68414c073922e8ef13",
+  "merge_commit": "278cebcf1928a913430f9b68414c073922e8ef13",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 233,
+  "receipt_id": "m9/openspec:add-exit11-ladder/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "e26968f428e6e89283248c8b684c24018390c750",
+  "spec_digest": "5eb9668544971c90",
+  "target": "main",
+  "unit_id": "openspec:add-exit11-ladder"
+}
