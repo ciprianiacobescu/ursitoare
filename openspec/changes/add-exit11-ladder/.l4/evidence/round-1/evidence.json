@@ -1,0 +1,167 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "scripts/stack-e2e.sh",
+      "scripts/stack-e2e.d",
+      "src",
+      "test/support/gateway-kit.ts",
+      "http://mintkey-broker",
+      "https://llm.fake.test",
+      "e2e/test_stack_conformance.py",
+      "test/support/README.md",
+      "test/support/fake-llm",
+      "src/gateway/{types,client,index}.ts",
+      "src/config/egress.ts",
+      "docs/decisions/0002",
+      "scripts/stack-e2e.d/45-exit11.sh",
+      "test/support/stack/conformance.ts",
+      "test/support/stack/exit11.test.ts",
+      "test/support/stack/exit11.ts",
+      "test/support/stack/exit11-run.test.ts",
+      "test/support/stack/exit11-entry.test.ts",
+      "test/support/stack/entry-points.test.ts",
+      "test/support/stack/exit11-docs.test.ts",
+      "docs/testing.md",
+      "**/exit11.ts",
+      "**/[]",
+      "**/[",
+      "**/index.ts",
+      "module config",
+      "module docs",
+      "module e2e",
+      "module gateway",
+      "module http:",
+      "module https:",
+      "module llm",
+      "module scripts",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/testing.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "e2e/test_stack_conformance.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "openspec/changes/add-exit11-ladder/.l4/ledger/r-20261206T0547Z-c53a.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-exit11-ladder/.l4/ledger/r-20261206T0828Z-7a86.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-exit11-ladder/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "scripts/stack-e2e.d/45-exit11.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/README.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/stack/entry-points.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/exit11-docs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/exit11-entry.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/exit11-run.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/exit11.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/exit11.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: scripts/stack-e2e.d/45-exit11.sh, test/support/stack/exit11.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "scripts/stack-e2e.d/45-exit11.sh",
+      "test/support/stack/exit11.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3796,
+      "passed": 3796,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 23,
+      "new_passed": 23,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
