@@ -11,7 +11,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 3. The part
 
-- [ ] 3.1 Write `test/support/e2e-stack/llm-part.test.ts` first (scenario "The part registers the fake behind the fake egress, resets it and refuses to run without the egress" (`C-8cc5d7ff`), rows P1 to P6), then fill the stubs of `test/support/e2e-stack/llm-part.ts` and add `test/support/e2e-stack/parts/65-llm.ts` (the one line of the spec). Run `pnpm run test test/support/e2e-stack/llm-part.test.ts`, `pnpm run test test/support/e2e-stack/discover.test.ts` and `pnpm run test test/support/e2e-stack/stack.db.test.ts`
+- [x] 3.1 Write `test/support/e2e-stack/llm-part.test.ts` first (scenario "The part registers the fake behind the fake egress, resets it and refuses to run without the egress" (`C-8cc5d7ff`), rows P1 to P6), then fill the stubs of `test/support/e2e-stack/llm-part.ts` and add `test/support/e2e-stack/parts/65-llm.ts` (the one line of the spec). Run `pnpm run test test/support/e2e-stack/llm-part.test.ts`, `pnpm run test test/support/e2e-stack/discover.test.ts` and `pnpm run test test/support/e2e-stack/stack.db.test.ts`
 
 ## 4. The seeds of the fake profile
 
