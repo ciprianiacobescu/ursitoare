@@ -7,8 +7,10 @@ import { fileURLToPath } from "node:url";
 import { startFakeTools } from "../fake-tools/index.ts";
 import { startFakeMcp } from "../fake-mcp/index.ts";
 import { startEchoUpstream } from "../fake-egress/echo.ts";
+import { startFakeLlm } from "../fake-llm/index.ts";
+import { STACK_LLM_FALLBACK, STACK_LLM_RULES } from "../fake-llm/stack-rules.ts";
 
-export function fakeRoute(host: string | undefined): "tools" | "mcp" | "echo" | null {
+export function fakeRoute(host: string | undefined): "tools" | "mcp" | "echo" | "llm" | null {
   if (host === undefined) {
     return null;
   }
@@ -17,23 +19,24 @@ export function fakeRoute(host: string | undefined): "tools" | "mcp" | "echo" | 
     return null;
   }
   const name = (match[1] as string).toLowerCase();
-  if (name !== "tools" && name !== "mcp" && name !== "echo") {
+  if (name !== "tools" && name !== "mcp" && name !== "echo" && name !== "llm") {
     return null;
   }
-  return name as "tools" | "mcp" | "echo";
+  return name as "tools" | "mcp" | "echo" | "llm";
 }
 
 export async function startStackFakes(opts: {
   certFile: string;
   keyFile: string;
   port?: number;
-  upstreams?: Partial<Record<"tools" | "mcp" | "echo", string>>;
+  upstreams?: Partial<Record<"tools" | "mcp" | "echo" | "llm", string>>;
 }): Promise<{ port: number; close(): Promise<void> }> {
   const cert = readFileSync(opts.certFile);
   const key = readFileSync(opts.keyFile);
 
   const started: { close(): Promise<void> }[] = [];
-  const origins: Record<"tools" | "mcp" | "echo", string> = {
+  const origins: Record<"tools" | "mcp" | "echo" | "llm", string> = {
+    llm: "",
     tools: "",
     mcp: "",
     echo: "",
@@ -60,6 +63,14 @@ export async function startStackFakes(opts: {
   } else {
     const fake = await startEchoUpstream();
     origins.echo = fake.origin;
+    started.push(fake);
+  }
+
+  if (opts.upstreams?.llm !== undefined) {
+    origins.llm = opts.upstreams.llm;
+  } else {
+    const fake = await startFakeLlm({ rules: STACK_LLM_RULES, fallback: STACK_LLM_FALLBACK });
+    origins.llm = fake.origin;
     started.push(fake);
   }
 
