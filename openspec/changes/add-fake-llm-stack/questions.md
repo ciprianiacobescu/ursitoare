@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
+| Q-001 | answered | none | verdict | Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied? |
 | Q-002 | open | none | verdict | Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied? |
 | Q-003 | open | none | verdict | Criterion C-82c6f077 (stack-overlay › The fakes sit behind one TLS front that routes by Host or server name › Routing, streaming, a dead upstream and close): accept as satisfied? |
 <!-- l4:index:end -->
@@ -20,7 +20,8 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Criterion C-5f0e0f91 (e2e-stack-seeding › seedStack seeds through the owner commands, the owner pool and the API › Each failing step names itself): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -47,6 +48,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is a restated scenario of the archived change add-stack-seeding and is held by the frozen test C-5f0e0f91 seedStack failures name steps, which the gate ran and passed. That test runs seedStack over the ten rows E1 to E10 with one dependency changed each time, asserts that each attempt rejects with a SeedError, asserts that the message equals the row's text from seed failed at step owner password (unreadable) to seed failed at step POST /api/v1/teams (http_403), and checks through assertNoSecret that no message holds the owner password, the broker or proxy token, any user password or the fixture directory path. Every clause of the THEN is asserted, so the criterion is satisfied as it stands; the missing red record is explained by the test being frozen, not written by this unit.
 ---
 
 ## Q-002: Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied?
