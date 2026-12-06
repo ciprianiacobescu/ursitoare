@@ -6,7 +6,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 2. A rung and the verdict over files
 
-- [ ] 2.1 Write `test/support/stack/exit11-run.test.ts` first (scenarios "A rung through the fake egress and each way it fails" (`C-cee7bbed`, rows R1 to R8) and, for rows W1 to W5, "The verdict over rows, restarts and missing files" (`C-7df7325c`)), then fill `runRung` and `exit11Main` (the `run` and `verdict` modes, the usage line) in `test/support/stack/exit11.ts` (design decisions 1 to 3). Run `pnpm run test test/support/stack/exit11-run.test.ts` and `pnpm run test test/support/stack/exit11.test.ts`
+- [x] 2.1 Write `test/support/stack/exit11-run.test.ts` first (scenarios "A rung through the fake egress and each way it fails" (`C-cee7bbed`, rows R1 to R8) and, for rows W1 to W5, "The verdict over rows, restarts and missing files" (`C-7df7325c`)), then fill `runRung` and `exit11Main` (the `run` and `verdict` modes, the usage line) in `test/support/stack/exit11.ts` (design decisions 1 to 3). Run `pnpm run test test/support/stack/exit11-run.test.ts` and `pnpm run test test/support/stack/exit11.test.ts`
 
 ## 3. The entry, the step, the Python test and the documents
 
