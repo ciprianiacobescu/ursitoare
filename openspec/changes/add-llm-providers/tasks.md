@@ -19,7 +19,7 @@ Tests follow `test-plan.md` and `test-plan-routes.md`. Every test file starts wi
 
 ## 5. The register, list and read routes and the placeholder
 
-- [ ] 5.1 Write `src/api/llm-provider-routes.db.test.ts` (scenario "Carol registers and reads, others are refused, each answer is exact": rows H1 to H16) and `src/api/llm-provider-placeholder.db.test.ts` (scenario "The placeholder is provisioned with the provider and injected on a proxied call": rows N1 to N6) first, then add the keyword `export` to `vaultNotConfigured`, `apiErrorOf`, `actorOf`, `digestKeyOf` and `credentialDigestOf` in `src/api/credential-routes.ts`, implement the register, list and read routes of `registerLlmProviderRoutes` in `src/api/llm-provider-routes.ts` (design decisions 5 and 6) and add its export lines to `src/api/index.ts`.
+- [x] 5.1 Write `src/api/llm-provider-routes.db.test.ts` (scenario "Carol registers and reads, others are refused, each answer is exact": rows H1 to H16) and `src/api/llm-provider-placeholder.db.test.ts` (scenario "The placeholder is provisioned with the provider and injected on a proxied call": rows N1 to N6) first, then add the keyword `export` to `vaultNotConfigured`, `apiErrorOf`, `actorOf`, `digestKeyOf` and `credentialDigestOf` in `src/api/credential-routes.ts`, implement the register, list and read routes of `registerLlmProviderRoutes` in `src/api/llm-provider-routes.ts` (design decisions 5 and 6) and add its export lines to `src/api/index.ts`.
 
 ## 6. The key routes
 
