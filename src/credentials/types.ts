@@ -6,7 +6,8 @@ import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 
 export interface CredentialRecord {
   id: string;
-  toolServerId: string;
+  toolServerId: string | null;
+  llmProviderId?: string;
   serviceId: string;
   authScheme: VaultAuthScheme;
   headerName: string | null;

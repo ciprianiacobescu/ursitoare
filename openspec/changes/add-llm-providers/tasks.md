@@ -11,7 +11,7 @@ Tests follow `test-plan.md` and `test-plan-routes.md`. Every test file starts wi
 
 ## 3. A provider's credential
 
-- [ ] 3.1 Write `src/credentials/provision-provider.db.test.ts` first (scenario "A provider owner is provisioned from the provider's pinned origin": rows V1 to V12, providers registered through `registerLlmProvider` of `src/llm/providers.ts`), then implement the provider owner in `src/credentials/validate.ts` (the `one_owner` rule), `src/credentials/types.ts` (`toolServerId: string | null` and `llmProviderId?: string` on `CredentialRecord`) and `src/credentials/provision.ts` (design decisions 2 and 3).
+- [x] 3.1 Write `src/credentials/provision-provider.db.test.ts` first (scenario "A provider owner is provisioned from the provider's pinned origin": rows V1 to V12, providers registered through `registerLlmProvider` of `src/llm/providers.ts`), then implement the provider owner in `src/credentials/validate.ts` (the `one_owner` rule), `src/credentials/types.ts` (`toolServerId: string | null` and `llmProviderId?: string` on `CredentialRecord`) and `src/credentials/provision.ts` (design decisions 2 and 3).
 
 ## 4. Rotation, the list and the resolver
 

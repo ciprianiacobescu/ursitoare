@@ -9,7 +9,8 @@ import { checkProvision } from "./validate.ts";
 import { putVerified } from "./vault-call.ts";
 
 interface ProvisionInput {
-  toolServerId: string;
+  toolServerId?: string;
+  llmProviderId?: string;
   authScheme: VaultAuthScheme;
   headerName: string | null;
   value: string;
@@ -18,7 +19,8 @@ interface ProvisionInput {
 
 interface InsertedRow {
   credential_id: string;
-  tool_server_id: string;
+  tool_server_id: string | null;
+  llm_provider_id: string | null;
   mintkey_service_id: string;
   auth_scheme: VaultAuthScheme;
   header_name: string | null;
@@ -28,20 +30,100 @@ interface InsertedRow {
   provisioned_at: Date;
 }
 
-function mapInsertError(error: unknown, toolServerId: string, serviceId: string): unknown {
+interface Owner {
+  origin: string;
+  toolServerId: string | null;
+  llmProviderId: string | null;
+}
+
+function ownerDetails(key: "toolServerId" | "llmProviderId", value: string | null): Record<string, string> {
+  return value === null ? {} : { [key]: value };
+}
+
+function mapInsertError(
+  error: unknown,
+  owner: Owner,
+  serviceId: string,
+): unknown {
   const e = error as { code?: unknown; constraint?: unknown } | null;
   if (e !== null && typeof e === "object") {
     if (e.code === "23505" && e.constraint === "credential_ref_server_key") {
-      return new CredentialsError("CREDENTIALS_EXISTS", "credential already exists", { toolServerId });
+      return new CredentialsError(
+        "CREDENTIALS_EXISTS",
+        "credential already exists",
+        ownerDetails("toolServerId", owner.toolServerId),
+      );
+    }
+    if (e.code === "23505" && e.constraint === "credential_ref_provider_key") {
+      return new CredentialsError(
+        "CREDENTIALS_EXISTS",
+        "credential already exists",
+        ownerDetails("llmProviderId", owner.llmProviderId),
+      );
     }
     if (e.code === "23505" && e.constraint === "credential_ref_service_key") {
       return new CredentialsError("CREDENTIALS_EXISTS", "credential already exists", { serviceId });
     }
     if (e.code === "23503" && e.constraint === "credential_ref_tool_server_fkey") {
-      return new CredentialsError("CREDENTIALS_NOT_FOUND", "tool server not found", { toolServerId });
+      return new CredentialsError(
+        "CREDENTIALS_NOT_FOUND",
+        "tool server not found",
+        ownerDetails("toolServerId", owner.toolServerId),
+      );
+    }
+    if (e.code === "23503" && e.constraint === "credential_ref_provider_fkey") {
+      return new CredentialsError(
+        "CREDENTIALS_NOT_FOUND",
+        "llm provider not found",
+        ownerDetails("llmProviderId", owner.llmProviderId),
+      );
     }
   }
   return error;
+}
+
+async function findOwner(
+  tx: TenantTx,
+  ctx: TenantContext,
+  input: ProvisionInput,
+): Promise<Owner> {
+  if (input.llmProviderId !== undefined) {
+    const provider = await tx.query<{ origin: string; state: string }>(
+      "SELECT origin, state FROM ursitoare.llm_provider WHERE tenant_id = $1 AND llm_provider_id = $2",
+      [ctx.tenantId, input.llmProviderId],
+    );
+    const row = provider.rows[0];
+    if (row === undefined) {
+      throw new CredentialsError("CREDENTIALS_NOT_FOUND", "llm provider not found", {
+        llmProviderId: input.llmProviderId,
+      });
+    }
+    if (row.state !== "active") {
+      throw new CredentialsError("CREDENTIALS_REFUSED", "llm provider is not active", {
+        reason: "provider_disabled",
+      });
+    }
+    return { origin: row.origin, toolServerId: null, llmProviderId: input.llmProviderId };
+  }
+
+  const server = await tx.query<{ origin: string; adapter: string }>(
+    "SELECT origin, adapter FROM ursitoare.tool_server WHERE tenant_id = $1 AND tool_server_id = $2",
+    [ctx.tenantId, input.toolServerId],
+  );
+  const origin = server.rows[0]?.origin;
+  if (origin === undefined) {
+    throw new CredentialsError(
+      "CREDENTIALS_NOT_FOUND",
+      "tool server not found",
+      ownerDetails("toolServerId", input.toolServerId ?? null),
+    );
+  }
+  if (server.rows[0]?.adapter === "code_block") {
+    throw new CredentialsError("CREDENTIALS_REFUSED", "credential is not needed", {
+      reason: "no_credential_needed",
+    });
+  }
+  return { origin, toolServerId: input.toolServerId ?? null, llmProviderId: null };
 }
 
 export async function provisionCredential(
@@ -61,29 +143,21 @@ export async function provisionCredentialTx(
   actor: AuditEventInput["actor"],
 ): Promise<CredentialRecord> {
   checkProvision(input);
-  const server = await tx.query<{ origin: string; adapter: string }>(
-    "SELECT origin, adapter FROM ursitoare.tool_server WHERE tenant_id = $1 AND tool_server_id = $2",
-    [ctx.tenantId, input.toolServerId],
+  const owner = await findOwner(tx, ctx, input);
+  const byOwner = await tx.query(
+    owner.toolServerId !== null
+      ? "SELECT 1 FROM ursitoare.credential_ref WHERE tenant_id = $1 AND tool_server_id = $2"
+      : "SELECT 1 FROM ursitoare.credential_ref WHERE tenant_id = $1 AND llm_provider_id = $2",
+    [ctx.tenantId, owner.toolServerId ?? owner.llmProviderId],
   );
-  const origin = server.rows[0]?.origin;
-  if (origin === undefined) {
-    throw new CredentialsError("CREDENTIALS_NOT_FOUND", "tool server not found", {
-      toolServerId: input.toolServerId,
-    });
-  }
-  if (server.rows[0]?.adapter === "code_block") {
-    throw new CredentialsError("CREDENTIALS_REFUSED", "credential is not needed", {
-      reason: "no_credential_needed",
-    });
-  }
-  const byServer = await tx.query(
-    "SELECT 1 FROM ursitoare.credential_ref WHERE tenant_id = $1 AND tool_server_id = $2",
-    [ctx.tenantId, input.toolServerId],
-  );
-  if (byServer.rows.length > 0) {
-    throw new CredentialsError("CREDENTIALS_EXISTS", "credential already exists", {
-      toolServerId: input.toolServerId,
-    });
+  if (byOwner.rows.length > 0) {
+    throw new CredentialsError(
+      "CREDENTIALS_EXISTS",
+      "credential already exists",
+      owner.toolServerId !== null
+        ? { toolServerId: owner.toolServerId }
+        : ownerDetails("llmProviderId", owner.llmProviderId),
+    );
   }
   if (input.serviceId !== undefined) {
     const byService = await tx.query(
@@ -103,26 +177,27 @@ export async function provisionCredentialTx(
     value: new TextEncoder().encode(input.value),
     headerName: input.headerName,
     callerActorId: actor.id,
-    targetUrl: origin,
+    targetUrl: owner.origin,
   });
   const id = deps.ids.next("cred");
   let row: InsertedRow | undefined;
   try {
     const inserted = await tx.query<InsertedRow>(
       `INSERT INTO ursitoare.credential_ref
-         (tenant_id, credential_id, tool_server_id, mintkey_service_id, auth_scheme, header_name,
-          target_origin, key_version, provisioned_by, provisioned_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-       RETURNING credential_id, tool_server_id, mintkey_service_id, auth_scheme, header_name,
-         target_origin, key_version, provisioned_by, provisioned_at`,
+         (tenant_id, credential_id, tool_server_id, llm_provider_id, mintkey_service_id, auth_scheme,
+          header_name, target_origin, key_version, provisioned_by, provisioned_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+       RETURNING credential_id, tool_server_id, llm_provider_id, mintkey_service_id, auth_scheme,
+         header_name, target_origin, key_version, provisioned_by, provisioned_at`,
       [
         ctx.tenantId,
         id,
-        input.toolServerId,
+        owner.toolServerId,
+        owner.llmProviderId,
         serviceId,
         input.authScheme,
         input.headerName,
-        origin,
+        owner.origin,
         keyVersion,
         actor.id,
         deps.clock.now(),
@@ -130,7 +205,7 @@ export async function provisionCredentialTx(
     );
     row = inserted.rows[0];
   } catch (error) {
-    throw mapInsertError(error, input.toolServerId, serviceId);
+    throw mapInsertError(error, owner, serviceId);
   }
   if (row === undefined) throw new Error("credential insert returned no row");
   await appendAudit(
@@ -140,11 +215,20 @@ export async function provisionCredentialTx(
       eventType: "credentials.provisioned",
       actor,
       target: { kind: "credential", id },
-      payload: { serviceId, authScheme: input.authScheme, keyVersion, targetOrigin: origin },
+      payload:
+        owner.llmProviderId === null
+          ? { serviceId, authScheme: input.authScheme, keyVersion, targetOrigin: owner.origin }
+          : {
+              serviceId,
+              authScheme: input.authScheme,
+              keyVersion,
+              targetOrigin: owner.origin,
+              owner: "llm_provider",
+            },
     },
     { clock: deps.clock },
   );
-  return {
+  const record: CredentialRecord = {
     id: row.credential_id,
     toolServerId: row.tool_server_id,
     serviceId: row.mintkey_service_id,
@@ -156,4 +240,6 @@ export async function provisionCredentialTx(
     provisionedAt: formatAt(row.provisioned_at),
     rotatedAt: null,
   };
+  if (row.llm_provider_id !== null) record.llmProviderId = row.llm_provider_id;
+  return record;
 }
