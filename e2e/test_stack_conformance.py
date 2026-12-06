@@ -76,3 +76,10 @@ def test_c4_egress_refuses_loopback(record_property) -> None:
 @pytest.mark.l4("C-640a7f33")
 def test_mintkey_events_reach_the_sink(fresh_state: None) -> None:
     ok(node("test/support/stack/sink-probe.ts"), "sink")
+
+
+@pytest.mark.stack
+@pytest.mark.milestone("M9")
+@pytest.mark.l4("C-7df7325c")
+def test_exit_11_streaming_ladder() -> None:
+    ok(node("test/support/stack/exit11.ts", "verdict"), "exit11")

@@ -60,6 +60,7 @@ If `.stack-e2e/` is lost while the project's volumes remain, the run stops with 
 The proxy trusts the test CA through `SSL_CERT_DIR=/etc/ursitoare-test-ca`; to use a bundle instead, set `SSL_CERT_FILE` to `/etc/ursitoare-test-ca/ca.pem` in `deploy/compose.e2e.yaml`.
 Run files that `scripts/stack-e2e.sh` writes under `.stack-out/` are mode 0600 and hold no secret value; `.stack-out/` is mode 0700.
 The fakes container also serves `llm.fake.test`, the fake LLM provider, behind the proxy; the leaf certificate in `.stack-e2e/tls` is issued when the state directory is first prepared, so a state directory prepared before that name joined the fake hosts needs one `--wipe` before the first run that calls it.
+Step `45-exit11.sh` runs the exit-11 ladder: 1, 2, 4, 8 and 16 concurrent streaming calls through the real broker, vault and proxy to the fake LLM `llm.fake.test`, and records the highest rung that ends with no restart, no OOM kill and no 5xx answer; the run needs rung 4 or higher.
 
 ## Run the gates locally
 
