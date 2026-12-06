@@ -122,3 +122,5 @@
 {"at":"2026-12-06T05:48:04Z","branch":"l4/archive/openspec/add-fake-llm-stack","head":"550d1af25546576f2cd51ad0759a1c9c4898b829","type":"unit.branch_deleted","unit":"openspec:add-fake-llm-stack"}
 {"at":"2026-12-06T05:48:06Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-exit11-ladder"}
 {"at":"2026-12-06T05:48:06Z","run":"r-20261206T0547Z-c53a","type":"unit.dispatched","unit":"openspec:add-exit11-ladder"}
+{"at":"2026-12-06T08:28:08Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-exit11-ladder"}
+{"at":"2026-12-06T08:28:08Z","run":"r-20261206T0828Z-7a86","type":"unit.dispatched","unit":"openspec:add-exit11-ladder"}
