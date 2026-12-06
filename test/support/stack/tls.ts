@@ -9,6 +9,7 @@ export const FAKE_HOSTS: readonly string[] = [
   "tools.fake.test",
   "mcp.fake.test",
   "echo.fake.test",
+  "llm.fake.test",
 ];
 
 const ECDSA_SHA256_OID = "1.2.840.10045.4.3.2";

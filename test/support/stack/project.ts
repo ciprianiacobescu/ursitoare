@@ -164,7 +164,7 @@ export function overlayProblems(config: unknown): string[] {
     const networks = isRecord(fakes.networks) ? fakes.networks : {};
     const egress = networks.egress;
     const aliases = isRecord(egress) && Array.isArray(egress.aliases) ? egress.aliases : [];
-    for (const host of ["tools.fake.test", "mcp.fake.test", "echo.fake.test"]) {
+    for (const host of ["tools.fake.test", "mcp.fake.test", "echo.fake.test", "llm.fake.test"]) {
       if (!aliases.includes(host)) problems.push(`fakes: alias ${host} is missing on egress`);
     }
   }
