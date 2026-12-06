@@ -455,7 +455,7 @@ async function writeEvents(
   }
   res.writeHead(200, {
     "content-type":
-      mode === "sse" ? "text/event-stream; charset=utf-8" : "application/x-ndjson; charset=utf-8",
+      mode === "sse" ? "text/event-stream" : "application/x-ndjson; charset=utf-8",
     ...(mode === "sse" ? { "cache-control": "no-cache" } : {}),
     ...headers,
   });

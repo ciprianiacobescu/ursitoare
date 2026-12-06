@@ -132,6 +132,7 @@ const EXCLUDED_PARTS: ReadonlySet<string> = new Set([
   "rbac",
   "catalogue",
   "tool-servers",
+  "models",
   "internal",
 ]);
 
@@ -354,7 +355,7 @@ test("C-dac2edea seedStack seeds and repeats", async () => {
     return [first, second] as const;
   });
   assertNoSeedText(captured.output);
-  assert.deepEqual(valueOf(captured.outcome), [{ steps: 14 }, { steps: 14 }]);
+  assert.deepEqual(valueOf(captured.outcome), [{ steps: 18 }, { steps: 18 }]);
 
   assert.deepEqual(current.calls, [
     "GET /api/v1/me 200",
@@ -364,11 +365,19 @@ test("C-dac2edea seedStack seeds and repeats", async () => {
     "PUT /api/v1/idp-group-map 200",
     "POST /api/v1/tool-servers 201",
     "POST /api/v1/credentials 201",
+    "POST /api/v1/tool-servers 201",
+    "POST /api/v1/credentials 201",
+    "POST /api/v1/tool-servers 201",
+    "POST /api/v1/credentials 201",
     "GET /api/v1/me 200",
     "POST /api/v1/teams 409",
     "PUT /api/v1/idp-group-map 200",
     "PUT /api/v1/idp-group-map 200",
     "PUT /api/v1/idp-group-map 200",
+    "POST /api/v1/tool-servers 409",
+    "POST /api/v1/credentials 409",
+    "POST /api/v1/tool-servers 409",
+    "POST /api/v1/credentials 409",
     "POST /api/v1/tool-servers 409",
     "POST /api/v1/credentials 409",
   ]);
@@ -394,8 +403,12 @@ test("C-dac2edea seedStack seeds and repeats", async () => {
         { group: "ursitoare-approvers", roleId: "approver", teamId: null },
         { group: "ursitoare-authors", roleId: "author", teamId: null },
       ],
-      servers: [{ id: "acme", adapter: "fixture", origin: "https://tools.fake.test" }],
-      credentials: ["acme"],
+      servers: [
+        { id: "acme", adapter: "fixture", origin: "https://tools.fake.test" },
+        { id: "erp", adapter: "fixture", origin: "https://tools.fake.test" },
+        { id: "invoices", adapter: "fixture", origin: "https://tools.fake.test" },
+      ],
+      credentials: ["acme", "erp", "invoices"],
     },
     "Tenant B": {
       blocks: 0,
@@ -454,6 +467,39 @@ test("C-dac2edea seedStack seeds and repeats", async () => {
       (me.body as { tenant?: { name?: unknown } }).tenant?.name,
       spec.tenantName,
       `${spec.username} sees ${spec.tenantName}`,
+    );
+  }
+});
+
+test("C-d8fca0bb The seed leaves invoices and erp with their credentials in the E2E tenant only", async () => {
+  assert.equal(typeof seedStack, "function");
+  const current = running();
+
+  const first = valueOf(await attempt(() => seedStack(current.deps)));
+  const second = valueOf(await attempt(() => seedStack(current.deps)));
+  assert.deepEqual([first, second], [{ steps: 18 }, { steps: 18 }]);
+
+  const rows = await tenants();
+  const expected: Record<string, { servers: TenantState["servers"]; credentials: string[] }> = {
+    "E2E tenant": {
+      servers: [
+        { id: "acme", adapter: "fixture", origin: "https://tools.fake.test" },
+        { id: "erp", adapter: "fixture", origin: "https://tools.fake.test" },
+        { id: "invoices", adapter: "fixture", origin: "https://tools.fake.test" },
+      ],
+      credentials: ["acme", "erp", "invoices"],
+    },
+    "Tenant B": { servers: [], credentials: [] },
+    "Other X": { servers: [], credentials: [] },
+    "Other Y": { servers: [], credentials: [] },
+  };
+
+  for (const row of rows) {
+    const state = await tenantState({ tenantId: row.tenant_id, reviewProfile: "solo" });
+    assert.deepEqual(
+      { servers: state.servers, credentials: state.credentials },
+      expected[row.name],
+      `${row.name} holds its servers and credentials`,
     );
   }
 });

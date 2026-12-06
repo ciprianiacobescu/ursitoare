@@ -59,6 +59,7 @@ Each `scripts/stack-e2e.d/NN-*.sh` is one step: steps below 90 run in file-name 
 If `.stack-e2e/` is lost while the project's volumes remain, the run stops with exit code 2 and changes nothing; `--wipe` moves `.stack-e2e/` to `.stack-e2e.<UTC timestamp>.bak` and runs `docker compose -p ursitoare-e2e down -v`.
 The proxy trusts the test CA through `SSL_CERT_DIR=/etc/ursitoare-test-ca`; to use a bundle instead, set `SSL_CERT_FILE` to `/etc/ursitoare-test-ca/ca.pem` in `deploy/compose.e2e.yaml`.
 Run files that `scripts/stack-e2e.sh` writes under `.stack-out/` are mode 0600 and hold no secret value; `.stack-out/` is mode 0700.
+The fakes container also serves `llm.fake.test`, the fake LLM provider, behind the proxy; the leaf certificate in `.stack-e2e/tls` is issued when the state directory is first prepared, so a state directory prepared before that name joined the fake hosts needs one `--wipe` before the first run that calls it.
 
 ## Run the gates locally
 

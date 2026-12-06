@@ -36,6 +36,8 @@ const TENANT_B_ID = "tenant_b";
 const TENANT_C_ID = "tenant_c";
 const SERVICE_A = "1b62133b-f0cc-8a7a-9a3c-fa9f7cd93c22";
 const SERVICE_B = "78edb038-ec1b-82b0-8002-8efed8152e65";
+const SERVICE_A_INVOICES = "8e9fbfe9-9c73-8885-964c-09d5ee0f3b77";
+const SERVICE_A_ERP = "95283989-e61b-83b3-aafc-74f20f696a86";
 const ORIGIN = FAKE_TOOLS_ORIGIN;
 const KEY_HEADER = FAKE_TOOLS_KEY_HEADER;
 
@@ -301,9 +303,17 @@ test("C-5e7feae0 PT2 to PT4 the part seeds acme once and survives a reset", asyn
     assert.equal(serverA.origin, ORIGIN);
 
     const credentialsA = await must(() => listCredentials(ownerPool as TenantPool, tenantA));
-    assert.equal(credentialsA.length, 1, "tenant A holds one credential");
-    const credentialA = credentialsA[0];
+    assert.equal(credentialsA.length, 3, "tenant A holds three credentials");
+    assert.deepEqual(
+      credentialsA.map((entry) => entry.serviceId).sort(),
+      [SERVICE_A, SERVICE_A_INVOICES, SERVICE_A_ERP].sort(),
+    );
+    const credentialA = credentialsA.find((entry) => entry.toolServerId === "acme");
     assert.ok(credentialA !== undefined);
+    for (const id of ["invoices", "erp"]) {
+      const server = await must(() => getToolServer(ownerPool as TenantPool, tenantA, id));
+      assert.equal(server?.state, "pending", `tenant A registers ${id}`);
+    }
     assert.equal(credentialA.serviceId, SERVICE_A);
     assert.equal(credentialA.authScheme, "API_KEY_HEADER");
     assert.equal(credentialA.headerName, KEY_HEADER);
@@ -317,8 +327,8 @@ test("C-5e7feae0 PT2 to PT4 the part seeds acme once and survives a reset", asyn
     assert.equal(serverB.origin, ORIGIN);
 
     const credentialsB = await must(() => listCredentials(ownerPool as TenantPool, tenantB));
-    assert.equal(credentialsB.length, 1, "tenant B holds one credential");
-    const credentialB = credentialsB[0];
+    assert.equal(credentialsB.length, 3, "tenant B holds three credentials");
+    const credentialB = credentialsB.find((entry) => entry.toolServerId === "acme");
     assert.ok(credentialB !== undefined);
     assert.equal(credentialB.serviceId, SERVICE_B);
     assert.equal(credentialB.keyVersion, 1);
@@ -328,7 +338,7 @@ test("C-5e7feae0 PT2 to PT4 the part seeds acme once and survives a reset", asyn
     assert.deepEqual(await must(() => listCredentials(ownerPool as TenantPool, tenantC)), []);
 
     const stored = egress.credentials();
-    assert.equal(stored.length, 2, "the fake vault holds one credential per routed tenant");
+    assert.equal(stored.length, 6, "the fake vault holds three credentials per routed tenant");
     const storedA = stored.find((entry) => entry.serviceId === SERVICE_A);
     const storedB = stored.find((entry) => entry.serviceId === SERVICE_B);
     assert.ok(storedA !== undefined);
@@ -341,8 +351,8 @@ test("C-5e7feae0 PT2 to PT4 the part seeds acme once and survives a reset", asyn
 
     const eventsA = await must(() => eventCount(ownerPool as TenantPool, tenantA));
     const eventsB = await must(() => eventCount(ownerPool as TenantPool, tenantB));
-    assert.equal(eventsA, 1);
-    assert.equal(eventsB, 1);
+    assert.equal(eventsA, 3);
+    assert.equal(eventsB, 3);
 
     const proxied = await must(() =>
       forwarded(
@@ -379,7 +389,7 @@ test("C-5e7feae0 PT2 to PT4 the part seeds acme once and survives a reset", asyn
     );
     assert.equal(await must(() => eventCount(ownerPool as TenantPool, tenantA)), eventsA);
     assert.equal(await must(() => eventCount(ownerPool as TenantPool, tenantB)), eventsB);
-    assert.equal(egress.credentials().length, 2, "a re-seed writes nothing to the vault");
+    assert.equal(egress.credentials().length, 6, "a re-seed writes nothing to the vault");
 
     await must(
       () => databasePart.seed?.(contextFor("database", databaseDir, handles)) ?? Promise.resolve(),
@@ -396,9 +406,21 @@ test("C-5e7feae0 PT2 to PT4 the part seeds acme once and survives a reset", asyn
     );
 
     const restoredA = await must(() => listCredentials(ownerPool as TenantPool, tenantA));
-    assert.equal(restoredA.length, 1, "the reset leaves tenant A one credential");
-    assert.equal(restoredA[0]?.serviceId, SERVICE_A, "the reset keeps the same service id");
-    assert.equal(restoredA[0]?.keyVersion, 2, "the re-put moves the key version to 2");
+    assert.equal(restoredA.length, 3, "the reset leaves tenant A three credentials");
+    assert.equal(
+      restoredA.find((entry) => entry.toolServerId === "acme")?.serviceId,
+      SERVICE_A,
+      "the reset keeps the same service id",
+    );
+    assert.deepEqual(
+      restoredA.map((entry) => entry.serviceId).sort(),
+      [SERVICE_A, SERVICE_A_INVOICES, SERVICE_A_ERP].sort(),
+    );
+    assert.deepEqual(
+      restoredA.map((entry) => entry.keyVersion),
+      [2, 2, 2],
+      "the re-put moves every key version to 2",
+    );
     const restoredServerA = await must(() => getToolServer(ownerPool as TenantPool, tenantA, "acme"));
     assert.ok(restoredServerA !== null);
     assert.equal(restoredServerA.state, "pending");
@@ -433,10 +455,18 @@ test("C-5e7feae0 PT5 the crash cluster seeds acme and its credential", async () 
         assert.equal(server.origin, ORIGIN);
 
         const credentials = await listCredentials(pool, tenantA);
-        assert.equal(credentials.length, 1, "the crash cluster seeds one credential");
-        assert.equal(credentials[0]?.serviceId, SERVICE_A);
-        assert.equal(credentials[0]?.keyVersion, 1);
-        assert.equal(credentials[0]?.provisionedBy, "e2e-seed");
+        assert.equal(credentials.length, 3, "the crash cluster seeds three credentials");
+        const acme = credentials.find((entry) => entry.toolServerId === "acme");
+        assert.equal(acme?.serviceId, SERVICE_A);
+        assert.equal(acme?.keyVersion, 1);
+        assert.equal(acme?.provisionedBy, "e2e-seed");
+        for (const id of ["invoices", "erp"]) {
+          assert.ok(
+            (await getToolServer(pool, tenantA, id)) !== null,
+            `the crash cluster seeds ${id}`,
+          );
+          assert.equal(credentials.filter((entry) => entry.toolServerId === id).length, 1);
+        }
       } finally {
         await pool.end().catch(() => undefined);
       }

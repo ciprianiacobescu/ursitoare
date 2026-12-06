@@ -141,7 +141,7 @@ test("C-f6f4f3ca overlayProblems names the broken", () => {
         const networks = svc(d, "fakes").networks as { egress: { aliases: string[] } };
         networks.egress.aliases.pop();
       },
-      "fakes: alias echo.fake.test is missing on egress",
+      "fakes: alias llm.fake.test is missing on egress",
     ],
     [
       "O6",

@@ -38,5 +38,6 @@ service in the stack tier (`docs/testing.md`).
 | `stack/keycloak-overlay.ts`, `stack/reset.ts`, `stack/fake-admin.ts` | `add-stack-realm-reset` | The realm overlay through Keycloak's admin API, the engine-database reset from a template, and the in-process fake admin server that tests them |
 | `stack/control.ts`, `stack/keycloak-login.ts`, `stack/seed.ts` | `add-stack-seeding` | The stack control server of the pytest journeys, the sign-in through the provider's one-page form, and the seed of a freshly reset database |
 | `stack/contracts.ts`, `stack/conformance.ts`, `stack/sink-probe.ts`, `stack/credential-probe.ts` | `add-stack-conformance` | The contract runner, exit checks, redacted snapshots and probes of the closing stack run |
+| `fake-llm/stack-rules.ts`, `e2e-stack/llm-part.ts` | `add-fake-llm-stack` | The stack's built-in fake LLM rules and fallback, and the `65-llm` part that registers `llm.fake.test` behind the fake egress |
 
 The files `global-setup.ts` and `e2e-stack/main.ts` began as bootstrap placeholders; `add-db-foundation` and `add-e2e-stack` replaced them.

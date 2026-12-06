@@ -40,6 +40,10 @@ function expectedSurface(): unknown {
   });
 }
 
+function expectedInvoicesSurface(): unknown {
+  return fixtureSurface(["invoices.get@1"], { untrustedResult: {} });
+}
+
 function expectedFullPlan(): SeedStep[] {
   return [
     { kind: "cli", argv: ["tenant-create", "--name", "E2E tenant"] },
@@ -115,6 +119,56 @@ function expectedFullPlan(): SeedStep[] {
         value: "stack-seed-key",
       },
     },
+    {
+      kind: "api",
+      as: "carol",
+      method: "POST",
+      path: "/api/v1/tool-servers",
+      body: {
+        id: "invoices",
+        adapter: "fixture",
+        origin: "https://tools.fake.test",
+        local: false,
+        surface: expectedInvoicesSurface(),
+      },
+    },
+    {
+      kind: "api",
+      as: "carol",
+      method: "POST",
+      path: "/api/v1/credentials",
+      body: {
+        toolServerId: "invoices",
+        authScheme: "API_KEY_HEADER",
+        headerName: "x-fake-tools-key",
+        value: "stack-seed-key",
+      },
+    },
+    {
+      kind: "api",
+      as: "carol",
+      method: "POST",
+      path: "/api/v1/tool-servers",
+      body: {
+        id: "erp",
+        adapter: "fixture",
+        origin: "https://tools.fake.test",
+        local: false,
+        surface: expectedSurface(),
+      },
+    },
+    {
+      kind: "api",
+      as: "carol",
+      method: "POST",
+      path: "/api/v1/credentials",
+      body: {
+        toolServerId: "erp",
+        authScheme: "API_KEY_HEADER",
+        headerName: "x-fake-tools-key",
+        value: "stack-seed-key",
+      },
+    },
   ];
 }
 
@@ -127,7 +181,7 @@ test("C-b5c2cb89: seedPlan lists fourteen steps", () => {
 
   assert.deepEqual(first, expected);
   assert.deepEqual(second, expected);
-  assert.equal(first.length, 14);
+  assert.equal(first.length, 18);
 
   const tenantIdOfSteps = first
     .map((step, index) => ({ step, index }))
@@ -151,6 +205,8 @@ test("C-b5c2cb89: seedPlan lists fourteen steps", () => {
   });
 
   const reduced = valueOf(attempt(() => seedPlan({ ...STACK_SEED, tenants: [], tenantMaps: [] }, "i")));
-  assert.equal(reduced.filter((step) => step.kind === "api").length, 6);
+  assert.equal(reduced.length, 11);
+  assert.equal(reduced[0]?.kind, "catalogue");
+  assert.equal(reduced.filter((step) => step.kind === "api").length, 10);
   assert.equal(reduced.filter((step) => step.kind === "cli").length, 0);
 });

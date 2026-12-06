@@ -68,9 +68,18 @@ async function seed(context: PartContext): Promise<void> {
     ids: systemIds,
     clock: systemClock,
   };
-  const surface = fixtureSurface(SEED_TOOL_SERVER.refs, {
-    untrustedResult: UNTRUSTED_RESULT,
-  });
+  const servers = [
+    {
+      id: SEED_TOOL_SERVER.id,
+      origin: SEED_TOOL_SERVER.origin,
+      surface: fixtureSurface(SEED_TOOL_SERVER.refs, { untrustedResult: UNTRUSTED_RESULT }),
+    },
+    ...SEED_LLM_TOOL_SERVERS.map((entry) => ({
+      id: entry.id as string,
+      origin: entry.origin,
+      surface: fixtureSurface(entry.refs, { untrustedResult: entry.untrustedResult }),
+    })),
+  ];
 
   try {
     const tenants = await pool.query<TenantRow>(
@@ -96,39 +105,39 @@ async function seed(context: PartContext): Promise<void> {
         continue;
       }
 
-      const existing = await getToolServer(pool, ctx, SEED_TOOL_SERVER.id);
-      if (existing === null) {
-        await registerToolServer(
-          pool,
-          ctx,
-          {
-            id: SEED_TOOL_SERVER.id,
-            adapter: "fixture",
-            origin: SEED_TOOL_SERVER.origin,
-            local: false,
-            surface,
-          },
-          SEED_ACTOR,
-        );
-      }
+      for (const server of servers) {
+        const existing = await getToolServer(pool, ctx, server.id);
+        if (existing === null) {
+          await registerToolServer(
+            pool,
+            ctx,
+            {
+              id: server.id,
+              adapter: "fixture",
+              origin: server.origin,
+              local: false,
+              surface: server.surface,
+            },
+            SEED_ACTOR,
+          );
+        }
 
-      const credentials = await listCredentials(pool, ctx);
-      const provisioned = credentials.some(
-        (credential) => credential.toolServerId === SEED_TOOL_SERVER.id,
-      );
-      if (!provisioned) {
-        await provisionCredential(
-          deps,
-          ctx,
-          {
-            toolServerId: SEED_TOOL_SERVER.id,
-            authScheme: "API_KEY_HEADER",
-            headerName: FAKE_TOOLS_KEY_HEADER,
-            value: randomBytes(16).toString("hex"),
-            serviceId: seedServiceId(ctx.tenantId, SEED_TOOL_SERVER.id),
-          },
-          SEED_ACTOR,
-        );
+        const credentials = await listCredentials(pool, ctx);
+        const provisioned = credentials.some((credential) => credential.toolServerId === server.id);
+        if (!provisioned) {
+          await provisionCredential(
+            deps,
+            ctx,
+            {
+              toolServerId: server.id,
+              authScheme: "API_KEY_HEADER",
+              headerName: FAKE_TOOLS_KEY_HEADER,
+              value: randomBytes(16).toString("hex"),
+              serviceId: seedServiceId(ctx.tenantId, server.id),
+            },
+            SEED_ACTOR,
+          );
+        }
       }
     }
   } finally {
@@ -157,4 +166,12 @@ export const SEED_LLM_TOOL_SERVERS: readonly {
   origin: string;
   refs: readonly string[];
   untrustedResult: Readonly<Record<string, boolean>>;
-}[] = [];
+}[] = [
+  { id: "invoices", origin: FAKE_TOOLS_ORIGIN, refs: ["invoices.get@1"], untrustedResult: {} },
+  {
+    id: "erp",
+    origin: FAKE_TOOLS_ORIGIN,
+    refs: ["erp.lookup_vendor@1", "erp.create_payment@1"],
+    untrustedResult: UNTRUSTED_RESULT,
+  },
+];

@@ -26,7 +26,7 @@ services:
     command: ["node", "test/support/stack/fakes-main.ts"]
     networks:
       egress:
-        aliases: [tools.fake.test, mcp.fake.test, echo.fake.test]
+        aliases: [tools.fake.test, mcp.fake.test, echo.fake.test, llm.fake.test]
     volumes:
       - ../.stack-e2e/tls:/run/stack-tls:ro
     healthcheck:
