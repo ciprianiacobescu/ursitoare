@@ -4,11 +4,11 @@ import { fileURLToPath } from "node:url";
 
 import type { Env, MainIo } from "./conformance.ts";
 
-export const EXIT11_RUNGS: readonly number[] = [];
+export const EXIT11_RUNGS: readonly number[] = [1, 2, 4, 8, 16];
 
-export const EXIT11_PASS_RUNG: number = 0;
+export const EXIT11_PASS_RUNG: number = 4;
 
-export const EXIT11_EXPECT: RungExpect = { deltas: 0, cadenceMs: 0 };
+export const EXIT11_EXPECT: RungExpect = { deltas: 6, cadenceMs: 250 };
 
 export interface RungRow {
   rung: number;
@@ -50,28 +50,85 @@ export interface Exit11Deps {
   expect?: RungExpect;
 }
 
-export function rungOk(_row: RungRow): boolean {
-  throw new Error("not implemented");
+function deltaSpan(call: StreamCall): number {
+  const deltas = call.events.filter((event) => event.type === "content_block_delta");
+  const first = deltas[0];
+  const last = deltas[deltas.length - 1];
+  return first === undefined || last === undefined ? 0 : last.atMs - first.atMs;
 }
 
-export function callProblems(_call: StreamCall, _expect: RungExpect): string[] {
-  throw new Error("not implemented");
+export function rungOk(row: RungRow): boolean {
+  return row.complete === row.calls && row.http5xx === 0 && row.problems.length === 0;
+}
+
+export function callProblems(call: StreamCall, expect: RungExpect): string[] {
+  const prefix = `call ${call.n}`;
+  if (call.error !== undefined) return [`${prefix}: ${call.error}`];
+  if (call.status !== 200) return [`${prefix}: status ${call.status}`];
+
+  const problems: string[] = [];
+  const stops = call.events.filter((event) => event.type === "message_stop").length;
+  if (stops !== 1) problems.push(`${prefix}: message_stop seen ${stops} times`);
+  const span = deltaSpan(call);
+  const need = ((expect.deltas - 1) * expect.cadenceMs) / 2;
+  if (span < need) problems.push(`${prefix}: span ${span} ms under ${need} ms`);
+  const credential = call.headers["x-fake-llm-auth"] ?? "none";
+  if (credential !== "x-api-key") problems.push(`${prefix}: credential header was ${credential}`);
+  const callHeader = call.headers["x-fake-llm-call"] ?? "none";
+  if (callHeader !== call.callId) problems.push(`${prefix}: call header was ${callHeader}`);
+  return problems;
 }
 
 export function rungRow(
-  _rung: number,
-  _calls: readonly StreamCall[],
-  _expect: RungExpect,
-  _extra: readonly string[],
+  rung: number,
+  calls: readonly StreamCall[],
+  expect: RungExpect,
+  extra: readonly string[],
 ): RungRow {
-  throw new Error("not implemented");
+  const problems: string[] = [...extra];
+  const firstByteMs: number[] = [];
+  const spreadMs: number[] = [];
+  const authSeen: string[] = [];
+  let complete = 0;
+  let http5xx = 0;
+  for (const call of calls) {
+    const callIssues = callProblems(call, expect);
+    if (callIssues.length === 0) complete += 1;
+    if (call.status >= 500 && call.status < 600) http5xx += 1;
+    firstByteMs.push(call.firstByteMs);
+    spreadMs.push(deltaSpan(call));
+    authSeen.push(call.headers["x-fake-llm-auth"] ?? "none");
+    problems.push(...callIssues);
+  }
+  return { rung, calls: rung, complete, http5xx, firstByteMs, spreadMs, authSeen, problems };
 }
 
 export function rungVerdict(
-  _rows: readonly RungRow[],
-  _deltas: Readonly<Record<number, readonly string[]>>,
+  rows: readonly RungRow[],
+  deltas: Readonly<Record<number, readonly string[]>>,
 ): { highest: number; pass: boolean; lines: string[] } {
-  throw new Error("not implemented");
+  const lines: string[] = [];
+  let highest = 0;
+  for (const rung of EXIT11_RUNGS) {
+    const row = rows.find((entry) => entry.rung === rung);
+    if (row === undefined) {
+      lines.push(`exit11 rung ${rung}: not run`);
+      break;
+    }
+    const delta = deltas[rung] ?? [];
+    if (!rungOk(row) || delta.length > 0) {
+      const details = [...row.problems, ...delta];
+      lines.push(
+        `exit11 rung ${rung}: ${details.length > 0 ? details.join("; ") : "incomplete"}`,
+      );
+      break;
+    }
+    lines.push(`exit11 rung ${rung}: ok`);
+    highest = rung;
+  }
+  const pass = highest >= EXIT11_PASS_RUNG;
+  lines.push(pass ? `exit11: ok; rung ${highest}` : `exit11: below rung ${EXIT11_PASS_RUNG}; rung ${highest}`);
+  return { highest, pass, lines };
 }
 
 export async function runRung(

@@ -2,7 +2,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 1. Judging a call, a rung and the ladder
 
-- [ ] 1.1 Write `test/support/stack/exit11.test.ts` first (scenario "A call and a rung are judged by the rows" (`C-90aa448b`), rows K1 to K12 and Q1 to Q4, and the verdict rows V1 to V7 of scenario "The verdict over rows, restarts and missing files" (`C-7df7325c`)), then fill the stubs `EXIT11_RUNGS`, `EXIT11_PASS_RUNG`, `EXIT11_EXPECT`, `rungOk`, `callProblems`, `rungRow` and `rungVerdict` in `test/support/stack/exit11.ts`. Run `pnpm run test test/support/stack/exit11.test.ts`
+- [x] 1.1 Write `test/support/stack/exit11.test.ts` first (scenario "A call and a rung are judged by the rows" (`C-90aa448b`), rows K1 to K12 and Q1 to Q4, and the verdict rows V1 to V7 of scenario "The verdict over rows, restarts and missing files" (`C-7df7325c`)), then fill the stubs `EXIT11_RUNGS`, `EXIT11_PASS_RUNG`, `EXIT11_EXPECT`, `rungOk`, `callProblems`, `rungRow` and `rungVerdict` in `test/support/stack/exit11.ts`. Run `pnpm run test test/support/stack/exit11.test.ts`
 
 ## 2. A rung and the verdict over files
 
