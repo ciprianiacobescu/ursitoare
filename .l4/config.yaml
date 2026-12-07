@@ -22,6 +22,12 @@ gates:
     command: pnpm run test
     reports:
     - .l4-out/junit.xml
+    # 2026-12-07 (delegate, owner ask "make it move fast"): the whole suite takes about 6 minutes and ran after every
+    # red step. A red step that only adds test files now runs just those (tools/run-tests.mjs; same reporter and test
+    # ids); anything else, every green and every verification still run the whole suite. L4 goes back to whole red
+    # runs for a unit by itself when a new test breaks an old one (L4-IMP-121). `red_check: full` undoes it.
+    targeted: pnpm run test {files}
+    red_check: targeted
   e2e:
     # Python pytest-playwright: what the L4 verifier generates (e2e/test_l4_c_<hex>.py) and reads (JUnit).
     command: e2e/.venv/bin/python -m pytest e2e --junitxml=.l4-out/e2e-junit.xml --tracing retain-on-failure --screenshot only-on-failure
