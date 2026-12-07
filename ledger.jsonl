@@ -150,3 +150,5 @@
 {"at":"2026-12-07T14:48:42Z","revision":"1e7a5f873982539b211c55999fdfdb2b9bb4084e","type":"unit.integrated","unit":"openspec:add-llm-providers"}
 {"at":"2026-12-07T14:48:42Z","attempt":1,"cost_usd":2.452329,"runs":5,"type":"plan.charged","unit":"openspec:add-llm-providers"}
 {"at":"2026-12-07T14:51:02Z","branch":"l4/archive/openspec/add-llm-providers","head":"7eca6847f8534683eb9ab0060836b93b4e234f3b","type":"unit.branch_deleted","unit":"openspec:add-llm-providers"}
+{"at":"2026-12-07T14:51:04Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-llm-call-path"}
+{"at":"2026-12-07T14:51:04Z","run":"r-20261207T1450Z-c638","type":"unit.dispatched","unit":"openspec:add-llm-call-path"}
