@@ -1,8 +1,15 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
 import type { Clock } from "../core/index.ts";
-import { bodyDigest } from "../gateway/index.ts";
-import type { Gateway, StreamLimits } from "../gateway/index.ts";
+import { GatewayError, bodyDigest } from "../gateway/index.ts";
+import type {
+  BrokerToken,
+  CallTag,
+  Gateway,
+  GatewayStream,
+  OutboundRequest,
+  StreamLimits,
+} from "../gateway/index.ts";
 import { recordDecisionOwnTx } from "../pdp/index.ts";
 import type {
   Decision,
@@ -64,7 +71,10 @@ interface SealedCall {
   runId: string;
   nodeId: string;
   startedAt: number;
+  sent: boolean;
 }
+
+const FRESHNESS_MS = 60_000;
 
 const sealed = new WeakMap<PreparedCall, SealedCall>();
 
@@ -191,6 +201,7 @@ export async function prepareCall(deps: LlmCallDeps, input: LlmCallInput): Promi
     runId: input.runId,
     nodeId: input.nodeId,
     startedAt: deps.clock.now().getTime(),
+    sent: false,
   });
   return prepared;
 }
@@ -210,17 +221,104 @@ export interface LlmCallOutcome {
 }
 
 export async function sendCall(
-  _deps: LlmCallDeps,
-  _prepared: PreparedCall,
-  _send: SendOptions,
+  deps: LlmCallDeps,
+  prepared: PreparedCall,
+  send: SendOptions,
 ): Promise<LlmCallOutcome> {
-  throw new Error("not implemented");
+  const call = sealed.get(prepared);
+  if (call === undefined) {
+    throw new LlmError("LLM_REQUEST_INVALID", "llm call was not prepared", {
+      reason: "not_prepared",
+    });
+  }
+  if (call.sent) {
+    throw new LlmError("LLM_REQUEST_INVALID", "llm call was already sent", { reason: "sent" });
+  }
+  call.sent = true;
+
+  if (deps.clock.now().getTime() - call.startedAt > FRESHNESS_MS) {
+    throw new LlmError("LLM_REQUEST_INVALID", "llm call permit is no longer fresh", {
+      reason: "expired",
+    });
+  }
+
+  const tag: CallTag = {
+    tenantId: call.tenantId,
+    runId: call.runId,
+    nodeId: call.nodeId,
+    attempt: send.attempt,
+    callId: send.callId,
+  };
+
+  let token: BrokerToken;
+  try {
+    token = await deps.gateway.requestToken(call.permit, tag);
+  } catch (error) {
+    throw gatewayFailure(error);
+  }
+
+  const request: OutboundRequest = {
+    method: call.built.method,
+    origin: call.origin,
+    path: call.built.path,
+    headers: call.built.headers,
+    body: call.built.body,
+  };
+
+  let stream: GatewayStream;
+  try {
+    stream = await deps.gateway.sendStream(call.permit, request, token, tag, sendOptions(send));
+  } catch (error) {
+    throw gatewayFailure(error);
+  }
+
+  if (stream.status < 200 || stream.status > 299) {
+    await stream.cancel().catch(() => undefined);
+    throw new Error("not implemented");
+  }
+
+  return {
+    decisionId: prepared.decisionId,
+    status: stream.status,
+    events: streamEvents(call.adapter, stream),
+    cancel: (): Promise<void> => stream.cancel(),
+  };
 }
 
 export async function callProvider(
-  _deps: LlmCallDeps,
-  _input: LlmCallInput,
-  _send: SendOptions,
+  deps: LlmCallDeps,
+  input: LlmCallInput,
+  send: SendOptions,
 ): Promise<LlmCallOutcome> {
-  throw new Error("not implemented");
+  const prepared = await prepareCall(deps, input);
+  return sendCall(deps, prepared, send);
+}
+
+function gatewayFailure(error: unknown): unknown {
+  if (error instanceof GatewayError && error.code === "GATEWAY_INVALID") {
+    return new LlmError("LLM_REQUEST_INVALID", "llm request was refused", {
+      reason: error.details["reason"] ?? "invalid",
+    });
+  }
+  return error;
+}
+
+function sendOptions(send: SendOptions): { signal?: AbortSignal; limits?: Partial<StreamLimits> } {
+  const options: { signal?: AbortSignal; limits?: Partial<StreamLimits> } = {};
+  if (send.signal !== undefined) options.signal = send.signal;
+  if (send.limits !== undefined) options.limits = send.limits;
+  return options;
+}
+
+async function* streamEvents(
+  adapter: LlmProvider,
+  stream: GatewayStream,
+): AsyncGenerator<LlmEvent> {
+  try {
+    for await (const event of adapter.events(stream.body)) {
+      yield event;
+    }
+  } finally {
+    await stream.cancel().catch(() => undefined);
+  }
 }

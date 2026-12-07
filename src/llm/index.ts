@@ -19,8 +19,21 @@ export type {
   ProfileVersionRecord,
   ProfileRecord,
 } from "./profile-store.ts";
-export type { LlmRequest } from "./types.ts";
-export type { LlmCallDeps } from "./egress.ts";
+export type { LlmMessage, LlmRequest, BuiltRequest, LlmEvent, LlmResult, LlmProvider } from "./types.ts";
+export { collectEvents } from "./types.ts";
+export { parseSse } from "./sse.ts";
+export { anthropicProvider } from "./anthropic.ts";
+export { defaultAdapters } from "./adapters.ts";
+export type { AdapterTable } from "./adapters.ts";
+export { invokeLlmRequest } from "./request.ts";
+export { prepareCall, sendCall, callProvider } from "./egress.ts";
+export type {
+  LlmCallDeps,
+  LlmCallInput,
+  PreparedCall,
+  SendOptions,
+  LlmCallOutcome,
+} from "./egress.ts";
 export type { CallAttempt, CallRecord, JournalState, LlmJournal } from "./journal.ts";
 
 export type { LlmErrorCode } from "./errors.ts";

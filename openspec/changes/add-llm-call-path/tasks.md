@@ -18,7 +18,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 5. sendCall, callProvider and the index
 
-- [ ] 5.1 Write `src/llm/send.db.test.ts` first ("A prepared call streams through the broker with its call id and its credential" (`C-5c9fdba7`) and "A prepared call is sent once, unaltered and while fresh" (`C-bc59af69`), rows S1 to S9), then fill `sendCall` and `callProvider` in `src/llm/egress.ts` for a status 200 to 299, with the `GATEWAY_INVALID` to `LLM_REQUEST_INVALID` mapping the tag rows need (design decisions 4 to 6) and add the export lines of `src/llm/index.ts`. Run `pnpm run test src/llm/send.db.test.ts` and `pnpm run test src/llm/prepare.db.test.ts`
+- [x] 5.1 Write `src/llm/send.db.test.ts` first ("A prepared call streams through the broker with its call id and its credential" (`C-5c9fdba7`) and "A prepared call is sent once, unaltered and while fresh" (`C-bc59af69`), rows S1 to S9), then fill `sendCall` and `callProvider` in `src/llm/egress.ts` for a status 200 to 299, with the `GATEWAY_INVALID` to `LLM_REQUEST_INVALID` mapping the tag rows need (design decisions 4 to 6) and add the export lines of `src/llm/index.ts`. Run `pnpm run test src/llm/send.db.test.ts` and `pnpm run test src/llm/prepare.db.test.ts`
 
 ## 6. Statuses and failures
 
