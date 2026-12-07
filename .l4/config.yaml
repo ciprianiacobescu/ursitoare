@@ -342,7 +342,8 @@ roles:
   # this call"; an owner item, it stays first and is skipped while refused), beam's hello failed.
   # 2026-12-07 (delegate, owner ask "accelerate ASAP the L4 judge via Opencode V2"): the OpenCode 2 twins first, in the
   # same model order, then the OpenCode 1 profiles as hello fallbacks, then claude-judge.
-  - kiro-judge
+  # 2026-12-07 (delegate): kiro behind the working judges. Tested with the stored key: `kiro-cli whoami` says
+  # "Authenticated with API key", a chat answers "User is not authorized to make this call", so it is the account.
   - nemotron-judge-oc2
   - mimo-judge-oc2
   - hy4-judge-oc2
@@ -351,6 +352,7 @@ roles:
   - mimo-judge
   - hy4-judge
   - mimo-go-judge
+  - kiro-judge
   - claude-judge
   # The readiness review's chain (L4 0.4.62, L4-YOLO-095/096): each call walks it, a length stop goes to the next
   # judge, and a judge that failed a subject before is asked last for it. 2026-12-03 (delegate), after run 47181012152
