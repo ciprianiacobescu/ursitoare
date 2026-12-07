@@ -26,6 +26,7 @@ import {
   registerDryRunRoutes,
   registerFlowRoutes,
   registerGrantRoutes,
+  registerLlmProviderRoutes,
   registerMeRoute,
   registerOpenApiRoute,
   registerOpenApiToolRoutes,
@@ -312,6 +313,13 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       ? createVaultWriter(egress.vault, { logger })
       : null;
     registerCredentialRoutes(server, {
+      pool: pep.pool,
+      vault,
+      ids: systemIds,
+      clock: pep.clock,
+      engineKey: config.engineKey,
+    });
+    registerLlmProviderRoutes(server, {
       pool: pep.pool,
       vault,
       ids: systemIds,
