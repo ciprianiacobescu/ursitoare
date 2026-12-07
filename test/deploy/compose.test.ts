@@ -59,7 +59,7 @@ const EXPECTED_IMAGES: Record<string, string> = {
   "mintkey-broker":
     "ghcr.io/welikecode/mintkey-broker:sha-8766937@sha256:f38871ef0555d5c3213de5d562f57b51de817b606a5b1005d43e5aad53ad0e5d",
   "mintkey-proxy":
-    "ghcr.io/welikecode/mintkey-proxy-plugin:sha-8766937@sha256:290571d9f98d155384367401fafb270de83d9fee4fa91f40594307f45b8c9305",
+    "ghcr.io/welikecode/mintkey-proxy-plugin:sha-0181c94@sha256:6b67af020f71601969ba8a13087cc155587a1919c1477d92883733b563418947",
   "mintkey-vault":
     "ghcr.io/welikecode/mintkey-vault-adapter:sha-8766937@sha256:45fd9f1c27f1b84016032508ef51f2e1abcf9af9292bfb8c7add544ff479eb35",
 };
@@ -67,7 +67,7 @@ const EXPECTED_IMAGES: Record<string, string> = {
 const EXPECTED_DIGESTS: Record<string, string> = {
   keycloak: "sha256:3f3c5f8e03c614774b4bd9173b88391fefa4153bfc010d8012d59ad825377332",
   "mintkey-broker": "sha256:f38871ef0555d5c3213de5d562f57b51de817b606a5b1005d43e5aad53ad0e5d",
-  "mintkey-proxy": "sha256:290571d9f98d155384367401fafb270de83d9fee4fa91f40594307f45b8c9305",
+  "mintkey-proxy": "sha256:6b67af020f71601969ba8a13087cc155587a1919c1477d92883733b563418947",
   "mintkey-vault": "sha256:45fd9f1c27f1b84016032508ef51f2e1abcf9af9292bfb8c7add544ff479eb35",
 };
 
@@ -172,7 +172,7 @@ const ROWS: Row[] = [
     name: "C8",
     edit: (doc) => {
       serviceOf(doc, "mintkey-proxy").image =
-        "ghcr.io/welikecode/mintkey-proxy-plugin:sha-8766937@sha256:" + "0".repeat(64);
+        "ghcr.io/welikecode/mintkey-proxy-plugin:sha-0181c94@sha256:" + "0".repeat(64);
     },
     problem: "mintkey-proxy: image is not the pinned reference",
   },
