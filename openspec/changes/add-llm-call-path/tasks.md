@@ -2,7 +2,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 1. The stream reader and the collector
 
-- [ ] 1.1 Write `src/llm/sse.test.ts` first (scenario "Events split at any byte boundary and an oversized event is refused" (`C-84ee907a`), rows E1 to E9) and `src/llm/collect.test.ts` ("Events fold into text, usage and a stop, and a bad stream is refused" (`C-6e19a6b7`), rows C1 to C8), then fill `parseSse` in `src/llm/sse.ts` and `collectEvents` in `src/llm/types.ts` (design decisions 7 and 9). Run `pnpm run test src/llm/sse.test.ts` and `pnpm run test src/llm/collect.test.ts`
+- [x] 1.1 Write `src/llm/sse.test.ts` first (scenario "Events split at any byte boundary and an oversized event is refused" (`C-84ee907a`), rows E1 to E9) and `src/llm/collect.test.ts` ("Events fold into text, usage and a stop, and a bad stream is refused" (`C-6e19a6b7`), rows C1 to C8), then fill `parseSse` in `src/llm/sse.ts` and `collectEvents` in `src/llm/types.ts` (design decisions 7 and 9). Run `pnpm run test src/llm/sse.test.ts` and `pnpm run test src/llm/collect.test.ts`
 
 ## 2. The Anthropic adapter and the adapter table
 

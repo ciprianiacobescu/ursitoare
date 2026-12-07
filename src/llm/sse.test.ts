@@ -213,7 +213,7 @@ test("C-84ee907a E8 stopping early cancels the source once", async () => {
   const source = repeatSource("data: a\n\ndata: b\n\n");
   try {
     const got: SseEvent[] = [];
-    await settle(
+    await assert.doesNotReject(
       (async () => {
         for await (const event of attempt(() => parseSse(source.body))) {
           got.push(event);
