@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/llm/sse.test.ts:216 — E8 passes a void promise to settle |
-| Q-002 | open | 2.1 | technical | src/llm/anthropic-events.test.ts:157 V4 cannot observe the LlmError it asserts |
+| Q-002 | accepted | 2.1 | technical | src/llm/anthropic-events.test.ts:157 V4 cannot observe the LlmError it asserts |
 <!-- l4:index:end -->
 
 ---
@@ -44,7 +44,8 @@ Edit `src/llm/sse.test.ts`: at line 216 change `await settle(` to `await assert.
 
 ## Q-002: src/llm/anthropic-events.test.ts:157 V4 cannot observe the LlmError it asserts
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 2.1
 - **Kind:** technical
 - **Asked:** 2026-12-07T16:39Z by hy4, run r-20261207T1540Z-9a19, task 2.1
