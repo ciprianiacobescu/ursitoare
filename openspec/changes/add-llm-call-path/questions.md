@@ -13,6 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/llm/sse.test.ts:216 — E8 passes a void promise to settle |
 | Q-002 | accepted | 2.1 | technical | src/llm/anthropic-events.test.ts:157 V4 cannot observe the LlmError it asserts |
+| Q-003 | open | 6.1 | technical | src/llm/failures.db.test.ts:400 expects zero body pulls but Node pulls the default stream once eagerly |
 <!-- l4:index:end -->
 
 ---
@@ -61,6 +62,30 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/llm/anthropic-events.test.ts`: replace line 159 `await mapped("event: x\ndata: {nope\n\n");` with `await drain(attempt(() => anthropicProvider.events(bytesStream("event: x\ndata: {nope\n\n", 7))));` so the LlmError reaches assert.rejects unwrapped.
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-003: src/llm/failures.db.test.ts:400 expects zero body pulls but Node pulls the default stream once eagerly
+
+- **Status:** open
+- **Blocking tasks:** 6.1
+- **Kind:** technical
+- **Asked:** 2026-12-07T23:24Z by deepseek-free, run r-20261207T2129Z-9558, task 6.1
+
+### Context
+The test builds bodyWithBytes (a default ReadableStream, highWaterMark 1) before calling callProvider. Node 24 invokes its pull once on a microtask right after construction, before any await in prepareCall, so control.pulls is 1 no matter how sendCall cancels the unread body. Verified with node --test on an isolated reproduction; it also fails with the red stub. The plan row F1's 'body pulled 0 times' cannot hold with this helper, so no production implementation can satisfy line 400.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/llm/failures.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-llm-call-path`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/llm/failures.db.test.ts`: in `bodyWithBytes`, change `return new ReadableStream<Uint8Array>({` to `return new ReadableStream<Uint8Array>({ type: "bytes",` so the stream has high-water mark 0 and is not pulled before a reader reads it.
+2. Edit `src/llm/failures.db.test.ts`: at line 400 change `assert.equal(control.pulls, 0, `status ${status} never reads the body`);` to `assert.equal(control.pulls, 1, `status ${status} never reads the body`);`.
+
+### Clarifier suggestion
+Edit `src/llm/failures.db.test.ts`: in `bodyWithBytes`, change `return new ReadableStream<Uint8Array>({` to `return new ReadableStream<Uint8Array>({ type: "bytes",` so the stream has high-water mark 0 and is not pulled before a reader reads it.
 
 ### Answer
 <!-- write below this line -->
