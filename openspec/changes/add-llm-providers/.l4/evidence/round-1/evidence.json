@@ -1,0 +1,396 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/credentials/rotate.test.ts",
+      "src/runtimes/invoke/authorize.db.test.ts",
+      "src/tools/http/exit13.db.test.ts",
+      "src/tools/mcp/discover-fakes.db.test.ts",
+      "test/support/invoke-runs/harness.ts",
+      "src/credentials/schema.test.ts",
+      "test/support/stack/reset-template.test.ts",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "test/arch/modules.ts",
+      "src/credentials",
+      "src/main.credentials.test.ts",
+      "test/arch",
+      "src/db",
+      "src/cli/setup",
+      "test/support/invoke-runs",
+      "src/llm/providers.ts",
+      "src/llm/index.ts",
+      "src/credentials/index.ts",
+      "src/api/index.ts",
+      "src/api/credential-routes.ts",
+      "src/main.ts",
+      "docs/api/openapi.json",
+      "src/llm/provider-schema.db.test.ts",
+      "src/credentials/owner-schema.db.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/db/migrations/0630_llm_provider.sql",
+      "src/llm/errors.test.ts",
+      "src/llm/errors.ts",
+      "src/llm/providers.db.test.ts",
+      "test/arch/llm-edges.test.ts",
+      "src/credentials/provision-provider.db.test.ts",
+      "src/credentials/validate.ts",
+      "src/credentials/types.ts",
+      "src/credentials/provision.ts",
+      "src/credentials/owner-rotate.db.test.ts",
+      "src/credentials/rotate.ts",
+      "src/credentials/store.ts",
+      "src/credentials/resolver.ts",
+      "src/api/llm-provider-routes.db.test.ts",
+      "src/api/llm-provider-placeholder.db.test.ts",
+      "src/api/llm-provider-routes.ts",
+      "src/api/llm-provider-keys.db.test.ts",
+      "src/api/llm-provider-secrets.db.test.ts",
+      "src/main.llm-providers.test.ts",
+      "**/invoke.db.test.ts",
+      "**/provision.test.ts",
+      "**/llmProviderId?",
+      "**/AuditEventInput[\"actor\"]",
+      "src/api/credential-*",
+      "**/[",
+      "**/errors.ts",
+      "**/providers.ts",
+      "module api",
+      "module cli",
+      "module config",
+      "module credentials",
+      "module db",
+      "module docs",
+      "module llm",
+      "module main",
+      "module main.conventions.test",
+      "module main.credentials.test",
+      "module main.llm-providers.test",
+      "module runtimes",
+      "module test",
+      "module tools"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/api/openapi.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-providers/.l4/ledger/r-20261206T1053Z-559a.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-providers/.l4/ledger/r-20261206T1307Z-8669.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-providers/.l4/ledger/r-20261206T2228Z-49f0.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-providers/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/credential-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/index.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/llm-provider-keys.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/llm-provider-placeholder.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/llm-provider-routes.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/llm-provider-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/llm-provider-secrets.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/people-openapi.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/index.ts",
+        "module": "credentials",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/owner-rotate.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/credentials/owner-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/credentials/provision-provider.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/credentials/provision.ts",
+        "module": "credentials",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/resolver.ts",
+        "module": "credentials",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/rotate.ts",
+        "module": "credentials",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/schema.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/store.ts",
+        "module": "credentials",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/types.ts",
+        "module": "credentials",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/credentials/validate.ts",
+        "module": "credentials",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/db/migrations/0630_llm_provider.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/errors.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/errors.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/provider-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/providers.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/providers.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.conventions.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.llm-providers.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/arch/llm-edges.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/arch/modules.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/credential-routes.ts, src/api/index.ts, src/api/llm-provider-routes.ts, src/credentials/index.ts, src/credentials/provision.ts and 10 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/credential-routes.ts",
+      "src/api/index.ts",
+      "src/api/llm-provider-routes.ts",
+      "src/credentials/index.ts",
+      "src/credentials/provision.ts",
+      "src/credentials/resolver.ts",
+      "src/credentials/rotate.ts",
+      "src/credentials/store.ts",
+      "src/credentials/types.ts",
+      "src/credentials/validate.ts",
+      "src/llm/errors.ts",
+      "src/llm/index.ts",
+      "src/llm/providers.ts",
+      "src/main.ts",
+      "test/arch/modules.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3814,
+      "passed": 3814,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 18,
+      "new_passed": 18,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
