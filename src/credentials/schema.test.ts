@@ -116,6 +116,7 @@ test("C-aebcc921 migration 0480 stores references and no value", async () => {
         "credential_id",
         "header_name",
         "key_version",
+        "llm_provider_id",
         "mintkey_service_id",
         "provisioned_at",
         "provisioned_by",

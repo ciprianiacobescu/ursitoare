@@ -27,6 +27,7 @@ export const MODULES: Record<string, ModuleRule> = {
       "core",
       "db",
       "tenancy",
+      "audit",
       "gateway",
       "pdp",
       "credentials",

@@ -10,7 +10,8 @@ import { putVerified } from "./vault-call.ts";
 
 interface CredentialRow {
   credential_id: string;
-  tool_server_id: string;
+  tool_server_id: string | null;
+  llm_provider_id: string | null;
   mintkey_service_id: string;
   auth_scheme: VaultAuthScheme;
   header_name: string | null;
@@ -21,7 +22,7 @@ interface CredentialRow {
   rotated_at: Date | null;
 }
 
-const SELECT_ROW = `SELECT credential_id, tool_server_id, mintkey_service_id, auth_scheme, header_name,
+const SELECT_ROW = `SELECT credential_id, tool_server_id, llm_provider_id, mintkey_service_id, auth_scheme, header_name,
     target_origin, key_version, provisioned_by, provisioned_at, rotated_at
   FROM ursitoare.credential_ref
   WHERE tenant_id = $1 AND credential_id = $2
@@ -30,11 +31,11 @@ const SELECT_ROW = `SELECT credential_id, tool_server_id, mintkey_service_id, au
 const UPDATE_ROW = `UPDATE ursitoare.credential_ref
   SET key_version = $3, rotated_at = $4, auth_scheme = $5, header_name = $6
   WHERE tenant_id = $1 AND credential_id = $2
-  RETURNING credential_id, tool_server_id, mintkey_service_id, auth_scheme, header_name,
+  RETURNING credential_id, tool_server_id, llm_provider_id, mintkey_service_id, auth_scheme, header_name,
     target_origin, key_version, provisioned_by, provisioned_at, rotated_at`;
 
 function toRecord(row: CredentialRow): CredentialRecord {
-  return {
+  const record: CredentialRecord = {
     id: row.credential_id,
     toolServerId: row.tool_server_id,
     serviceId: row.mintkey_service_id,
@@ -46,6 +47,13 @@ function toRecord(row: CredentialRow): CredentialRecord {
     provisionedAt: formatAt(row.provisioned_at),
     rotatedAt: row.rotated_at === null ? null : formatAt(row.rotated_at),
   };
+  if (row.llm_provider_id !== null) record.llmProviderId = row.llm_provider_id;
+  return record;
+}
+
+function matchesOwner(row: CredentialRow, owner: CredentialOwner): boolean {
+  if (owner.kind === "tool_server") return row.tool_server_id !== null;
+  return row.llm_provider_id === owner.id;
 }
 
 export type CredentialOwner = { kind: "tool_server" } | { kind: "llm_provider"; id: string };
@@ -62,12 +70,13 @@ export async function rotateCredential(
   value: string,
   actor: AuditEventInput["actor"],
   change?: CredentialChange,
+  owner?: CredentialOwner,
 ): Promise<CredentialRecord> {
   checkValue(value);
   return withTenantTx(deps.pool, ctx, async (tx: TenantTx) => {
     const selected = await tx.query<CredentialRow>(SELECT_ROW, [ctx.tenantId, credentialId]);
     const row = selected.rows[0];
-    if (row === undefined) {
+    if (row === undefined || (owner !== undefined && !matchesOwner(row, owner))) {
       throw new CredentialsError("CREDENTIALS_NOT_FOUND", "credential not found", { credentialId });
     }
     const authScheme = change?.authScheme ?? row.auth_scheme;

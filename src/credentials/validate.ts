@@ -34,14 +34,24 @@ export function checkValue(value: unknown): string {
 }
 
 export function checkProvision(input: {
-  toolServerId: unknown;
+  toolServerId?: unknown;
+  llmProviderId?: unknown;
   authScheme: unknown;
   headerName: unknown;
   value: unknown;
   serviceId?: unknown;
 }): void {
-  if (typeof input.toolServerId !== "string" || !SERVER_ID_PATTERN.test(input.toolServerId)) {
-    throw invalid("toolServerId", "bad_value");
+  const byServer = input.toolServerId !== undefined;
+  const byProvider = input.llmProviderId !== undefined;
+  if (byServer === byProvider) {
+    throw invalid("owner", "one_owner");
+  }
+  if (byServer) {
+    if (typeof input.toolServerId !== "string" || !SERVER_ID_PATTERN.test(input.toolServerId)) {
+      throw invalid("toolServerId", "bad_value");
+    }
+  } else if (typeof input.llmProviderId !== "string" || !SERVER_ID_PATTERN.test(input.llmProviderId)) {
+    throw invalid("llmProviderId", "bad_value");
   }
   checkScheme(input.authScheme, input.headerName);
   checkValue(input.value);

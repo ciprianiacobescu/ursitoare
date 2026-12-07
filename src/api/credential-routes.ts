@@ -115,7 +115,7 @@ function unavailable(): ApiError {
   return new ApiError(503, "AUTHZ_UNAVAILABLE", "Authorization is unavailable");
 }
 
-function vaultNotConfigured(): ApiError {
+export function vaultNotConfigured(): ApiError {
   return new ApiError(
     503,
     "EGRESS_UNAVAILABLE",
@@ -124,7 +124,7 @@ function vaultNotConfigured(): ApiError {
   );
 }
 
-function apiErrorOf(error: unknown): unknown {
+export function apiErrorOf(error: unknown): unknown {
   if (!(error instanceof CredentialsError)) return error;
   const details = error.details;
   switch (error.code) {
@@ -161,14 +161,14 @@ async function mapped<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
-function actorOf(principal: Principal): AuditEventInput["actor"] {
+export function actorOf(principal: Principal): AuditEventInput["actor"] {
   return {
     kind: principal.kind === "service" ? "service" : "user",
     id: principal.userId,
   };
 }
 
-function digestKeyOf(engineKey: KeyMaterial | null): Buffer {
+export function digestKeyOf(engineKey: KeyMaterial | null): Buffer {
   if (engineKey === null) return randomBytes(DIGEST_KEY_BYTES);
   const text = engineKey.reveal();
   const bytes = hkdfSync(
@@ -181,7 +181,7 @@ function digestKeyOf(engineKey: KeyMaterial | null): Buffer {
   return Buffer.from(bytes);
 }
 
-function credentialDigestOf(request: FastifyRequest, key: Buffer): string {
+export function credentialDigestOf(request: FastifyRequest, key: Buffer): string {
   const body = request.body as Record<string, unknown>;
   const value = typeof body["value"] === "string" ? body["value"] : "";
   const hashed = createHmac("sha256", key).update(value, "utf8").digest("hex");
@@ -310,7 +310,9 @@ export function registerCredentialRoutes(server: FastifyInstance, deps: Credenti
         clock: deps.clock,
       };
       return mapped(() =>
-        rotateCredential(domainDeps, tenant, id, body.value, actorOf(principal), change),
+        rotateCredential(domainDeps, tenant, id, body.value, actorOf(principal), change, {
+          kind: "tool_server",
+        }),
       );
     },
   });

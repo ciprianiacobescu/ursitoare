@@ -1,4 +1,3 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this module implements it.
 // Type-only lines: the value export lines are tasks of the M9 changes. A type is exported here only where a stub in
 // another module imports it.
 
@@ -20,7 +19,21 @@ export type {
   ProfileVersionRecord,
   ProfileRecord,
 } from "./profile-store.ts";
-export type { LlmProviderRecord } from "./providers.ts";
 export type { LlmRequest } from "./types.ts";
 export type { LlmCallDeps } from "./egress.ts";
 export type { CallAttempt, CallRecord, JournalState, LlmJournal } from "./journal.ts";
+
+export type { LlmErrorCode } from "./errors.ts";
+export { LlmError } from "./errors.ts";
+
+export type { LlmProviderKind, LlmProviderRecord, LlmProviderInput } from "./providers.ts";
+export {
+  BASE_PATH_MAX,
+  LLM_PROVIDER_KINDS,
+  PLACEHOLDER_HEADER,
+  getLlmProvider,
+  isValidBasePath,
+  listLlmProviders,
+  registerLlmProvider,
+  registerLlmProviderTx,
+} from "./providers.ts";
