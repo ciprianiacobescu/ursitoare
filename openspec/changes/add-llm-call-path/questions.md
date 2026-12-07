@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1 | technical | src/llm/sse.test.ts:216 — E8 passes a void promise to settle |
+| Q-001 | accepted | 1.1 | technical | src/llm/sse.test.ts:216 — E8 passes a void promise to settle |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: src/llm/sse.test.ts:216 — E8 passes a void promise to settle
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-12-07T15:38Z by hy4, run r-20261207T1450Z-c638, task 1.1
