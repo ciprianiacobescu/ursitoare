@@ -6,7 +6,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 2. The Anthropic adapter and the adapter table
 
-- [ ] 2.1 Write `src/llm/anthropic-build.test.ts` first ("The request is exact, the table holds the adapter and a bad request is refused" (`C-787a637c`), rows B1 to B8) and `src/llm/anthropic-events.test.ts` ("The documented stream events map to snapshot, text, usage and stop" (`C-2d566a1f`), rows V1 to V6), then fill `anthropicProvider` in `src/llm/anthropic.ts` and `defaultAdapters` in `src/llm/adapters.ts` (design decision 8). Run `pnpm run test src/llm/anthropic-build.test.ts` and `pnpm run test src/llm/anthropic-events.test.ts`
+- [x] 2.1 Write `src/llm/anthropic-build.test.ts` first ("The request is exact, the table holds the adapter and a bad request is refused" (`C-787a637c`), rows B1 to B8) and `src/llm/anthropic-events.test.ts` ("The documented stream events map to snapshot, text, usage and stop" (`C-2d566a1f`), rows V1 to V6), then fill `anthropicProvider` in `src/llm/anthropic.ts` and `defaultAdapters` in `src/llm/adapters.ts` (design decision 8). Run `pnpm run test src/llm/anthropic-build.test.ts` and `pnpm run test src/llm/anthropic-events.test.ts`
 
 ## 3. The invoke_llm request and the schema line
 

@@ -156,7 +156,7 @@ test("C-2d566a1f V3 other event types and non objects are skipped", async () => 
 test("C-2d566a1f V4 a data line that is not JSON is refused", async () => {
   await assert.rejects(
     async () => {
-      await mapped("event: x\ndata: {nope\n\n");
+      await drain(attempt(() => anthropicProvider.events(bytesStream("event: x\ndata: {nope\n\n", 7))));
     },
     (error: unknown): boolean => {
       assert.ok(error instanceof LlmError, "an LlmError");
