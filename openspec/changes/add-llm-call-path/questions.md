@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/llm/sse.test.ts:216 — E8 passes a void promise to settle |
 | Q-002 | accepted | 2.1 | technical | src/llm/anthropic-events.test.ts:157 V4 cannot observe the LlmError it asserts |
-| Q-003 | open | 6.1 | technical | src/llm/failures.db.test.ts:400 expects zero body pulls but Node pulls the default stream once eagerly |
+| Q-003 | accepted | 6.1 | technical | src/llm/failures.db.test.ts:400 expects zero body pulls but Node pulls the default stream once eagerly |
 <!-- l4:index:end -->
 
 ---
@@ -70,7 +70,8 @@ Edit `src/llm/anthropic-events.test.ts`: replace line 159 `await mapped("event: 
 
 ## Q-003: src/llm/failures.db.test.ts:400 expects zero body pulls but Node pulls the default stream once eagerly
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 6.1
 - **Kind:** technical
 - **Asked:** 2026-12-07T23:24Z by deepseek-free, run r-20261207T2129Z-9558, task 6.1
