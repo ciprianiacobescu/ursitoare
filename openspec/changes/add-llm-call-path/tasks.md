@@ -10,7 +10,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 3. The invoke_llm request and the schema line
 
-- [ ] 3.1 Write `src/llm/request.test.ts` first ("The request is exact for each input" (`C-9fa721b5`), rows Q1 to Q5) and `src/pdp/cedar-schema-llm.test.ts` ("The LlmArgs type names the model alias and a policy can read it" (`C-3bc877a5`), rows M1 to M4), then fill `invokeLlmRequest` in `src/llm/request.ts`, add `model_alias?: string` to `LlmArgs` in `src/pdp/contexts.ts` and the line to `src/pdp/cedar-schema.ts` (design decisions 10 and 11). Run `pnpm run test src/llm/request.test.ts` and `pnpm run test src/pdp/cedar-schema-llm.test.ts`, then `pnpm run test src/pdp/cedar-schema.test.ts` and `pnpm run test src/pdp/emit-audit-catalogue.test.ts` (frozen)
+- [x] 3.1 Write `src/llm/request.test.ts` first ("The request is exact for each input" (`C-9fa721b5`), rows Q1 to Q5) and `src/pdp/cedar-schema-llm.test.ts` ("The LlmArgs type names the model alias and a policy can read it" (`C-3bc877a5`), rows M1 to M4), then fill `invokeLlmRequest` in `src/llm/request.ts`, add `model_alias?: string` to `LlmArgs` in `src/pdp/contexts.ts` and the line to `src/pdp/cedar-schema.ts` (design decisions 10 and 11). Run `pnpm run test src/llm/request.test.ts` and `pnpm run test src/pdp/cedar-schema-llm.test.ts`, then `pnpm run test src/pdp/cedar-schema.test.ts` and `pnpm run test src/pdp/emit-audit-catalogue.test.ts` (frozen)
 
 ## 4. prepareCall and the five-path inventory
 
