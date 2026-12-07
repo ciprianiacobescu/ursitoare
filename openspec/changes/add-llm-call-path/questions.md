@@ -12,6 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/llm/sse.test.ts:216 — E8 passes a void promise to settle |
+| Q-002 | open | 2.1 | technical | src/llm/anthropic-events.test.ts:157 V4 cannot observe the LlmError it asserts |
 <!-- l4:index:end -->
 
 ---
@@ -35,6 +36,30 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/llm/sse.test.ts`: at line 216 change `await settle(` to `await assert.doesNotReject(`
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-002: src/llm/anthropic-events.test.ts:157 V4 cannot observe the LlmError it asserts
+
+- **Status:** open
+- **Blocking tasks:** 2.1
+- **Kind:** technical
+- **Asked:** 2026-12-07T16:39Z by hy4, run r-20261207T1540Z-9a19, task 2.1
+
+### Context
+mapped() (lines 117-120) routes every rejection through settle() (lines 102-109); assert.doesNotReject there throws a fresh AssertionError ('Got unwanted rejection') with the original only as `actual`. V4's validator at line 162 asserts `error instanceof LlmError`, so it fails even when events() throws exactly LLM_STREAM_INVALID { reason: 'bad_json' } as the spec demands. Gate: 3685 pass, only V4 fails with AssertionError 'an LlmError' at line 162. The same suite's E7 (src/llm/sse.test.ts:197-209) and C5 (src/llm/collect.test.ts:106-119) assert rejections directly, without settle().
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/llm/anthropic-events.test.ts`, `src/llm/collect.test.ts`, `src/llm/sse.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-llm-call-path`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/llm/anthropic-events.test.ts`: replace line 159 `await mapped("event: x\ndata: {nope\n\n");` with `await drain(attempt(() => anthropicProvider.events(bytesStream("event: x\ndata: {nope\n\n", 7))));` so the LlmError reaches assert.rejects unwrapped.
+2. Add a `rejection` helper like src/llm/collect.test.ts:43 to src/llm/anthropic-events.test.ts and use it in V4 in place of mapped().
+
+### Clarifier suggestion
+Edit `src/llm/anthropic-events.test.ts`: replace line 159 `await mapped("event: x\ndata: {nope\n\n");` with `await drain(attempt(() => anthropicProvider.events(bytesStream("event: x\ndata: {nope\n\n", 7))));` so the LlmError reaches assert.rejects unwrapped.
 
 ### Answer
 <!-- write below this line -->
