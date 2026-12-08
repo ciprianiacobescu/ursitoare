@@ -9,7 +9,7 @@ import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import { deriveCursorKey } from "./cursor.ts";
 import type { CursorKey, CursorPosition } from "./cursor.ts";
 import { ApiError } from "./errors.ts";
-import { cursorInvalid, engineKeyRequired, pageSchema, unavailable } from "./flow-common.ts";
+import { cursorInvalid, engineKeyRequired, unavailable } from "./flow-common.ts";
 import { paginate, readPage, startAfter } from "./pagination.ts";
 import { defineRoute } from "./route.ts";
 import type { ResourceRef } from "./route.ts";
@@ -170,6 +170,20 @@ const LLM_CALL_VIEW_SCHEMA = {
   },
 };
 
+const LLM_CALL_PAGE_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["items", "next_cursor"],
+  properties: {
+    items: {
+      type: "array",
+      items: LLM_CALL_VIEW_SCHEMA,
+      properties: LLM_CALL_VIEW_SCHEMA.properties,
+    },
+    next_cursor: { type: ["string", "null"] },
+  },
+};
+
 const RUN_PARAMS = {
   type: "object",
   additionalProperties: false,
@@ -255,7 +269,7 @@ export function registerLlmCallRoutes(server: FastifyInstance, deps: LlmCallApiD
     schema: {
       params: RUN_PARAMS,
       querystring: CALLS_QUERY,
-      response: { 200: pageSchema(LLM_CALL_VIEW_SCHEMA) },
+      response: { 200: LLM_CALL_PAGE_SCHEMA },
     },
     errors: [
       "CURSOR_INVALID",

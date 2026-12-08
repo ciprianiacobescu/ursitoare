@@ -26,6 +26,7 @@ import {
   registerDryRunRoutes,
   registerFlowRoutes,
   registerGrantRoutes,
+  registerLlmCallRoutes,
   registerLlmProviderRoutes,
   registerMeRoute,
   registerOpenApiRoute,
@@ -464,6 +465,10 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       enabled: config.egress !== undefined,
     });
     registerRunDecisionRoutes(server, {
+      pool: database?.appPool ?? null,
+      engineKey: config.engineKey,
+    });
+    registerLlmCallRoutes(server, {
       pool: database?.appPool ?? null,
       engineKey: config.engineKey,
     });
