@@ -26,11 +26,13 @@ export type CatalogueExtension = (tx: TenantTx, ctx: TenantContext) => Promise<C
 export function registryCatalogue(
   blocks: readonly BlockVersion[],
   roles: readonly string[],
+  extras?: CatalogueExtras,
 ): RegistryCatalogue {
   const defs = new Map<string, BlockDef>(
     blocks.map((version) => [version.ref, structuredClone(version.def)]),
   );
   const roleSet = new Set<string>(roles);
+  const profileRefs = new Set<string>(extras?.profileRefs ?? []);
   return {
     block(ref: string): BlockDef | undefined {
       if (typeof ref !== "string") return undefined;
@@ -40,7 +42,10 @@ export function registryCatalogue(
     role(name: string): RoleDef | undefined {
       return typeof name === "string" && roleSet.has(name) ? { name } : undefined;
     },
-    modelProfile(): ModelProfileDef | undefined {
+    modelProfile(ref: string): ModelProfileDef | undefined {
+      if (typeof ref !== "string") return undefined;
+      if (profileRefs.has(ref)) return { ref };
+      if (!ref.includes("@") && profileRefs.has(`${ref}@production`)) return { ref };
       return undefined;
     },
     delegateTarget(): DelegateTargetDef | undefined {
@@ -61,10 +66,12 @@ export function registryCatalogue(
 export async function loadRegistryCatalogue(
   pool: TenantPool,
   ctx: TenantContext,
+  extension?: CatalogueExtension,
 ): Promise<Catalogue> {
-  const { blocks, roles } = await withTenantTx(pool, ctx, async (tx) => ({
+  const { blocks, roles, extras } = await withTenantTx(pool, ctx, async (tx) => ({
     blocks: await listAllBlockVersions(tx, ctx),
     roles: await listRoles(tx, ctx),
+    extras: extension === undefined ? undefined : await extension(tx, ctx),
   }));
-  return registryCatalogue(blocks, roles);
+  return registryCatalogue(blocks, roles, extras);
 }
