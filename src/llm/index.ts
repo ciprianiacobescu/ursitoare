@@ -28,6 +28,12 @@ export type {
   ProfileVersionRecord,
   ProfileRecord,
 } from "./profile-store.ts";
+export {
+  createProfileVersionTx,
+  getProfile,
+  listProfiles,
+  moveProfileAliasTx,
+} from "./profile-store.ts";
 export type { LlmMessage, LlmRequest, BuiltRequest, LlmEvent, LlmResult, LlmProvider } from "./types.ts";
 export { collectEvents } from "./types.ts";
 export { parseSse } from "./sse.ts";
