@@ -83,3 +83,13 @@ def test_mintkey_events_reach_the_sink(fresh_state: None) -> None:
 @pytest.mark.l4("C-7df7325c")
 def test_exit_11_streaming_ladder() -> None:
     ok(node("test/support/stack/exit11.ts", "verdict"), "exit11")
+
+
+@pytest.mark.stack
+@pytest.mark.milestone("M9")
+@pytest.mark.l4("C-51b29798")
+def test_real_provider_legs() -> None:
+    result = node("test/support/stack/real-provider.ts", "verdict")
+    if "real-provider: skipped (no leg configured)" in result.stdout:
+        return
+    ok(result, "real-provider")

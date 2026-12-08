@@ -62,6 +62,14 @@ Run files that `scripts/stack-e2e.sh` writes under `.stack-out/` are mode 0600 a
 The fakes container also serves `llm.fake.test`, the fake LLM provider, behind the proxy; the leaf certificate in `.stack-e2e/tls` is issued when the state directory is first prepared, so a state directory prepared before that name joined the fake hosts needs one `--wipe` before the first run that calls it.
 Step `45-exit11.sh` runs the exit-11 ladder: 1, 2, 4, 8 and 16 concurrent streaming calls through the real broker, vault and proxy to the fake LLM `llm.fake.test`, and records the highest rung that ends with no restart, no OOM kill and no 5xx answer; the run needs rung 4 or higher.
 
+## Real-provider legs
+
+A real-provider leg is optional: `.stack-e2e/real-llm.json` names the legs (`openai_chat`, `ollama`, `anthropic`), each with an `origin`, a `model` and, for a local server, `local: true`.
+The required leg is an OpenAI-compatible free model through the Chat Completions adapter; a local Ollama with `qwen3:0.6b` and Anthropic with an owner-supplied, spend-capped key are optional.
+A leg's key is read from `.stack-e2e/secrets/real_llm_<leg>_key` at run time and put into the stack vault for that run; it is never committed, printed or written to a run file or an `.env`, and a local Ollama leg needs none because it uses the placeholder credential.
+Step `46-real-provider.sh` sends one request of at most 16 output tokens (`max_tokens` 16) per configured leg, so a run makes at most three provider calls, and with no leg configured it prints `real-provider: skipped (no leg configured)` and calls no provider.
+An origin is a host with no path and each adapter uses its provider's standard path (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/api/chat`); providers under a path (OpenRouter, Groq, OpenCode Zen) arrive with `add-llm-base-path`, and the required leg may use one once it lands.
+
 ## Run the gates locally
 
 ```sh
