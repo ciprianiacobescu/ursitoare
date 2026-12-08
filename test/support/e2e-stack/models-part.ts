@@ -1,12 +1,20 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
+import { databaseApi } from "./database-part.ts";
+import { egressApi } from "./egress-part.ts";
+import { llmApi } from "./llm-part.ts";
+import type { E2eStackPart, PartContext, PartHandle } from "./part.ts";
+import { toolsApi } from "./tools-part.ts";
 
-import type { E2eStackPart, PartHandle } from "./part.ts";
+async function start(context: PartContext): Promise<PartHandle> {
+  modelsApi(context.handles);
+  return {
+    env: {},
+    close: async (): Promise<void> => {},
+  };
+}
 
 export const modelsPart: E2eStackPart = {
   name: "models",
-  async start() {
-    throw new Error("not implemented");
-  },
+  start,
 };
 
 export const MODELS_SEED: {
@@ -21,6 +29,10 @@ export const MODELS_SEED: {
   region: "eu",
 };
 
-export function modelsApi(_handles: ReadonlyMap<string, PartHandle>): typeof MODELS_SEED {
-  throw new Error("not implemented");
+export function modelsApi(handles: ReadonlyMap<string, PartHandle>): typeof MODELS_SEED {
+  databaseApi(handles);
+  egressApi(handles);
+  toolsApi(handles);
+  llmApi(handles);
+  return MODELS_SEED;
 }

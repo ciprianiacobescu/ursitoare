@@ -2,7 +2,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 1. The part and its discovery
 
-- [ ] 1.1 Write `test/support/e2e-stack/models-part.test.ts` first (scenarios "The part refuses to start without its four parts and names the missing one" (`C-7f74b022`), rows P1 to P6, and "Discovery lists models between llm and internal and the part file is one line" (`C-e8010153`), rows D1 to D3), then fill `start` and `modelsApi` in `test/support/e2e-stack/models-part.ts` (design decision 1) and add `test/support/e2e-stack/parts/66-models.ts`, the one line of the spec. The scaffold's `modelsPart` has no `seed` yet. Run `pnpm run test test/support/e2e-stack/models-part.test.ts`, `pnpm run test test/support/e2e-stack/discover.test.ts` and `pnpm run test test/support/e2e-stack/stack.db.test.ts`
+- [x] 1.1 Write `test/support/e2e-stack/models-part.test.ts` first (scenarios "The part refuses to start without its four parts and names the missing one" (`C-7f74b022`), rows P1 to P6, and "Discovery lists models between llm and internal and the part file is one line" (`C-e8010153`), rows D1 to D3), then fill `start` and `modelsApi` in `test/support/e2e-stack/models-part.ts` (design decision 1) and add `test/support/e2e-stack/parts/66-models.ts`, the one line of the spec. The scaffold's `modelsPart` has no `seed` yet. Run `pnpm run test test/support/e2e-stack/models-part.test.ts`, `pnpm run test test/support/e2e-stack/discover.test.ts` and `pnpm run test test/support/e2e-stack/stack.db.test.ts`
 
 ## 2. The seed of an empty tenant
 
