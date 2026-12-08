@@ -37,6 +37,11 @@ carry the v0.2 tuning fields `profile`, `skills`, `skill_mode`, `context` and
 `context_budget`. `skill_mode` is `bound` or `catalog`. `context_budget`
 declares a `total_tokens` budget.
 
+An LLM node names its model with `profile: name@alias`, for example
+`profile: invoice-extract@production`. The field `model_profile: name` stays
+accepted and means `name@production`. A node that names neither uses
+`default@production`. The format version stays `0.1`.
+
 Value-holding fields differ per kind: `with` for `block`, `subflow` and
 `delegate`; `input` for `code` and the LLM kinds; `items` and `with` for
 `foreach`; `summary` for `human.approval`; `on` for `switch`; `output` for
