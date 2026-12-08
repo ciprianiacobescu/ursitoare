@@ -175,3 +175,5 @@
 {"at":"2026-12-08T01:26:18Z","branch":"l4/archive/openspec/add-llm-call-path","head":"2c7fd8dcd46c4bf3e553d9d59ea9be18c165c5f1","type":"unit.branch_deleted","unit":"openspec:add-llm-call-path"}
 {"at":"2026-12-08T01:26:20Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T01:26:20Z","run":"r-20261208T0126Z-f9be","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T02:21:58Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T02:21:58Z","run":"r-20261208T0221Z-e5fe","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
