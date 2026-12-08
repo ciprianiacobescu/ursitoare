@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 3.1 | technical | src/llm/openai-chat-events.test.ts:199,215,278 - CV3, CV4 and CV7 cannot pass against any spec-conforming events() |
+| Q-001 | accepted | 3.1 | technical | src/llm/openai-chat-events.test.ts:199,215,278 - CV3, CV4 and CV7 cannot pass against any spec-conforming events() |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: src/llm/openai-chat-events.test.ts:199,215,278 - CV3, CV4 and CV7 cannot pass against any spec-conforming events()
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 3.1
 - **Kind:** technical
 - **Asked:** 2026-12-08T02:35Z by deepseek-free, run r-20261208T0221Z-e5fe, task 3.1
