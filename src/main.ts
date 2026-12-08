@@ -24,6 +24,7 @@ import {
   registerCodeBlockRoutes,
   createPrincipalLoader,
   registerCredentialRoutes,
+  registerModelGrantRoutes,
   registerDryRunRoutes,
   registerFlowRoutes,
   registerGrantRoutes,
@@ -50,7 +51,7 @@ import { openDatabase } from "./db/index.ts";
 import type { DurableRuntime } from "./durable/index.ts";
 import { launchDurable } from "./durable/index.ts";
 import { registerOidcRoutes } from "./identity/index.ts";
-import { profileCatalogueExtension } from "./llm/index.ts";
+import { aliasGrantSources, profileCatalogueExtension } from "./llm/index.ts";
 import {
   bindInterpreter,
   registerRunWorkflow,
@@ -273,9 +274,11 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
 
   let internal: FastifyInstance | undefined;
   let runtime: PolicyRuntime | null;
+  const aliasSources = aliasGrantSources();
   try {
     runtime = database
       ? await createPolicyRuntime({
+          extraSources: aliasSources,
           pool: database.appPool,
           srcDir: defaultSrcDir(),
           clock: systemClock,
@@ -340,10 +343,17 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       ids: systemIds,
       engineKey: config.engineKey,
     });
+    registerModelGrantRoutes(server, {
+      pool: pep.pool,
+      clock: pep.clock,
+      ids: systemIds,
+      engineKey: config.engineKey,
+    });
     registerPolicyRoutes(server, {
       pool: pep.pool,
       runtime,
       clock: pep.clock,
+      extraSources: aliasSources,
     });
   registerFlowRoutes(server, {
     pool: pep.pool,
