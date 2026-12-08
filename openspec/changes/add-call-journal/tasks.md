@@ -26,7 +26,7 @@ Tests follow `test-plan.md` (price, id, migration, journal) and `test-plan-route
 
 ## 7. Reads and refusals
 
-- [ ] 7.1 Write `src/llm/journal-read.db.test.ts` (scenarios "A run's calls are ordered and paged, and a bad page names its field" and "A closed database is unavailable, a bad context is not wrapped and tenants stay apart": rows L1 to L5 and X3 to X5) first, then implement `get` and `listForRun`.
+- [x] 7.1 Write `src/llm/journal-read.db.test.ts` (scenarios "A run's calls are ordered and paged, and a bad page names its field" and "A closed database is unavailable, a bad context is not wrapped and tenants stay apart": rows L1 to L5 and X3 to X5) first, then implement `get` and `listForRun`.
 
 ## 8. The route
 

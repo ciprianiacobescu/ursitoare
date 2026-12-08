@@ -174,13 +174,16 @@ const SELECT_FAMILY_HEAD = `SELECT call_id, state, request_digest, model_alias, 
  ORDER BY generation DESC
  LIMIT 1`;
 
-const SELECT_FULL = `SELECT run_id, state, request_digest, request_ref, response_ref, response_digest,
+const FULL_COLUMNS = `call_id, lineage_id, node_id, effect_seq, turn, attempt, generation,
+       run_id, state, request_digest, request_ref, response_ref, response_digest,
        model_alias, provider_id, snapshot_resolved, snapshot_reported,
        input_tokens::text AS input_tokens, output_tokens::text AS output_tokens,
        cost_micros::text AS cost_micros, currency, taint, attempts, reissue_count, supersedes,
        decision_id, error_code,
        to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS created_at,
-       to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS updated_at
+       to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS updated_at`;
+
+const SELECT_FULL = `SELECT ${FULL_COLUMNS}
   FROM ursitoare.llm_call
  WHERE tenant_id = $1 AND call_id = $2`;
 
@@ -240,6 +243,13 @@ interface FamilyHeadRow extends BeginRow {
 }
 
 interface FullRow extends QueryResultRow {
+  call_id: string;
+  lineage_id: string;
+  node_id: string;
+  effect_seq: number;
+  turn: number;
+  attempt: number;
+  generation: number;
   run_id: string;
   state: JournalState;
   request_digest: string;
@@ -432,6 +442,25 @@ function parseCallId(value: unknown): CallKey {
     attempt: parseIntegerPart(attempt, 1),
     generation: parseIntegerPart(generation, 0),
   };
+}
+
+const UTC_TIME_SIX_PATTERN = /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}Z$/;
+
+function validSixTime(text: unknown): text is string {
+  if (typeof text !== "string" || !UTC_TIME_SIX_PATTERN.test(text)) {
+    return false;
+  }
+  const date = new Date(`${text.slice(0, 19)}Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 19) === text.slice(0, 19);
+}
+
+function validCallId(value: unknown): value is string {
+  try {
+    parseCallId(value);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function isTokenOrNull(value: unknown): value is number | null {
@@ -934,12 +963,112 @@ async function beginCall(
   }
 }
 
+function keyOf(row: FullRow): CallKey {
+  return {
+    lineageId: row.lineage_id,
+    nodeId: row.node_id,
+    effectSeq: row.effect_seq,
+    turn: row.turn,
+    attempt: row.attempt,
+    generation: row.generation,
+  };
+}
+
+function validatePage(page: {
+  afterCreatedAt?: string;
+  afterCallId?: string;
+  limit: number;
+}): { after: { at: string; id: string } | null; limit: number } {
+  if (typeof page !== "object" || page === null) {
+    throw invalidField("page");
+  }
+  const limit = page.limit;
+  if (!Number.isInteger(limit) || limit < 1 || limit > 201) {
+    throw invalidField("limit");
+  }
+  const afterCreatedAt: unknown = page.afterCreatedAt;
+  const afterCallId: unknown = page.afterCallId;
+  const hasAt = afterCreatedAt !== undefined;
+  const hasId = afterCallId !== undefined;
+  if (hasAt !== hasId) {
+    throw invalidField("page");
+  }
+  if (!hasAt) {
+    return { after: null, limit };
+  }
+  if (!validSixTime(afterCreatedAt)) {
+    throw invalidField("afterCreatedAt");
+  }
+  if (!validCallId(afterCallId)) {
+    throw invalidField("afterCallId");
+  }
+  return { after: { at: afterCreatedAt, id: afterCallId }, limit };
+}
+
+async function getCall(
+  pool: TenantPool,
+  ctx: TenantContext,
+  callIdInput: string,
+): Promise<CallRecord | null> {
+  const key = parseCallId(callIdInput);
+  const id = callId(key);
+
+  try {
+    return await withTenantTx(pool, ctx, async (tx) => {
+      const row = await selectFull(tx, ctx.tenantId, id);
+      return row === undefined ? null : toRecord(row, id, key);
+    });
+  } catch (error) {
+    throw mapJournalError(error);
+  }
+}
+
+async function listForRunCall(
+  pool: TenantPool,
+  ctx: TenantContext,
+  runId: string,
+  page: { afterCreatedAt?: string; afterCallId?: string; limit: number },
+): Promise<CallRecord[]> {
+  if (typeof runId !== "string" || !RUN_ID_PATTERN.test(runId)) {
+    throw invalidField("runId");
+  }
+  const { after, limit } = validatePage(page);
+
+  try {
+    return await withTenantTx(pool, ctx, async (tx) => {
+      const params: unknown[] = [ctx.tenantId, runId];
+      const where: string[] = ["tenant_id = $1", "run_id = $2"];
+      if (after !== null) {
+        params.push(after.at);
+        const atParam = params.length;
+        params.push(after.id);
+        const idParam = params.length;
+        where.push(
+          `(created_at > $${atParam}::timestamptz OR (created_at = $${atParam}::timestamptz AND call_id COLLATE "C" > $${idParam}))`,
+        );
+      }
+      params.push(limit);
+      const { rows } = await tx.query<FullRow>(
+        `SELECT ${FULL_COLUMNS}
+           FROM ursitoare.llm_call
+          WHERE ${where.join(" AND ")}
+          ORDER BY created_at ASC, call_id COLLATE "C" ASC
+          LIMIT $${params.length}`,
+        params,
+      );
+      return rows.map((row) => toRecord(row, row.call_id, keyOf(row)));
+    });
+  } catch (error) {
+    throw mapJournalError(error);
+  }
+}
+
 export function createLlmJournal(pool: TenantPool): LlmJournal {
   return {
     begin: (ctx, input) => beginCall(pool, ctx, input),
     complete: (ctx, input) => completeCall(pool, ctx, input),
     fail: (ctx, input) => failCall(pool, ctx, input),
-    get: () => Promise.reject(new Error("not implemented")),
-    listForRun: () => Promise.reject(new Error("not implemented")),
+    get: (ctx, callId) => getCall(pool, ctx, callId),
+    listForRun: (ctx, runId, page) => listForRunCall(pool, ctx, runId, page),
   };
 }
