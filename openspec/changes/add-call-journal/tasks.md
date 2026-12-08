@@ -2,7 +2,7 @@ Tests follow `test-plan.md` (price, id, migration, journal) and `test-plan-route
 
 ## 1. The price
 
-- [ ] 1.1 Write `src/llm/price.test.ts` (scenario "Cost is exact, rounded up and refused when it cannot be stored": rows P1 to P9) first, then implement `priceOf` in `src/llm/price.ts` (BigInt, `ceil`, `RangeError`).
+- [x] 1.1 Write `src/llm/price.test.ts` (scenario "Cost is exact, rounded up and refused when it cannot be stored": rows P1 to P9) first, then implement `priceOf` in `src/llm/price.ts` (BigInt, `ceil`, `RangeError`).
 
 ## 2. The call id and the error class
 
