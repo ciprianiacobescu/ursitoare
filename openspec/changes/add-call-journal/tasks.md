@@ -18,7 +18,7 @@ Tests follow `test-plan.md` (price, id, migration, journal) and `test-plan-route
 
 ## 5. complete and fail
 
-- [ ] 5.1 Write `src/llm/journal-end.db.test.ts` (scenario "Usage, cost and sums are stored and a repeat is a no-op": rows C1 to C8, B10, B12 and X2) first, then implement `complete`, `fail` and the retry of a `failed` row in `begin` (design decision 5).
+- [x] 5.1 Write `src/llm/journal-end.db.test.ts` (scenario "Usage, cost and sums are stored and a repeat is a no-op": rows C1 to C8, B10, B12 and X2) first, then implement `complete`, `fail` and the retry of a `failed` row in `begin` (design decision 5).
 
 ## 6. begin on a received row
 

@@ -3,7 +3,8 @@
 import type { QueryResultRow } from "pg";
 
 import { TenancyError, withTenantTx } from "../tenancy/index.ts";
-import type { TenantContext, TenantPool } from "../tenancy/index.ts";
+import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
+import { priceOf } from "./price.ts";
 import type { Price } from "./price.ts";
 
 export type { Price } from "./price.ts";
@@ -153,12 +154,25 @@ export interface LlmJournal {
 const RUN_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 const DIGEST_PATTERN = /^[0-9a-f]{64}$/;
 const TAINT_LABEL_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
+const ERROR_CODE_PATTERN = /^[A-Z][A-Z0-9_]{0,63}$/;
+const INTEGER_PART_PATTERN = /^(?:0|[1-9][0-9]*)$/;
 const MAX_TAINT_LABELS = 8;
 const MAX_MODEL_ALIAS = 64;
 const MAX_PROVIDER_ID = 32;
 const MAX_SNAPSHOT = 128;
 
-const SELECT_ROW = `SELECT state, model_alias, provider_id, snapshot_resolved, attempts, reissue_count
+const SELECT_ROW = `SELECT state, request_digest, model_alias, provider_id, snapshot_resolved, attempts,
+       reissue_count
+  FROM ursitoare.llm_call
+ WHERE tenant_id = $1 AND call_id = $2`;
+
+const SELECT_FULL = `SELECT run_id, state, request_digest, request_ref, response_ref, response_digest,
+       model_alias, provider_id, snapshot_resolved, snapshot_reported,
+       input_tokens::text AS input_tokens, output_tokens::text AS output_tokens,
+       cost_micros::text AS cost_micros, currency, taint, attempts, reissue_count, supersedes,
+       decision_id, error_code,
+       to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS created_at,
+       to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS updated_at
   FROM ursitoare.llm_call
  WHERE tenant_id = $1 AND call_id = $2`;
 
@@ -176,13 +190,54 @@ const UPDATE_REISSUE = `UPDATE ursitoare.llm_call
        reissue_count = reissue_count + 1, updated_at = $6
  WHERE tenant_id = $1 AND call_id = $2`;
 
+const UPDATE_RETRY = `UPDATE ursitoare.llm_call
+   SET state = 'sent', request_digest = $3, request_ref = $4, attempts = $5::jsonb,
+       error_code = NULL, updated_at = $6
+ WHERE tenant_id = $1 AND call_id = $2`;
+
+const UPDATE_COMPLETE = `UPDATE ursitoare.llm_call
+   SET state = 'received', response_ref = $3, response_digest = $4, snapshot_reported = $5,
+       input_tokens = $6, output_tokens = $7, cost_micros = $8, currency = $9,
+       attempts = $10::jsonb, decision_id = $11, updated_at = $12
+ WHERE tenant_id = $1 AND call_id = $2`;
+
+const UPDATE_FAIL = `UPDATE ursitoare.llm_call
+   SET state = 'failed', error_code = $3, decision_id = $4, attempts = $5::jsonb, updated_at = $6
+ WHERE tenant_id = $1 AND call_id = $2`;
+
 interface BeginRow extends QueryResultRow {
   state: string;
+  request_digest: string;
   model_alias: string;
   provider_id: string;
   snapshot_resolved: string;
   attempts: CallAttempt[];
   reissue_count: number;
+}
+
+interface FullRow extends QueryResultRow {
+  run_id: string;
+  state: JournalState;
+  request_digest: string;
+  request_ref: string | null;
+  response_ref: string | null;
+  response_digest: string | null;
+  model_alias: string;
+  provider_id: string;
+  snapshot_resolved: string;
+  snapshot_reported: string | null;
+  input_tokens: string | null;
+  output_tokens: string | null;
+  cost_micros: string | null;
+  currency: string | null;
+  taint: string[];
+  attempts: CallAttempt[];
+  reissue_count: number;
+  supersedes: string | null;
+  decision_id: string | null;
+  error_code: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 function invalidField(field: string): JournalError {
@@ -313,6 +368,354 @@ function mapJournalError(error: unknown): unknown {
   return new JournalError("JOURNAL_UNAVAILABLE", "the journal is unavailable", { reason });
 }
 
+function parseIntegerPart(part: string, min: number): number {
+  if (!INTEGER_PART_PATTERN.test(part)) {
+    throw invalidField("callId");
+  }
+  const value = Number(part);
+  if (!Number.isInteger(value) || value < min || value > MAX_INT) {
+    throw invalidField("callId");
+  }
+  return value;
+}
+
+function parseCallId(value: unknown): CallKey {
+  if (typeof value !== "string") {
+    throw invalidField("callId");
+  }
+  const parts = value.split(":");
+  if (parts.length !== 6) {
+    throw invalidField("callId");
+  }
+  const [lineageId, nodeId, effectSeq, turn, attempt, generation] = parts;
+  if (
+    lineageId === undefined ||
+    nodeId === undefined ||
+    effectSeq === undefined ||
+    turn === undefined ||
+    attempt === undefined ||
+    generation === undefined ||
+    !KEY_PART.test(lineageId) ||
+    !KEY_PART.test(nodeId)
+  ) {
+    throw invalidField("callId");
+  }
+  return {
+    lineageId,
+    nodeId,
+    effectSeq: parseIntegerPart(effectSeq, 0),
+    turn: parseIntegerPart(turn, 0),
+    attempt: parseIntegerPart(attempt, 1),
+    generation: parseIntegerPart(generation, 0),
+  };
+}
+
+function isTokenOrNull(value: unknown): value is number | null {
+  return value === null || (typeof value === "number" && Number.isSafeInteger(value) && value >= 0);
+}
+
+function validateUsage(usage: unknown): {
+  inputTokens: number | null;
+  outputTokens: number | null;
+} {
+  if (typeof usage !== "object" || usage === null) {
+    throw invalidField("usage");
+  }
+  const { inputTokens, outputTokens } = usage as {
+    inputTokens?: unknown;
+    outputTokens?: unknown;
+  };
+  if (!isTokenOrNull(inputTokens) || !isTokenOrNull(outputTokens)) {
+    throw invalidField("usage");
+  }
+  return { inputTokens, outputTokens };
+}
+
+function priceOfOrThrow(
+  usage: { inputTokens: number | null; outputTokens: number | null },
+  price: Price | null,
+): { costMicros: number | null; currency: string | null } {
+  try {
+    return priceOf(usage, price);
+  } catch (error) {
+    if (error instanceof RangeError) {
+      throw invalidField("price");
+    }
+    throw error;
+  }
+}
+
+function validateEnd(input: CallEnd): {
+  id: string;
+  key: CallKey;
+  family: string;
+  usage: { inputTokens: number | null; outputTokens: number | null };
+  priced: { costMicros: number | null; currency: string | null };
+} {
+  if (typeof input !== "object" || input === null) {
+    throw invalidField("callId");
+  }
+  const key = parseCallId(input.callId);
+  const id = callId(key);
+  if (typeof input.requestDigest !== "string" || !DIGEST_PATTERN.test(input.requestDigest)) {
+    throw invalidField("requestDigest");
+  }
+  if (typeof input.responseDigest !== "string" || !DIGEST_PATTERN.test(input.responseDigest)) {
+    throw invalidField("responseDigest");
+  }
+  if (
+    input.responseRef !== null &&
+    (typeof input.responseRef !== "string" || !DIGEST_PATTERN.test(input.responseRef))
+  ) {
+    throw invalidField("responseRef");
+  }
+  if (input.snapshotReported !== null && !textWithin(input.snapshotReported, 1, MAX_SNAPSHOT)) {
+    throw invalidField("snapshotReported");
+  }
+  const usage = validateUsage(input.usage);
+  const priced = priceOfOrThrow(usage, input.price);
+  if (input.decisionId !== null && typeof input.decisionId !== "string") {
+    throw invalidField("decisionId");
+  }
+  if (!validDate(input.at)) {
+    throw invalidField("at");
+  }
+  const family = id.slice(0, id.lastIndexOf(":"));
+  return { id, key, family, usage, priced };
+}
+
+function validateFail(input: {
+  callId: string;
+  errorCode: string;
+  decisionId: string | null;
+  at: Date;
+}): { id: string; family: string } {
+  if (typeof input !== "object" || input === null) {
+    throw invalidField("callId");
+  }
+  const id = callId(parseCallId(input.callId));
+  if (typeof input.errorCode !== "string" || !ERROR_CODE_PATTERN.test(input.errorCode)) {
+    throw invalidField("errorCode");
+  }
+  if (input.decisionId !== null && typeof input.decisionId !== "string") {
+    throw invalidField("decisionId");
+  }
+  if (!validDate(input.at)) {
+    throw invalidField("at");
+  }
+  const family = id.slice(0, id.lastIndexOf(":"));
+  return { id, family };
+}
+
+function notFoundError(id: string): JournalError {
+  return new JournalError("JOURNAL_NOT_FOUND", "the call does not exist", { callId: id });
+}
+
+function supersededError(id: string): JournalError {
+  return new JournalError("JOURNAL_SUPERSEDED", "the call is superseded", { callId: id });
+}
+
+function invalidStateError(): JournalError {
+  return new JournalError("JOURNAL_INVALID", "the call state does not allow this", {
+    reason: "state",
+  });
+}
+
+function mismatchError(id: string, field?: string): JournalError {
+  const details = field === undefined ? { callId: id } : { callId: id, field };
+  return new JournalError("JOURNAL_MISMATCH", "the call fields differ", details);
+}
+
+async function lockFamily(tx: TenantTx, ctx: TenantContext, family: string): Promise<void> {
+  await tx.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [
+    `ursitoare:llm_call:${ctx.tenantId}:${family}`,
+  ]);
+}
+
+async function selectFull(
+  tx: TenantTx,
+  tenantId: string,
+  id: string,
+): Promise<FullRow | undefined> {
+  const { rows } = await tx.query<FullRow>(SELECT_FULL, [tenantId, id]);
+  return rows[0];
+}
+
+function toNumber(value: string | null): number | null {
+  return value === null ? null : Number(value);
+}
+
+function toRecord(row: FullRow, id: string, key: CallKey): CallRecord {
+  return {
+    callId: id,
+    key,
+    runId: row.run_id,
+    state: row.state,
+    requestDigest: row.request_digest,
+    requestRef: row.request_ref,
+    responseRef: row.response_ref,
+    responseDigest: row.response_digest,
+    modelAlias: row.model_alias,
+    providerId: row.provider_id,
+    snapshotResolved: row.snapshot_resolved,
+    snapshotReported: row.snapshot_reported,
+    inputTokens: toNumber(row.input_tokens),
+    outputTokens: toNumber(row.output_tokens),
+    costMicros: toNumber(row.cost_micros),
+    currency: row.currency,
+    taint: row.taint,
+    attempts: row.attempts,
+    reissueCount: row.reissue_count,
+    supersedes: row.supersedes,
+    decisionId: row.decision_id,
+    errorCode: row.error_code,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+function sumReported(values: readonly (number | null)[]): number | null {
+  let sum: number | null = null;
+  for (const value of values) {
+    if (value !== null) {
+      sum = (sum ?? 0) + value;
+    }
+  }
+  return sum;
+}
+
+function lastAttempt(attempts: readonly CallAttempt[]): CallAttempt | undefined {
+  return attempts[attempts.length - 1];
+}
+
+async function completeCall(
+  pool: TenantPool,
+  ctx: TenantContext,
+  input: CallEnd,
+): Promise<CallRecord> {
+  const { id, key, family, usage, priced } = validateEnd(input);
+
+  try {
+    return await withTenantTx(pool, ctx, async (tx) => {
+      await lockFamily(tx, ctx, family);
+      const row = await selectFull(tx, ctx.tenantId, id);
+      if (row === undefined) {
+        throw notFoundError(id);
+      }
+      if (row.state === "superseded") {
+        throw supersededError(id);
+      }
+      if (row.state === "failed") {
+        throw invalidStateError();
+      }
+      if (input.requestDigest !== row.request_digest) {
+        throw mismatchError(id, "request_digest");
+      }
+      if (row.state === "received") {
+        if (input.responseDigest === row.response_digest) {
+          return toRecord(row, id, key);
+        }
+        throw mismatchError(id);
+      }
+
+      const previous = lastAttempt(row.attempts);
+      if (previous === undefined) {
+        throw invalidStateError();
+      }
+      const completed: CallAttempt = {
+        issuedAt: previous.issuedAt,
+        requestDigest: previous.requestDigest,
+        responseDigest: input.responseDigest,
+        inputTokens: usage.inputTokens,
+        outputTokens: usage.outputTokens,
+        costMicros: priced.costMicros,
+        outcome: "received",
+      };
+      const attempts = [...row.attempts.slice(0, -1), completed];
+      const inputTokens = sumReported(attempts.map((attempt) => attempt.inputTokens));
+      const outputTokens = sumReported(attempts.map((attempt) => attempt.outputTokens));
+      const costMicros = sumReported(attempts.map((attempt) => attempt.costMicros));
+      const currency = costMicros === null ? null : priced.currency;
+
+      await tx.query(UPDATE_COMPLETE, [
+        ctx.tenantId,
+        id,
+        input.responseRef,
+        input.responseDigest,
+        input.snapshotReported,
+        inputTokens,
+        outputTokens,
+        costMicros,
+        currency,
+        JSON.stringify(attempts),
+        input.decisionId,
+        input.at,
+      ]);
+
+      const updated = await selectFull(tx, ctx.tenantId, id);
+      if (updated === undefined) {
+        throw notFoundError(id);
+      }
+      return toRecord(updated, id, key);
+    });
+  } catch (error) {
+    throw mapJournalError(error);
+  }
+}
+
+async function failCall(
+  pool: TenantPool,
+  ctx: TenantContext,
+  input: { callId: string; errorCode: string; decisionId: string | null; at: Date },
+): Promise<void> {
+  const { id, family } = validateFail(input);
+
+  try {
+    await withTenantTx(pool, ctx, async (tx) => {
+      await lockFamily(tx, ctx, family);
+      const row = await selectFull(tx, ctx.tenantId, id);
+      if (row === undefined) {
+        throw notFoundError(id);
+      }
+      if (row.state === "superseded") {
+        throw supersededError(id);
+      }
+      if (row.state === "received") {
+        throw invalidStateError();
+      }
+      if (row.state === "failed") {
+        return;
+      }
+
+      const previous = lastAttempt(row.attempts);
+      if (previous === undefined) {
+        throw invalidStateError();
+      }
+      const failed: CallAttempt = {
+        issuedAt: previous.issuedAt,
+        requestDigest: previous.requestDigest,
+        responseDigest: previous.responseDigest,
+        inputTokens: previous.inputTokens,
+        outputTokens: previous.outputTokens,
+        costMicros: previous.costMicros,
+        outcome: "failed",
+      };
+      const attempts = [...row.attempts.slice(0, -1), failed];
+
+      await tx.query(UPDATE_FAIL, [
+        ctx.tenantId,
+        id,
+        input.errorCode,
+        input.decisionId,
+        JSON.stringify(attempts),
+        input.at,
+      ]);
+    });
+  } catch (error) {
+    throw mapJournalError(error);
+  }
+}
+
 async function beginCall(
   pool: TenantPool,
   ctx: TenantContext,
@@ -378,6 +781,35 @@ async function beginCall(
         return { action: "call", callId: id, key, reissue: true, supersedes: null };
       }
 
+      if (row.state === "received") {
+        if (input.requestDigest === row.request_digest) {
+          throw new Error("not implemented");
+        }
+        if (input.onMismatch === "fail") {
+          throw mismatchError(id);
+        }
+        throw new Error("not implemented");
+      }
+
+      if (row.state === "failed") {
+        const field = mismatchField(row, input);
+        if (field !== null) {
+          throw new JournalError("JOURNAL_MISMATCH", "the call fields differ", {
+            callId: id,
+            field,
+          });
+        }
+        await tx.query(UPDATE_RETRY, [
+          ctx.tenantId,
+          id,
+          input.requestDigest,
+          input.requestRef,
+          JSON.stringify([...row.attempts, pending]),
+          input.at,
+        ]);
+        return { action: "call", callId: id, key, reissue: false, supersedes: null };
+      }
+
       throw new Error("not implemented");
     });
   } catch (error) {
@@ -388,8 +820,8 @@ async function beginCall(
 export function createLlmJournal(pool: TenantPool): LlmJournal {
   return {
     begin: (ctx, input) => beginCall(pool, ctx, input),
-    complete: () => Promise.reject(new Error("not implemented")),
-    fail: () => Promise.reject(new Error("not implemented")),
+    complete: (ctx, input) => completeCall(pool, ctx, input),
+    fail: (ctx, input) => failCall(pool, ctx, input),
     get: () => Promise.reject(new Error("not implemented")),
     listForRun: () => Promise.reject(new Error("not implemented")),
   };
