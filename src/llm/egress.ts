@@ -274,7 +274,7 @@ export async function sendCall(
 
   if (stream.status < 200 || stream.status > 299) {
     await stream.cancel().catch(() => undefined);
-    throw new Error("not implemented");
+    throw statusFailure(stream.status);
   }
 
   return {
@@ -294,13 +294,43 @@ export async function callProvider(
   return sendCall(deps, prepared, send);
 }
 
-function gatewayFailure(error: unknown): unknown {
-  if (error instanceof GatewayError && error.code === "GATEWAY_INVALID") {
-    return new LlmError("LLM_REQUEST_INVALID", "llm request was refused", {
-      reason: error.details["reason"] ?? "invalid",
+function statusFailure(status: number): LlmError {
+  if (status === 401 || status === 403) {
+    return new LlmError("LLM_PROVIDER_REFUSED", "llm provider refused the request", {
+      status: String(status),
     });
   }
-  return error;
+  if (status === 429) {
+    return new LlmError("LLM_RATE_LIMITED", "llm provider rate limited the request", {
+      status: String(status),
+    });
+  }
+  return new LlmError("LLM_PROVIDER_ERROR", "llm provider returned an error status", {
+    status: String(status),
+  });
+}
+
+function permitError(code: string): boolean {
+  return code === "GATEWAY_PERMIT_MISMATCH" || code === "GATEWAY_PERMIT_FOREIGN";
+}
+
+function gatewayFailure(error: unknown): LlmError {
+  if (error instanceof GatewayError) {
+    if (error.code === "GATEWAY_INVALID") {
+      return new LlmError("LLM_REQUEST_INVALID", "llm request was refused", {
+        reason: error.details["reason"] ?? "invalid",
+      });
+    }
+    const stage =
+      error.details["stage"] ??
+      (error.code === "GATEWAY_TOKEN_REFUSED"
+        ? "token"
+        : permitError(error.code)
+          ? "permit"
+          : "gateway");
+    return new LlmError("LLM_UNAVAILABLE", "llm call is unavailable", { stage });
+  }
+  return new LlmError("LLM_UNAVAILABLE", "llm call is unavailable", { stage: "send" });
 }
 
 function sendOptions(send: SendOptions): { signal?: AbortSignal; limits?: Partial<StreamLimits> } {
@@ -308,6 +338,21 @@ function sendOptions(send: SendOptions): { signal?: AbortSignal; limits?: Partia
   if (send.signal !== undefined) options.signal = send.signal;
   if (send.limits !== undefined) options.limits = send.limits;
   return options;
+}
+
+function eventFailure(error: unknown): LlmError {
+  if (error instanceof LlmError) {
+    return error;
+  }
+  if (error instanceof GatewayError) {
+    if (error.code === "GATEWAY_RESPONSE_TOO_LARGE") {
+      return new LlmError("LLM_STREAM_INVALID", "llm stream is invalid", { reason: "too_large" });
+    }
+    return new LlmError("LLM_UNAVAILABLE", "llm call is unavailable", {
+      stage: error.details["stage"] ?? "body",
+    });
+  }
+  return new LlmError("LLM_UNAVAILABLE", "llm call is unavailable", { stage: "body" });
 }
 
 async function* streamEvents(
@@ -318,6 +363,8 @@ async function* streamEvents(
     for await (const event of adapter.events(stream.body)) {
       yield event;
     }
+  } catch (error) {
+    throw eventFailure(error);
   } finally {
     await stream.cancel().catch(() => undefined);
   }

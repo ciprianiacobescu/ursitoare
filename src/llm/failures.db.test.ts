@@ -173,7 +173,7 @@ function emptyBody(control: StreamControl): ReadableStream<Uint8Array> {
 
 function bodyWithBytes(control: StreamControl, bytes: Uint8Array): ReadableStream<Uint8Array> {
   let sent = false;
-  return new ReadableStream<Uint8Array>({
+  return new ReadableStream({ type: "bytes",
     pull(controller) {
       control.pulls += 1;
       if (sent) {

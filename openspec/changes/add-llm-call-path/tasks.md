@@ -22,4 +22,4 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 6. Statuses and failures
 
-- [ ] 6.1 Write `src/llm/failures.db.test.ts` first ("Each status and each gateway or stream failure maps to its code and stage" (`C-70a0fdc2`), rows F1 to F9), then add the status mapping, the other gateway-error mappings and the guarded `events` generator to `sendCall` (design decisions 3, 6 and 7). Run `pnpm run test src/llm/failures.db.test.ts`, `pnpm run test src/llm/send.db.test.ts` and `pnpm run test test/arch/repo.test.ts`
+- [x] 6.1 Write `src/llm/failures.db.test.ts` first ("Each status and each gateway or stream failure maps to its code and stage" (`C-70a0fdc2`), rows F1 to F9), then add the status mapping, the other gateway-error mappings and the guarded `events` generator to `sendCall` (design decisions 3, 6 and 7). Run `pnpm run test src/llm/failures.db.test.ts`, `pnpm run test src/llm/send.db.test.ts` and `pnpm run test test/arch/repo.test.ts`
