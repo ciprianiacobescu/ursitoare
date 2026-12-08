@@ -114,6 +114,7 @@ function partitionWindow(): string[] {
     ...monthNames("audit_event"),
     ...monthNames("event"),
     ...monthNames("policy_decision"),
+    ...monthNames("llm_call"),
     ...steps,
   ].sort();
 }
