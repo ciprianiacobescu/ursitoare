@@ -1,0 +1,211 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/llm/profile-ref.ts",
+      "src/authoring/format/catalogue.ts",
+      "test/support/profile-ref-vectors.ts",
+      "test/support/profile-ref-parity.test.ts",
+      "src",
+      "src/llm/profile-catalogue.ts",
+      "src/api/grant-routes.ts",
+      "src/grants/store.ts",
+      "src/registry/catalogue.test.ts",
+      "src/authoring/format/catalogue.test.ts",
+      "src/authoring/validate/whole.test.ts",
+      "src/main.flows.test.ts",
+      "src/api/flow-versions.test.ts",
+      "src/authoring/format/doc-terms.test.ts",
+      "test/arch",
+      "web",
+      "e2e",
+      "src/registry/index.ts",
+      "src/authoring/format/index.ts",
+      "src/llm/index.ts",
+      "src/main.ts",
+      "docs/authoring/format.md",
+      "src/main.profiles.test.ts",
+      "src/authoring/format/profile-ref.test.ts",
+      "src/authoring/validate/l2-profile.test.ts",
+      "src/authoring/validate/l2.ts",
+      "src/registry/catalogue-profiles.test.ts",
+      "src/registry/catalogue.ts",
+      "src/llm/profile-catalogue.db.test.ts",
+      "src/authoring/format/format-doc-profile.test.ts",
+      "**/^[a-z][a-z0-9_-]{0,63}@[a-z][a-z0-9_-]{0,31}$",
+      "**/whole.test.ts",
+      "**/model_alias*",
+      "**/[",
+      "**/index.ts",
+      "module api",
+      "module authoring",
+      "module docs",
+      "module grants",
+      "module llm",
+      "module main",
+      "module main.flows.test",
+      "module main.profiles.test",
+      "module registry",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/authoring/format.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-validation/.l4/ledger/r-20261208T1630Z-b668.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-validation/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/authoring/format/catalogue.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/format/format-doc-profile.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/format/index.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/format/profile-ref.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/validate/l2-profile.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/validate/l2.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/profile-catalogue.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/profile-catalogue.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.profiles.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/catalogue-profiles.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/catalogue.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/profile-ref-parity.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/authoring/format/catalogue.ts, src/authoring/format/index.ts, src/authoring/validate/l2.ts, src/llm/index.ts, src/llm/profile-catalogue.ts and 2 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/authoring/format/catalogue.ts",
+      "src/authoring/format/index.ts",
+      "src/authoring/validate/l2.ts",
+      "src/llm/index.ts",
+      "src/llm/profile-catalogue.ts",
+      "src/main.ts",
+      "src/registry/catalogue.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4042,
+      "passed": 4042,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 19,
+      "new_passed": 19,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

@@ -73,21 +73,62 @@ export type ProfileRef =
   | { kind: "profile_alias"; name: string; alias: string }
   | { kind: "model_profile"; name: string };
 
+const PROFILE_ALIAS_REF = /^([a-z][a-z0-9_-]{0,63})@([a-z][a-z0-9_-]{0,31})$/;
+const MODEL_PROFILE_REF = /^([a-z][a-z0-9_-]{0,63})$/;
+const DEFAULT_PROFILE_KEY = "default@production";
+
 export function parseProfileRef(
-  _text: string,
-  _field: "profile" | "model_profile",
+  text: string,
+  field: "profile" | "model_profile",
 ): ProfileRef | undefined {
-  throw new Error("not implemented");
+  if (typeof text !== "string") {
+    return undefined;
+  }
+
+  if (field === "profile") {
+    const match = PROFILE_ALIAS_REF.exec(text);
+    if (match === null) {
+      return undefined;
+    }
+    return { kind: "profile_alias", name: match[1] as string, alias: match[2] as string };
+  }
+
+  const match = MODEL_PROFILE_REF.exec(text);
+  if (match === null) {
+    return undefined;
+  }
+  return { kind: "model_profile", name: match[1] as string };
 }
 
-export function profileRefKey(_ref: ProfileRef): string {
-  throw new Error("not implemented");
+export function profileRefKey(ref: ProfileRef): string {
+  if (ref.kind === "profile_alias") {
+    return `${ref.name}@${ref.alias}`;
+  }
+  return `${ref.name}@production`;
 }
 
-export function effectiveProfileRef(_node: { profile?: unknown; model_profile?: unknown }): {
+export function effectiveProfileRef(node: { profile?: unknown; model_profile?: unknown }): {
   field: "profile" | "model_profile";
   text: string;
   key: string;
 } {
-  throw new Error("not implemented");
+  if (typeof node.profile === "string") {
+    const parsed = parseProfileRef(node.profile, "profile");
+    return {
+      field: "profile",
+      text: node.profile,
+      key: parsed === undefined ? node.profile : profileRefKey(parsed),
+    };
+  }
+
+  if (typeof node.model_profile === "string") {
+    const parsed = parseProfileRef(node.model_profile, "model_profile");
+    return {
+      field: "model_profile",
+      text: node.model_profile,
+      key: parsed === undefined ? node.model_profile : profileRefKey(parsed),
+    };
+  }
+
+  return { field: "profile", text: DEFAULT_PROFILE_KEY, key: DEFAULT_PROFILE_KEY };
 }

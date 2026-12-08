@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { FastifyInstance } from "fastify";
 import pino from "pino";
 
+import type { Catalogue } from "./authoring/index.ts";
 import type { HealthRegistry, PepDeps, SignalSource } from "./api/index.ts";
 import {
   buildInternalServer,
@@ -49,6 +50,7 @@ import { openDatabase } from "./db/index.ts";
 import type { DurableRuntime } from "./durable/index.ts";
 import { launchDurable } from "./durable/index.ts";
 import { registerOidcRoutes } from "./identity/index.ts";
+import { profileCatalogueExtension } from "./llm/index.ts";
 import {
   bindInterpreter,
   registerRunWorkflow,
@@ -68,6 +70,7 @@ import { loadRegistryCatalogue } from "./registry/index.ts";
 import { createEffectIntents, createRunStore } from "./runs/index.ts";
 import { createWorkerSandbox, poolSize } from "./sandbox/index.ts";
 import type { WorkerSandbox } from "./sandbox/index.ts";
+import type { TenantContext, TenantPool } from "./tenancy/index.ts";
 
 export const VERSION = "0.0.0";
 
@@ -108,6 +111,10 @@ function fatalMessage(error: unknown): string {
     return `startup failed: ${error.message}`;
   }
   return "startup failed";
+}
+
+function profileAwareCatalogue(pool: TenantPool): (ctx: TenantContext) => Promise<Catalogue> {
+  return (ctx) => loadRegistryCatalogue(pool, ctx, profileCatalogueExtension);
 }
 
 async function closePool(sandbox: WorkerSandbox | null, logger: Logger): Promise<void> {
@@ -338,7 +345,12 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       runtime,
       clock: pep.clock,
     });
-  registerFlowRoutes(server, { pool: pep.pool, clock: pep.clock, engineKey: config.engineKey });
+  registerFlowRoutes(server, {
+    pool: pep.pool,
+    clock: pep.clock,
+    engineKey: config.engineKey,
+    catalogueFor: pep.pool === null ? undefined : profileAwareCatalogue(pep.pool),
+  });
   registerOpenApiRoute(server, { version: VERSION });
     await definePublicRoutes(server, "oidc", (scoped) =>
       registerOidcRoutes(scoped, {
@@ -389,8 +401,7 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
     try {
       const store = createRunStore(database.appPool);
       const loadVersion = registryVersionLoader(database.appPool);
-      const catalogueFor: InterpreterDeps["catalogueFor"] = (ctx) =>
-        loadRegistryCatalogue(database.appPool, ctx);
+      const catalogueFor: InterpreterDeps["catalogueFor"] = profileAwareCatalogue(database.appPool);
       let invokerFor: InterpreterDeps["invokerFor"] = testRunInvokers(store);
       if (config.egress !== undefined && runtime !== null) {
         const path = createInvokePath({
