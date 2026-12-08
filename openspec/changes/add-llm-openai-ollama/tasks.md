@@ -27,7 +27,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 7. A leg through the broker and the vault
 
-- [ ] 7.1 Write `test/support/stack/real-provider-run.test.ts` first (scenario "A leg runs through the broker and the vault and each failure is named" (`C-51b29798`), rows G1 to G8, over `startFakeEgress` and `startFakeLlm`), then fill the leg run of `realProviderMain` in `test/support/stack/real-provider.ts`. Run `pnpm run test test/support/stack/real-provider-run.test.ts` and `pnpm run test test/support/stack/real-provider.test.ts`
+- [x] 7.1 Write `test/support/stack/real-provider-run.test.ts` first (scenario "A leg runs through the broker and the vault and each failure is named" (`C-51b29798`), rows G1 to G8, over `startFakeEgress` and `startFakeLlm`), then fill the leg run of `realProviderMain` in `test/support/stack/real-provider.ts`. Run `pnpm run test test/support/stack/real-provider-run.test.ts` and `pnpm run test test/support/stack/real-provider.test.ts`
 
 ## 8. The step, stack test, lists and documents
 
