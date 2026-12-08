@@ -244,3 +244,5 @@
 {"at":"2026-12-08T22:06:52Z","revision":"584efe25dbb8da2c1fd3ea925a40dab8568a046c","type":"unit.integrated","unit":"openspec:add-model-grants"}
 {"at":"2026-12-08T22:06:52Z","attempt":1,"cost_usd":5.04208,"runs":3,"type":"plan.charged","unit":"openspec:add-model-grants"}
 {"at":"2026-12-08T22:09:08Z","branch":"l4/archive/openspec/add-model-grants","head":"7373a1aac8c09eef566d1ec49d2faf2810ce18e8","type":"unit.branch_deleted","unit":"openspec:add-model-grants"}
+{"at":"2026-12-08T22:09:09Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-models-seed"}
+{"at":"2026-12-08T22:09:09Z","run":"r-20261208T2209Z-e311","type":"unit.dispatched","unit":"openspec:add-models-seed"}
