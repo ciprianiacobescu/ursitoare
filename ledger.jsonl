@@ -192,3 +192,5 @@
 {"at":"2026-12-08T07:11:14Z","revision":"60e2e7c900a0a7a4e9b255609c1093e2708eb378","type":"unit.integrated","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T07:11:14Z","attempt":1,"cost_usd":3.099347,"runs":5,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T07:13:37Z","branch":"l4/archive/openspec/add-llm-openai-ollama","head":"aaeb8569c7cb64dc2b30d25075a671f3da2aee9f","type":"unit.branch_deleted","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T07:13:39Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-call-journal"}
+{"at":"2026-12-08T07:13:39Z","run":"r-20261208T0713Z-1943","type":"unit.dispatched","unit":"openspec:add-call-journal"}
