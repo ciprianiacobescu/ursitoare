@@ -8,7 +8,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 - [x] 2.1 Write `src/authoring/validate/l2-profile.test.ts` first ("A profile reference is checked in L2 against name@alias" (`C-db5f6eb7`), rows L1 to L9), then extend the `profile` helper of `src/authoring/validate/l2.ts` (design decision 3). Run `pnpm run test src/authoring/validate/l2-profile.test.ts` and `pnpm run test src/authoring/validate/whole.test.ts` (frozen)
 - [x] 2.2 Write `src/registry/catalogue-profiles.test.ts` first ("Fed profile references answer modelProfile and a failing extension rejects the load" (`C-13d6546d`), rows K1 to K5), then give `registryCatalogue` and `loadRegistryCatalogue` of `src/registry/catalogue.ts` their third parameter (design decision 2). Run `pnpm run test src/registry/catalogue-profiles.test.ts` and `pnpm run test src/registry/catalogue.test.ts` (frozen)
-- [ ] 2.3 Write `src/llm/profile-catalogue.db.test.ts` first ("A profile alias reaches the catalogue at once and only in its own tenant" (`C-71475604`), rows X1 to X3), then fill `profileCatalogueExtension` in `src/llm/profile-catalogue.ts` and add its export line to `src/llm/index.ts`. Run `pnpm run test src/llm/profile-catalogue.db.test.ts`
+- [x] 2.3 Write `src/llm/profile-catalogue.db.test.ts` first ("A profile alias reaches the catalogue at once and only in its own tenant" (`C-71475604`), rows X1 to X3), then fill `profileCatalogueExtension` in `src/llm/profile-catalogue.ts` and add its export line to `src/llm/index.ts`. Run `pnpm run test src/llm/profile-catalogue.db.test.ts`
 
 ## 3. Main and the document
 

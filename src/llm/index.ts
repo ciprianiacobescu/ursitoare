@@ -3,6 +3,7 @@
 
 export type { ProfileRefCopy } from "./profile-ref.ts";
 export { effectiveProfileKey, parseProfileRefCopy } from "./profile-ref.ts";
+export { profileCatalogueExtension } from "./profile-catalogue.ts";
 export type {
   ConfirmationReader,
   PinnedProfile,
