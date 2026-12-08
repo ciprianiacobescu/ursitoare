@@ -24,6 +24,7 @@ export interface ApproversByRole {
 
 export interface LlmArgs {
   model_profile?: string;
+  model_alias?: string;
   tools?: string[];
 }
 

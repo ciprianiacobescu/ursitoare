@@ -1,6 +1,5 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import type { JsonSchema } from "../tools/index.ts";
+import { LlmError } from "./errors.ts";
 import type { LlmProviderKind } from "./providers.ts";
 
 export interface LlmMessage {
@@ -44,6 +43,44 @@ export interface LlmProvider {
   events(body: ReadableStream<Uint8Array>): AsyncIterable<LlmEvent>;
 }
 
-export async function collectEvents(_events: AsyncIterable<LlmEvent>): Promise<LlmResult> {
-  throw new Error("not implemented");
+export async function collectEvents(events: AsyncIterable<LlmEvent>): Promise<LlmResult> {
+  let text = "";
+  let snapshotReported: string | null = null;
+  let inputTokens = 0;
+  let outputTokens = 0;
+  let inputSeen = false;
+  let outputSeen = false;
+  let stopReason: string | null = null;
+
+  for await (const event of events) {
+    switch (event.type) {
+      case "text":
+        text += event.delta;
+        break;
+      case "snapshot":
+        snapshotReported = event.model;
+        break;
+      case "usage":
+        if (event.inputTokens !== null) {
+          inputTokens = event.inputTokens;
+          inputSeen = true;
+        }
+        if (event.outputTokens !== null) {
+          outputTokens = event.outputTokens;
+          outputSeen = true;
+        }
+        break;
+      case "stop":
+        stopReason = event.reason;
+        break;
+      case "error":
+        throw new LlmError("LLM_STREAM_INVALID", "provider error event", { reason: "error_event" });
+    }
+  }
+
+  if (stopReason === null) {
+    throw new LlmError("LLM_STREAM_INVALID", "provider stream ended without a stop", { reason: "no_stop" });
+  }
+  const usage = inputSeen && outputSeen ? { inputTokens, outputTokens } : null;
+  return { text, snapshotReported, usage, stopReason };
 }

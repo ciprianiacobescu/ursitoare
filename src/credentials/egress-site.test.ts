@@ -22,6 +22,7 @@ test("C-0c230dcb the credentials module is one inventoried egress site", () => {
   assert.deepEqual(
     checkEgressSites(readSnapshot(), [
       "src/credentials/vault-call.ts",
+      "src/llm/egress.ts",
       "src/main.ts",
       "src/runtimes/invoke/request.ts",
       "src/tools/mcp/discover.ts",

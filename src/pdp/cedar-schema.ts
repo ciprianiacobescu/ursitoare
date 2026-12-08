@@ -56,7 +56,7 @@ const SCHEMA_ENTITIES = [
 ];
 
 const SCHEMA_TYPES_AFTER_TOOL_ARGS = [
-  "type LlmArgs = { model_profile?: String, tools?: Set<String> };",
+  "type LlmArgs = { model_profile?: String, model_alias?: String, tools?: Set<String> };",
   "type FlowCapabilities = { reads_untrusted: Bool, reads_private: Bool, has_send_or_pay: Bool };",
 ];
 
