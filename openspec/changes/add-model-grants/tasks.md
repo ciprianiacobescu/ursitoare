@@ -4,7 +4,7 @@
 
 ## 2. The compile function
 
-- [ ] 2.1 Write `src/llm/alias-grants-compile.test.ts` first (scenarios "An active grant compiles to one permit and a revoked one to null" and "An unsafe identifier is refused and the compiled text loads and is read as written": rows C1 to C6, with `invokeLlmRequest` of `src/llm/request.ts`), then implement `compileAliasGrant` and the identifier patterns in `src/llm/alias-grants.ts` (design decisions 2 and 3). Run `pnpm run test src/llm/alias-grants-compile.test.ts`.
+- [x] 2.1 Write `src/llm/alias-grants-compile.test.ts` first (scenarios "An active grant compiles to one permit and a revoked one to null" and "An unsafe identifier is refused and the compiled text loads and is read as written": rows C1 to C6, with `invokeLlmRequest` of `src/llm/request.ts`), then implement `compileAliasGrant` and the identifier patterns in `src/llm/alias-grants.ts` (design decisions 2 and 3). Run `pnpm run test src/llm/alias-grants-compile.test.ts`.
 
 ## 3. The store, the provider and the effect of a deploy
 
