@@ -4,7 +4,7 @@
  * `./graph.ts`.
  */
 
-import { escapePointer, parseVersionedRef, requiredSuccessorFields, successorFields } from "../format/index.ts";
+import { escapePointer, parseProfileRef, parseVersionedRef, requiredSuccessorFields, successorFields } from "../format/index.ts";
 import type { Catalogue, JsonSchema } from "../format/index.ts";
 import type { BlockDef, FlowSignature, SuccessorField } from "../format/index.ts";
 import { buildEdges, findCycles, reachableFrom } from "./graph.ts";
@@ -90,10 +90,19 @@ export function checkL2(doc: unknown, catalogue: Catalogue, s: Sink): void {
   };
 
   const profile = (id: string, node: Record<string, unknown>): void => {
-    const ref = node.model_profile;
-    if (ref === undefined) return;
-    if (typeof ref !== "string" || catalogue.modelProfile(ref) === undefined) {
-      s.err("L2", "L2_UNKNOWN_MODEL_PROFILE", id, nodePath(id, "/model_profile"), `model profile "${String(ref)}" does not exist`);
+    const modelRef = node.model_profile;
+    if (modelRef !== undefined && (typeof modelRef !== "string" || catalogue.modelProfile(modelRef) === undefined)) {
+      s.err("L2", "L2_UNKNOWN_MODEL_PROFILE", id, nodePath(id, "/model_profile"), `model profile "${String(modelRef)}" does not exist`);
+    }
+
+    const aliasRef = node.profile;
+    if (aliasRef === undefined) return;
+    if (typeof aliasRef !== "string" || parseProfileRef(aliasRef, "profile") === undefined) {
+      s.err("L2", "L2_UNKNOWN_MODEL_PROFILE", id, nodePath(id, "/profile"), `profile "${String(aliasRef)}" must be name@alias`);
+      return;
+    }
+    if (catalogue.modelProfile(aliasRef) === undefined) {
+      s.err("L2", "L2_UNKNOWN_MODEL_PROFILE", id, nodePath(id, "/profile"), `profile "${aliasRef}" does not exist`);
     }
   };
 
