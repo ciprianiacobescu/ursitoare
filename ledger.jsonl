@@ -183,3 +183,5 @@
 {"at":"2026-12-08T03:42:50Z","by":"harness","reason":"the cause is gone: openspec:add-llm-openai-ollama is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-08T03:42:52Z","attempt":1,"cost_usd":2.162812,"runs":4,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T03:42:52Z","run":"r-20261208T0342Z-958b","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T06:23:25Z","attempt":1,"cost_usd":3.099347,"runs":5,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T06:23:25Z","run":"r-20261208T0623Z-9a8d","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
