@@ -6,7 +6,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 2. The capability table
 
-- [ ] 2.1 Write `src/llm/capabilities.test.ts` first (scenario "The table answers by longest prefix and a missing capability is refused" (`C-74ad6e65`), rows K1 to K7), then fill `capabilitiesOf` and `assertCapabilities` in `src/llm/capabilities.ts`. Run `pnpm run test src/llm/capabilities.test.ts`
+- [x] 2.1 Write `src/llm/capabilities.test.ts` first (scenario "The table answers by longest prefix and a missing capability is refused" (`C-74ad6e65`), rows K1 to K7), then fill `capabilitiesOf` and `assertCapabilities` in `src/llm/capabilities.ts`. Run `pnpm run test src/llm/capabilities.test.ts`
 
 ## 3. The Chat Completions adapter
 
