@@ -229,3 +229,5 @@
 {"at":"2026-12-08T18:46:55Z","revision":"4b7444b3ec42200c070e0f9964c9001b523084a5","type":"unit.integrated","unit":"openspec:add-profile-validation"}
 {"at":"2026-12-08T18:46:55Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-profile-validation"}
 {"at":"2026-12-08T18:48:57Z","branch":"l4/archive/openspec/add-profile-validation","head":"5f6fa41c5da75156781ca5811b4560e11fedec41","type":"unit.branch_deleted","unit":"openspec:add-profile-validation"}
+{"at":"2026-12-08T18:48:59Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-model-grants"}
+{"at":"2026-12-08T18:48:59Z","run":"r-20261208T1848Z-e4d6","type":"unit.dispatched","unit":"openspec:add-model-grants"}
