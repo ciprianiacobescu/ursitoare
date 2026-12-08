@@ -43,7 +43,13 @@ export type {
   Catalogue,
   ProfileRef,
 } from "./catalogue.ts";
-export { emptyCatalogue, parseVersionedRef } from "./catalogue.ts";
+export {
+  emptyCatalogue,
+  parseVersionedRef,
+  parseProfileRef,
+  profileRefKey,
+  effectiveProfileRef,
+} from "./catalogue.ts";
 export type { FormatErrorCode, ParseError } from "./errors.ts";
 export { FORMAT_ERROR_CODES, FormatError } from "./errors.ts";
 export type { FlowFormat, ParseLimits, ParseResult } from "./parse.ts";
