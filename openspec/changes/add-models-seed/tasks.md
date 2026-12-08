@@ -10,7 +10,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 3. A repeated seed and a row already present
 
-- [ ] 3.1 Write `test/support/e2e-stack/models-seed-repeat.test.ts` first (scenario "A second seed changes nothing and a row already present is kept" (`C-0b195ba6`), rows E1 and E2), then add to `seed` the reads that decide which rows are absent (design decision 5). Run `pnpm run test test/support/e2e-stack/models-seed-repeat.test.ts`, `pnpm run test test/support/e2e-stack/models-seed.test.ts` and `pnpm run test test/support/e2e-stack/stack.durable.test.ts`
+- [x] 3.1 Write `test/support/e2e-stack/models-seed-repeat.test.ts` first (scenario "A second seed changes nothing and a row already present is kept" (`C-0b195ba6`), rows E1 and E2), then add to `seed` the reads that decide which rows are absent (design decision 5). Run `pnpm run test test/support/e2e-stack/models-seed-repeat.test.ts`, `pnpm run test test/support/e2e-stack/models-seed.test.ts` and `pnpm run test test/support/e2e-stack/stack.durable.test.ts`
 
 ## 4. The README
 
