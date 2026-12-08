@@ -2,6 +2,7 @@
 // another module imports it.
 
 export type { ProfileRefCopy } from "./profile-ref.ts";
+export { effectiveProfileKey, parseProfileRefCopy } from "./profile-ref.ts";
 export type {
   ConfirmationReader,
   PinnedProfile,
@@ -9,15 +10,29 @@ export type {
   ProfileErrorCode,
   PinDeps,
 } from "./profiles.ts";
+export { ProfileError, pinsFor, resolveProfile } from "./profiles.ts";
 export type {
   ModelAliasInput,
   ModelAliasVersionRecord,
   ModelAliasRecord,
 } from "./model-store.ts";
+export {
+  addModelAliasVersionTx,
+  createModelAliasTx,
+  getModelAlias,
+  listModelAliases,
+  moveModelAliasTx,
+} from "./model-store.ts";
 export type {
   ProfileVersionInput,
   ProfileVersionRecord,
   ProfileRecord,
+} from "./profile-store.ts";
+export {
+  createProfileVersionTx,
+  getProfile,
+  listProfiles,
+  moveProfileAliasTx,
 } from "./profile-store.ts";
 export type { LlmMessage, LlmRequest, BuiltRequest, LlmEvent, LlmResult, LlmProvider } from "./types.ts";
 export { collectEvents } from "./types.ts";

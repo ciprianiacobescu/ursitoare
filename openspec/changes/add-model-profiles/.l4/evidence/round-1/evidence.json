@@ -1,0 +1,244 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/llm/profile-ref.ts",
+      "test/support/stack/reset-template.test.ts",
+      "src/runs/store/schema.test.ts",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "src/main.runs.test.ts",
+      "src/db/prepare.test.ts",
+      "test/arch",
+      "web",
+      "e2e",
+      "src/llm/index.ts",
+      "src/llm/price.ts",
+      "src/llm/profile-ref.test.ts",
+      "src/llm/profile-schema.db.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/db/migrations/0670_model_profiles.sql",
+      "src/runs/store/run-pins.db.test.ts",
+      "src/llm/model-store.db.test.ts",
+      "src/llm/profiles.ts",
+      "src/llm/model-store.ts",
+      "src/llm/profile-store.db.test.ts",
+      "src/llm/profile-store.ts",
+      "src/llm/profiles.db.test.ts",
+      "test/support/profile-pins.db.test.ts",
+      "src/runs/index.ts",
+      "src/api/index.ts",
+      "**/[]",
+      "**/llm.*",
+      "**/isolation.test.ts",
+      "**/validate.ts",
+      "**/[",
+      "**/index.ts",
+      "**/schema.test.ts",
+      "module api",
+      "module db",
+      "module llm",
+      "module main.conventions.test",
+      "module main.runs.test",
+      "module runs",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-model-profiles/.l4/ledger/r-20261208T1247Z-6133.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-model-profiles/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/db/migrations/0670_model_profiles.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/model-store.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/model-store.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/profile-ref.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/profile-ref.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/profile-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/profile-store.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/profile-store.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/profiles.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/profiles.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runs/store/memory-store.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "module `runs` is named in the spec"
+      },
+      {
+        "path": "src/runs/store/run-pins.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runs/store/run-repository.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "module `runs` is named in the spec"
+      },
+      {
+        "path": "src/runs/store/types.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "module `runs` is named in the spec"
+      },
+      {
+        "path": "src/runs/store/validate.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/profile-pins.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/llm/index.ts, src/llm/model-store.ts, src/llm/profile-ref.ts, src/llm/profile-store.ts, src/llm/profiles.ts and 4 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/llm/index.ts",
+      "src/llm/model-store.ts",
+      "src/llm/profile-ref.ts",
+      "src/llm/profile-store.ts",
+      "src/llm/profiles.ts",
+      "src/runs/store/memory-store.ts",
+      "src/runs/store/run-repository.ts",
+      "src/runs/store/types.ts",
+      "src/runs/store/validate.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4023,
+      "passed": 4023,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 22,
+      "new_passed": 22,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
