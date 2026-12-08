@@ -2,6 +2,7 @@
 // another module imports it.
 
 export type { ProfileRefCopy } from "./profile-ref.ts";
+export { effectiveProfileKey, parseProfileRefCopy } from "./profile-ref.ts";
 export type {
   ConfirmationReader,
   PinnedProfile,

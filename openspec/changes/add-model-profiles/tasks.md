@@ -2,7 +2,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 1. The reference rule
 
-- [ ] 1.1 Write `src/llm/profile-ref.test.ts` first ("The llm copy of the reference rule parses and keys the listed texts" (`C-892eba39`), rows F1 to F4), then fill `src/llm/profile-ref.ts` (design decision 2) and add its export lines to `src/llm/index.ts`. Run `pnpm run test src/llm/profile-ref.test.ts`
+- [x] 1.1 Write `src/llm/profile-ref.test.ts` first ("The llm copy of the reference rule parses and keys the listed texts" (`C-892eba39`), rows F1 to F4), then fill `src/llm/profile-ref.ts` (design decision 2) and add its export lines to `src/llm/index.ts`. Run `pnpm run test src/llm/profile-ref.test.ts`
 
 ## 2. The migration and the run pin
 
