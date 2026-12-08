@@ -232,3 +232,4 @@
 {"at":"2026-12-08T18:48:59Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-model-grants"}
 {"at":"2026-12-08T18:48:59Z","run":"r-20261208T1848Z-e4d6","type":"unit.dispatched","unit":"openspec:add-model-grants"}
 {"at":"2026-12-08T18:52:56Z","detail":"awaiting_human: no new answers (open: Q-001)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-model-grants"}
+{"at":"2026-12-08T18:56:41Z","by":"harness","reason":"the cause is gone: openspec:add-model-grants is awaiting_human","type":"plan.resumed"}
