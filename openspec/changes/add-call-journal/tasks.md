@@ -6,7 +6,7 @@ Tests follow `test-plan.md` (price, id, migration, journal) and `test-plan-route
 
 ## 2. The call id and the error class
 
-- [ ] 2.1 Write `src/llm/call-id.test.ts` (scenario "A key gives one id and a bad part gives a field name": rows I1 to I14) first, then implement `callId` and `JournalError` in `src/llm/journal.ts` (design decisions 2 and 7; the `Price` re-export line).
+- [x] 2.1 Write `src/llm/call-id.test.ts` (scenario "A key gives one id and a bad part gives a field name": rows I1 to I14) first, then implement `callId` and `JournalError` in `src/llm/journal.ts` (design decisions 2 and 7; the `Price` re-export line).
 
 ## 3. The migration
 
