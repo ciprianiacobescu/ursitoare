@@ -209,3 +209,5 @@
 {"at":"2026-12-08T12:45:43Z","revision":"b7f4bf2d5254eb9ca7ec18d0ebe90f125dda02f9","type":"unit.integrated","unit":"openspec:add-call-journal"}
 {"at":"2026-12-08T12:45:43Z","attempt":1,"cost_usd":0.463173,"runs":5,"type":"plan.charged","unit":"openspec:add-call-journal"}
 {"at":"2026-12-08T12:47:36Z","branch":"l4/archive/openspec/add-call-journal","head":"ce8fe4b4b413b681ec78fb05017dbad2b8bc94f7","type":"unit.branch_deleted","unit":"openspec:add-call-journal"}
+{"at":"2026-12-08T12:47:37Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-model-profiles"}
+{"at":"2026-12-08T12:47:37Z","run":"r-20261208T1247Z-6133","type":"unit.dispatched","unit":"openspec:add-model-profiles"}
