@@ -239,3 +239,4 @@
 {"at":"2026-12-08T18:59:47Z","run":"r-20261208T1859Z-d8c1","type":"unit.dispatched","unit":"openspec:add-model-grants"}
 {"at":"2026-12-08T22:00:00Z","head":"2e7884e120ec23c1ae2bc005d773b7881f8e8e6d","pr":247,"target_before":"5f6fa41c5da75156781ca5811b4560e11fedec41","type":"unit.merge_requested","unit":"openspec:add-model-grants"}
 {"at":"2026-12-08T22:00:05Z","ci":"not_run","head":"2e7884e120ec23c1ae2bc005d773b7881f8e8e6d","merge_commit":"584efe25dbb8da2c1fd3ea925a40dab8568a046c","method":"squash","pr":247,"raced":false,"type":"unit.merged","unit":"openspec:add-model-grants"}
+{"at":"2026-12-08T22:00:10Z","branch":"l4/openspec/add-model-grants","head":"2e7884e120ec23c1ae2bc005d773b7881f8e8e6d","type":"unit.branch_deleted","unit":"openspec:add-model-grants"}
