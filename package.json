@@ -12,7 +12,7 @@
     "build": "tsc -p tsconfig.build.json && pnpm -r --if-present --filter=!ursitoare run build",
     "typecheck": "tsc -p tsconfig.json --noEmit && pnpm -r --if-present --filter=!ursitoare run typecheck",
     "lint": "eslint --max-warnings=0 .",
-    "test": "mkdir -p .l4-out && node --test --test-timeout=120000 --test-global-setup=test/support/global-setup.ts --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./tools/node-test-junit.mjs --test-reporter-destination=.l4-out/junit.xml \"src/**/*.test.ts\" \"test/**/*.test.ts\" \"web/src/**/*.test.ts\"",
+    "test": "node tools/run-tests.mjs",
     "e2e:setup": "uv sync --project e2e --frozen",
     "e2e:serve": "node test/support/e2e-stack/main.ts",
     "e2e": "e2e/.venv/bin/python -m pytest e2e --junitxml=.l4-out/e2e-junit.xml --tracing retain-on-failure --screenshot only-on-failure"

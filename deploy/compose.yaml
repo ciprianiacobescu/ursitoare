@@ -158,7 +158,7 @@ services:
       start_period: 10s
 
   mintkey-proxy:
-    image: ghcr.io/welikecode/mintkey-proxy-plugin:sha-8766937@sha256:290571d9f98d155384367401fafb270de83d9fee4fa91f40594307f45b8c9305
+    image: ghcr.io/welikecode/mintkey-proxy-plugin:sha-0181c94@sha256:6b67af020f71601969ba8a13087cc155587a1919c1477d92883733b563418947
     restart: unless-stopped
     mem_limit: 128m
     networks: [mintkey, egress]
