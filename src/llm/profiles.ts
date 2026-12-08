@@ -40,11 +40,14 @@ export type ProfileErrorCode =
   | "PROFILE_EXISTS";
 
 export class ProfileError extends Error {
-  declare readonly code: ProfileErrorCode;
-  declare readonly details: Readonly<Record<string, string>>;
+  readonly code: ProfileErrorCode;
+  readonly details: Readonly<Record<string, string>>;
 
-  constructor(_code: ProfileErrorCode, message: string, _details?: Record<string, string>) {
+  constructor(code: ProfileErrorCode, message: string, details?: Record<string, string>) {
     super(message);
+    this.name = "ProfileError";
+    this.code = code;
+    this.details = details ?? {};
   }
 }
 

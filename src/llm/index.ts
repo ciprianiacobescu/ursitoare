@@ -10,10 +10,18 @@ export type {
   ProfileErrorCode,
   PinDeps,
 } from "./profiles.ts";
+export { ProfileError } from "./profiles.ts";
 export type {
   ModelAliasInput,
   ModelAliasVersionRecord,
   ModelAliasRecord,
+} from "./model-store.ts";
+export {
+  addModelAliasVersionTx,
+  createModelAliasTx,
+  getModelAlias,
+  listModelAliases,
+  moveModelAliasTx,
 } from "./model-store.ts";
 export type {
   ProfileVersionInput,

@@ -11,7 +11,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. The stores
 
-- [ ] 3.1 Write `src/llm/model-store.db.test.ts` first ("A model alias is created, versioned, moved, read and refused with its events and one number per version" (`C-3a10a509`), rows S1 to S6, R1 to R5, C1), then fill `ProfileError` in `src/llm/profiles.ts` and `src/llm/model-store.ts` (design decision 4) and add their export lines to `src/llm/index.ts`. Run `pnpm run test src/llm/model-store.db.test.ts`
+- [x] 3.1 Write `src/llm/model-store.db.test.ts` first ("A model alias is created, versioned, moved, read and refused with its events and one number per version" (`C-3a10a509`), rows S1 to S6, R1 to R5, C1), then fill `ProfileError` in `src/llm/profiles.ts` and `src/llm/model-store.ts` (design decision 4) and add their export lines to `src/llm/index.ts`. Run `pnpm run test src/llm/model-store.db.test.ts`
 - [ ] 3.2 Write `src/llm/profile-store.db.test.ts` first ("Profile versions and aliases are written, a first binding is stored at once, a refusal writes nothing and versions are numbered apart" (`C-4b907d0f`), rows P1 to P7, Q1 to Q4, C2), then fill `src/llm/profile-store.ts` and add its export lines to `src/llm/index.ts`. Run `pnpm run test src/llm/profile-store.db.test.ts`
 
 ## 4. The resolver and the pins
