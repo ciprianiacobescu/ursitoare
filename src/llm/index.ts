@@ -10,7 +10,7 @@ export type {
   ProfileErrorCode,
   PinDeps,
 } from "./profiles.ts";
-export { ProfileError } from "./profiles.ts";
+export { ProfileError, pinsFor, resolveProfile } from "./profiles.ts";
 export type {
   ModelAliasInput,
   ModelAliasVersionRecord,
