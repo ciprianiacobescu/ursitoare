@@ -45,6 +45,7 @@ Edit `src/llm/openai-chat-events.test.ts`: (1) in `mapped` replace `return settl
 ## Q-002: src/llm/ollama-build.test.ts:64 - rq() sends free-model-x but the expected bodies require tinyllama
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): the reply was discarded: names the frozen path src/llm/ollama-build.test.ts of task 5.1; only the clarifier suggestion may unfreeze it
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-08T03:32Z by hy4, run r-20261208T0239Z-be0c, task 5.1
