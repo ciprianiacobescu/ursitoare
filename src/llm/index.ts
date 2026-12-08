@@ -22,7 +22,13 @@ export type {
 export type { LlmMessage, LlmRequest, BuiltRequest, LlmEvent, LlmResult, LlmProvider } from "./types.ts";
 export { collectEvents } from "./types.ts";
 export { parseSse } from "./sse.ts";
+export { parseNdjson } from "./ndjson.ts";
+export { capabilitiesOf, assertCapabilities } from "./capabilities.ts";
+export type { ModelCapabilities } from "./capabilities.ts";
 export { anthropicProvider } from "./anthropic.ts";
+export { openaiChatProvider } from "./openai-chat.ts";
+export { openaiResponsesProvider } from "./openai-responses.ts";
+export { ollamaProvider } from "./ollama.ts";
 export { defaultAdapters } from "./adapters.ts";
 export type { AdapterTable } from "./adapters.ts";
 export { invokeLlmRequest } from "./request.ts";

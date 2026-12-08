@@ -19,7 +19,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 ## 5. The Ollama adapter, the table and the index
 
 - [x] 5.1 Write `src/llm/ollama-build.test.ts` first (scenario "The Ollama request is exact and a bad request is refused" (`C-19f9928c`), rows OB1 to OB6 and V1 to V4) and `src/llm/ollama-events.test.ts` ("The Ollama lines map to snapshot, text, usage and stop" (`C-f9ae4427`), rows OV1 to OV5), then fill `ollamaProvider` in `src/llm/ollama.ts`. Run `pnpm run test src/llm/ollama-build.test.ts` and `pnpm run test src/llm/ollama-events.test.ts`
-- [ ] 5.2 Write `src/llm/adapters-table.test.ts` first (scenario "The adapter table holds the four kinds and the index exports the names" (`C-ad105f96`), rows T1 and T2), then give `defaultAdapters` in `src/llm/adapters.ts` its three new entries and add the export lines of `src/llm/index.ts` (`parseNdjson`, `capabilitiesOf`, `assertCapabilities`, the three providers, `export type { ModelCapabilities }`). Run `pnpm run test src/llm/adapters-table.test.ts`, then `pnpm run test src/llm/prepare.db.test.ts` and `pnpm run test src/llm/send.db.test.ts`
+- [x] 5.2 Write `src/llm/adapters-table.test.ts` first (scenario "The adapter table holds the four kinds and the index exports the names" (`C-ad105f96`), rows T1 and T2), then give `defaultAdapters` in `src/llm/adapters.ts` its three new entries and add the export lines of `src/llm/index.ts` (`parseNdjson`, `capabilitiesOf`, `assertCapabilities`, the three providers, `export type { ModelCapabilities }`). Run `pnpm run test src/llm/adapters-table.test.ts`, then `pnpm run test src/llm/prepare.db.test.ts` and `pnpm run test src/llm/send.db.test.ts`
 
 ## 6. The entry: legs, modes, verdict
 
