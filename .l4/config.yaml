@@ -82,14 +82,23 @@ odd:
   - tools/**
 
 sandbox:
-  # 2026-12-08 (delegate, owner ask "make it move fast"): OpenCode 1 installs @opencode-ai/plugin into its config folder
-  # at every start. L4 gives each agent step an empty home, so the npm cache was always cold, and that install held one
-  # CPU and 1.1 to 3.3 GB for the first 100 to 115 s of all 8 OpenCode steps of run 47980763497 (3 to 5 tool calls in
-  # the first 2 min). With ~/.npm read-only the install fails within a second (a warning) and the agent goes on: the
-  # plugins are off anyway (`--pure`). Measured in a container with 1.18.34: 60 s and 1.5 GB before, 24 s and 0.6 GB
-  # after (20 s of both is a sleep), same tool results. npx of a package that is not installed fails in a step now.
+  # 2026-12-08 (delegate, owner ask "make it move fast"): OpenCode 1 npm-installs @opencode-ai/plugin into its config
+  # folder at every start. L4 gives each agent step an empty npm cache (`npm_config_cache`), so the install held one CPU
+  # and 1.1 to 3.3 GB for the first 100 to 140 s of every OpenCode step. The plugins are off anyway (`--pure`).
+  # Both keys are needed: without `npm` in `caches` (L4's defaults otherwise) npm falls back to ~/.npm, and that is
+  # read-only, so the install fails at once and the agent goes on. tool_paths alone (418b121a) changed nothing in CI
+  # (run 48008806484). Measured in a container with 1.18.34, twice each: 60 s and 1.9-2.1 GB with L4's npm cache, 24 s
+  # and 0.6 GB like this (20 s of each is a sleep), same tool results. l4.yml makes sure ~/.npm exists. `npx` of a
+  # package that is not installed fails in a step.
   tool_paths:
   - ~/.npm
+  caches:
+    uv: {path: "$L4_CACHE/units/{unit}/cache/uv", env: UV_CACHE_DIR}
+    pip: {path: "$L4_CACHE/units/{unit}/cache/pip", env: PIP_CACHE_DIR}
+    go: {path: "$L4_CACHE/units/{unit}/cache/go", env: GOMODCACHE}
+    gobuild: {path: "$L4_CACHE/units/{unit}/cache/gobuild", env: GOCACHE}
+    pnpm: {path: "$L4_CACHE/units/{unit}/cache/pnpm", env: pnpm_config_store_dir}
+    playwright: {path: "$L4_CACHE/shared/ms-playwright", env: PLAYWRIGHT_BROWSERS_PATH, read_only: true}
 
 profiles:
   # Cheap first, Claude last (owner decision 2026-10-25). Secrets: OPENCODE_API_KEY, CLAUDE_CODE_OAUTH_TOKEN,
