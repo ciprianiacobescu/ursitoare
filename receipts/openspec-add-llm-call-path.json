@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-08T01:24:11Z",
+  "integrated_revision": "3ea98d1f158a477c09e2ab405671c424dfa36098",
+  "merge_commit": "3ea98d1f158a477c09e2ab405671c424dfa36098",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 237,
+  "receipt_id": "m9/openspec:add-llm-call-path/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "097710d52cc8ef6242565d974eebf931cd6657f3",
+  "spec_digest": "71444101f17e61ae",
+  "target": "main",
+  "unit_id": "openspec:add-llm-call-path"
+}

@@ -169,3 +169,6 @@
 {"at":"2026-12-08T01:17:39Z","head":"097710d52cc8ef6242565d974eebf931cd6657f3","pr":237,"target_before":"abe7d01dbd72c3dc74f0653be7b87e1e6f5b024c","type":"unit.merge_requested","unit":"openspec:add-llm-call-path"}
 {"at":"2026-12-08T01:17:44Z","ci":"not_run","head":"097710d52cc8ef6242565d974eebf931cd6657f3","merge_commit":"3ea98d1f158a477c09e2ab405671c424dfa36098","method":"squash","pr":237,"raced":false,"type":"unit.merged","unit":"openspec:add-llm-call-path"}
 {"at":"2026-12-08T01:17:49Z","branch":"l4/openspec/add-llm-call-path","head":"097710d52cc8ef6242565d974eebf931cd6657f3","type":"unit.branch_deleted","unit":"openspec:add-llm-call-path"}
+{"at":"2026-12-08T01:24:11Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"3ea98d1f158a477c09e2ab405671c424dfa36098","status":"pass","type":"unit.postcheck","unit":"openspec:add-llm-call-path"}
+{"at":"2026-12-08T01:24:11Z","revision":"3ea98d1f158a477c09e2ab405671c424dfa36098","type":"unit.integrated","unit":"openspec:add-llm-call-path"}
+{"at":"2026-12-08T01:24:11Z","attempt":1,"cost_usd":3.221364,"runs":8,"type":"plan.charged","unit":"openspec:add-llm-call-path"}
