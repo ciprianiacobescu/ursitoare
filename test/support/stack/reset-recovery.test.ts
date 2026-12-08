@@ -109,13 +109,13 @@ test("C-fe275e04 an interrupted reset recovers at the next start", async (t) => 
     [roles.code, roles.stdout, roles.stderr],
     [0, "database: created\nroles: created ursitoare_owner ursitoare_app\n", ""],
   );
-  const counts = /^migrations: 25 applied; partitions: (\d+); dbos: ready\n$/.exec(prepare.stdout);
+  const counts = /^migrations: 26 applied; partitions: (\d+); dbos: ready\n$/.exec(prepare.stdout);
   assert.ok(counts !== null, `db-prepare prints its counts: ${prepare.stdout}`);
   assert.equal(prepare.code, 0);
   assert.equal(prepare.stderr, "");
 
   const template = await attempt(() => prepareTemplate(deps));
-  assert.deepEqual(answerOf(template), { created: true, applied: 25 });
+  assert.deepEqual(answerOf(template), { created: true, applied: 26 });
   const reset = await attempt(() => resetEngineDatabase(deps));
   assert.deepEqual(answerOf(reset), { engineRestarted: false });
 
@@ -150,7 +150,7 @@ test("C-fe275e04 an interrupted reset recovers at the next start", async (t) => 
   assert.deepEqual([prepareAgain.code, prepareAgain.stdout, prepareAgain.stderr], [0, prepare.stdout, ""]);
 
   const rebuilt = await attempt(() => prepareTemplate(deps));
-  assert.deepEqual(answerOf(rebuilt), { created: true, applied: 25 });
+  assert.deepEqual(answerOf(rebuilt), { created: true, applied: 26 });
 
   const marker = new pg.Client({
     host: "127.0.0.1",
