@@ -29,13 +29,16 @@ jobs:
     # The forge token and the agent credentials are secrets of this GitHub Environment;
     # repository secrets resolve too. Set ci.github_environment to null in .l4/config.yaml to leave it out.
     environment: "l4"
-    timeout-minutes: 180
+    # 2026-12-08 (delegate, owner ask "make it move fast"): 350 instead of L4's default 180 (GitHub's limit is 360). Each
+    # new run costs about 12 min of setup and baseline tests, and run 48062979766 reached its deadline in the judge call,
+    # so 30 min of verification ran again. Keep L4_JOB_TIMEOUT_MINUTES the same.
+    timeout-minutes: 350
     concurrency:
       group: l4
       cancel-in-progress: false
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      L4_JOB_TIMEOUT_MINUTES: "180"
+      L4_JOB_TIMEOUT_MINUTES: "350"
       L4_BASE_BRANCH: "main"
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
