@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-08T18:46:55Z",
+  "integrated_revision": "4b7444b3ec42200c070e0f9964c9001b523084a5",
+  "merge_commit": "4b7444b3ec42200c070e0f9964c9001b523084a5",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 245,
+  "receipt_id": "m9/openspec:add-profile-validation/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "2aaf11968fed0a09ca247399d6e9d2ecd7ae6d21",
+  "spec_digest": "ba91ea8d06620734",
+  "target": "main",
+  "unit_id": "openspec:add-profile-validation"
+}
