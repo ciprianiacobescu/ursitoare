@@ -14,7 +14,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 4. The Responses adapter
 
-- [ ] 4.1 Write `src/llm/openai-responses-build.test.ts` first (scenario "The Responses request is exact and a bad request is refused" (`C-f5f2d0cd`), rows RB1 to RB5 and V1 to V4) and `src/llm/openai-responses-events.test.ts` ("The Responses events map to snapshot, text, usage and stop" (`C-6f1fef33`), rows RV1 to RV5), then fill `openaiResponsesProvider` in `src/llm/openai-responses.ts`. Run `pnpm run test src/llm/openai-responses-build.test.ts` and `pnpm run test src/llm/openai-responses-events.test.ts`
+- [x] 4.1 Write `src/llm/openai-responses-build.test.ts` first (scenario "The Responses request is exact and a bad request is refused" (`C-f5f2d0cd`), rows RB1 to RB5 and V1 to V4) and `src/llm/openai-responses-events.test.ts` ("The Responses events map to snapshot, text, usage and stop" (`C-6f1fef33`), rows RV1 to RV5), then fill `openaiResponsesProvider` in `src/llm/openai-responses.ts`. Run `pnpm run test src/llm/openai-responses-build.test.ts` and `pnpm run test src/llm/openai-responses-events.test.ts`
 
 ## 5. The Ollama adapter, the table and the index
 
