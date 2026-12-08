@@ -13,7 +13,6 @@ const HO = {
   accept: "application/x-ndjson",
 };
 
-const FREE = "free-model-x";
 const TINY = "tinyllama";
 const QW = "qwen3:0.6b";
 
@@ -60,7 +59,7 @@ function requestInvalid(field: string, reason: string): (error: unknown) => bool
 
 function rq(over: Partial<LlmRequest> = {}): LlmRequest {
   return {
-    model: FREE,
+    model: TINY,
     system: "S-A",
     messages: [{ role: "user", content: "U-A" }],
     maxTokens: 64,
