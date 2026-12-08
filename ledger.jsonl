@@ -185,3 +185,4 @@
 {"at":"2026-12-08T03:42:52Z","run":"r-20261208T0342Z-958b","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T06:23:25Z","attempt":1,"cost_usd":3.099347,"runs":5,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T06:23:25Z","run":"r-20261208T0623Z-9a8d","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T07:04:37Z","head":"c7984155e7df17803b6b446f3cf0c42ade525c5a","pr":239,"target_before":"c39441f49ab3d88817aefe1291f92c1b54c16faa","type":"unit.merge_requested","unit":"openspec:add-llm-openai-ollama"}
