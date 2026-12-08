@@ -30,7 +30,7 @@ Tests follow `test-plan.md` (price, id, migration, journal) and `test-plan-route
 
 ## 8. The route
 
-- [ ] 8.1 Write `src/api/llm-call-routes.db.test.ts` (scenarios "Alice reads the calls of her run, page by page, with exact views" and "The route refuses a stranger, a bad cursor and a missing key or pool": rows H1 to H9) first, then implement `toLlmCallView` and `registerLlmCallRoutes` in `src/api/llm-call-routes.ts` (design decision 9) and add the value export lines `registerLlmCallRoutes` and `toLlmCallView` to `src/api/index.ts` and `callId`, `createLlmJournal`, `JournalError` and `priceOf` to `src/llm/index.ts`, with the type-only `export type` line for the journal and price types (those of `src/api/index.ts` are scaffolded).
+- [x] 8.1 Write `src/api/llm-call-routes.db.test.ts` (scenarios "Alice reads the calls of her run, page by page, with exact views" and "The route refuses a stranger, a bad cursor and a missing key or pool": rows H1 to H9) first, then implement `toLlmCallView` and `registerLlmCallRoutes` in `src/api/llm-call-routes.ts` (design decision 9) and add the value export lines `registerLlmCallRoutes` and `toLlmCallView` to `src/api/index.ts` and `callId`, `createLlmJournal`, `JournalError` and `priceOf` to `src/llm/index.ts`, with the type-only `export type` line for the journal and price types (those of `src/api/index.ts` are scaffolded).
 
 ## 9. Main and the document
 
