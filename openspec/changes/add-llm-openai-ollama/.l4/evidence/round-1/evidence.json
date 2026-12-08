@@ -1,0 +1,308 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/llm/build-common.ts",
+      "test/support/stack/conformance.ts",
+      "docs/testing.md",
+      ".stack-e2e/real-llm.json",
+      ".stack-e2e/secrets/real_llm_<leg>_key",
+      "test/support/stack/entry-points.test.ts",
+      "test/support/stack/real-provider.ts",
+      "test/arch/modules.test.ts",
+      "test/arch/repo.test.ts",
+      "http://host.docker.internal",
+      "src/llm/index.ts",
+      "scripts/stack-e2e.d/46-real-provider.sh",
+      "src/llm/ndjson.test.ts",
+      "src/llm/ndjson.ts",
+      "src/llm/capabilities.test.ts",
+      "src/llm/capabilities.ts",
+      "src/llm/openai-chat-build.test.ts",
+      "src/llm/openai-chat-events.test.ts",
+      "src/llm/openai-chat.ts",
+      "src/llm/openai-responses-build.test.ts",
+      "src/llm/openai-responses-events.test.ts",
+      "src/llm/openai-responses.ts",
+      "src/llm/ollama-build.test.ts",
+      "src/llm/ollama-events.test.ts",
+      "src/llm/ollama.ts",
+      "src/llm/adapters-table.test.ts",
+      "src/llm/adapters.ts",
+      "test/support/stack/real-provider.test.ts",
+      "test/support/stack/real-provider-run.test.ts",
+      "test/support/stack/real-provider-entry.test.ts",
+      "e2e/test_stack_conformance.py",
+      "**/exit11.ts",
+      "**/steps.test.ts",
+      "**/[",
+      "module .stack-e2e",
+      "module docs",
+      "module e2e",
+      "module http:",
+      "module llm",
+      "module scripts",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/testing.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "e2e/test_stack_conformance.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "openspec/changes/add-llm-openai-ollama/.l4/ledger/r-20261208T0126Z-f9be.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-openai-ollama/.l4/ledger/r-20261208T0221Z-e5fe.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-openai-ollama/.l4/ledger/r-20261208T0239Z-be0c.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-openai-ollama/.l4/ledger/r-20261208T0342Z-958b.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-openai-ollama/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-openai-ollama/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "scripts/stack-e2e.d/46-real-provider.sh",
+        "module": "scripts",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/adapters-table.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/adapters.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/build-common.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/capabilities.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/capabilities.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/ndjson.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/ndjson.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/ollama-build.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/ollama-events.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/ollama.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/openai-chat-build.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/openai-chat-events.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/openai-chat.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/openai-responses-build.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/openai-responses-events.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/openai-responses.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/entry-points.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/real-provider-entry.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/real-provider-run.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/real-provider.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/real-provider.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: scripts/stack-e2e.d/46-real-provider.sh, src/llm/adapters.ts, src/llm/build-common.ts, src/llm/capabilities.ts, src/llm/index.ts and 5 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "scripts/stack-e2e.d/46-real-provider.sh",
+      "src/llm/adapters.ts",
+      "src/llm/build-common.ts",
+      "src/llm/capabilities.ts",
+      "src/llm/index.ts",
+      "src/llm/ndjson.ts",
+      "src/llm/ollama.ts",
+      "src/llm/openai-chat.ts",
+      "src/llm/openai-responses.ts",
+      "test/support/stack/real-provider.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3949,
+      "passed": 3949,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 77,
+      "new_passed": 77,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
