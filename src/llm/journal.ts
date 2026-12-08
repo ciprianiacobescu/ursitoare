@@ -1,5 +1,8 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
+import type { QueryResultRow } from "pg";
+
+import { TenancyError, withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import type { Price } from "./price.ts";
 
@@ -147,6 +150,247 @@ export interface LlmJournal {
   ): Promise<CallRecord[]>;
 }
 
-export function createLlmJournal(_pool: TenantPool): LlmJournal {
-  throw new Error("not implemented");
+const RUN_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
+const DIGEST_PATTERN = /^[0-9a-f]{64}$/;
+const TAINT_LABEL_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
+const MAX_TAINT_LABELS = 8;
+const MAX_MODEL_ALIAS = 64;
+const MAX_PROVIDER_ID = 32;
+const MAX_SNAPSHOT = 128;
+
+const SELECT_ROW = `SELECT state, model_alias, provider_id, snapshot_resolved, attempts, reissue_count
+  FROM ursitoare.llm_call
+ WHERE tenant_id = $1 AND call_id = $2`;
+
+const RUN_EXISTS = "SELECT 1 FROM ursitoare.run WHERE tenant_id = $1 AND run_id = $2";
+
+const INSERT_ROW = `INSERT INTO ursitoare.llm_call (
+  tenant_id, call_id, created_at, run_id, lineage_id, node_id, effect_seq, turn, attempt,
+  generation, state, request_digest, request_ref, model_alias, provider_id, snapshot_resolved,
+  taint, attempts, reissue_count, supersedes, decision_id, error_code, updated_at
+) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'sent', $11, $12, $13, $14, $15,
+          $16::text[], $17::jsonb, 0, NULL, NULL, NULL, $3)`;
+
+const UPDATE_REISSUE = `UPDATE ursitoare.llm_call
+   SET state = 'reissued', request_digest = $3, request_ref = $4, attempts = $5::jsonb,
+       reissue_count = reissue_count + 1, updated_at = $6
+ WHERE tenant_id = $1 AND call_id = $2`;
+
+interface BeginRow extends QueryResultRow {
+  state: string;
+  model_alias: string;
+  provider_id: string;
+  snapshot_resolved: string;
+  attempts: CallAttempt[];
+  reissue_count: number;
+}
+
+function invalidField(field: string): JournalError {
+  return new JournalError("JOURNAL_INVALID", `invalid journal field: ${field}`, { field });
+}
+
+function textWithin(value: unknown, min: number, max: number): value is string {
+  return (
+    typeof value === "string" &&
+    value.length >= min &&
+    value.length <= max &&
+    value.isWellFormed() &&
+    !value.includes("\u0000")
+  );
+}
+
+function validDate(value: unknown): value is Date {
+  return value instanceof Date && !Number.isNaN(value.getTime());
+}
+
+function readLabels(taint: CallBegin["taint"]): readonly string[] {
+  if (taint === undefined) {
+    return [];
+  }
+  if (!Array.isArray(taint) || taint.length > MAX_TAINT_LABELS) {
+    throw invalidField("taint");
+  }
+  for (const label of taint) {
+    if (typeof label !== "string" || !TAINT_LABEL_PATTERN.test(label)) {
+      throw invalidField("taint");
+    }
+  }
+  return taint;
+}
+
+function sortedLabels(labels: readonly string[]): string[] {
+  return [...new Set([...labels, "extracted"])].sort();
+}
+
+function attemptOf(at: Date, requestDigest: string): CallAttempt {
+  return {
+    issuedAt: at.toISOString(),
+    requestDigest,
+    responseDigest: null,
+    inputTokens: null,
+    outputTokens: null,
+    costMicros: null,
+    outcome: "pending",
+  };
+}
+
+function validateBegin(input: CallBegin): {
+  callId: string;
+  family: string;
+  labels: string[];
+} {
+  if (typeof input !== "object" || input === null) {
+    throw invalidField("runId");
+  }
+  if (typeof input.runId !== "string" || !RUN_ID_PATTERN.test(input.runId)) {
+    throw invalidField("runId");
+  }
+  const id = callId(input.key);
+  if (typeof input.requestDigest !== "string" || !DIGEST_PATTERN.test(input.requestDigest)) {
+    throw invalidField("requestDigest");
+  }
+  if (
+    input.requestRef !== null &&
+    (typeof input.requestRef !== "string" || !DIGEST_PATTERN.test(input.requestRef))
+  ) {
+    throw invalidField("requestRef");
+  }
+  if (!textWithin(input.modelAlias, 1, MAX_MODEL_ALIAS)) {
+    throw invalidField("modelAlias");
+  }
+  if (!textWithin(input.providerId, 1, MAX_PROVIDER_ID)) {
+    throw invalidField("providerId");
+  }
+  if (!textWithin(input.snapshotResolved, 1, MAX_SNAPSHOT)) {
+    throw invalidField("snapshotResolved");
+  }
+  if (input.onMismatch !== "fail" && input.onMismatch !== "live") {
+    throw invalidField("onMismatch");
+  }
+  if (!validDate(input.at)) {
+    throw invalidField("at");
+  }
+  const labels = sortedLabels(readLabels(input.taint));
+  const family = id.slice(0, id.lastIndexOf(":"));
+  return { callId: id, family, labels };
+}
+
+function mismatchField(row: BeginRow, input: CallBegin): string | null {
+  if (row.model_alias !== input.modelAlias) {
+    return "modelAlias";
+  }
+  if (row.provider_id !== input.providerId) {
+    return "providerId";
+  }
+  if (row.snapshot_resolved !== input.snapshotResolved) {
+    return "snapshotResolved";
+  }
+  return null;
+}
+
+function databaseErrorCode(error: unknown): string | undefined {
+  if (typeof error !== "object" || error === null || !("code" in error)) {
+    return undefined;
+  }
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" ? code : undefined;
+}
+
+function mapJournalError(error: unknown): unknown {
+  if (error instanceof JournalError || error instanceof TenancyError) {
+    return error;
+  }
+  const code = databaseErrorCode(error);
+  if (code === "23503") {
+    return new JournalError("JOURNAL_INVALID", "the run does not exist", { field: "runId" });
+  }
+  if (code === "U6601") {
+    return new JournalError("JOURNAL_INVALID", "the state transition is not allowed", {
+      reason: "state",
+    });
+  }
+  const reason = code !== undefined && code.length === 5 ? code : "unknown";
+  return new JournalError("JOURNAL_UNAVAILABLE", "the journal is unavailable", { reason });
+}
+
+async function beginCall(
+  pool: TenantPool,
+  ctx: TenantContext,
+  input: CallBegin,
+): Promise<BeginResult> {
+  const { callId: id, family, labels } = validateBegin(input);
+  const key = input.key;
+  const pending = attemptOf(input.at, input.requestDigest);
+
+  try {
+    return await withTenantTx(pool, ctx, async (tx) => {
+      await tx.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [
+        `ursitoare:llm_call:${ctx.tenantId}:${family}`,
+      ]);
+
+      const run = await tx.query(RUN_EXISTS, [ctx.tenantId, input.runId]);
+      if (run.rowCount === null || run.rowCount === 0) {
+        throw invalidField("runId");
+      }
+
+      const { rows } = await tx.query<BeginRow>(SELECT_ROW, [ctx.tenantId, id]);
+      const row = rows[0];
+
+      if (row === undefined) {
+        await tx.query(INSERT_ROW, [
+          ctx.tenantId,
+          id,
+          input.at,
+          input.runId,
+          key.lineageId,
+          key.nodeId,
+          key.effectSeq,
+          key.turn,
+          key.attempt,
+          key.generation,
+          input.requestDigest,
+          input.requestRef,
+          input.modelAlias,
+          input.providerId,
+          input.snapshotResolved,
+          labels,
+          JSON.stringify([pending]),
+        ]);
+        return { action: "call", callId: id, key, reissue: false, supersedes: null };
+      }
+
+      if (row.state === "sent" || row.state === "reissued") {
+        const field = mismatchField(row, input);
+        if (field !== null) {
+          throw new JournalError("JOURNAL_MISMATCH", "the call fields differ", {
+            callId: id,
+            field,
+          });
+        }
+        await tx.query(UPDATE_REISSUE, [
+          ctx.tenantId,
+          id,
+          input.requestDigest,
+          input.requestRef,
+          JSON.stringify([...row.attempts, pending]),
+          input.at,
+        ]);
+        return { action: "call", callId: id, key, reissue: true, supersedes: null };
+      }
+
+      throw new Error("not implemented");
+    });
+  } catch (error) {
+    throw mapJournalError(error);
+  }
+}
+
+export function createLlmJournal(pool: TenantPool): LlmJournal {
+  return {
+    begin: (ctx, input) => beginCall(pool, ctx, input),
+    complete: () => Promise.reject(new Error("not implemented")),
+    fail: () => Promise.reject(new Error("not implemented")),
+    get: () => Promise.reject(new Error("not implemented")),
+    listForRun: () => Promise.reject(new Error("not implemented")),
+  };
 }

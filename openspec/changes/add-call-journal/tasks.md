@@ -14,7 +14,7 @@ Tests follow `test-plan.md` (price, id, migration, journal) and `test-plan-route
 
 ## 4. begin on a new, sent or reissued key
 
-- [ ] 4.1 Write `src/llm/journal-begin.db.test.ts` (scenarios "A new key is committed at once, with extracted among its labels" and "A second issue keeps both attempts and a mismatched model is refused": rows B1, B2, E1 to E4, X1, B8, B9 and B11) first, then implement `createLlmJournal` with `begin` for no row and for a `sent` or `reissued` row, the validation, the family lock, the labels and the error mapping in `src/llm/journal.ts` (design decisions 3, 4, 6 and 7); the other four methods stay stubs.
+- [x] 4.1 Write `src/llm/journal-begin.db.test.ts` (scenarios "A new key is committed at once, with extracted among its labels" and "A second issue keeps both attempts and a mismatched model is refused": rows B1, B2, E1 to E4, X1, B8, B9 and B11) first, then implement `createLlmJournal` with `begin` for no row and for a `sent` or `reissued` row, the validation, the family lock, the labels and the error mapping in `src/llm/journal.ts` (design decisions 3, 4, 6 and 7); the other four methods stay stubs.
 
 ## 5. complete and fail
 
