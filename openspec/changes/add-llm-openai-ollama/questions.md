@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 3.1 | technical | src/llm/openai-chat-events.test.ts:199,215,278 - CV3, CV4 and CV7 cannot pass against any spec-conforming events() |
-| Q-002 | open | 5.1 | technical | src/llm/ollama-build.test.ts:64 - rq() sends free-model-x but the expected bodies require tinyllama |
+| Q-002 | accepted | 5.1 | technical | src/llm/ollama-build.test.ts:64 - rq() sends free-model-x but the expected bodies require tinyllama |
 <!-- l4:index:end -->
 
 ---
@@ -44,7 +44,7 @@ Edit `src/llm/openai-chat-events.test.ts`: (1) in `mapped` replace `return settl
 
 ## Q-002: src/llm/ollama-build.test.ts:64 - rq() sends free-model-x but the expected bodies require tinyllama
 
-- **Status:** open
+- **Status:** accepted
 - **Escalated by:** the delegate (claude-fable-5-1 via claude-code): the reply was discarded: names the frozen path src/llm/ollama-build.test.ts of task 5.1; only the clarifier suggestion may unfreeze it
 - **Blocking tasks:** 5.1
 - **Kind:** technical
