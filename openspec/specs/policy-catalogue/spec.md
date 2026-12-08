@@ -25,7 +25,7 @@ The Phase-1 policy catalogue on the Cedar engine: the named actions with their t
 - **THEN** they are exactly `["activate_flow","approve_task","emit_audit","invoke_llm","invoke_tool"]` (`ACTIONS.emit_audit` equals `{ cedar: 'action emit_audit appliesTo { principal: User, resource: Tenant, context: {} };', resources: ["Tenant"], capability: false, context: {} }`), and the other 21 entries have `"Tenant"` in `resources`
 
 ### Requirement: The Cedar schema is built from the catalogue
-`buildSchema` SHALL return one Cedar schema text holding the entity types of design.md decision 3 and the fragment of every action in name order, and SHALL accept extra tool argument names with a declared Cedar type.
+`buildSchema` SHALL return one Cedar schema text holding the entity types of design.md decision 3 and the fragment of every action in name order, and SHALL accept extra tool argument names with a declared Cedar type. Its `LlmArgs` type SHALL name the model alias beside the profile: `type LlmArgs = { model_profile?: String, model_alias?: String, tools?: Set<String> };`.
 
 #### Scenario: The default schema loads
 - **WHEN** `createPdp` runs with `schema: buildSchema()` and `policies: []`
@@ -42,6 +42,10 @@ The Phase-1 policy catalogue on the Cedar engine: the named actions with their t
 #### Scenario: Bad tool arguments
 - **WHEN** `toolArgs` has the name `url_host`, `url`, `Bad-Name` or `1a`, the type `"Foo"`, 257 names, or is `null`
 - **THEN** each call throws `PdpError` with code `PDP_OPTIONS_INVALID` and `details.reason` `tool_args`
+
+#### Scenario: The LlmArgs type names the model alias and a policy can read it
+- **WHEN** rows M1 to M4 of `test-plan.md` § Schema rows run: `buildSchema()` is split into lines, the engine loads the tenant policy `t-prod-alias` (`context.args has model_alias && context.args.model_alias == "production"`) and checks the request of row Q1 and the same with the alias `staging`, and the policy texts and `ACTIONS.invoke_llm` are read
+- **THEN** exactly one line is `type LlmArgs = { model_profile?: String, model_alias?: String, tools?: Set<String> };`; the engine loads and answers `allow` with reasons `["t-prod-alias"]` for `production` and `deny` with reasons `[]` for `staging`; `ACTIONS.invoke_llm.cedar` is unchanged and still names `args: LlmArgs`; no policy text of the rows holds a backslash or a `context` that is not followed by `.`
 
 ### Requirement: Principals and tenants become Cedar entities
 `userEntity` and `tenantEntity` SHALL build the principal and tenant entities of the schema with tenant-namespaced ids, and `isPrincipalEntity` SHALL accept only well-formed principals.
