@@ -7815,6 +7815,504 @@
         ]
       }
     },
+    "/api/v1/runs/{runId}/llm-calls": {
+      "get": {
+        "operationId": "get_api_v1_runs_runId_llm_calls",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "runId",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "attempt": {
+                            "type": "number"
+                          },
+                          "attempts": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "costMicros": {
+                                  "type": [
+                                    "null",
+                                    "number"
+                                  ]
+                                },
+                                "inputTokens": {
+                                  "type": [
+                                    "null",
+                                    "number"
+                                  ]
+                                },
+                                "issuedAt": {
+                                  "type": "string"
+                                },
+                                "outcome": {
+                                  "enum": [
+                                    "pending",
+                                    "received",
+                                    "failed"
+                                  ],
+                                  "type": "string"
+                                },
+                                "outputTokens": {
+                                  "type": [
+                                    "null",
+                                    "number"
+                                  ]
+                                },
+                                "requestDigest": {
+                                  "type": "string"
+                                },
+                                "responseDigest": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "issuedAt",
+                                "requestDigest",
+                                "responseDigest",
+                                "inputTokens",
+                                "outputTokens",
+                                "costMicros",
+                                "outcome"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "callId": {
+                            "type": "string"
+                          },
+                          "costMicros": {
+                            "type": [
+                              "null",
+                              "number"
+                            ]
+                          },
+                          "currency": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "decisionId": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "effectSeq": {
+                            "type": "number"
+                          },
+                          "endedAt": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "errorCode": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "generation": {
+                            "type": "number"
+                          },
+                          "inputTokens": {
+                            "type": [
+                              "null",
+                              "number"
+                            ]
+                          },
+                          "modelAlias": {
+                            "type": "string"
+                          },
+                          "nodeId": {
+                            "type": "string"
+                          },
+                          "outputTokens": {
+                            "type": [
+                              "null",
+                              "number"
+                            ]
+                          },
+                          "providerId": {
+                            "type": "string"
+                          },
+                          "reissueCount": {
+                            "type": "number"
+                          },
+                          "requestDigest": {
+                            "type": "string"
+                          },
+                          "responseDigest": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "snapshotReported": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "snapshotResolved": {
+                            "type": "string"
+                          },
+                          "startedAt": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "sent",
+                              "received",
+                              "reissued",
+                              "superseded",
+                              "failed"
+                            ],
+                            "type": "string"
+                          },
+                          "supersedes": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "taint": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "turn": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "callId",
+                          "nodeId",
+                          "effectSeq",
+                          "turn",
+                          "attempt",
+                          "generation",
+                          "state",
+                          "modelAlias",
+                          "providerId",
+                          "snapshotResolved",
+                          "snapshotReported",
+                          "requestDigest",
+                          "responseDigest",
+                          "inputTokens",
+                          "outputTokens",
+                          "costMicros",
+                          "currency",
+                          "taint",
+                          "reissueCount",
+                          "supersedes",
+                          "decisionId",
+                          "errorCode",
+                          "startedAt",
+                          "endedAt",
+                          "attempts"
+                        ],
+                        "type": "object"
+                      },
+                      "properties": {
+                        "attempt": {
+                          "type": "number"
+                        },
+                        "attempts": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "costMicros": {
+                                "type": [
+                                  "null",
+                                  "number"
+                                ]
+                              },
+                              "inputTokens": {
+                                "type": [
+                                  "null",
+                                  "number"
+                                ]
+                              },
+                              "issuedAt": {
+                                "type": "string"
+                              },
+                              "outcome": {
+                                "enum": [
+                                  "pending",
+                                  "received",
+                                  "failed"
+                                ],
+                                "type": "string"
+                              },
+                              "outputTokens": {
+                                "type": [
+                                  "null",
+                                  "number"
+                                ]
+                              },
+                              "requestDigest": {
+                                "type": "string"
+                              },
+                              "responseDigest": {
+                                "type": [
+                                  "null",
+                                  "string"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "issuedAt",
+                              "requestDigest",
+                              "responseDigest",
+                              "inputTokens",
+                              "outputTokens",
+                              "costMicros",
+                              "outcome"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "callId": {
+                          "type": "string"
+                        },
+                        "costMicros": {
+                          "type": [
+                            "null",
+                            "number"
+                          ]
+                        },
+                        "currency": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "decisionId": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "effectSeq": {
+                          "type": "number"
+                        },
+                        "endedAt": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "errorCode": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "generation": {
+                          "type": "number"
+                        },
+                        "inputTokens": {
+                          "type": [
+                            "null",
+                            "number"
+                          ]
+                        },
+                        "modelAlias": {
+                          "type": "string"
+                        },
+                        "nodeId": {
+                          "type": "string"
+                        },
+                        "outputTokens": {
+                          "type": [
+                            "null",
+                            "number"
+                          ]
+                        },
+                        "providerId": {
+                          "type": "string"
+                        },
+                        "reissueCount": {
+                          "type": "number"
+                        },
+                        "requestDigest": {
+                          "type": "string"
+                        },
+                        "responseDigest": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "snapshotReported": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "snapshotResolved": {
+                          "type": "string"
+                        },
+                        "startedAt": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "enum": [
+                            "sent",
+                            "received",
+                            "reissued",
+                            "superseded",
+                            "failed"
+                          ],
+                          "type": "string"
+                        },
+                        "supersedes": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "taint": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "turn": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "array"
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "next_cursor"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Error codes: CURSOR_INVALID, VALIDATION_FAILED"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Error codes: UNAUTHENTICATED"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Error codes: FORBIDDEN"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Error codes: NOT_FOUND"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Error codes: AUTHZ_UNAVAILABLE, ENGINE_KEY_REQUIRED, RUNS_UNAVAILABLE"
+          }
+        },
+        "x-ursitoare-action": "read_run",
+        "x-ursitoare-auth": "session",
+        "x-ursitoare-errors": [
+          "AUTHZ_UNAVAILABLE",
+          "CURSOR_INVALID",
+          "ENGINE_KEY_REQUIRED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "RUNS_UNAVAILABLE",
+          "UNAUTHENTICATED",
+          "VALIDATION_FAILED"
+        ]
+      }
+    },
     "/api/v1/runs/{runId}/payloads/{sha256}": {
       "get": {
         "operationId": "get_api_v1_runs_runId_payloads_sha256",

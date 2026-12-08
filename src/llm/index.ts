@@ -40,7 +40,20 @@ export type {
   SendOptions,
   LlmCallOutcome,
 } from "./egress.ts";
-export type { CallAttempt, CallRecord, JournalState, LlmJournal } from "./journal.ts";
+export type {
+  BeginResult,
+  CallAttempt,
+  CallBegin,
+  CallEnd,
+  CallKey,
+  CallRecord,
+  JournalErrorCode,
+  JournalState,
+  LlmJournal,
+  Price,
+} from "./journal.ts";
+export { callId, createLlmJournal, JournalError } from "./journal.ts";
+export { priceOf } from "./price.ts";
 
 export type { LlmErrorCode } from "./errors.ts";
 export { LlmError } from "./errors.ts";
