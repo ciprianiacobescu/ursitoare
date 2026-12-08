@@ -222,3 +222,4 @@
 {"at":"2026-12-08T16:30:09Z","branch":"l4/archive/openspec/add-model-profiles","head":"79ce49ba0283af9ca607fb02bdd1803d91308f61","type":"unit.branch_deleted","unit":"openspec:add-model-profiles"}
 {"at":"2026-12-08T16:30:11Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-profile-validation"}
 {"at":"2026-12-08T16:30:11Z","run":"r-20261208T1630Z-b668","type":"unit.dispatched","unit":"openspec:add-profile-validation"}
+{"at":"2026-12-08T18:35:45Z","head":"2aaf11968fed0a09ca247399d6e9d2ecd7ae6d21","pr":245,"target_before":"79ce49ba0283af9ca607fb02bdd1803d91308f61","type":"unit.merge_requested","unit":"openspec:add-profile-validation"}
