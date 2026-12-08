@@ -1,0 +1,315 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/llm/egress.ts",
+      "src/llm",
+      "src/llm/errors.ts",
+      "src/llm/providers.ts",
+      "src/gateway/types.ts",
+      "test/arch/egress-sites.test.ts",
+      "src/credentials/egress-site.test.ts",
+      "src/runtimes/invoke/request.test.ts",
+      "src/tools/mcp/egress-site.test.ts",
+      "src/grants/policy-runtime.test.ts",
+      "web",
+      "e2e",
+      "src/llm/index.ts",
+      "\"src/llm/egress.ts\"",
+      "\"src/credentials/vault-call.ts\"",
+      "src/pdp/cedar-schema.test.ts",
+      "src/pdp/emit-audit-catalogue.test.ts",
+      "test/support",
+      "src/llm/sse.test.ts",
+      "src/llm/collect.test.ts",
+      "src/llm/sse.ts",
+      "src/llm/types.ts",
+      "src/llm/anthropic-build.test.ts",
+      "src/llm/anthropic-events.test.ts",
+      "src/llm/anthropic.ts",
+      "src/llm/adapters.ts",
+      "src/llm/request.test.ts",
+      "src/pdp/cedar-schema-llm.test.ts",
+      "src/llm/request.ts",
+      "src/pdp/contexts.ts",
+      "src/pdp/cedar-schema.ts",
+      "src/llm/prepare.db.test.ts",
+      "src/llm/egress-site.test.ts",
+      "src/tools",
+      "src/llm/send.db.test.ts",
+      "src/llm/failures.db.test.ts",
+      "**/egress.ts",
+      "**/LlmArgs.model_alias?",
+      "**/[",
+      "**/[]",
+      "module \"src",
+      "module credentials",
+      "module gateway",
+      "module grants",
+      "module llm",
+      "module pdp",
+      "module runtimes",
+      "module test",
+      "module tools"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-llm-call-path/.l4/ledger/r-20261207T1450Z-c638.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-call-path/.l4/ledger/r-20261207T1540Z-9a19.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-call-path/.l4/ledger/r-20261207T1643Z-b101.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-call-path/.l4/ledger/r-20261207T1957Z-9e43.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-call-path/.l4/ledger/r-20261207T2129Z-9558.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-call-path/.l4/ledger/r-20261207T2329Z-e774.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-call-path/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-call-path/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/credentials/egress-site.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/adapters.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/anthropic-build.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/anthropic-events.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/anthropic.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/collect.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/egress-site.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/egress.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/failures.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/prepare.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/request.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/request.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/send.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/sse.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/sse.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/types.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/cedar-schema-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/pdp/cedar-schema.ts",
+        "module": "pdp",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/contexts.ts",
+        "module": "pdp",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/invoke/request.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/tools/mcp/egress-site.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/arch/egress-sites.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/llm/adapters.ts, src/llm/anthropic.ts, src/llm/egress.ts, src/llm/index.ts, src/llm/request.ts and 4 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/llm/adapters.ts",
+      "src/llm/anthropic.ts",
+      "src/llm/egress.ts",
+      "src/llm/index.ts",
+      "src/llm/request.ts",
+      "src/llm/sse.ts",
+      "src/llm/types.ts",
+      "src/pdp/cedar-schema.ts",
+      "src/pdp/contexts.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 3872,
+      "passed": 3872,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 54,
+      "new_passed": 54,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
