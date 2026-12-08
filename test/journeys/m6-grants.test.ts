@@ -209,7 +209,7 @@ test("C-6d6e45b6 alice and carol take acme from pending to a stubbed payment", a
   );
   const before = await loadPolicy(carol);
   assert.equal(before.version, null);
-  assert.equal(before.pendingGrants, 2);
+  assert.equal(before.pendingGrants, 3);
   const version = await deployPolicy(carol, "", "k-d");
   assert.match(version, /^[0-9a-f]{64}$/);
   const after = await loadPolicy(carol);

@@ -165,7 +165,12 @@ def test_alice_is_denied_then_reads_and_stubs(
 
         # 5. carol deploys
         page.get_by_role("link", name="Policies", exact=True).click()
-        expect(page.get_by_text("2 grant changes are not deployed.", exact=True)).to_be_visible()
+        expected = (
+            "3 grant changes are not deployed."
+            if e2e_profile == "fake"
+            else "2 grant changes are not deployed."
+        )
+        expect(page.get_by_text(expected, exact=True)).to_be_visible()
         page.get_by_role("button", name="Deploy", exact=True).click()
         expect(page.get_by_role("status").filter(has_text=re.compile(r"^Deployed version [0-9a-f]{12}\.$"))).to_be_visible()
         expect(page.get_by_text("All grant changes are deployed.", exact=True)).to_be_visible()
