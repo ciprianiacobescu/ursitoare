@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1, 2.1, 3.1, 4.1, 5.1 | ambiguous | Scenarios "Migration 0676 stores alias grants and constrains them" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
+| Q-001 | answered | 1.1, 2.1, 3.1, 4.1, 5.1 | ambiguous | Scenarios "Migration 0676 stores alias grants and constrains them" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: Scenarios "Migration 0676 stores alias grants and constrains them" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1, 2.1, 3.1, 4.1, 5.1
 - **Kind:** ambiguous
 - **Asked:** intake lint (L4-ODD-004)
@@ -36,3 +37,4 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 
 ### Answer
 <!-- write below this line -->
+Both scenarios are wanted and neither is deleted. They do not conflict: they belong to two different capabilities and their identical WHEN text refers to two different documents. The node-profiles scenario in openspec/specs/node-profiles/spec.md reads rows M1 to M6 of the test-plan.md of the merged unit add-model-profiles (now under openspec/changes/archive/2026-12-08-add-model-profiles/test-plan.md, whose Migration rows section names src/llm/profile-schema.db.test.ts), and it is already satisfied on main by migration 0670_model_profiles.sql and the passing test C-0e9d2859 in src/llm/profile-schema.db.test.ts. The model-grants scenario reads rows M1 to M6 of this unit's own openspec/changes/add-model-grants/test-plan.md, whose Migration rows section names src/llm/alias-grant-schema.db.test.ts, and it is satisfied by the new migration 0676_llm_alias_grant.sql of design.md decision 1. The implementer builds only migration 0676 and its test per this unit's test-plan.md, touches neither migration 0670 nor the node-profiles spec, and both scenarios hold at once. No spec change is needed on this unit branch.
