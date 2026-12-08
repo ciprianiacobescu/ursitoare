@@ -93,11 +93,11 @@ async function rejection(fn: () => Promise<unknown>): Promise<unknown> {
 }
 
 function mapped(text: string): Promise<LlmEvent[]> {
-  return settle(drain(attempt(() => openaiChatProvider.events(bytesStream(text, 7)))));
+  return drain(attempt(() => openaiChatProvider.events(bytesStream(text, 7))));
 }
 
 function collected(text: string): Promise<LlmResult> {
-  return settle(collectEvents(attempt(() => openaiChatProvider.events(bytesStream(text, 7)))));
+  return collectEvents(attempt(() => openaiChatProvider.events(bytesStream(text, 7))));
 }
 
 function data(value: unknown): string {
@@ -199,6 +199,7 @@ test("C-bd5f2d6f CV2 a stream with no usage chunk collects usage null", async ()
 test("C-bd5f2d6f CV3 order is text, usage then stop within one record", async () => {
   const noUsage = ch({ content: "t" }) + ch({}, "length") + DONE;
   assert.deepEqual(await mapped(noUsage), [
+    { type: "snapshot", model: "gpt-x" },
     { type: "text", delta: "t" },
     { type: "stop", reason: "length" },
   ]);
@@ -206,6 +207,7 @@ test("C-bd5f2d6f CV3 order is text, usage then stop within one record", async ()
   const oneRecord =
     ch({ content: "a" }, "stop", { usage: { prompt_tokens: 5, completion_tokens: 1 } }) + DONE;
   assert.deepEqual(await mapped(oneRecord), [
+    { type: "snapshot", model: "gpt-x" },
     { type: "text", delta: "a" },
     { type: "usage", inputTokens: 5, outputTokens: 1 },
     { type: "stop", reason: "stop" },

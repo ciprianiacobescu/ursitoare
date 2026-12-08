@@ -10,7 +10,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 3. The Chat Completions adapter
 
-- [ ] 3.1 Write `src/llm/openai-chat-build.test.ts` first (scenario "The Chat request is exact and a bad request is refused" (`C-6a9f7cf2`), rows CB1 to CB6 and V1 to V4) and `src/llm/openai-chat-events.test.ts` ("The Chat chunks map to snapshot, text, stop and usage" (`C-bd5f2d6f`), rows CV1 to CV8), then create `src/llm/build-common.ts` (the request checks, the schema paragraph, `isRecord`, `count`) and fill `openaiChatProvider` in `src/llm/openai-chat.ts`. Run `pnpm run test src/llm/openai-chat-build.test.ts` and `pnpm run test src/llm/openai-chat-events.test.ts`
+- [x] 3.1 Write `src/llm/openai-chat-build.test.ts` first (scenario "The Chat request is exact and a bad request is refused" (`C-6a9f7cf2`), rows CB1 to CB6 and V1 to V4) and `src/llm/openai-chat-events.test.ts` ("The Chat chunks map to snapshot, text, stop and usage" (`C-bd5f2d6f`), rows CV1 to CV8), then create `src/llm/build-common.ts` (the request checks, the schema paragraph, `isRecord`, `count`) and fill `openaiChatProvider` in `src/llm/openai-chat.ts`. Run `pnpm run test src/llm/openai-chat-build.test.ts` and `pnpm run test src/llm/openai-chat-events.test.ts`
 
 ## 4. The Responses adapter
 
