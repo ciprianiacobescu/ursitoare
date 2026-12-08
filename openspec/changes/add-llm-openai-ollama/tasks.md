@@ -23,7 +23,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 6. The entry: legs, modes, verdict
 
-- [ ] 6.1 Write `test/support/stack/real-provider.test.ts` first (scenario "Legs are checked, none configured is skipped, a bad mode prints its usage and the verdict reads the record" (`C-f6586c58`), rows L1 to L5, E1 to E4 and V1 to V5), then fill `legProblems` and the `run` mode up to the legs (the skipped line, the problem lines, the state-directory check, the run file), the `verdict` mode and the usage line in `test/support/stack/real-provider.ts`. Run `pnpm run test test/support/stack/real-provider.test.ts`
+- [x] 6.1 Write `test/support/stack/real-provider.test.ts` first (scenario "Legs are checked, none configured is skipped, a bad mode prints its usage and the verdict reads the record" (`C-f6586c58`), rows L1 to L5, E1 to E4 and V1 to V5), then fill `legProblems` and the `run` mode up to the legs (the skipped line, the problem lines, the state-directory check, the run file), the `verdict` mode and the usage line in `test/support/stack/real-provider.ts`. Run `pnpm run test test/support/stack/real-provider.test.ts`
 
 ## 7. A leg through the broker and the vault
 
