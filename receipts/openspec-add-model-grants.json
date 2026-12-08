@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-08T22:06:52Z",
+  "integrated_revision": "584efe25dbb8da2c1fd3ea925a40dab8568a046c",
+  "merge_commit": "584efe25dbb8da2c1fd3ea925a40dab8568a046c",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 247,
+  "receipt_id": "m9/openspec:add-model-grants/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "2e7884e120ec23c1ae2bc005d773b7881f8e8e6d",
+  "spec_digest": "10823fafec091c08",
+  "target": "main",
+  "unit_id": "openspec:add-model-grants"
+}
