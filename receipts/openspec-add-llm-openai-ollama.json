@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-08T07:11:14Z",
+  "integrated_revision": "60e2e7c900a0a7a4e9b255609c1093e2708eb378",
+  "merge_commit": "60e2e7c900a0a7a4e9b255609c1093e2708eb378",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 239,
+  "receipt_id": "m9/openspec:add-llm-openai-ollama/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "c7984155e7df17803b6b446f3cf0c42ade525c5a",
+  "spec_digest": "953af2292e8ddad7",
+  "target": "main",
+  "unit_id": "openspec:add-llm-openai-ollama"
+}
