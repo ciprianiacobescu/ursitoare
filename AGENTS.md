@@ -63,8 +63,11 @@ delegates; only `identity` talks to the OIDC provider; only `observability` expo
 - Red steps: a new test fails by assertion or because a stub throws `new Error("not implemented")`, never with
   another error, and each criterion has at least one test that fails by assertion: L4 does not count a stub's
   not-implemented error, so a test whose call reaches a stub wraps it in `assert.doesNotThrow(() => { ... })` or
-  `await assert.doesNotReject(async () => { ... })` (`src/observability/logger.test.ts`). Test names contain no `.`,
-  `[` or `::`. Every task adds at least one Node test (a browser journey alone is not a red step).
+  `await assert.doesNotReject(async () => { ... })` (`src/observability/logger.test.ts`). A call that the test expects
+  to fail never goes through such a wrapper, nor through a helper that has one (`settle`, `mapped`): the wrapper
+  replaces the real error with an `AssertionError`, so no green can pass. Give the unwrapped promise to
+  `assert.rejects` with a check of the error; a stub's error then fails that check by assertion. Test names contain no
+  `.`, `[` or `::`. Every task adds at least one Node test (a browser journey alone is not a red step).
 - Green implements only what its task names. A later task's new tests must fail at red, so behaviour built ahead of
   its task (option checks in the task that only spawns one worker, say) makes that red fail with "new tests passed
   before implementation". When earlier code already makes some rows of a scenario true, fold those rows into a test

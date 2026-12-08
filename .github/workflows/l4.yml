@@ -93,8 +93,16 @@ jobs:
           key: ${{ steps.l4.outputs.laya-cache-key }}
       - name: plan
         run: l4 plan --sweep || l4 ci map-exit $?
+      # 2026-12-08 (delegate): nine runs lost their runner 121 to 193 s into an agent step ("The operation was canceled").
+      # One [mem] line every 15 s shows what runs out: process names and sizes only, never arguments. Remove it once known.
       - name: run
-        run: l4 run || l4 ci map-exit $?
+        run: |
+          while sleep 15; do
+            echo "[mem] avail=$(awk '/^MemAvailable/{print int($2/1024)}' /proc/meminfo)M load=$(cut -d' ' -f1 /proc/loadavg) disk=$(df -m --output=avail / | tail -1 | tr -d ' ')M procs=$(ps -e --no-headers | wc -l) top=$(ps -eo rss=,comm= --sort=-rss | head -4 | awk '{printf "%s:%dM,", $2, $1/1024}')"
+          done &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          l4 run || l4 ci map-exit $?
       - name: status
         if: ${{ always() && steps.l4.outcome == 'success' }}
         run: l4 status
