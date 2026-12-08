@@ -94,10 +94,17 @@ jobs:
       - name: plan
         run: l4 plan --sweep || l4 ci map-exit $?
       # 2026-12-08 (delegate): nine runs lost their runner 121 to 193 s into an agent step ("The operation was canceled").
-      # One [mem] line every 15 s shows what runs out: process names and sizes only, never arguments. Remove it once known.
+      # One [mem] line every 15 s shows what runs out: process names and sizes only, never arguments. Run 48008806484 showed
+      # it: OpenCode 1 grew from 1.1 to 14.9 GB within 131 s of a step's start. So an OpenCode process above 6 GB is killed
+      # (the largest healthy one seen had 3.3 GB): L4 counts a failed attempt and goes on, and the runner lives.
+      # ~/.npm must exist for `sandbox.tool_paths` (.l4/config.yaml).
       - name: run
         run: |
+          mkdir -p ~/.npm
           while sleep 15; do
+            ps -eo pid=,rss=,comm= | awk '$2 > 6291456 && $3 ~ /^opencode/ {print $1, int($2/1024)}' | while read -r pid mb; do
+              echo "[mem] guard: $pid (opencode) has ${mb}M, killed"; kill -9 "$pid" || true
+            done
             echo "[mem] avail=$(awk '/^MemAvailable/{print int($2/1024)}' /proc/meminfo)M load=$(cut -d' ' -f1 /proc/loadavg) disk=$(df -m --output=avail / | tail -1 | tr -d ' ')M procs=$(ps -e --no-headers | wc -l) top=$(ps -eo rss=,comm= --sort=-rss | head -4 | awk '{printf "%s:%dM,", $2, $1/1024}')"
           done &
           monitor=$!
