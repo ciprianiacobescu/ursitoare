@@ -1,0 +1,256 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/main.ts",
+      "src/grants/compile.ts:5-15",
+      "src/api/model-grant-routes.ts",
+      "src/main.runs.test.ts",
+      "src/db/prepare.test.ts",
+      "src/llm/index.ts",
+      "src/api/index.ts",
+      "web/src",
+      "test/support/stack/reset-template.test.ts",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "src/grants/policy-deploy.test.ts",
+      "src/api/policy-routes.test.ts",
+      "docs/api/openapi.json",
+      "src/api/coverage.test.ts",
+      "test/arch",
+      "src/db",
+      "src/llm/request.ts",
+      "web",
+      "e2e",
+      "src/credentials/schema.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/llm/alias-grant-schema.db.test.ts",
+      "src/db/migrations/0676_llm_alias_grant.sql",
+      "src/llm/alias-grants-compile.test.ts",
+      "src/llm/alias-grants.ts",
+      "src/llm/alias-grants.db.test.ts",
+      "src/llm/alias-grants-policy.db.test.ts",
+      "src/api/model-grant-routes.db.test.ts",
+      "src/main.model-grants.test.ts",
+      "**/[]",
+      "**/LlmArgs.model_alias?",
+      "**/[\"name\"]",
+      "**/[\"",
+      "**/AuditEventInput[\"actor\"]",
+      "src/main.*.test.ts",
+      "**/[",
+      "module api",
+      "module credentials",
+      "module db",
+      "module docs",
+      "module grants",
+      "module llm",
+      "module main",
+      "module main.conventions.test",
+      "module main.model-grants.test",
+      "module main.runs.test",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/api/openapi.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-model-grants/.l4/ledger/r-20261208T1848Z-e4d6.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-model-grants/.l4/ledger/r-20261208T1856Z-1aa9.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-model-grants/.l4/ledger/r-20261208T1859Z-d8c1.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-model-grants/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-model-grants/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/index.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/model-grant-routes.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/model-grant-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/people-openapi.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/db/migrations/0676_llm_alias_grant.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/alias-grant-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/alias-grants-compile.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/alias-grants-policy.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/alias-grants.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/alias-grants.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.conventions.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.model-grants.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/index.ts, src/api/model-grant-routes.ts, src/llm/alias-grants.ts, src/llm/index.ts, src/main.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/index.ts",
+      "src/api/model-grant-routes.ts",
+      "src/llm/alias-grants.ts",
+      "src/llm/index.ts",
+      "src/main.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4061,
+      "passed": 4061,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 19,
+      "new_passed": 19,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
