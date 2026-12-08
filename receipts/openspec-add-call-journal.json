@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-08T12:45:43Z",
+  "integrated_revision": "b7f4bf2d5254eb9ca7ec18d0ebe90f125dda02f9",
+  "merge_commit": "b7f4bf2d5254eb9ca7ec18d0ebe90f125dda02f9",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 241,
+  "receipt_id": "m9/openspec:add-call-journal/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "c792734420984f8c4cf551f5bd95db61c3c7b42d",
+  "spec_digest": "708104d9e3400d25",
+  "target": "main",
+  "unit_id": "openspec:add-call-journal"
+}
