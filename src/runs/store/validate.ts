@@ -30,6 +30,27 @@ export function invalid(): never {
   throw new RunDataError("RUN_DATA_INVALID", INVALID_MESSAGE);
 }
 
+export function isNonEmptyPins(value: unknown): value is PayloadValue {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const proto = Object.getPrototypeOf(value) as object | null;
+  if (proto !== Object.prototype && proto !== null) {
+    return false;
+  }
+  return Object.keys(value).length > 0;
+}
+
+function assertPlainPins(value: unknown): asserts value is PayloadValue {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    invalid();
+  }
+  const proto = Object.getPrototypeOf(value) as object | null;
+  if (proto !== Object.prototype && proto !== null) {
+    invalid();
+  }
+}
+
 export function assertText(value: string): void {
   if (!value.isWellFormed() || value.includes("\u0000")) {
     invalid();
@@ -166,6 +187,10 @@ export function assertNewRun(run: NewRun): void {
   assertPayloadValue(run.input);
   if (run.mocks !== null) {
     assertPayloadValue(run.mocks);
+  }
+  if (run.pins !== undefined) {
+    assertPlainPins(run.pins);
+    assertPayloadValue(run.pins);
   }
 }
 

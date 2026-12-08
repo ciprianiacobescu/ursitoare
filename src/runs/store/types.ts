@@ -55,6 +55,7 @@ export interface NewRun {
   actorChain: readonly string[];
   input: PayloadValue;
   mocks: PayloadValue | null;
+  pins?: PayloadValue;
 }
 
 export interface RunRecord {
@@ -78,6 +79,7 @@ export interface RunRecord {
   createdAt: string;
   startedAt: string | null;
   endedAt: string | null;
+  pins?: PayloadValue;
 }
 
 export interface RunTransition {

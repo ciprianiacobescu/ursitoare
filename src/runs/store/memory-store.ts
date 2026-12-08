@@ -19,6 +19,7 @@ import {
   formatRunDay,
   formatTimestamp,
   invalid,
+  isNonEmptyPins,
 } from "./validate.ts";
 
 const MAX_PAYLOAD_BYTES = 1_048_576;
@@ -118,6 +119,9 @@ export function createMemoryRunStore(): RunStore {
         startedAt: null,
         endedAt: null,
       };
+      if (isNonEmptyPins(run.pins)) {
+        record.pins = copy(run.pins);
+      }
       data.runs.set(run.runId, record);
       return copy(record);
     },

@@ -11,9 +11,11 @@ import {
   formatRunDay,
   formatTimestamp,
   invalid,
+  isNonEmptyPins,
 } from "./validate.ts";
 import type {
   NewRun,
+  PayloadValue,
   RunCursor,
   RunError,
   RunListQuery,
@@ -86,11 +88,12 @@ interface RunRow {
   created_at: Date;
   started_at: Date | null;
   ended_at: Date | null;
+  pins: PayloadValue;
 }
 
 const RUN_COLUMNS = `run_id, lineage_id, parent_run_id, flow_id, flow_hash, owner_team, mode, trigger,
   state, principal_user_id, principal_kind, actor_chain, input_ref, mocks_ref, output_ref, error,
-  terminal_node, run_day::text AS run_day, created_at, started_at, ended_at`;
+  terminal_node, run_day::text AS run_day, created_at, started_at, ended_at, pins`;
 
 const SELECT_RUN = `SELECT ${RUN_COLUMNS} FROM ursitoare.run WHERE tenant_id = $1 AND run_id = $2`;
 
@@ -99,14 +102,14 @@ const SELECT_RUN_FOR_UPDATE = `${SELECT_RUN} FOR UPDATE`;
 const INSERT_RUN = `INSERT INTO ursitoare.run
   (tenant_id, run_id, lineage_id, parent_run_id, flow_id, flow_hash, owner_team, mode, trigger, state,
    principal_user_id, principal_kind, actor_chain, input_ref, mocks_ref, output_ref, error, terminal_node,
-   run_day, created_at, started_at, ended_at)
+   run_day, created_at, started_at, ended_at, pins)
   VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'test', 'queued', $9, $10, $11::text[], $12, $13, NULL, NULL,
-          NULL, $14::date, $15, NULL, NULL)
+          NULL, $14::date, $15, NULL, NULL, $16::jsonb)
   ON CONFLICT (tenant_id, run_id) DO NOTHING
   RETURNING ${RUN_COLUMNS}`;
 
 function toRunRecord(row: RunRow): RunRecord {
-  return {
+  const record: RunRecord = {
     runId: row.run_id,
     lineageId: row.lineage_id,
     parentRunId: row.parent_run_id,
@@ -131,6 +134,10 @@ function toRunRecord(row: RunRow): RunRecord {
     startedAt: row.started_at === null ? null : formatTimestamp(row.started_at),
     endedAt: row.ended_at === null ? null : formatTimestamp(row.ended_at),
   };
+  if (isNonEmptyPins(row.pins)) {
+    record.pins = row.pins;
+  }
+  return record;
 }
 
 async function selectRun(
@@ -183,6 +190,7 @@ export const runRepository: RunRepository = {
         mocks === null ? null : mocks.sha256,
         formatRunDay(at),
         at,
+        JSON.stringify(run.pins ?? {}),
       ]);
       inserted = rows[0];
     } catch (error) {
