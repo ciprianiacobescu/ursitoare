@@ -235,3 +235,5 @@
 {"at":"2026-12-08T18:56:41Z","by":"harness","reason":"the cause is gone: openspec:add-model-grants is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-08T18:56:43Z","attempt":1,"cost_usd":1.001427,"runs":2,"type":"plan.charged","unit":"openspec:add-model-grants"}
 {"at":"2026-12-08T18:56:43Z","run":"r-20261208T1856Z-1aa9","type":"unit.dispatched","unit":"openspec:add-model-grants"}
+{"at":"2026-12-08T18:59:47Z","attempt":1,"cost_usd":1.831061,"runs":3,"type":"plan.charged","unit":"openspec:add-model-grants"}
+{"at":"2026-12-08T18:59:47Z","run":"r-20261208T1859Z-d8c1","type":"unit.dispatched","unit":"openspec:add-model-grants"}
