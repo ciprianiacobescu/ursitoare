@@ -177,3 +177,5 @@
 {"at":"2026-12-08T01:26:20Z","run":"r-20261208T0126Z-f9be","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T02:21:58Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
 {"at":"2026-12-08T02:21:58Z","run":"r-20261208T0221Z-e5fe","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T02:39:25Z","attempt":1,"cost_usd":1.142054,"runs":3,"type":"plan.charged","unit":"openspec:add-llm-openai-ollama"}
+{"at":"2026-12-08T02:39:25Z","run":"r-20261208T0239Z-be0c","type":"unit.dispatched","unit":"openspec:add-llm-openai-ollama"}
