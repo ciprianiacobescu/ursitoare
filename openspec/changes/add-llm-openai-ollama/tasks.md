@@ -2,7 +2,7 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 1. The NDJSON reader
 
-- [ ] 1.1 Write `src/llm/ndjson.test.ts` first (scenario "Lines split at any byte boundary and an oversized line is refused" (`C-240f1d1e`), rows N1 to N7), then fill `parseNdjson` in `src/llm/ndjson.ts`. Run `pnpm run test src/llm/ndjson.test.ts`
+- [x] 1.1 Write `src/llm/ndjson.test.ts` first (scenario "Lines split at any byte boundary and an oversized line is refused" (`C-240f1d1e`), rows N1 to N7), then fill `parseNdjson` in `src/llm/ndjson.ts`. Run `pnpm run test src/llm/ndjson.test.ts`
 
 ## 2. The capability table
 
