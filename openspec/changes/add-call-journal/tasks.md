@@ -22,7 +22,7 @@ Tests follow `test-plan.md` (price, id, migration, journal) and `test-plan-route
 
 ## 6. begin on a received row
 
-- [ ] 6.1 Write `src/llm/journal-received.db.test.ts` (scenario "Reuse, mismatch and the live path keep one row per call id": rows B3 to B7) first, then add the `received` and `superseded` rules to `begin` (reuse, `JOURNAL_MISMATCH`, the `live` generation, the family lock over the whole family).
+- [x] 6.1 Write `src/llm/journal-received.db.test.ts` (scenario "Reuse, mismatch and the live path keep one row per call id": rows B3 to B7) first, then add the `received` and `superseded` rules to `begin` (reuse, `JOURNAL_MISMATCH`, the `live` generation, the family lock over the whole family).
 
 ## 7. Reads and refusals
 

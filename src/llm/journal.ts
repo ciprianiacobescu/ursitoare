@@ -162,9 +162,17 @@ const MAX_PROVIDER_ID = 32;
 const MAX_SNAPSHOT = 128;
 
 const SELECT_ROW = `SELECT state, request_digest, model_alias, provider_id, snapshot_resolved, attempts,
-       reissue_count
+       reissue_count, generation
   FROM ursitoare.llm_call
  WHERE tenant_id = $1 AND call_id = $2`;
+
+const SELECT_FAMILY_HEAD = `SELECT call_id, state, request_digest, model_alias, provider_id,
+       snapshot_resolved, attempts, reissue_count, generation
+  FROM ursitoare.llm_call
+ WHERE tenant_id = $1 AND lineage_id = $2 AND node_id = $3 AND effect_seq = $4
+   AND turn = $5 AND attempt = $6
+ ORDER BY generation DESC
+ LIMIT 1`;
 
 const SELECT_FULL = `SELECT run_id, state, request_digest, request_ref, response_ref, response_digest,
        model_alias, provider_id, snapshot_resolved, snapshot_reported,
@@ -184,6 +192,17 @@ const INSERT_ROW = `INSERT INTO ursitoare.llm_call (
   taint, attempts, reissue_count, supersedes, decision_id, error_code, updated_at
 ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'sent', $11, $12, $13, $14, $15,
           $16::text[], $17::jsonb, 0, NULL, NULL, NULL, $3)`;
+
+const INSERT_SUPERSEDE = `INSERT INTO ursitoare.llm_call (
+  tenant_id, call_id, created_at, run_id, lineage_id, node_id, effect_seq, turn, attempt,
+  generation, state, request_digest, request_ref, model_alias, provider_id, snapshot_resolved,
+  taint, attempts, reissue_count, supersedes, decision_id, error_code, updated_at
+) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'sent', $11, $12, $13, $14, $15,
+          $16::text[], $17::jsonb, 0, $18, NULL, NULL, $3)`;
+
+const UPDATE_SUPERSEDE = `UPDATE ursitoare.llm_call
+   SET state = 'superseded', updated_at = $3
+ WHERE tenant_id = $1 AND call_id = $2`;
 
 const UPDATE_REISSUE = `UPDATE ursitoare.llm_call
    SET state = 'reissued', request_digest = $3, request_ref = $4, attempts = $5::jsonb,
@@ -213,6 +232,11 @@ interface BeginRow extends QueryResultRow {
   snapshot_resolved: string;
   attempts: CallAttempt[];
   reissue_count: number;
+  generation: number;
+}
+
+interface FamilyHeadRow extends BeginRow {
+  call_id: string;
 }
 
 interface FullRow extends QueryResultRow {
@@ -541,6 +565,22 @@ async function selectFull(
   return rows[0];
 }
 
+async function selectFamilyHead(
+  tx: TenantTx,
+  tenantId: string,
+  key: CallKey,
+): Promise<FamilyHeadRow | undefined> {
+  const { rows } = await tx.query<FamilyHeadRow>(SELECT_FAMILY_HEAD, [
+    tenantId,
+    key.lineageId,
+    key.nodeId,
+    key.effectSeq,
+    key.turn,
+    key.attempt,
+  ]);
+  return rows[0];
+}
+
 function toNumber(value: string | null): number | null {
   return value === null ? null : Number(value);
 }
@@ -716,6 +756,46 @@ async function failCall(
   }
 }
 
+async function supersede(
+  tx: TenantTx,
+  ctx: TenantContext,
+  oldId: string,
+  oldRow: BeginRow,
+  input: CallBegin,
+  labels: readonly string[],
+  pending: CallAttempt,
+): Promise<BeginResult> {
+  const head = await selectFamilyHead(tx, ctx.tenantId, input.key);
+  const greatest =
+    head === undefined ? oldRow.generation : Math.max(oldRow.generation, head.generation);
+  const generation = Math.max(input.key.generation, greatest + 1);
+  const newKey: CallKey = { ...input.key, generation };
+  const newId = callId(newKey);
+
+  await tx.query(UPDATE_SUPERSEDE, [ctx.tenantId, oldId, input.at]);
+  await tx.query(INSERT_SUPERSEDE, [
+    ctx.tenantId,
+    newId,
+    input.at,
+    input.runId,
+    newKey.lineageId,
+    newKey.nodeId,
+    newKey.effectSeq,
+    newKey.turn,
+    newKey.attempt,
+    newKey.generation,
+    input.requestDigest,
+    input.requestRef,
+    input.modelAlias,
+    input.providerId,
+    input.snapshotResolved,
+    labels,
+    JSON.stringify([pending]),
+    oldId,
+  ]);
+  return { action: "call", callId: newId, key: newKey, reissue: false, supersedes: oldId };
+}
+
 async function beginCall(
   pool: TenantPool,
   ctx: TenantContext,
@@ -781,14 +861,51 @@ async function beginCall(
         return { action: "call", callId: id, key, reissue: true, supersedes: null };
       }
 
+      if (row.state === "superseded") {
+        if (input.onMismatch !== "live") {
+          throw supersededError(id);
+        }
+        const head = await selectFamilyHead(tx, ctx.tenantId, key);
+        if (head === undefined || head.state !== "received") {
+          throw supersededError(id);
+        }
+        const headKey: CallKey = { ...key, generation: head.generation };
+        if (head.request_digest === input.requestDigest) {
+          const full = await selectFull(tx, ctx.tenantId, head.call_id);
+          if (full === undefined) {
+            throw supersededError(id);
+          }
+          return { action: "reuse", callId: head.call_id, record: toRecord(full, head.call_id, headKey) };
+        }
+        const headField = mismatchField(head, input);
+        if (headField !== null) {
+          throw new JournalError("JOURNAL_MISMATCH", "the call fields differ", {
+            callId: head.call_id,
+            field: headField,
+          });
+        }
+        return supersede(tx, ctx, head.call_id, head, input, labels, pending);
+      }
+
       if (row.state === "received") {
         if (input.requestDigest === row.request_digest) {
-          throw new Error("not implemented");
+          const full = await selectFull(tx, ctx.tenantId, id);
+          if (full === undefined) {
+            throw notFoundError(id);
+          }
+          return { action: "reuse", callId: id, record: toRecord(full, id, key) };
         }
         if (input.onMismatch === "fail") {
           throw mismatchError(id);
         }
-        throw new Error("not implemented");
+        const field = mismatchField(row, input);
+        if (field !== null) {
+          throw new JournalError("JOURNAL_MISMATCH", "the call fields differ", {
+            callId: id,
+            field,
+          });
+        }
+        return supersede(tx, ctx, id, row, input, labels, pending);
       }
 
       if (row.state === "failed") {
@@ -810,7 +927,7 @@ async function beginCall(
         return { action: "call", callId: id, key, reissue: false, supersedes: null };
       }
 
-      throw new Error("not implemented");
+      throw invalidStateError();
     });
   } catch (error) {
     throw mapJournalError(error);
