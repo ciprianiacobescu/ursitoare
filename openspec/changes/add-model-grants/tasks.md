@@ -12,7 +12,7 @@
 
 ## 4. The routes and the deploy state
 
-- [ ] 4.1 Write `src/api/model-grant-routes.db.test.ts` first (scenarios "Carol creates, lists and revokes with exact answers", "Refusals answer their code, write nothing and a failing store is a 500" and "A grant and its revocation wait for a deploy and the pending count shows it": rows H1 to H10, E1 to E7, K1 to K3, F1 to F5 and V1 to V7), then implement `aliasGrantDeployed` in `src/llm/alias-grants.ts` and `registerModelGrantRoutes` in `src/api/model-grant-routes.ts` (design decisions 6 to 8) and add the export lines of the routes file to `src/api/index.ts`. Run `pnpm run test src/api/model-grant-routes.db.test.ts`.
+- [x] 4.1 Write `src/api/model-grant-routes.db.test.ts` first (scenarios "Carol creates, lists and revokes with exact answers", "Refusals answer their code, write nothing and a failing store is a 500" and "A grant and its revocation wait for a deploy and the pending count shows it": rows H1 to H10, E1 to E7, K1 to K3, F1 to F5 and V1 to V7), then implement `aliasGrantDeployed` in `src/llm/alias-grants.ts` and `registerModelGrantRoutes` in `src/api/model-grant-routes.ts` (design decisions 6 to 8) and add the export lines of the routes file to `src/api/index.ts`. Run `pnpm run test src/api/model-grant-routes.db.test.ts`.
 
 ## 5. Main and the document
 

@@ -242,9 +242,12 @@ export async function listAliasGrants(
 }
 
 export function aliasGrantDeployed(
-  _tenantId: string,
-  _grant: AliasGrantRecord,
-  _current: readonly { id: string; text: string }[],
+  tenantId: string,
+  grant: AliasGrantRecord,
+  current: readonly { id: string; text: string }[],
 ): boolean {
-  throw new Error("not implemented");
+  const held = current.find((entry) => entry.id === grant.id);
+  if (grant.state === "revoked") return held === undefined;
+  const compiled = compileAliasGrant(tenantId, grant);
+  return held !== undefined && compiled !== null && held.text === compiled.text;
 }
