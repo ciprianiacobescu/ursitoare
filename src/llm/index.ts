@@ -71,6 +71,17 @@ export type {
 export { callId, createLlmJournal, JournalError } from "./journal.ts";
 export { priceOf } from "./price.ts";
 
+export type { AliasGrantRecord, LlmExtraSources } from "./alias-grants.ts";
+export {
+  MAX_ACTIVE_ALIAS_GRANTS,
+  aliasGrantDeployed,
+  aliasGrantSources,
+  compileAliasGrant,
+  createAliasGrantTx,
+  listAliasGrants,
+  revokeAliasGrantTx,
+} from "./alias-grants.ts";
+
 export type { LlmErrorCode } from "./errors.ts";
 export { LlmError } from "./errors.ts";
 

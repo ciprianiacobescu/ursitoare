@@ -1,6 +1,8 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
+import { appendAudit, formatAt } from "../audit/index.ts";
 import type { Clock, IdSource } from "../core/index.ts";
+import { withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
 import { LlmError } from "./errors.ts";
 
@@ -57,35 +59,186 @@ export function compileAliasGrant(
   return { id: grant.id, text };
 }
 
+interface GrantRow {
+  grant_id: string;
+  subject_kind: "role" | "user";
+  subject_ref: string;
+  alias_name: string;
+  state: "active" | "revoked";
+  created_by: string;
+  created_at: Date;
+  revoked_at: Date | null;
+}
+
+const GRANT_COLUMNS = `grant_id, subject_kind, subject_ref, alias_name, state, created_by, created_at,
+  revoked_at`;
+
+function toRecord(row: GrantRow): AliasGrantRecord {
+  return {
+    id: row.grant_id,
+    subject:
+      row.subject_kind === "role"
+        ? { kind: "role", role: row.subject_ref }
+        : { kind: "user", userId: row.subject_ref },
+    modelAlias: row.alias_name,
+    state: row.state,
+    createdBy: row.created_by,
+    createdAt: formatAt(row.created_at),
+    revokedAt: row.revoked_at === null ? null : formatAt(row.revoked_at),
+  };
+}
+
+function checkSubject(subject: unknown): AliasGrantRecord["subject"] {
+  if (typeof subject !== "object" || subject === null) throw badValue("subject");
+  const s = subject as { kind?: unknown; role?: unknown; userId?: unknown };
+  if (s.kind === "role") {
+    if (typeof s.role !== "string" || !ROLE_PATTERN.test(s.role)) throw badValue("role");
+    return { kind: "role", role: s.role };
+  }
+  if (s.kind === "user") {
+    if (typeof s.userId !== "string" || !USER_ID_PATTERN.test(s.userId)) throw badValue("userId");
+    return { kind: "user", userId: s.userId };
+  }
+  throw badValue("subject");
+}
+
 export function aliasGrantSources(): LlmExtraSources {
-  throw new Error("not implemented");
+  return async (pool, ctx) =>
+    withTenantTx(pool, ctx, async (tx) => {
+      const { rows } = await tx.query<GrantRow>(
+        `SELECT ${GRANT_COLUMNS} FROM ursitoare.llm_alias_grant
+         WHERE tenant_id = $1 AND state = 'active'
+         ORDER BY grant_id COLLATE "C"`,
+        [ctx.tenantId],
+      );
+      const out: { id: string; text: string }[] = [];
+      for (const row of rows) {
+        const compiled = compileAliasGrant(ctx.tenantId, toRecord(row));
+        if (compiled !== null) out.push(compiled);
+      }
+      return out;
+    });
 }
 
 export async function createAliasGrantTx(
-  _tx: TenantTx,
-  _ctx: TenantContext,
-  _input: { subject: AliasGrantRecord["subject"]; modelAlias: string },
-  _actor: Actor,
-  _deps: { clock: Clock; ids: IdSource },
+  tx: TenantTx,
+  ctx: TenantContext,
+  input: { subject: AliasGrantRecord["subject"]; modelAlias: string },
+  actor: Actor,
+  deps: { clock: Clock; ids: IdSource },
 ): Promise<AliasGrantRecord> {
-  throw new Error("not implemented");
+  const subject = checkSubject(input.subject);
+  if (typeof input.modelAlias !== "string" || !ALIAS_PATTERN.test(input.modelAlias)) {
+    throw badValue("modelAlias");
+  }
+  const modelAlias = input.modelAlias;
+
+  await tx.query(`SELECT pg_advisory_xact_lock(hashtextextended('ursitoare:alias_grant:' || $1::text, 0))`, [
+    ctx.tenantId,
+  ]);
+  const alias = await tx.query(
+    `SELECT 1 FROM ursitoare.model_alias WHERE tenant_id = $1 AND alias_name = $2`,
+    [ctx.tenantId, modelAlias],
+  );
+  if (alias.rows.length === 0) {
+    throw new LlmError("LLM_REQUEST_INVALID", "invalid alias grant", {
+      field: "modelAlias",
+      reason: "not_found",
+    });
+  }
+  const counted = await tx.query<{ n: string }>(
+    `SELECT count(*) AS n FROM ursitoare.llm_alias_grant WHERE tenant_id = $1 AND state = 'active'`,
+    [ctx.tenantId],
+  );
+  if (Number(counted.rows[0]?.n ?? 0) >= MAX_ACTIVE_ALIAS_GRANTS) {
+    throw new LlmError("LLM_REQUEST_INVALID", "invalid alias grant", {
+      field: "limit",
+      reason: "too_many",
+    });
+  }
+
+  const id = `alias_grant_${deps.ids.next("aliasgrant").slice(-12)}`;
+  const inserted = await tx.query<GrantRow>(
+    `INSERT INTO ursitoare.llm_alias_grant
+       (tenant_id, grant_id, subject_kind, subject_ref, alias_name, state, created_by, created_at)
+     VALUES ($1, $2, $3, $4, $5, 'active', $6, $7)
+     RETURNING ${GRANT_COLUMNS}`,
+    [
+      ctx.tenantId,
+      id,
+      subject.kind,
+      subject.kind === "role" ? subject.role : subject.userId,
+      modelAlias,
+      actor.id,
+      deps.clock.now(),
+    ],
+  );
+  const row = inserted.rows[0];
+  if (row === undefined) throw new Error("alias grant insert returned no row");
+  await appendAudit(
+    tx,
+    ctx,
+    {
+      eventType: "llm.alias_grant_created",
+      actor,
+      target: { kind: "alias_grant", id },
+      payload: { modelAlias, subjectKind: subject.kind },
+    },
+    { clock: deps.clock },
+  );
+  return toRecord(row);
 }
 
 export async function revokeAliasGrantTx(
-  _tx: TenantTx,
-  _ctx: TenantContext,
-  _id: string,
-  _actor: Actor,
-  _deps: { clock: Clock },
+  tx: TenantTx,
+  ctx: TenantContext,
+  id: string,
+  actor: Actor,
+  deps: { clock: Clock },
 ): Promise<AliasGrantRecord | null> {
-  throw new Error("not implemented");
+  if (typeof id !== "string" || !GRANT_ID_PATTERN.test(id)) return null;
+  const found = await tx.query<GrantRow>(
+    `SELECT ${GRANT_COLUMNS} FROM ursitoare.llm_alias_grant
+     WHERE tenant_id = $1 AND grant_id = $2 FOR UPDATE`,
+    [ctx.tenantId, id],
+  );
+  const current = found.rows[0];
+  if (current === undefined) return null;
+  if (current.state === "revoked") return toRecord(current);
+  const updated = await tx.query<GrantRow>(
+    `UPDATE ursitoare.llm_alias_grant SET state = 'revoked', revoked_at = $3
+     WHERE tenant_id = $1 AND grant_id = $2
+     RETURNING ${GRANT_COLUMNS}`,
+    [ctx.tenantId, id, deps.clock.now()],
+  );
+  const row = updated.rows[0];
+  if (row === undefined) throw new Error("alias grant update returned no row");
+  await appendAudit(
+    tx,
+    ctx,
+    {
+      eventType: "llm.alias_grant_revoked",
+      actor,
+      target: { kind: "alias_grant", id },
+      payload: { modelAlias: row.alias_name, subjectKind: row.subject_kind },
+    },
+    { clock: deps.clock },
+  );
+  return toRecord(row);
 }
 
 export async function listAliasGrants(
-  _pool: TenantPool,
-  _ctx: TenantContext,
+  pool: TenantPool,
+  ctx: TenantContext,
 ): Promise<AliasGrantRecord[]> {
-  throw new Error("not implemented");
+  return withTenantTx(pool, ctx, async (tx) => {
+    const { rows } = await tx.query<GrantRow>(
+      `SELECT ${GRANT_COLUMNS} FROM ursitoare.llm_alias_grant
+       WHERE tenant_id = $1 ORDER BY grant_id COLLATE "C"`,
+      [ctx.tenantId],
+    );
+    return rows.map(toRecord);
+  });
 }
 
 export function aliasGrantDeployed(
