@@ -81,6 +81,16 @@ odd:
   # Gate tooling: the JUnit reporter the test gate writes through (docs/decisions/0002).
   - tools/**
 
+sandbox:
+  # 2026-12-08 (delegate, owner ask "make it move fast"): OpenCode 1 installs @opencode-ai/plugin into its config folder
+  # at every start. L4 gives each agent step an empty home, so the npm cache was always cold, and that install held one
+  # CPU and 1.1 to 3.3 GB for the first 100 to 115 s of all 8 OpenCode steps of run 47980763497 (3 to 5 tool calls in
+  # the first 2 min). With ~/.npm read-only the install fails within a second (a warning) and the agent goes on: the
+  # plugins are off anyway (`--pure`). Measured in a container with 1.18.34: 60 s and 1.5 GB before, 24 s and 0.6 GB
+  # after (20 s of both is a sleep), same tool results. npx of a package that is not installed fails in a step now.
+  tool_paths:
+  - ~/.npm
+
 profiles:
   # Cheap first, Claude last (owner decision 2026-10-25). Secrets: OPENCODE_API_KEY, CLAUDE_CODE_OAUTH_TOKEN,
   # CODEX_API_KEY, KIRO_API_KEY, sealed in the GitHub environment `l4` with `l4 setup github --secret NAME=ENVVAR`.
