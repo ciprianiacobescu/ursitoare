@@ -174,6 +174,7 @@ def test_carol_sets_up_three_servers_and_alice_dry_runs(
     base_url: str,
     fresh_state: None,
     users: dict[str, dict[str, str]],
+    e2e_profile: str,
 ) -> None:
     page.set_viewport_size({"width": 1366, "height": 860})
     csp = watch_csp(page)
@@ -285,7 +286,12 @@ def test_carol_sets_up_three_servers_and_alice_dry_runs(
     _checked(page)
 
     page.get_by_role("link", name="Policies", exact=True).click()
-    expect(page.get_by_text("3 grant changes are not deployed.", exact=True)).to_be_visible()
+    expected = (
+        "4 grant changes are not deployed."
+        if e2e_profile == "fake"
+        else "3 grant changes are not deployed."
+    )
+    expect(page.get_by_text(expected, exact=True)).to_be_visible()
     page.get_by_role("button", name="Deploy", exact=True).click()
     expect(
         page.get_by_role("status").filter(has_text=re.compile(r"^Deployed version [0-9a-f]{12}\.$"))
