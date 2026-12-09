@@ -311,3 +311,4 @@
 {"at":"2026-12-09T20:16:07Z","run":"r-20261209T2016Z-9dbe","type":"unit.dispatched","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T22:00:40Z","attempt":1,"cost_usd":4.773752,"runs":3,"type":"plan.charged","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T22:00:40Z","run":"r-20261209T2200Z-3dc6","type":"unit.dispatched","unit":"openspec:add-llm-port"}
+{"at":"2026-12-09T23:38:53Z","head":"a4c370e1f7f9103605a89cdc53b3994c350c5729","pr":259,"target_before":"828dd42f53b5d6fd72dbfcb1c74fb7ba66ec622c","type":"unit.merge_requested","unit":"openspec:add-llm-port"}
