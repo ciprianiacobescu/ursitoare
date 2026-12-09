@@ -6,7 +6,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 2. The profile routes
 
-- [ ] 2.1 Write `src/api/profile-routes.db.test.ts` ("Profile versions are saved, aliases move, a first binding takes effect at once and a guard change is held" (`C-63e7b4f4`), rows P1 to P8) and `src/api/profile-confirm.db.test.ts` ("A profile row is listed and confirmed by the owner team like a model alias row" (`C-60eb21ba`), row K1, which builds its row with P5's request) first; both fail at red because the routes are stubs. Then fill `settleFirstBindingTx` in `src/api/profile-diff.ts` (design decision 3) and the four routes of `registerProfileRoutes` in `src/api/profile-routes.ts` (design decisions 1, 2 and 4; the move handler does not yet take `lockMovesTx`, task 3.1 adds it), and add the export line to `src/api/index.ts`. Run both files.
+- [x] 2.1 Write `src/api/profile-routes.db.test.ts` ("Profile versions are saved, aliases move, a first binding takes effect at once and a guard change is held" (`C-63e7b4f4`), rows P1 to P8) and `src/api/profile-confirm.db.test.ts` ("A profile row is listed and confirmed by the owner team like a model alias row" (`C-60eb21ba`), row K1, which builds its row with P5's request) first; both fail at red because the routes are stubs. Then fill `settleFirstBindingTx` in `src/api/profile-diff.ts` (design decision 3) and the four routes of `registerProfileRoutes` in `src/api/profile-routes.ts` (design decisions 1, 2 and 4; the move handler does not yet take `lockMovesTx`, task 3.1 adds it), and add the export line to `src/api/index.ts`. Run both files.
 
 ## 3. The lock and the wiring
 

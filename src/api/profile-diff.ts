@@ -15,7 +15,16 @@ import type { Clock } from "../core/index.ts";
 import type { CredentialRecord } from "../credentials/index.ts";
 import { listCredentials } from "../credentials/index.ts";
 import type { ConfirmKind, ConfirmationReader, PinnedProfile, ProfileRefCopy } from "../llm/index.ts";
-import { ProfileError, heldRowsTx, holdTx, releaseTx, resolveProfile } from "../llm/index.ts";
+import {
+  ProfileError,
+  getModelAlias,
+  getProfile,
+  heldRowsTx,
+  holdTx,
+  recordFirstBindingTx,
+  releaseTx,
+  resolveProfile,
+} from "../llm/index.ts";
 import type { FlowRecord, VersionSummary } from "../registry/index.ts";
 import { getVersion, listFlows, listVersions } from "../registry/index.ts";
 import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
@@ -465,15 +474,89 @@ export async function settleMoveTx(
   return settled;
 }
 
+async function firstBindingPin(
+  deps: DiffDeps,
+  ctx: TenantContext,
+  flowId: string,
+  bound: { name: string; alias: string; version: number },
+): Promise<PinView | null> {
+  const profile = await getProfile(deps.pool, ctx, bound.name);
+  const version = profile?.versions.find((entry) => entry.version === bound.version);
+  if (version === undefined) return null;
+  const model = await getModelAlias(deps.pool, ctx, version.modelAlias);
+  if (model === null) return null;
+  const held = await deps.confirmations.modelVersion(ctx, flowId, version.modelAlias);
+  const modelVersion = model.versions.find((entry) => entry.version === (held ?? model.currentVersion));
+  if (modelVersion === undefined) return null;
+  return {
+    modelAlias: version.modelAlias,
+    model: modelVersion.model,
+    providerId: modelVersion.providerId,
+    region: modelVersion.region,
+    params: version.params,
+    schemaRetries: version.schemaRetries,
+    onJournalMismatch: version.onJournalMismatch,
+  };
+}
+
 export async function settleFirstBindingTx(
-  _tx: TenantTx,
-  _deps: DiffDeps,
-  _ctx: TenantContext,
-  _bound: { name: string; alias: string; version: number },
-  _actor: AuditEventInput["actor"],
-  _clock: Clock,
+  tx: TenantTx,
+  deps: DiffDeps,
+  ctx: TenantContext,
+  bound: { name: string; alias: string; version: number },
+  actor: AuditEventInput["actor"],
+  clock: Clock,
 ): Promise<SettledMove> {
-  throw new Error("not implemented");
+  const settled: SettledMove = { authorityChange: false, guardsConsequential: false, affectedFlows: [] };
+  const key = `${bound.name}@${bound.alias}`;
+  const change: DiffChange = {
+    kind: "profile_version",
+    name: bound.name,
+    alias: bound.alias,
+    fromVersion: 0,
+    toVersion: bound.version,
+  };
+  const catalogue = await deps.catalogueFor(ctx);
+  const input = await factInput(deps, ctx);
+  for (const flow of await allFlows(deps.pool, ctx)) {
+    const documents = await nonDraftDocuments(deps.pool, ctx, flow.flowId);
+    if (!documents.some((document) => profileKeys(document).includes(key))) continue;
+    const pin = await firstBindingPin(deps, ctx, flow.flowId, bound);
+    const before: FactInput = { ...input, pins: new Map<string, PinView | null>([[key, null]]) };
+    const after: FactInput = { ...input, pins: new Map<string, PinView | null>([[key, pin]]) };
+    const diffs = documents.map((document) =>
+      diffAuthority({
+        before: authorityFactsOf(document as Flow, catalogue, factResolvers(before)),
+        after: authorityFactsOf(document as Flow, catalogue, factResolvers(after)),
+        reconfirmations: [],
+        subject: change,
+      }),
+    );
+    const diff = combine(diffs, change);
+    const flags = AUTHORITY_FLAG_NAMES.filter((flag) => diff.flags[flag]);
+    if (diff.flags.widens_residency) settled.authorityChange = true;
+    if (diff.flags.guards_consequential) settled.guardsConsequential = true;
+    settled.affectedFlows.push({
+      flowId: flow.flowId,
+      flags,
+      needsConfirmation: false,
+      diffHash: diff.diffHash,
+      firstBinding: true,
+    });
+  }
+  await recordFirstBindingTx(
+    tx,
+    ctx,
+    {
+      name: bound.name,
+      alias: bound.alias,
+      version: bound.version,
+      flows: settled.affectedFlows.map((entry) => ({ flowId: entry.flowId, flags: entry.flags })),
+    },
+    actor,
+    { clock },
+  );
+  return settled;
 }
 
 export function editingApiError(error: unknown): unknown {
