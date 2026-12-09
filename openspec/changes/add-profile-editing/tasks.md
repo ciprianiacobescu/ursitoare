@@ -11,7 +11,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. The differ
 
-- [ ] 3.1 Using `seedEditingWorld` (task 2.1), write `src/api/profile-diff.db.test.ts` first ("The differ reads every non-draft version through the effective profile rule and a failing dependency fails the move" (`C-c78ba587`), rows D1 to D9). Then fill `behaviourDigest`, `factResolvers`, `usedBy` and `diffForFlow` in `src/api/profile-diff.ts` (design decision 3). Run it.
+- [x] 3.1 Using `seedEditingWorld` (task 2.1), write `src/api/profile-diff.db.test.ts` first ("The differ reads every non-draft version through the effective profile rule and a failing dependency fails the move" (`C-c78ba587`), rows D1 to D9). Then fill `behaviourDigest`, `factResolvers`, `usedBy` and `diffForFlow` in `src/api/profile-diff.ts` (design decision 3). Run it.
 
 ## 4. The routes
 

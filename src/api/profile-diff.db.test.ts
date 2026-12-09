@@ -328,6 +328,7 @@ test("C-c78ba587 D9 each version is diffed on its own so an older one cannot hid
     const document = (version: string, profile: Record<string, string>): string =>
       JSON.stringify({
         ursitoare: "0.1",
+        flow: "split-residency",
         version,
         inputs,
         start: "read",
