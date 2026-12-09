@@ -296,3 +296,5 @@
 {"at":"2026-12-09T16:35:18Z","revision":"93d93d3b3ad501c8559e327f5b211b3d2f523f4c","type":"unit.integrated","unit":"openspec:add-llm-node-runtimes"}
 {"at":"2026-12-09T16:35:18Z","attempt":1,"cost_usd":3.915655,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-node-runtimes"}
 {"at":"2026-12-09T16:37:44Z","branch":"l4/archive/openspec/add-llm-node-runtimes","head":"f18fbcc594c40b7cbf93ce4d56664614af75db0e","type":"unit.branch_deleted","unit":"openspec:add-llm-node-runtimes"}
+{"at":"2026-12-09T16:37:45Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-llm-mock-runs"}
+{"at":"2026-12-09T16:37:45Z","run":"r-20261209T1637Z-4d00","type":"unit.dispatched","unit":"openspec:add-llm-mock-runs"}
