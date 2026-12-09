@@ -14,6 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0676 stores alias grants and constrains them" conflict |
 | Q-002 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
 | Q-003 | accepted | 3.1 | technical | src/api/profile-diff.db.test.ts line 330: D9 flow document has no `flow` member, so saveFlowVersion refuses it |
+| Q-004 | open | 5.1 | technical | src/api/profile-editing-race.db.test.ts line 276-279: X1 event filter ignores events written by the seed |
 <!-- l4:index:end -->
 
 ---
@@ -85,6 +86,30 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/api/profile-diff.db.test.ts`: in the `document` helper of D9 (line 330), add `flow: "split-residency",` right after `ursitoare: "0.1",` in the `JSON.stringify` object.
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-004: src/api/profile-editing-race.db.test.ts line 276-279: X1 event filter ignores events written by the seed
+
+- **Status:** open
+- **Blocking tasks:** 5.1
+- **Kind:** technical
+- **Asked:** 2026-12-09T04:43Z by claude-sonnet, run r-20261209T0310Z-fb13, task 5.1
+
+### Context
+X1 expects `(await moveEvents(rig)).filter(type => type !== "llm.model_alias_created")` to equal `["llm.model_alias_moved", "llm.confirmation_held", "llm.confirmation_held"]`. `seedEditingWorld` (test/support/profile-editing-seed.ts) calls `addModelAliasVersionTx` 4 times, `createProfileVersionTx` 5 times and `moveProfileAliasTx` twice. Each appends an `llm.*` audit event, so the actual list begins with 4 `llm.model_alias_version_added`, 5 `llm.profile_version_created` and 2 `llm.profile_alias_moved`. The lock itself works (the move waits and answers as T1). The test assertion is the only failure, and the seed cannot avoid those events without bypassing the stores. Audit rows are append-only.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/api/profile-editing-race.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-profile-editing`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/api/profile-editing-race.db.test.ts`: at line 277 also filter out `llm.model_alias_version_added`, `llm.profile_version_created` and `llm.profile_alias_moved` (or take the event count before the move and compare only the events after it).
+2. Edit `test/support/profile-editing-seed.ts`: write the seeded versions and profile aliases with direct SQL so that no `llm.*` event other than `llm.model_alias_created` is appended.
+
+### Clarifier suggestion
+Edit `src/api/profile-editing-race.db.test.ts`: at line 277 also filter out `llm.model_alias_version_added`, `llm.profile_version_created` and `llm.profile_alias_moved` (or take the event count before the move and compare only the events after it).
 
 ### Answer
 <!-- write below this line -->
