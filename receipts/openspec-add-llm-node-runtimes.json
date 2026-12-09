@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-09T16:35:18Z",
+  "integrated_revision": "93d93d3b3ad501c8559e327f5b211b3d2f523f4c",
+  "merge_commit": "93d93d3b3ad501c8559e327f5b211b3d2f523f4c",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 255,
+  "receipt_id": "m9/openspec:add-llm-node-runtimes/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "c6878b13c587e21d5e90394e25b74fde1e1efa40",
+  "spec_digest": "f849315e52608894",
+  "target": "main",
+  "unit_id": "openspec:add-llm-node-runtimes"
+}
