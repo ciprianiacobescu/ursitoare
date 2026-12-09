@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0676 stores alias grants and constrains them" conflict |
-| Q-002 | open | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
+| Q-002 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
 <!-- l4:index:end -->
 
 ---
@@ -43,7 +43,8 @@ Both scenarios are wanted and neither is wrong; they do not conflict. They belon
 
 ## Q-002: Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1
 - **Kind:** ambiguous
 - **Asked:** intake lint (L4-ODD-004)
@@ -61,3 +62,4 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 
 ### Answer
 <!-- write below this line -->
+Both scenarios are wanted and neither is wrong; they do not conflict, for the same reason as Q-001. They belong to two different capabilities, each with its own unit folder and its own test-plan.md, so the identical WHEN text refers to two different tables of rows. The profile-editing scenario's rows M1 to M6 are those of openspec/changes/add-profile-editing/test-plan.md § Migration rows, which test migration 0675_llm_confirmation.sql and table ursitoare.llm_flow_confirmation (ledger version 675 named llm_confirmation, primary key on tenant, flow, kind and ref, SELECT, INSERT and DELETE only). The node-profiles scenario's rows M1 to M6 are those of the archived add-model-profiles unit's test-plan.md, which test migration 0670_model_profiles.sql and its four tables plus run.pins; that migration is already on main as src/db/migrations/0670_model_profiles.sql and is covered by the existing test C-0e9d2859 in src/llm/profile-schema.db.test.ts. Implement this unit as its spec, design decision 1 and task 1.1 say: write src/llm/confirm-schema.db.test.ts for rows M1 to M6 of this unit's test-plan.md, then create 0675_llm_confirmation.sql word for word from design.md decision 1. Do not touch migration 0670, the node-profiles spec or its tests, and delete nothing from either spec; the proposal says no other capability's requirement is modified.
