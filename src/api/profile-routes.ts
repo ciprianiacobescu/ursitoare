@@ -5,6 +5,7 @@ import {
   createProfileVersionTx,
   getProfile,
   listProfiles,
+  lockMovesTx,
   moveProfileAliasTx,
 } from "../llm/index.ts";
 import type { ProfileVersionInput } from "../llm/index.ts";
@@ -319,6 +320,7 @@ export function registerProfileRoutes(server: FastifyInstance, deps: EditingApiD
       const diffDeps = diffDepsOf(pool);
       try {
         return await respondIdempotent({ pool, clock: deps.clock }, request, reply, async (tx) => {
+          await lockMovesTx(tx, tenant);
           const moved = await moveProfileAliasTx(tx, tenant, name, alias, version, actor, {
             clock: deps.clock,
           });
