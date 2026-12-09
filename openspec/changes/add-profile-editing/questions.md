@@ -13,6 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0676 stores alias grants and constrains them" conflict |
 | Q-002 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
+| Q-003 | open | 3.1 | technical | src/api/profile-diff.db.test.ts line 330: D9 flow document has no `flow` member, so saveFlowVersion refuses it |
 <!-- l4:index:end -->
 
 ---
@@ -63,3 +64,26 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 ### Answer
 <!-- write below this line -->
 Both scenarios are wanted and neither is wrong; they do not conflict, for the same reason as Q-001. They belong to two different capabilities, each with its own unit folder and its own test-plan.md, so the identical WHEN text refers to two different tables of rows. The profile-editing scenario's rows M1 to M6 are those of openspec/changes/add-profile-editing/test-plan.md § Migration rows, which test migration 0675_llm_confirmation.sql and table ursitoare.llm_flow_confirmation (ledger version 675 named llm_confirmation, primary key on tenant, flow, kind and ref, SELECT, INSERT and DELETE only). The node-profiles scenario's rows M1 to M6 are those of the archived add-model-profiles unit's test-plan.md, which test migration 0670_model_profiles.sql and its four tables plus run.pins; that migration is already on main as src/db/migrations/0670_model_profiles.sql and is covered by the existing test C-0e9d2859 in src/llm/profile-schema.db.test.ts. Implement this unit as its spec, design decision 1 and task 1.1 say: write src/llm/confirm-schema.db.test.ts for rows M1 to M6 of this unit's test-plan.md, then create 0675_llm_confirmation.sql word for word from design.md decision 1. Do not touch migration 0670, the node-profiles spec or its tests, and delete nothing from either spec; the proposal says no other capability's requirement is modified.
+
+---
+
+## Q-003: src/api/profile-diff.db.test.ts line 330: D9 flow document has no `flow` member, so saveFlowVersion refuses it
+
+- **Status:** open
+- **Blocking tasks:** 3.1
+- **Kind:** technical
+- **Asked:** 2026-12-09T03:07Z by claude-sonnet, run r-20261209T0136Z-31d7, task 3.1
+
+### Context
+In D9 the local `document()` builds `{ ursitoare, version, inputs, start, nodes }` for flow `split-residency`. `saveFlowVersion` (`src/registry/flows/versions.ts:114`) requires `doc.flow === flowId` and throws `FlowError FLOW_TEXT_INVALID` (`name_mismatch`) otherwise. So D9 fails inside its own setup before `usedBy` is called. The unit's own seed documents carry `flow`. The differ is not at fault: D1 to D8 pass.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/api/profile-diff.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-profile-editing`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/api/profile-diff.db.test.ts`: in the `document` helper of D9 (line 330), add `flow: "split-residency",` right after `ursitoare: "0.1",` in the `JSON.stringify` object.
+
+### Clarifier suggestion
+Edit `src/api/profile-diff.db.test.ts`: in the `document` helper of D9 (line 330), add `flow: "split-residency",` right after `ursitoare: "0.1",` in the `JSON.stringify` object.
+
+### Answer
+<!-- write below this line -->
