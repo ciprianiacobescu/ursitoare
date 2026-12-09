@@ -24,7 +24,9 @@ import {
   registerCodeBlockRoutes,
   createPrincipalLoader,
   registerCredentialRoutes,
+  registerConfirmationRoutes,
   registerModelGrantRoutes,
+  registerModelRoutes,
   registerDryRunRoutes,
   registerFlowRoutes,
   registerGrantRoutes,
@@ -356,6 +358,18 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       extraSources: aliasSources,
     });
   registerFlowRoutes(server, {
+    pool: pep.pool,
+    clock: pep.clock,
+    engineKey: config.engineKey,
+    catalogueFor: pep.pool === null ? undefined : profileAwareCatalogue(pep.pool),
+  });
+  registerModelRoutes(server, {
+    pool: pep.pool,
+    clock: pep.clock,
+    engineKey: config.engineKey,
+    catalogueFor: pep.pool === null ? undefined : profileAwareCatalogue(pep.pool),
+  });
+  registerConfirmationRoutes(server, {
     pool: pep.pool,
     clock: pep.clock,
     engineKey: config.engineKey,
