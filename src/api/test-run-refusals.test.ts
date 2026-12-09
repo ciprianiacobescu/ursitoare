@@ -23,6 +23,7 @@ import {
 import { loadTestCatalogue } from "../../test/support/catalogue/loader.ts";
 import { seedFlowActors } from "../../test/support/flow-actors.ts";
 import { AWAIT_APPROVAL } from "../../test/support/llm-runtime/fixtures.ts";
+import { LLM_MOCKS as FULL_LLM_MOCKS } from "../../test/support/llm-runtime/mock-fixtures.ts";
 import { seedMockRunFlows } from "../../test/support/mock-run-seed.ts";
 import type { MockRunSeed } from "../../test/support/mock-run-seed.ts";
 import { withTestDatabase } from "../../test/support/pg.ts";
@@ -485,6 +486,62 @@ test("C-7d9b0050 a failing enqueue and a missing runtime answer 503", async () =
 
     assert.equal(await runCount(h), 1);
     assert.equal(h.enqueue.calls.length, 0);
+  } finally {
+    await server.close();
+    await h.db.close();
+  }
+});
+
+test("C-ef3b47c1: A flow with LLM nodes runs in mock mode and needs its LLM mocks", async () => {
+  const h = await createHarness();
+  const server = await makeServer(h, h.deps);
+  try {
+    const input = { invoice_id: "inv-1" };
+    const ok = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
+      input,
+      mocks: FULL_LLM_MOCKS,
+    });
+    assert.equal(ok.statusCode, 202);
+    const body = ok.json() as { run: { id: string } };
+    assert.equal(typeof body.run.id, "string");
+    const stored = await h.deps.store.getRun(h.a, body.run.id);
+    assert.ok(stored !== null, "the run is stored");
+    assert.equal(stored.state, "queued");
+    assert.equal(stored.mode, "mock");
+    assert.equal(Object.hasOwn(stored, "pins"), false);
+    assert.equal(await runCount(h), 1);
+    assert.equal(h.enqueue.calls.length, 1);
+
+    const fourBlockMocks = {
+      fetch_invoice: [{ output: { invoice_id: "inv-1", raw_text: "t" } }],
+      lookup_vendor: [{ output: LOOKUP_OK }],
+      pay: [{ output: PAID }],
+      notify_rejection: [{ output: { message_id: "m1" } }],
+    };
+    const missing = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
+      input,
+      mocks: fourBlockMocks,
+    });
+    assert.equal(missing.statusCode, 422);
+    const missingError = missing.json() as ErrorBody;
+    assert.equal(missingError.error.code, "TEST_MOCK_MISSING");
+    assert.equal(missingError.error.message, "A block node has no mock");
+    assert.deepEqual(missingError.error.details, { nodes: ["classify", "extract"] });
+    assert.equal(await runCount(h), 1);
+    assert.equal(h.enqueue.calls.length, 1);
+
+    const invalid = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
+      input,
+      mocks: { ...FULL_LLM_MOCKS, extract: [{ output: { vendor_name: 5 } }] },
+    });
+    assert.equal(invalid.statusCode, 422);
+    const invalidError = invalid.json() as ErrorBody;
+    assert.equal(invalidError.error.code, "TEST_MOCK_INVALID");
+    assert.deepEqual(invalidError.error.details, {
+      problems: [{ nodeId: "extract", index: 0, reason: "schema", detail: "/ required" }],
+    });
+    assert.equal(await runCount(h), 1);
+    assert.equal(h.enqueue.calls.length, 1);
   } finally {
     await server.close();
     await h.db.close();
