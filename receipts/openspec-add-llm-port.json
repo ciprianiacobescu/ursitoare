@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-09T23:46:22Z",
+  "integrated_revision": "41b0b554be7dfd0f48af381e93048eb38fb8554c",
+  "merge_commit": "41b0b554be7dfd0f48af381e93048eb38fb8554c",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 259,
+  "receipt_id": "m9/openspec:add-llm-port/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "a4c370e1f7f9103605a89cdc53b3994c350c5729",
+  "spec_digest": "836b11bf1dc091d9",
+  "target": "main",
+  "unit_id": "openspec:add-llm-port"
+}

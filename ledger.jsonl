@@ -314,3 +314,6 @@
 {"at":"2026-12-09T23:38:53Z","head":"a4c370e1f7f9103605a89cdc53b3994c350c5729","pr":259,"target_before":"828dd42f53b5d6fd72dbfcb1c74fb7ba66ec622c","type":"unit.merge_requested","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T23:38:58Z","ci":"not_run","head":"a4c370e1f7f9103605a89cdc53b3994c350c5729","merge_commit":"41b0b554be7dfd0f48af381e93048eb38fb8554c","method":"squash","pr":259,"raced":false,"type":"unit.merged","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T23:39:03Z","branch":"l4/openspec/add-llm-port","head":"a4c370e1f7f9103605a89cdc53b3994c350c5729","type":"unit.branch_deleted","unit":"openspec:add-llm-port"}
+{"at":"2026-12-09T23:46:22Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"41b0b554be7dfd0f48af381e93048eb38fb8554c","status":"pass","type":"unit.postcheck","unit":"openspec:add-llm-port"}
+{"at":"2026-12-09T23:46:22Z","revision":"41b0b554be7dfd0f48af381e93048eb38fb8554c","type":"unit.integrated","unit":"openspec:add-llm-port"}
+{"at":"2026-12-09T23:46:22Z","attempt":1,"cost_usd":7.987695,"runs":3,"type":"plan.charged","unit":"openspec:add-llm-port"}
