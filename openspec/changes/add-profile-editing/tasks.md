@@ -21,7 +21,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 5. Concurrency
 
-- [ ] 5.1 Write `src/api/profile-editing-race.db.test.ts` first ("Moves and confirmations of a tenant run one at a time" (`C-f49e63ab`), rows X1 and X2; each fails at red: no write route takes the lock), then add `await lockMovesTx(tx, tenant)` as the first statement inside the transaction of the model move and confirmation handlers (design decision 2). Run it and the files of tasks 4.2 and 4.3.
+- [x] 5.1 Write `src/api/profile-editing-race.db.test.ts` first ("Moves and confirmations of a tenant run one at a time" (`C-f49e63ab`), rows X1 and X2; each fails at red: no write route takes the lock), then add `await lockMovesTx(tx, tenant)` as the first statement inside the transaction of the model move and confirmation handlers (design decision 2). Run it and the files of tasks 4.2 and 4.3.
 
 ## 6. Main and the document
 

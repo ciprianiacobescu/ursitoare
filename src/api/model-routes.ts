@@ -5,6 +5,7 @@ import {
   createConfirmationReader,
   createModelAliasTx,
   listModelAliases,
+  lockMovesTx,
   moveModelAliasTx,
 } from "../llm/index.ts";
 import type { ModelAliasInput, ModelAliasRecord, Price } from "../llm/index.ts";
@@ -332,6 +333,7 @@ export function registerModelRoutes(server: FastifyInstance, deps: EditingApiDep
       };
       try {
         return await respondIdempotent({ pool, clock: deps.clock }, request, reply, async (tx) => {
+          await lockMovesTx(tx, tenant);
           const moved = await moveModelAliasTx(tx, tenant, alias, version, actor, {
             clock: deps.clock,
           });

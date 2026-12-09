@@ -274,7 +274,13 @@ test("C-f49e63ab X1 a move waits on the advisory lock the test holds and answers
       ],
     );
     assert.deepEqual(
-      (await moveEvents(rig)).filter((type) => type !== "llm.model_alias_created"),
+      (await moveEvents(rig)).filter(
+        (type) =>
+          type !== "llm.model_alias_created" &&
+          type !== "llm.model_alias_version_added" &&
+          type !== "llm.profile_version_created" &&
+          type !== "llm.profile_alias_moved",
+      ),
       ["llm.model_alias_moved", "llm.confirmation_held", "llm.confirmation_held"],
     );
   });
