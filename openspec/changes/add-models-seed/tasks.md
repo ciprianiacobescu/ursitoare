@@ -14,4 +14,4 @@ Every test file opens with `assert.equal(typeof <function under test>, "function
 
 ## 4. The README
 
-- [ ] 4.1 Write `test/support/e2e-stack/models-docs.test.ts` first (scenario "The README names the part" (`C-75aa0414`), row M1), then append the row of design decision 8 to `test/support/README.md`. Run `pnpm run test test/support/e2e-stack/models-docs.test.ts` and `pnpm run test test/support/readme.test.ts`
+- [x] 4.1 Write `test/support/e2e-stack/models-docs.test.ts` first (scenario "The README names the part" (`C-75aa0414`), row M1), then append the row of design decision 8 to `test/support/README.md`. Run `pnpm run test test/support/e2e-stack/models-docs.test.ts` and `pnpm run test test/support/readme.test.ts`

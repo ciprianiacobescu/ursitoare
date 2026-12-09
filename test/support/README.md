@@ -40,5 +40,6 @@ service in the stack tier (`docs/testing.md`).
 | `stack/contracts.ts`, `stack/conformance.ts`, `stack/sink-probe.ts`, `stack/credential-probe.ts` | `add-stack-conformance` | The contract runner, exit checks, redacted snapshots and probes of the closing stack run |
 | `fake-llm/stack-rules.ts`, `e2e-stack/llm-part.ts` | `add-fake-llm-stack` | The stack's built-in fake LLM rules and fallback, and the `65-llm` part that registers `llm.fake.test` behind the fake egress |
 | `stack/exit11.ts` | `add-exit11-ladder` | The exit-11 ladder runner: rungs of concurrent streaming calls and their verdict |
+| `e2e-stack/models-part.ts` | `add-models-seed` | The e2e part `66-models`: provider `fake_llm`, its key, alias `haiku-fast`, profiles `default`, `fast`, `careful` and the author grant, for each tenant routed to the fake issuer |
 
 The files `global-setup.ts` and `e2e-stack/main.ts` began as bootstrap placeholders; `add-db-foundation` and `add-e2e-stack` replaced them.
