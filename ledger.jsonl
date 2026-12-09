@@ -307,3 +307,5 @@
 {"at":"2026-12-09T19:48:42Z","branch":"l4/archive/openspec/add-llm-mock-runs","head":"828dd42f53b5d6fd72dbfcb1c74fb7ba66ec622c","type":"unit.branch_deleted","unit":"openspec:add-llm-mock-runs"}
 {"at":"2026-12-09T19:48:44Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T19:48:44Z","run":"r-20261209T1948Z-ffd5","type":"unit.dispatched","unit":"openspec:add-llm-port"}
+{"at":"2026-12-09T20:16:07Z","attempt":1,"cost_usd":1.632978,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-port"}
+{"at":"2026-12-09T20:16:07Z","run":"r-20261209T2016Z-9dbe","type":"unit.dispatched","unit":"openspec:add-llm-port"}
