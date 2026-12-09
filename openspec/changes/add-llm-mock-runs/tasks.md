@@ -6,7 +6,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 2. The mock port
 
-- [ ] 2.1 Add to `src/interpreter/mocks-llm.test.ts` first "The mock LLM port answers from the mocks and nothing else" (`C-5951fd35`, rows P1 to P7) and write `src/interpreter/llm-mock-run.test.ts` (`C-67c24867`, the memory half of the whole-flow rows; it fails because `testRunLlm` is a stub); then add `createMockLlmPort` and `testRunLlm` to `src/interpreter/mocks.ts` and their value export line to `src/interpreter/index.ts` (design decision 2). Run the file
+- [x] 2.1 Add to `src/interpreter/mocks-llm.test.ts` first "The mock LLM port answers from the mocks and nothing else" (`C-5951fd35`, rows P1 to P7) and write `src/interpreter/llm-mock-run.test.ts` (`C-67c24867`, the memory half of the whole-flow rows; it fails because `testRunLlm` is a stub); then add `createMockLlmPort` and `testRunLlm` to `src/interpreter/mocks.ts` and their value export line to `src/interpreter/index.ts` (design decision 2). Run the file
 
 ## 3. The whole flow
 

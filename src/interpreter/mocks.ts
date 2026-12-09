@@ -3,7 +3,14 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import type { Catalogue, Flow, FlowNode, JsonSchema, JsonValue } from "../authoring/index.ts";
 import { augmentedSuccessors, hookPlacements } from "../authoring/index.ts";
 import type { RunRecord, RunStore, TenantContext } from "../runs/index.ts";
-import type { EffectMode, InterpreterDeps, LlmPort, ToolInvoker } from "./types.ts";
+import type {
+  EffectMode,
+  InterpreterDeps,
+  LlmCall,
+  LlmOutcome,
+  LlmPort,
+  ToolInvoker,
+} from "./types.ts";
 import { InterpreterError } from "./errors.ts";
 import { hookStepName } from "./hooks/names.ts";
 import { llmOutputSchema } from "./runtimes/llm.ts";
@@ -365,11 +372,94 @@ export function testRunInvokers(store: RunStore): InterpreterDeps["invokerFor"] 
   };
 }
 
-export function createMockLlmPort(_mocks: TestMocks): LlmPort {
-  throw new Error("not implemented");
+function llmFailure(
+  reason: "mock_error" | "mock_exhausted" | "mock_missing" | "mocks_unavailable",
+  nodeId: string | null,
+  details: Record<string, string | string[]> = {},
+): InterpreterError {
+  return new InterpreterError("INTERPRETER_LLM_FAILED", `mock ${reason}`, nodeId, {
+    reason,
+    ...details,
+  });
 }
 
-// The return type is the function type of `InterpreterDeps["llmFor"]`, a member that add-llm-node-runtimes adds.
-export function testRunLlm(_store: RunStore): (mode: EffectMode, run: RunRecord) => Promise<LlmPort> {
-  throw new Error("not implemented");
+function mockOutcome(nodeId: string, stepAttempt: number): LlmOutcome {
+  const ref = `mock:${nodeId}:${stepAttempt}`;
+  return {
+    responseRef: ref,
+    usage: null,
+    snapshotReported: null,
+    costMicros: null,
+    currency: null,
+    callId: ref,
+    decisionId: null,
+    reused: false,
+  };
+}
+
+export function createMockLlmPort(mocks: TestMocks): LlmPort {
+  return {
+    async call(call: LlmCall): Promise<LlmOutcome> {
+      const nodeId = call.nodeId;
+      const list = Object.hasOwn(mocks, nodeId) ? mocks[nodeId] : undefined;
+      if (list === undefined) {
+        throw llmFailure("mock_missing", nodeId);
+      }
+      const entry = list[call.stepAttempt - 1];
+      if (entry === undefined) {
+        throw llmFailure("mock_exhausted", nodeId);
+      }
+      if (Object.hasOwn(entry, "error")) {
+        const error = (entry as { error: { code: string; message: string } }).error;
+        throw llmFailure("mock_error", nodeId, { mockCode: error.code });
+      }
+      return mockOutcome(nodeId, call.stepAttempt);
+    },
+    async text(_tenant: TenantContext, outcome: LlmOutcome): Promise<string> {
+      const parts = outcome.responseRef.split(":");
+      const nodeId = parts[1];
+      const stepAttempt = Number(parts[2]);
+      const list = nodeId === undefined ? undefined : mocks[nodeId];
+      const entry = list?.[stepAttempt - 1];
+      if (entry === undefined || !Object.hasOwn(entry, "output")) {
+        throw llmFailure("mock_missing", nodeId ?? null);
+      }
+      return JSON.stringify((entry as { output: JsonValue }).output);
+    },
+  };
+}
+
+export function testRunLlm(store: RunStore): (mode: EffectMode, run: RunRecord) => Promise<LlmPort> {
+  return async (mode, run) => {
+    if (mode !== "mock") {
+      throw new InterpreterError("INTERPRETER_NO_LLM", `no llm for mode ${mode}`, null, { mode });
+    }
+    let loaded: Promise<LlmPort> | undefined;
+    const load = async (ctx: TenantContext): Promise<LlmPort> => {
+      if (run.mocksRef === null) {
+        throw llmFailure("mocks_unavailable", null);
+      }
+      const payload = await store.getPayload(ctx, run.mocksRef);
+      if (payload === null || !isPlainObject(payload.data)) {
+        throw llmFailure("mocks_unavailable", null);
+      }
+      return createMockLlmPort(payload.data as TestMocks);
+    };
+    return {
+      async call(call) {
+        if (run.mocksRef === null) {
+          throw llmFailure("mocks_unavailable", null);
+        }
+        if (call.tenant === undefined) {
+          return mockOutcome(call.nodeId, call.stepAttempt);
+        }
+        loaded ??= load(call.tenant);
+        return (await loaded).call(call);
+      },
+      async text(tenant, outcome) {
+        loaded ??= load(tenant);
+        return (await loaded).text(tenant, outcome);
+      },
+    };
+  };
 }

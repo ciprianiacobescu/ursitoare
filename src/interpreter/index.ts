@@ -64,7 +64,13 @@ export { resolveValue, durationMs } from "./refs.ts";
 export type { MockEntry, TestMocks, MockProblem } from "./mocks.ts";
 export type { DryRunFakes, FakeProblem } from "./fakes.ts";
 export { checkFakes } from "./fakes.ts";
-export { checkMocks, createMockInvoker, testRunInvokers } from "./mocks.ts";
+export {
+  checkMocks,
+  createMockInvoker,
+  createMockLlmPort,
+  testRunInvokers,
+  testRunLlm,
+} from "./mocks.ts";
 export type {
   HookActionVerdict,
   HookContext,
