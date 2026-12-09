@@ -2,7 +2,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 1. The migration
 
-- [ ] 1.1 Write `src/llm/confirm-schema.db.test.ts` first ("Migration 0675 stores one held version per flow and ref, written once and deleted" (`C-2d1ef7b5`), rows M1 to M6); in red change in place `test/support/stack/reset-template.test.ts::C-654b40e1 prepareTemplate create repeat behind and refusals`, `test/support/stack/reset-main.test.ts::C-a4af60ed resetMain prepare wait refuse bad input and compose` and `test/support/stack/reset-recovery.test.ts::C-fe275e04 an interrupted reset recovers at the next start` (26 becomes 27, five lines; each fails at red). Then create `src/db/migrations/0675_llm_confirmation.sql` (design decision 1, word for word). Run the new file, the three tests and `pnpm run test src/db/prepare.test.ts`.
+- [x] 1.1 Write `src/llm/confirm-schema.db.test.ts` first ("Migration 0675 stores one held version per flow and ref, written once and deleted" (`C-2d1ef7b5`), rows M1 to M6); in red change in place `test/support/stack/reset-template.test.ts::C-654b40e1 prepareTemplate create repeat behind and refusals`, `test/support/stack/reset-main.test.ts::C-a4af60ed resetMain prepare wait refuse bad input and compose` and `test/support/stack/reset-recovery.test.ts::C-fe275e04 an interrupted reset recovers at the next start` (26 becomes 27, five lines; each fails at red). Then create `src/db/migrations/0675_llm_confirmation.sql` (design decision 1, word for word). Run the new file, the three tests and `pnpm run test src/db/prepare.test.ts`.
 
 ## 2. The store and the fragment
 
