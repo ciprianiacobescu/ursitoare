@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | accepted | 3.1 | technical | src/api/profile-diff.db.test.ts line 330: D9 flow document has no `flow` member, so saveFlowVersion refuses it |
 | Q-004 | accepted | 5.1 | technical | src/api/profile-editing-race.db.test.ts line 276-279: X1 event filter ignores events written by the seed |
 | Q-005 | accepted | 6.1 | technical | src/main.profile-editing.test.ts:169 rejects the route's implied auth errors |
-| Q-006 | open | none | verdict | Hold H-eb222278: judge view: the diff of `docs/api/openapi.json` is longer than one part (120000 characters): the judge saw only its s... |
+| Q-006 | answered | none | verdict | Hold H-eb222278: judge view: the diff of `docs/api/openapi.json` is longer than one part (120000 characters): the judge saw only its s... |
 <!-- l4:index:end -->
 
 ---
@@ -146,7 +146,8 @@ Edit `src/main.profile-editing.test.ts`: at line 169 replace the `assert.deepEqu
 
 ## Q-006: Hold H-eb222278: judge view: the diff of `docs/api/openapi.json` is longer than one part (120000 characters): the judge saw only its s...
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -165,3 +166,4 @@ The judge could not see all of the diff, so it could not judge the files this ho
 
 ### Answer
 <!-- write below this line -->
+accept I read docs/api/openapi.json myself. It lists the four new path keys /api/v1/flows/{flowId}/llm-confirmations, /api/v1/models, /api/v1/models/{alias}/current and /api/v1/models/{alias}/versions, giving 68 top-level paths as design.md § Frozen tests expects. The six operations carry the actions of design.md decision 6: GET and POST llm-confirmations are read_flow and edit_flow, GET models is read_registry, and the two POSTs and the PUT are edit_profile. post_api_v1_models lists ALREADY_EXISTS, IDEMPOTENCY_IN_PROGRESS, IDEMPOTENCY_KEY_REUSED, NOT_FOUND, OPERATION_REFUSED and VALIDATION_FAILED; the confirmation POST also lists IN_USE and the PUT body is { version, minimum 1 }. No property named prompt, value, serviceId, secret or token appears inside the four new paths; the matches for those names in the file all lie in other, pre-existing paths. The test C-50ab184f in src/main.profile-editing.test.ts asserts the committed document equals the served text, so a regeneration drift would fail the gate. The document matches the specification and the unit can go on.
