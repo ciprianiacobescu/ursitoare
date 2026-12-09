@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
 | Q-003 | accepted | 3.1 | technical | src/api/profile-diff.db.test.ts line 330: D9 flow document has no `flow` member, so saveFlowVersion refuses it |
 | Q-004 | accepted | 5.1 | technical | src/api/profile-editing-race.db.test.ts line 276-279: X1 event filter ignores events written by the seed |
-| Q-005 | open | 6.1 | technical | src/main.profile-editing.test.ts:169 rejects the route's implied auth errors |
+| Q-005 | accepted | 6.1 | technical | src/main.profile-editing.test.ts:169 rejects the route's implied auth errors |
 <!-- l4:index:end -->
 
 ---
@@ -120,7 +120,8 @@ Edit `src/api/profile-editing-race.db.test.ts`: at line 277 also filter out `llm
 
 ## Q-005: src/main.profile-editing.test.ts:169 rejects the route's implied auth errors
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 6.1
 - **Kind:** technical
 - **Asked:** 2026-12-09T05:29Z by deepseek-free, run r-20261209T0446Z-8087, task 6.1
