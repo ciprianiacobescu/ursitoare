@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-09T10:09:32Z",
+  "integrated_revision": "037260dab38f4f80135b65692594676d1183673d",
+  "merge_commit": "037260dab38f4f80135b65692594676d1183673d",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 253,
+  "receipt_id": "m9/openspec:add-profile-routes/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "c043a73124ca0c95cc8caf077fc24309081cad5b",
+  "spec_digest": "c39190fdf7ca001c",
+  "target": "main",
+  "unit_id": "openspec:add-profile-routes"
+}
