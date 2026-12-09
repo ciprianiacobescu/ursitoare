@@ -15,6 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
 | Q-003 | accepted | 3.1 | technical | src/api/profile-diff.db.test.ts line 330: D9 flow document has no `flow` member, so saveFlowVersion refuses it |
 | Q-004 | accepted | 5.1 | technical | src/api/profile-editing-race.db.test.ts line 276-279: X1 event filter ignores events written by the seed |
+| Q-005 | open | 6.1 | technical | src/main.profile-editing.test.ts:169 rejects the route's implied auth errors |
 <!-- l4:index:end -->
 
 ---
@@ -111,6 +112,30 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/api/profile-editing-race.db.test.ts`: at line 277 also filter out `llm.model_alias_version_added`, `llm.profile_version_created` and `llm.profile_alias_moved` (or take the event count before the move and compare only the events after it).
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-005: src/main.profile-editing.test.ts:169 rejects the route's implied auth errors
+
+- **Status:** open
+- **Blocking tasks:** 6.1
+- **Kind:** technical
+- **Asked:** 2026-12-09T05:29Z by deepseek-free, run r-20261209T0446Z-8087, task 6.1
+
+### Context
+The red test's `assert.deepEqual([...(errors as string[])].sort(), [six codes], ...)` at line 169 requires `post_api_v1_models`'s `x-ursitoare-errors` to be exactly the six authored codes. But `impliedErrors` in src/api/route.ts:264-277 always adds AUTHZ_UNAVAILABLE, FORBIDDEN, UNAUTHENTICATED and (for a session write) CSRF_INVALID, so the operation actually carries ten codes. The existing frozen test src/main.model-grants.test.ts:144-154 asserts that same implied superset for its routes, so changing openapi generation globally would break it; the spec row Q1 in test-plan-routes.md only says the six codes are 'hold' (present), not that they are the whole list. No production change can satisfy both assertions, so this red-test expectation appears wrong.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/main.model-grants.test.ts`, `src/main.profile-editing.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-profile-editing`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/main.profile-editing.test.ts`: at line 169 replace the `assert.deepEqual([...(errors as string[])].sort(), ["ALREADY_EXISTS", "IDEMPOTENCY_IN_PROGRESS", "IDEMPOTENCY_KEY_REUSED", "NOT_FOUND", "OPERATION_REFUSED", "VALIDATION_FAILED"], "post_api_v1_models lists its six errors")` block with a loop over those six codes that asserts `assert.ok((errors as string[]).includes(code), ...)`, so the six must be present and the implied auth codes are allowed
+2. Edit `src/main.profile-editing.test.ts`: at line 169 change the expected array to the actual ten-code set `["ALREADY_EXISTS", "AUTHZ_UNAVAILABLE", "CSRF_INVALID", "FORBIDDEN", "IDEMPOTENCY_IN_PROGRESS", "IDEMPOTENCY_KEY_REUSED", "NOT_FOUND", "OPERATION_REFUSED", "UNAUTHENTICATED", "VALIDATION_FAILED"]` and update the message accordingly
+
+### Clarifier suggestion
+Edit `src/main.profile-editing.test.ts`: at line 169 replace the `assert.deepEqual([...(errors as string[])].sort(), ["ALREADY_EXISTS", "IDEMPOTENCY_IN_PROGRESS", "IDEMPOTENCY_KEY_REUSED", "NOT_FOUND", "OPERATION_REFUSED", "VALIDATION_FAILED"], "post_api_v1_models lists its six errors")` block with a loop over those six codes that asserts `assert.ok((errors as string[]).includes(code), ...)`, so the six must be present and the implied auth codes are allowed
 
 ### Answer
 <!-- write below this line -->
