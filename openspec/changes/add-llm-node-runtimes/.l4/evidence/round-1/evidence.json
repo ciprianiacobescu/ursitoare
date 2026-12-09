@@ -1,0 +1,387 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/interpreter/runtimes/llm.ts",
+      "src/runs/store/types.ts",
+      "interpreter/types.ts",
+      "runtimes/llm.ts",
+      "src/authoring/index.ts",
+      "src/authoring/format/index.ts",
+      "docs/authoring/format.md",
+      "src/interpreter/registry.test.ts",
+      "src/interpreter/start.test.ts",
+      "src/api/test-run-refusals.test.ts",
+      "web/src/runs/test-run.ts",
+      "test/support/stack/reset-template.test.ts",
+      "src/interpreter/mocks.test.ts",
+      "src/runs/store/{step-repository,store-contract,isolation,schema}.test.ts",
+      "src/authoring/validate/{cases-l1,whole,codes}.test.ts",
+      "src/authoring/format/doc-terms.test.ts",
+      "src/main.{mockruns,dryruns,codeRuns,runs}.test.ts",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "src/db/prepare.test.ts",
+      "test/arch",
+      "test/support/llm-runtime",
+      "src/interpreter",
+      "src/runs",
+      "src/authoring",
+      "src/api",
+      "src/registry",
+      "src/runtimes",
+      "src/db",
+      "test/support",
+      "deploy/compose.yaml",
+      "src/interpreter/index.ts",
+      "src/runs/index.ts",
+      "src/runs/store/step-llm.db.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/db/migrations/0680_step_llm.sql",
+      "src/runs/store/step-repository.ts",
+      "src/runs/store/step-repository.test.ts",
+      "src/runs/store/store-contract.test.ts",
+      "src/runs/store/isolation.test.ts",
+      "src/runs/store/schema.test.ts",
+      "src/authoring/validate/l1-llm-tuning.test.ts",
+      "src/authoring/validate/schema.ts",
+      "src/authoring/format/types.ts",
+      "src/authoring/format/doc-terms.ts",
+      "src/authoring/validate/whole.test.ts",
+      "src/interpreter/llm-errors.test.ts",
+      "src/interpreter/errors.ts",
+      "src/interpreter/types.ts",
+      "test/support/llm-runtime/fixtures.ts",
+      "src/interpreter/runtimes/llm.test.ts",
+      "src/interpreter/registry.ts",
+      "src/api/test-run-routes.test.ts",
+      "src/interpreter/start.ts",
+      "src/interpreter/llm-run.test.ts",
+      "src/interpreter/visit.ts",
+      "src/interpreter/execute.ts",
+      "src/interpreter/execute-failures.test.ts",
+      "src/interpreter/hooks/hooked-run.db.test.ts",
+      "**/code.ts",
+      "**/llm?",
+      "**/pin?",
+      "**/ownerTeam?",
+      "**/llmFor?",
+      "**/pinsFor?",
+      "**/llm.*",
+      "**/[\"untrusted\"]",
+      "**/start.ts",
+      "**/[\"human.approval\"]",
+      "**/start.test.ts",
+      "**/execute.test.ts",
+      "src/main.*",
+      "**/errors.ts",
+      "**/index.ts",
+      "**/visit.ts",
+      "**/execute.ts",
+      "**/[",
+      "**/validate.ts",
+      "module api",
+      "module authoring",
+      "module db",
+      "module deploy",
+      "module docs",
+      "module interpreter",
+      "module llm",
+      "module main.conventions.test",
+      "module main.{mockruns,dryruns,codeRuns,runs}.test",
+      "module registry",
+      "module runs",
+      "module runtimes",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/authoring/format.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-node-runtimes/.l4/ledger/r-20261209T1011Z-c8da.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-node-runtimes/.l4/ledger/r-20261209T1234Z-a98d.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-node-runtimes/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-node-runtimes/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/test-run-refusals.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/format/doc-terms.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/format/doc-terms.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/format/types.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/l1-llm-tuning.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/validate/schema.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/db/migrations/0680_step_llm.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/errors.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/execute.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/index.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/llm-errors.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/llm-run.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/registry.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/registry.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/runtimes/llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/runtimes/llm.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/start.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/start.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/types.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/visit.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runs/store/memory-store.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runs/store/step-llm.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runs/store/step-repository.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runs/store/types.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runs/store/validate.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/llm-runtime/fixtures.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/authoring/format/doc-terms.ts, src/authoring/format/types.ts, src/authoring/validate/schema.ts, src/interpreter/errors.ts, src/interpreter/execute.ts and 11 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/authoring/format/doc-terms.ts",
+      "src/authoring/format/types.ts",
+      "src/authoring/validate/schema.ts",
+      "src/interpreter/errors.ts",
+      "src/interpreter/execute.ts",
+      "src/interpreter/index.ts",
+      "src/interpreter/registry.ts",
+      "src/interpreter/runtimes/llm.ts",
+      "src/interpreter/start.ts",
+      "src/interpreter/types.ts",
+      "src/interpreter/visit.ts",
+      "src/runs/store/memory-store.ts",
+      "src/runs/store/step-repository.ts",
+      "src/runs/store/types.ts",
+      "src/runs/store/validate.ts",
+      "test/support/llm-runtime/fixtures.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4155,
+      "passed": 4155,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 18,
+      "new_passed": 18,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
