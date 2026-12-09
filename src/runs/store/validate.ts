@@ -8,6 +8,7 @@ import type {
   RunState,
   RunTransition,
   StepHooksWrite,
+  StepLlm,
   StepState,
   StepWrite,
 } from "./types.ts";
@@ -23,6 +24,7 @@ const OWNER_TEAM_PATTERN = /^[a-z][a-z0-9_-]{0,63}$/;
 const NODE_ID_PATTERN = /^[a-z][a-z0-9_]{0,127}$/;
 const ERROR_CODE_PATTERN = /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/;
 const KIND_PATTERN = /^[a-z][a-z0-9_.]{0,63}$/;
+const CURRENCY_PATTERN = /^[A-Z]{3}$/;
 const EVENT_ID_PATTERN = /^[A-Za-z0-9_.:-]{1,128}$/;
 const INT_MAX = 2_147_483_647;
 
@@ -247,6 +249,38 @@ export function assertTaint(value: unknown): asserts value is readonly string[] 
   }
 }
 
+function assertStepLlm(value: unknown): asserts value is StepLlm {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    invalid();
+  }
+  const llm = value as {
+    modelAlias?: unknown;
+    snapshotResolved?: unknown;
+    snapshotReported?: unknown;
+    costMicros?: unknown;
+    currency?: unknown;
+  };
+  assertBoundedText(llm.modelAlias, 64);
+  assertBoundedText(llm.snapshotResolved, 128);
+  if (llm.snapshotReported !== null) {
+    assertBoundedText(llm.snapshotReported, 128);
+  }
+  if (llm.costMicros === null) {
+    if (llm.currency !== null) {
+      invalid();
+    }
+    return;
+  }
+  if (
+    typeof llm.costMicros !== "number" ||
+    !Number.isSafeInteger(llm.costMicros) ||
+    llm.costMicros < 0
+  ) {
+    invalid();
+  }
+  assertMatching(llm.currency, CURRENCY_PATTERN);
+}
+
 export function assertStepWrite(step: StepWrite): void {
   assertRunId(step.runId);
   assertNodeId(step.nodeId);
@@ -282,6 +316,9 @@ export function assertStepWrite(step: StepWrite): void {
   }
   if (step.hooks !== undefined && step.hooks !== null) {
     assertStepHooks(step.hooks);
+  }
+  if (step.llm !== undefined) {
+    assertStepLlm(step.llm);
   }
 }
 

@@ -6,7 +6,8 @@ import type { RunError, StepHooks, StepRecord, StepRepository, StepState, StepWr
 const MAX_LIST_LIMIT = 1000;
 
 const STEP_COLUMNS = `run_id, node_id, effect_seq, turn, attempt, generation, seq, kind, state,
-  input_ref, output_ref, outcome, error, taint, policy_decision_id, idem_key, started_at, ended_at, hooks`;
+  input_ref, output_ref, outcome, error, taint, policy_decision_id, idem_key, started_at, ended_at,
+  model_alias, snapshot_resolved, snapshot_reported, cost_micros, currency, hooks`;
 
 interface StepRow {
   run_id: string;
@@ -27,6 +28,11 @@ interface StepRow {
   idem_key: string | null;
   started_at: Date;
   ended_at: Date | null;
+  model_alias: string | null;
+  snapshot_resolved: string | null;
+  snapshot_reported: string | null;
+  cost_micros: string | null;
+  currency: string | null;
   hooks: unknown;
 }
 
@@ -51,6 +57,15 @@ function toStepRecord(row: StepRow): StepRecord {
     startedAt: formatTimestamp(row.started_at),
     endedAt: row.ended_at === null ? null : formatTimestamp(row.ended_at),
   };
+  if (row.model_alias !== null) {
+    record.llm = {
+      modelAlias: row.model_alias,
+      snapshotResolved: row.snapshot_resolved ?? "",
+      snapshotReported: row.snapshot_reported,
+      costMicros: row.cost_micros === null ? null : Number(row.cost_micros),
+      currency: row.currency,
+    };
+  }
   if (row.hooks !== undefined && row.hooks !== null) {
     record.hooks = structuredClone(row.hooks) as StepHooks;
   }
@@ -89,9 +104,11 @@ export const stepRepository: StepRepository = {
       const result = await tx.query<StepRow>(
         `INSERT INTO ursitoare.step_execution
            (tenant_id, run_day, run_id, node_id, effect_seq, turn, attempt, generation, seq, kind, state,
-            input_ref, output_ref, outcome, error, taint, policy_decision_id, idem_key, started_at, ended_at, hooks)
+            input_ref, output_ref, outcome, error, taint, policy_decision_id, idem_key, started_at, ended_at,
+            hooks, model_alias, snapshot_resolved, snapshot_reported, cost_micros, currency)
          SELECT r.tenant_id, r.run_day, r.run_id, $3, $4, $5, $6, $7, $8, $9, $10,
-                $11, $12, $13, $14::jsonb, $15::text[], $16, $17, $18, $19, $20::jsonb
+                $11, $12, $13, $14::jsonb, $15::text[], $16, $17, $18, $19, $20::jsonb,
+                $21, $22, $23, $24, $25
            FROM ursitoare.run r
           WHERE r.tenant_id = $1 AND r.run_id = $2
          ON CONFLICT (tenant_id, run_day, run_id, node_id, effect_seq, turn, attempt, generation)
@@ -105,8 +122,13 @@ export const stepRepository: StepRepository = {
                        policy_decision_id = EXCLUDED.policy_decision_id,
                        idem_key = EXCLUDED.idem_key,
                        ended_at = EXCLUDED.ended_at,
-                       hooks = EXCLUDED.hooks
-          RETURNING ${STEP_COLUMNS}`,
+                       hooks = EXCLUDED.hooks,
+                       model_alias = EXCLUDED.model_alias,
+                       snapshot_resolved = EXCLUDED.snapshot_resolved,
+                       snapshot_reported = EXCLUDED.snapshot_reported,
+                       cost_micros = EXCLUDED.cost_micros,
+                       currency = EXCLUDED.currency
+         RETURNING ${STEP_COLUMNS}`,
         [
           ctx.tenantId,
           step.runId,
@@ -128,6 +150,11 @@ export const stepRepository: StepRepository = {
           step.startedAt,
           step.endedAt,
           hooksJson,
+          step.llm?.modelAlias ?? null,
+          step.llm?.snapshotResolved ?? null,
+          step.llm?.snapshotReported ?? null,
+          step.llm?.costMicros ?? null,
+          step.llm?.currency ?? null,
         ],
       );
       rows = result.rows;
