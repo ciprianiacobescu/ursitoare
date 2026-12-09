@@ -267,3 +267,5 @@
 {"at":"2026-12-09T06:47:28Z","by":"harness","reason":"the cause is gone: openspec:add-profile-editing is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-09T06:47:30Z","attempt":1,"cost_usd":10.690876,"runs":6,"type":"plan.charged","unit":"openspec:add-profile-editing"}
 {"at":"2026-12-09T06:47:30Z","run":"r-20261209T0647Z-0b56","type":"unit.dispatched","unit":"openspec:add-profile-editing"}
+{"at":"2026-12-09T06:51:08Z","attempt":1,"cost_usd":11.843215,"runs":7,"type":"plan.charged","unit":"openspec:add-profile-editing"}
+{"at":"2026-12-09T06:51:08Z","run":"r-20261209T0651Z-e19c","type":"unit.dispatched","unit":"openspec:add-profile-editing"}
