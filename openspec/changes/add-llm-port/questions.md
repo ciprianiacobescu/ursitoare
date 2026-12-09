@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1 | technical | src/runs/store/put-payload.db.test.ts:38 payloadCounts cannot see RLS rows through ownerPool (assertions at :75 and :111) |
+| Q-001 | accepted | 1.1 | technical | src/runs/store/put-payload.db.test.ts:38 payloadCounts cannot see RLS rows through ownerPool (assertions at :75 and :111) |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: src/runs/store/put-payload.db.test.ts:38 payloadCounts cannot see RLS rows through ownerPool (assertions at :75 and :111)
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-12-09T20:12Z by hy4, run r-20261209T1948Z-ffd5, task 1.1
