@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0676 stores alias grants and constrains them" conflict |
+| Q-001 | answered | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0676 stores alias grants and constrains them" conflict |
 | Q-002 | open | 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1 | ambiguous | Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict |
 <!-- l4:index:end -->
 
@@ -19,7 +19,8 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0676 stores alias grants and constrains them" conflict
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1, 2.1, 2.2, 3.1, 4.1, 4.2, 4.3, 5.1, 6.1
 - **Kind:** ambiguous
 - **Asked:** intake lint (L4-ODD-004)
@@ -37,6 +38,7 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 
 ### Answer
 <!-- write below this line -->
+Both scenarios are wanted and neither is wrong; they do not conflict. They belong to two different capabilities, each with its own unit folder and its own test-plan.md, so the identical WHEN text refers to two different tables of rows. The profile-editing scenario's rows M1 to M6 are those of openspec/changes/add-profile-editing/test-plan.md § Migration rows, which test migration 0675_llm_confirmation.sql and table ursitoare.llm_flow_confirmation (version 675 in the ledger, primary key on tenant, flow, kind and ref, SELECT, INSERT and DELETE only). The model-grants scenario's rows M1 to M6 are those of the archived add-model-grants unit's test-plan.md § Migration rows, which test migration 0676_llm_alias_grant.sql and table ursitoare.llm_alias_grant; that migration is already on main as src/db/migrations/0676_llm_alias_grant.sql and is covered by src/llm/alias-grant-schema.db.test.ts. Implement this unit as its spec and design decision 1 say: task 1.1 writes src/llm/confirm-schema.db.test.ts for rows M1 to M6 of this unit's test-plan.md and then creates 0675_llm_confirmation.sql word for word from design.md decision 1. Do not touch migration 0676, the model-grants spec or its tests, and delete nothing from either spec; the proposal says no other capability's requirement is modified, and the design notes 0675 sorts before U67c's 0676 and the runner applies any pending file whatever its order.
 ---
 
 ## Q-002: Scenarios "Migration 0675 stores one held version per flow and ref, written once and deleted" and "Migration 0670 stores aliases, profiles and pins and constrains them" conflict
