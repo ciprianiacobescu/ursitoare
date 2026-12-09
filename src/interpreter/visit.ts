@@ -355,7 +355,9 @@ async function visitAttempt(
     },
   };
 
-  await pipeline?.runOwnPre();
+  const llmKind =
+    node.kind === "llm.extract" || node.kind === "llm.generate" || node.kind === "llm.decide";
+  if (!llmKind) await pipeline?.runOwnPre();
 
   let outcome: NodeOutcome;
   try {
