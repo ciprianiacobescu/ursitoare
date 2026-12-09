@@ -1,4 +1,4 @@
-# Verification: openspec:add-profile-editing: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-profile-editing: PASS (round 2)
 
 traceability: 10/10 criteria covered by a discriminating test
 
@@ -18,17 +18,17 @@ traceability: 10/10 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base main@fce7159b18 contained |
-| 1 | integrity | ok | 1117.5 | 11 sub-checks (+3 unfrozen by human answers); scope: 33 changed file(s) |
-| 2 | build | ok | 41.2 |  |
-| 3 | tests | ok | 610.9 |  |
-| 4 | traceability | ok | 0.2 | 10/10 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python |
 | 5 | ui test generation | not_run | 0.0 | the unit changed no file under verifier.playwright.ui_paths |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: src/api/index.ts, src/api/llm-confirmation-routes.ts, src/api/model-routes.ts, src/api/profile-diff.ts, src/llm/confirm.ts and 3 more |
-| 8 | s1 judge | ok | 0.4 | 8/10 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 1224.2 | 4 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -189,6 +189,10 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-f49e63ab | ok | 0.800 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-50ab184f | ok | 0.810 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-006 accept H-eb222278 by the delegate (claude-fable-5-1 via claude-code): I read docs/api/openapi.json myself. It lists the four new path keys /api/v1/flows/{flowId}/llm-confirmations, /api/v1/models, /api/v1/models/{alias}/current and /api/v1/models/{alias}/versions, giving 68 top-level paths as design.md § Frozen tests expects. The six operations carry the actions of de...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -207,10 +211,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 ## Findings
 
 - [minor, judge] confirmTx answers { from, from } when a held alias has no head version (spec gap) (criterion C-c281ebd1): No scenario pins a held row whose alias no longer has a head (deleted alias). confirmTx computes `const to = (await headVersionTx(tx, ctx, row.kind, row.ref)) ?? from;`, so it would delete the row and answer success with `to` equal to the held version; another implementation could refuse. Observable in src/llm/confirm.ts confirmTx.
-
-## Needs a human
-
-- judge view: the diff of `docs/api/openapi.json` is longer than one part (120000 characters): the judge saw only its start
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
