@@ -59,6 +59,7 @@ import {
   bindInterpreter,
   registerRunWorkflow,
   testRunInvokers,
+  testRunLlm,
 } from "./interpreter/index.ts";
 import type { InterpreterDeps } from "./interpreter/index.ts";
 import { createServiceResolver } from "./credentials/index.ts";
@@ -457,6 +458,7 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
         loadVersion,
         catalogueFor,
         invokerFor,
+        llmFor: testRunLlm(store),
         effects: createEffectIntents(database.appPool),
         clock: systemClock,
         ids: systemIds,

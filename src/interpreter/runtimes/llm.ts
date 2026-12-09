@@ -82,6 +82,11 @@ async function runLlm(
   ctx: StepContext,
   services: NodeServices,
 ): Promise<NodeOutcome> {
+  if (services.hooks !== undefined) {
+    throw new InterpreterError("INTERPRETER_LLM_FAILED", "llm call failed", ctx.nodeId, {
+      reason: "hooks_unsupported",
+    });
+  }
   if (node.kind !== "llm.extract" && node.kind !== "llm.generate" && node.kind !== "llm.decide") {
     throw new Error(`llm runtime received kind ${node.kind}`);
   }
