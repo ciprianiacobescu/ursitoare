@@ -22,7 +22,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 6. Pins
 
-- [ ] 6.1 Write `src/runtimes/llm/pins.db.test.ts` first ("A held flow keeps its version, another follows the head and an unknown profile names its node" (`C-43b99045`), rows K1 to K3); then create `src/runtimes/llm/pins.ts` with `createPinsFor` (design decision 6) and add its export line to `src/runtimes/index.ts`. Run it
+- [x] 6.1 Write `src/runtimes/llm/pins.db.test.ts` first ("A held flow keeps its version, another follows the head and an unknown profile names its node" (`C-43b99045`), rows K1 to K3); then create `src/runtimes/llm/pins.ts` with `createPinsFor` (design decision 6) and add its export line to `src/runtimes/index.ts`. Run it
 
 ## 7. The wiring in main
 
