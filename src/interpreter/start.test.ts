@@ -19,6 +19,7 @@ import type {
 } from "./index.ts";
 import { loadTestCatalogue } from "../../test/support/catalogue/loader.ts";
 import { loadTestFlow } from "../../test/support/catalogue/flows.ts";
+import { AWAIT_APPROVAL } from "../../test/support/llm-runtime/fixtures.ts";
 
 assert.equal(typeof startRun, "function");
 assert.equal(typeof workflowIdOf, "function");
@@ -178,6 +179,16 @@ const VERSIONS: ReadonlyMap<string, LoadedVersion> = new Map([
       flow: payCodeFlow(),
     },
   ],
+  [
+    "await-approval",
+    {
+      flowId: "await-approval",
+      hash: HASH,
+      state: "validated",
+      ownerTeam: "finance",
+      flow: structuredClone(AWAIT_APPROVAL),
+    },
+  ],
 ]);
 
 const defaultLoader: VersionLoader = async (_ctx, flowId) => {
@@ -326,15 +337,50 @@ test("C-d807f118 startRun refuses missing draft unsupported and unknown block ve
     code: "INTERPRETER_VERSION_NOT_RUNNABLE",
     reason: "draft",
   });
-  await expectRefusal("rf-1-core", {}, {
+  await expectRefusal("await-approval", {}, {
     code: "INTERPRETER_KIND_UNSUPPORTED",
-    kinds: ["llm.decide", "llm.extract"],
+    kinds: ["human.approval"],
   });
   await expectRefusal("pay-missing", {}, {
     code: "INTERPRETER_VERSION_NOT_RUNNABLE",
     reason: "block_missing",
     blocks: ["erp.unknown@1"],
   });
+  const rig = makeRig();
+  const llm = valueOf(
+    await startOn(rig, T_A, "rf-1-core", {
+      runId: "r_llm",
+      input: { invoice_id: "inv-1" },
+    }),
+    "LLM flow start",
+  );
+  assert.equal(llm.state, "queued");
+  assert.equal(llm.flowId, "rf-1-core");
+  assert.equal(llm.ownerTeam, "finance");
+});
+
+test("C-d807f118 an approval flow is refused for its kinds and an LLM flow starts in mock mode", async () => {
+  await expectRefusal("await-approval", {}, {
+    code: "INTERPRETER_KIND_UNSUPPORTED",
+    kinds: ["human.approval"],
+  });
+  const rig = makeRig();
+  const captured = await startOn(rig, T_A, "rf-1-core", {
+    runId: "r_8",
+    input: { invoice_id: "inv-1" },
+  });
+  const run = valueOf(captured, "LLM flow in mock mode");
+  assert.equal(run.state, "queued");
+  assert.equal(run.flowId, "rf-1-core");
+  assert.equal(run.ownerTeam, "finance");
+  assert.equal(run.mode, "mock");
+  assert.deepEqual(rig.calls, [
+    {
+      workflow: "ursitoare.run",
+      workflowId: "tenant_a:r_8",
+      input: { tenantId: "tenant_a", reviewProfile: "solo", runId: "r_8" },
+    },
+  ]);
 });
 
 test("C-d807f118 startRun admits a validated flow with code nodes", async () => {
