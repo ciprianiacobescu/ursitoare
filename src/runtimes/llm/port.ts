@@ -1,10 +1,19 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
+import { createHash } from "node:crypto";
 
+import { joinTaint, relabelExtract } from "../../authoring/index.ts";
+import type { Taint } from "../../authoring/index.ts";
 import type { Clock } from "../../core/index.ts";
-import type { LlmCallDeps, LlmJournal } from "../../llm/index.ts";
-import type { LlmPort } from "../../interpreter/index.ts";
+import type { LlmCall, LlmOutcome, LlmPort } from "../../interpreter/index.ts";
+import { collectEvents, prepareCall, sendCall } from "../../llm/index.ts";
+import type {
+  CallRecord,
+  LlmCallDeps,
+  LlmJournal,
+  LlmRequest,
+  PreparedCall,
+} from "../../llm/index.ts";
 import type { PrincipalEntity } from "../../pdp/index.ts";
-import type { RunStore, TenantContext } from "../../runs/index.ts";
+import type { PayloadValue, RunStore, TenantContext } from "../../runs/index.ts";
 
 export interface LlmPortDeps {
   store: RunStore;
@@ -14,6 +23,128 @@ export interface LlmPortDeps {
   clock: Clock;
 }
 
-export function createLlmPort(_deps: LlmPortDeps): LlmPort {
-  throw new Error("not implemented");
+function outcomeOf(record: CallRecord, decisionId: string | null, reused: boolean): LlmOutcome {
+  if (record.responseRef === null) throw new Error("not implemented");
+  const usage =
+    record.inputTokens !== null && record.outputTokens !== null
+      ? { inputTokens: record.inputTokens, outputTokens: record.outputTokens }
+      : null;
+  return {
+    responseRef: record.responseRef,
+    usage,
+    snapshotReported: record.snapshotReported,
+    costMicros: record.costMicros,
+    currency: record.currency,
+    callId: record.callId,
+    decisionId,
+    reused,
+  };
+}
+
+function requestOf(call: LlmCall, pin: NonNullable<LlmCall["pin"]>): LlmRequest {
+  const request: LlmRequest = {
+    model: pin.model,
+    system: call.system,
+    messages: call.messages,
+    maxTokens: call.maxTokens,
+    jsonSchema: call.jsonSchema,
+  };
+  if (call.temperature !== undefined) request.temperature = call.temperature;
+  return request;
+}
+
+function outputLabels(call: LlmCall): readonly string[] {
+  const taint = call.taint as Taint;
+  return call.kind === "llm.extract"
+    ? relabelExtract(taint)
+    : joinTaint(taint, ["extracted"]);
+}
+
+export function createLlmPort(deps: LlmPortDeps): LlmPort {
+  async function call(input: LlmCall): Promise<LlmOutcome> {
+    const principal = await deps.principals(input.tenant, input.principal.userId);
+    if (principal === null) throw new Error("not implemented");
+    const pin = input.pin;
+    if (pin === null) throw new Error("not implemented");
+
+    const request = requestOf(input, pin);
+    const prepared: PreparedCall = await prepareCall(deps.call, {
+      ctx: input.tenant,
+      principal,
+      flow: { id: input.flowId, ownerTeam: input.ownerTeam },
+      nodeId: input.nodeId,
+      nodeKind: input.kind,
+      providerId: pin.providerId,
+      modelAlias: pin.modelAlias,
+      modelProfile: pin.ref,
+      taint: input.taint,
+      runId: input.runId,
+      request,
+    });
+
+    const requestRef = await deps.store.putPayload(input.tenant, request as unknown as PayloadValue);
+    const began = await deps.journal.begin(input.tenant, {
+      runId: input.runId,
+      key: {
+        lineageId: input.lineageId,
+        nodeId: input.nodeId,
+        effectSeq: 0,
+        turn: 0,
+        attempt: input.schemaAttempt,
+        generation: input.stepAttempt - 1,
+      },
+      requestDigest: prepared.bodyDigest,
+      requestRef,
+      modelAlias: pin.modelAlias,
+      providerId: pin.providerId,
+      snapshotResolved: pin.snapshot,
+      taint: outputLabels(input),
+      onMismatch: pin.onJournalMismatch,
+      at: deps.clock.now(),
+    });
+    if (began.action !== "call") throw new Error("not implemented");
+
+    const sent = await sendCall(deps.call, prepared, {
+      callId: began.callId,
+      attempt: input.schemaAttempt,
+    });
+    const result = await collectEvents(sent.events);
+    const responseRef = await deps.store.putPayload(input.tenant, {
+      text: result.text,
+      usage: result.usage,
+      snapshotReported: result.snapshotReported,
+    });
+    const responseDigest = createHash("sha256").update(result.text, "utf8").digest("hex");
+    const record = await deps.journal.complete(input.tenant, {
+      callId: began.callId,
+      requestDigest: prepared.bodyDigest,
+      responseRef,
+      responseDigest,
+      snapshotReported: result.snapshotReported,
+      usage: {
+        inputTokens: result.usage?.inputTokens ?? null,
+        outputTokens: result.usage?.outputTokens ?? null,
+      },
+      price: pin.price,
+      decisionId: prepared.decisionId,
+      at: deps.clock.now(),
+    });
+    return outcomeOf(record, prepared.decisionId, false);
+  }
+
+  async function text(tenant: TenantContext, outcome: LlmOutcome): Promise<string> {
+    const payload = await deps.store.getPayload(tenant, outcome.responseRef);
+    if (
+      payload === null ||
+      typeof payload.data !== "object" ||
+      payload.data === null ||
+      !("text" in payload.data) ||
+      typeof payload.data.text !== "string"
+    ) {
+      throw new Error("not implemented");
+    }
+    return payload.data.text;
+  }
+
+  return { call, text };
 }
