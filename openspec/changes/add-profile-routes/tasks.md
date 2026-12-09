@@ -2,7 +2,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 1. The first-binding event
 
-- [ ] 1.1 Write `src/llm/first-binding.db.test.ts` first ("A first binding is recorded with its flows and an event lists at most fifty of them" (`C-d101d3c5`), rows B1 to B3), then fill `AUDITED_FLOWS_MAX` and `recordFirstBindingTx` in `src/llm/confirm.ts` (design decision 3) and add their export lines to `src/llm/index.ts`. Run it.
+- [x] 1.1 Write `src/llm/first-binding.db.test.ts` first ("A first binding is recorded with its flows and an event lists at most fifty of them" (`C-d101d3c5`), rows B1 to B3), then fill `AUDITED_FLOWS_MAX` and `recordFirstBindingTx` in `src/llm/confirm.ts` (design decision 3) and add their export lines to `src/llm/index.ts`. Run it.
 
 ## 2. The profile routes
 

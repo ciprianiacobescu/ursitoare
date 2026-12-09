@@ -1,6 +1,7 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
 import { appendAudit } from "../audit/index.ts";
+import type { AuditEventInput } from "../audit/index.ts";
 import { systemClock } from "../core/index.ts";
 import type { Clock } from "../core/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
@@ -260,16 +261,36 @@ export async function lockMovesTx(tx: TenantTx, ctx: TenantContext): Promise<voi
 }
 
 export async function recordFirstBindingTx(
-  _tx: TenantTx,
-  _ctx: TenantContext,
-  _row: {
+  tx: TenantTx,
+  ctx: TenantContext,
+  row: {
     name: string;
     alias: string;
     version: number;
     flows: readonly { flowId: string; flags: readonly string[] }[];
   },
-  _actor: Actor,
-  _deps: { clock: Clock },
+  actor: AuditEventInput["actor"],
+  deps: { clock: Clock },
 ): Promise<void> {
-  throw new Error("not implemented");
+  if (row.flows.length === 0) return;
+  await appendAudit(
+    tx,
+    ctx,
+    {
+      eventType: "llm.first_binding",
+      actor,
+      target: { kind: "node_profile", id: row.name },
+      payload: {
+        name: row.name,
+        alias: row.alias,
+        version: row.version,
+        flows: row.flows.slice(0, AUDITED_FLOWS_MAX).map((flow) => ({
+          flowId: flow.flowId,
+          flags: flow.flags,
+        })),
+        count: row.flows.length,
+      },
+    },
+    { clock: deps.clock },
+  );
 }
