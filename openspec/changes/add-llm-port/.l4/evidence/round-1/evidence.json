@@ -1,0 +1,285 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/main.ts",
+      "test/arch/modules.ts:50-65",
+      "src/llm/index.ts",
+      "src/interpreter/authorize-rows.test.ts",
+      "src/interpreter/taint-rows.test.ts",
+      "src/interpreter/hooks/taint.test.ts",
+      "src/runs/store/store-contract.test.ts",
+      "src/interpreter/execute-failures.test.ts",
+      "src/runtimes/invoke/dry-run-invokers.test.ts",
+      "src/main.llmruns.test.ts",
+      "src/main.dryruns.test.ts",
+      "src/main.mockruns.test.ts",
+      "src/main.codeblocks.test.ts",
+      "src/main.openapi-tools.test.ts",
+      "src/runtimes/invoke/request.test.ts",
+      "test/arch",
+      "src/runs/store/{store-contract,isolation,failure}.test.ts",
+      "src/runtimes/llm",
+      "src/runtimes/index.ts",
+      "test/support",
+      "src/runs/store/put-payload.db.test.ts",
+      "src/runs/store/run-store.ts",
+      "src/runs/store/memory-store.ts",
+      "src/runs/store/isolation.test.ts",
+      "test/support/llm-port/rig.ts",
+      "src/runtimes/llm/port.db.test.ts",
+      "src/runtimes/llm/stub-run.db.test.ts",
+      "src/runtimes/llm/port.ts",
+      "src/runtimes/llm/port-refusals.db.test.ts",
+      "src/runtimes/llm/port-reuse.db.test.ts",
+      "src/runtimes/llm/port-errors.db.test.ts",
+      "src/runtimes/llm/pins.db.test.ts",
+      "src/runtimes/llm/pins.ts",
+      "src/main.llmport.test.ts",
+      "src/runtimes/llm/crash.test.ts",
+      "test/support/crash/llm-scenario.ts",
+      "src/runs",
+      "src/interpreter",
+      "**/reset-*.test.ts",
+      "**/^[A-Za-z0-9_]{1,32}$",
+      "**/^[A-Z][A-Z0-9_]{0,63}$",
+      "**/child.ts",
+      "src/runtimes/llm/*.ts",
+      "**/isolation.test.ts",
+      "**/failure.test.ts",
+      "**/port.ts",
+      "**/[",
+      "**/index.ts",
+      "**/*.test.ts",
+      "module gateway",
+      "module interpreter",
+      "module llm",
+      "module main",
+      "module main.codeblocks.test",
+      "module main.dryruns.test",
+      "module main.llmport.test",
+      "module main.llmruns.test",
+      "module main.mockruns.test",
+      "module main.openapi-tools.test",
+      "module runs",
+      "module runtimes",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-llm-port/.l4/ledger/r-20261209T1948Z-ffd5.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-port/.l4/ledger/r-20261209T2016Z-9dbe.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-port/.l4/ledger/r-20261209T2200Z-3dc6.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-port/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-port/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/interpreter/authorize-rows.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/hooks/taint.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/taint-rows.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.llmport.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runs/store/memory-store.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runs/store/put-payload.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runs/store/run-store.ts",
+        "module": "runs",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/index.ts",
+        "module": "runtimes",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/llm/crash.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/llm/pins.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/llm/pins.ts",
+        "module": "runtimes",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/llm/port-errors.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/llm/port-refusals.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/llm/port-reuse.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/llm/port.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/llm/port.ts",
+        "module": "runtimes",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/llm/stub-run.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/crash/llm-scenario.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/llm-port/rig.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/main.ts, src/runs/store/memory-store.ts, src/runs/store/run-store.ts, src/runtimes/index.ts, src/runtimes/llm/pins.ts and 3 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/main.ts",
+      "src/runs/store/memory-store.ts",
+      "src/runs/store/run-store.ts",
+      "src/runtimes/index.ts",
+      "src/runtimes/llm/pins.ts",
+      "src/runtimes/llm/port.ts",
+      "test/support/crash/llm-scenario.ts",
+      "test/support/llm-port/rig.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4185,
+      "passed": 4185,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 23,
+      "new_passed": 23,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

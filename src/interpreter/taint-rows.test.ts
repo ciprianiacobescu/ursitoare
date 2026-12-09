@@ -61,25 +61,11 @@ function recordingStore(): RecordingStore {
   const inner = createMemoryRunStore();
   const writes: RecordedWrite[] = [];
   return {
+    ...inner,
     writes,
-    createRun(ctx, run, at) {
-      return inner.createRun(ctx, run, at);
-    },
-    getRun(ctx, runId) {
-      return inner.getRun(ctx, runId);
-    },
-    transition(ctx, runId, change) {
-      return inner.transition(ctx, runId, change);
-    },
     async recordStep(ctx, step) {
       writes.push({ ctx, step });
       return inner.recordStep(ctx, step);
-    },
-    listSteps(ctx, runId, q) {
-      return inner.listSteps(ctx, runId, q);
-    },
-    getPayload(ctx, sha256) {
-      return inner.getPayload(ctx, sha256);
     },
   };
 }

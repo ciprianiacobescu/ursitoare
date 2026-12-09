@@ -245,5 +245,9 @@ export function createMemoryRunStore(): RunStore {
       const found = tenant(ctx.tenantId).payloads.get(sha256);
       return found === undefined ? null : copy(found);
     },
+
+    async putPayload(ctx, value) {
+      return put(tenant(ctx.tenantId), value);
+    },
   };
 }

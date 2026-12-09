@@ -5,6 +5,7 @@ import { runRepository } from "./run-repository.ts";
 import { stepRepository } from "./step-repository.ts";
 import type {
   NewRun,
+  PayloadValue,
   RunRecord,
   RunTransition,
   StepRecord,
@@ -23,6 +24,7 @@ export interface RunStore {
     q: { limit: number; afterSeq?: number },
   ): Promise<{ steps: StepRecord[]; next: number | null }>;
   getPayload(ctx: TenantContext, sha256: string): Promise<StoredPayload | null>;
+  putPayload(ctx: TenantContext, value: PayloadValue): Promise<string>;
 }
 
 export function createRunStore(pool: TenantPool): RunStore {
@@ -44,6 +46,10 @@ export function createRunStore(pool: TenantPool): RunStore {
     },
     getPayload(ctx, sha256) {
       return withTenantTx(pool, ctx, (tx) => envelopeStore.get(tx, ctx, sha256));
+    },
+    async putPayload(ctx, value) {
+      const { sha256 } = await withTenantTx(pool, ctx, (tx) => envelopeStore.put(tx, ctx, value));
+      return sha256;
     },
   };
 }

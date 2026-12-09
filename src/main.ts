@@ -54,7 +54,14 @@ import { openDatabase } from "./db/index.ts";
 import type { DurableRuntime } from "./durable/index.ts";
 import { launchDurable } from "./durable/index.ts";
 import { registerOidcRoutes } from "./identity/index.ts";
-import { aliasGrantSources, profileCatalogueExtension } from "./llm/index.ts";
+import {
+  aliasGrantSources,
+  createConfirmationReader,
+  createLlmJournal,
+  defaultAdapters,
+  getLlmProvider,
+  profileCatalogueExtension,
+} from "./llm/index.ts";
 import {
   bindInterpreter,
   registerRunWorkflow,
@@ -66,7 +73,13 @@ import { createServiceResolver } from "./credentials/index.ts";
 import { checkEgress, createGateway, createVaultWriter, mintkeyTenantId } from "./gateway/index.ts";
 import { createPolicyRuntime } from "./grants/index.ts";
 import type { PolicyRuntime } from "./grants/index.ts";
-import { createCodeRunner, createInvokePath, dryRunInvokers } from "./runtimes/index.ts";
+import {
+  createCodeRunner,
+  createInvokePath,
+  createLlmPort,
+  createPinsFor,
+  dryRunInvokers,
+} from "./runtimes/index.ts";
 import { createToolDirectory, httpCallAdapter, mcpCallAdapter } from "./tools/index.ts";
 import type { LogDestination, Logger } from "./observability/index.ts";
 import { createLogger, noopTracer } from "./observability/index.ts";
@@ -435,6 +448,8 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       const loadVersion = registryVersionLoader(database.appPool);
       const catalogueFor: InterpreterDeps["catalogueFor"] = profileAwareCatalogue(database.appPool);
       let invokerFor: InterpreterDeps["invokerFor"] = testRunInvokers(store);
+      let llmFor: NonNullable<InterpreterDeps["llmFor"]> = testRunLlm(store);
+      let pinsFor: InterpreterDeps["pinsFor"];
       if (config.egress !== undefined && runtime !== null) {
         const path = createInvokePath({
           pool: database.appPool,
@@ -451,6 +466,27 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
           logger,
         });
         invokerFor = dryRunInvokers(path, store, invokerFor);
+        const mock = testRunLlm(store);
+        const port = createLlmPort({
+          store,
+          journal: createLlmJournal(database.appPool),
+          call: {
+            pool: database.appPool,
+            policy: runtime.engine,
+            gateway: createGateway(config.egress, { clock: systemClock, logger }),
+            adapters: defaultAdapters(),
+            services: createServiceResolver(database.appPool),
+            providers: { get: (ctx, id) => getLlmProvider(database.appPool, ctx, id) },
+            clock: systemClock,
+          },
+          principals: createPrincipalLoader(database.appPool),
+          clock: systemClock,
+        });
+        llmFor = async (mode, run) => (mode === "mock" ? mock(mode, run) : port);
+        pinsFor = createPinsFor({
+          pool: database.appPool,
+          confirmations: createConfirmationReader(database.appPool),
+        });
       }
       const base: InterpreterDeps = {
         store,
@@ -458,11 +494,14 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
         loadVersion,
         catalogueFor,
         invokerFor,
-        llmFor: testRunLlm(store),
+        llmFor,
         effects: createEffectIntents(database.appPool),
         clock: systemClock,
         ids: systemIds,
       };
+      if (pinsFor !== undefined) {
+        base.pinsFor = pinsFor;
+      }
       (deps.registerRunWorkflow ?? registerRunWorkflow)();
       sandbox = (deps.createSandbox ?? createWorkerSandbox)({
         size: poolSize(availableParallelism()),
