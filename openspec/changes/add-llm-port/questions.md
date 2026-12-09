@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/runs/store/put-payload.db.test.ts:38 payloadCounts cannot see RLS rows through ownerPool (assertions at :75 and :111) |
-| Q-002 | open | 5.1 | technical | port-errors.db.test.ts:334, :339 and :399: F10, F11 and F14 expect decision rows that the merged prepareCall never writes |
+| Q-002 | accepted | 5.1 | technical | port-errors.db.test.ts:334, :339 and :399: F10, F11 and F14 expect decision rows that the merged prepareCall never writes |
 <!-- l4:index:end -->
 
 ---
@@ -44,7 +44,8 @@ Edit `src/runs/store/put-payload.db.test.ts`: replace `payloadCounts` (lines 38-
 
 ## Q-002: port-errors.db.test.ts:334, :339 and :399: F10, F11 and F14 expect decision rows that the merged prepareCall never writes
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-09T21:56Z by claude-sonnet, run r-20261209T2016Z-9dbe, task 5.1
