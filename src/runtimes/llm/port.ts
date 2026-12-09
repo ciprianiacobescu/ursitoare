@@ -3,8 +3,9 @@ import { createHash } from "node:crypto";
 import { joinTaint, relabelExtract } from "../../authoring/index.ts";
 import type { Taint } from "../../authoring/index.ts";
 import type { Clock } from "../../core/index.ts";
+import { InterpreterError } from "../../interpreter/index.ts";
 import type { LlmCall, LlmOutcome, LlmPort } from "../../interpreter/index.ts";
-import { collectEvents, prepareCall, sendCall } from "../../llm/index.ts";
+import { collectEvents, LlmError, prepareCall, sendCall } from "../../llm/index.ts";
 import type {
   CallRecord,
   LlmCallDeps,
@@ -62,25 +63,56 @@ function outputLabels(call: LlmCall): readonly string[] {
 
 export function createLlmPort(deps: LlmPortDeps): LlmPort {
   async function call(input: LlmCall): Promise<LlmOutcome> {
-    const principal = await deps.principals(input.tenant, input.principal.userId);
-    if (principal === null) throw new Error("not implemented");
+    let principal: PrincipalEntity | null;
+    try {
+      principal = await deps.principals(input.tenant, input.principal.userId);
+    } catch {
+      throw new InterpreterError("INTERPRETER_LLM_FAILED", "llm call failed", input.nodeId, {
+        reason: "principal_lookup",
+      });
+    }
+    if (principal === null) {
+      throw new InterpreterError(
+        "INTERPRETER_LLM_DENIED",
+        "llm call is not permitted",
+        input.nodeId,
+        { reason: "principal_unknown" },
+      );
+    }
     const pin = input.pin;
-    if (pin === null) throw new Error("not implemented");
+    if (pin === null) {
+      throw new InterpreterError("INTERPRETER_NO_LLM", "no llm pin is available", input.nodeId, {
+        reason: "pin_missing",
+      });
+    }
 
     const request = requestOf(input, pin);
-    const prepared: PreparedCall = await prepareCall(deps.call, {
-      ctx: input.tenant,
-      principal,
-      flow: { id: input.flowId, ownerTeam: input.ownerTeam },
-      nodeId: input.nodeId,
-      nodeKind: input.kind,
-      providerId: pin.providerId,
-      modelAlias: pin.modelAlias,
-      modelProfile: pin.ref,
-      taint: input.taint,
-      runId: input.runId,
-      request,
-    });
+    let prepared: PreparedCall;
+    try {
+      prepared = await prepareCall(deps.call, {
+        ctx: input.tenant,
+        principal,
+        flow: { id: input.flowId, ownerTeam: input.ownerTeam },
+        nodeId: input.nodeId,
+        nodeKind: input.kind,
+        providerId: pin.providerId,
+        modelAlias: pin.modelAlias,
+        modelProfile: pin.ref,
+        taint: input.taint,
+        runId: input.runId,
+        request,
+      });
+    } catch (error) {
+      if (error instanceof LlmError && error.code === "LLM_DENIED") {
+        throw new InterpreterError(
+          "INTERPRETER_LLM_DENIED",
+          "llm call is not permitted",
+          input.nodeId,
+          { reason: "policy", decisionId: error.details.decisionId ?? "" },
+        );
+      }
+      throw error;
+    }
 
     const requestRef = await deps.store.putPayload(input.tenant, request as unknown as PayloadValue);
     const began = await deps.journal.begin(input.tenant, {

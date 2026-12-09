@@ -10,7 +10,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. Refusals before the journal
 
-- [ ] 3.1 Write `src/runtimes/llm/port-refusals.db.test.ts` first ("Unknown principals, missing pins and denials leave no journal row" (`C-a57b6888`), rows D1 to D4); then make `call` refuse a null pin, an unknown principal and a failing principal lookup before any decision row, and map `LLM_DENIED` to `INTERPRETER_LLM_DENIED` with `decisionId`. Run it
+- [x] 3.1 Write `src/runtimes/llm/port-refusals.db.test.ts` first ("Unknown principals, missing pins and denials leave no journal row" (`C-a57b6888`), rows D1 to D4); then make `call` refuse a null pin, an unknown principal and a failing principal lookup before any decision row, and map `LLM_DENIED` to `INTERPRETER_LLM_DENIED` with `decisionId`. Run it
 
 ## 4. Reuse and the mismatch rule
 
