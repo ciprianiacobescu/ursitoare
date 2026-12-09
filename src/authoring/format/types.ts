@@ -106,6 +106,11 @@ export interface ContextSource {
   on_unanswerable?: string;
 }
 
+export interface LlmBudget {
+  max_calls?: number;
+  max_cost_micros?: number;
+}
+
 export interface LlmTuning {
   model_profile?: string;
   profile?: string;
@@ -113,6 +118,7 @@ export interface LlmTuning {
   skill_mode?: "bound" | "catalog";
   context?: ContextSource[];
   context_budget?: { total_tokens: number };
+  budget?: LlmBudget;
 }
 
 type NodeOf<K extends NodeKind, F> = NodeBase & { kind: K } & F;
@@ -144,7 +150,11 @@ export type LlmGenerateNode = NodeOf<
 
 export type LlmDecideNode = NodeOf<
   "llm.decide",
-  LlmFields & { outcomes: string[]; cases: { [outcome: string]: string } }
+  LlmFields & {
+    outcomes: string[];
+    cases: { [outcome: string]: string };
+    abstain_outcome?: string;
+  }
 >;
 
 export type AgentNode = NodeOf<

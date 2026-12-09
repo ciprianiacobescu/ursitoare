@@ -24,6 +24,14 @@ const TUNING: Schema = {
   skill_mode: { enum: ["bound", "catalog"] },
   context: objectArray,
   context_budget: { type: "object" },
+  budget: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      max_calls: { type: "integer", minimum: 1, maximum: 10 },
+      max_cost_micros: { type: "integer", minimum: 0 },
+    },
+  },
 };
 
 function variant(
@@ -162,6 +170,7 @@ export const FLOW_SCHEMA: Schema = {
         outcomes: { type: "array", minItems: 2, uniqueItems: true, items: ref("nonEmptyString") },
         cases: { type: "object", minProperties: 2, additionalProperties: ref("nodeId") },
         model_profile: ref("modelProfile"),
+        abstain_outcome: ref("nonEmptyString"),
       },
       { tuning: true },
     ),

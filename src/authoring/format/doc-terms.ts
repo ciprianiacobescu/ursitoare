@@ -15,6 +15,13 @@ const NODE_V02_FIELDS: readonly string[] = [
   "context_budget",
 ];
 
+const LLM_BUDGET_FIELDS: readonly string[] = [
+  "budget",
+  "max_calls",
+  "max_cost_micros",
+  "abstain_outcome",
+];
+
 const HOOK_FIELDS: readonly string[] = [
   "hook",
   "id",
@@ -57,6 +64,7 @@ export function documentedTerms(): string[] {
     ...FLOW_TOP_LEVEL_FIELDS,
     ...NODE_KINDS,
     ...NODE_V02_FIELDS,
+    ...LLM_BUDGET_FIELDS,
     ...HOOK_FIELDS,
     ...REFERENCE_ROOTS,
     ...REFERENCE_SCOPES,

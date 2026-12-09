@@ -6,7 +6,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 2. The node fields
 
-- [ ] 2.1 Write `src/authoring/validate/l1-llm-tuning.test.ts` first ("Budget and abstain fields are checked in L1" (`C-40b66881`), rows L1 to L7) and, in `src/authoring/format/doc-terms.test.ts`, the test for "The documentation names the budget and abstain terms" (`C-03d54007`); then add `budget` to the tuning schema and `abstain_outcome` to the decide schema in `src/authoring/validate/schema.ts`, `LlmTuning.budget` and `LlmDecideNode.abstain_outcome` to `src/authoring/format/types.ts`, the four terms to `src/authoring/format/doc-terms.ts` and the paragraph of design decision 10 to `docs/authoring/format.md`. Run both files, `pnpm run test src/authoring/validate/cases-l1.test.ts` and `src/authoring/validate/whole.test.ts` (frozen)
+- [x] 2.1 Write `src/authoring/validate/l1-llm-tuning.test.ts` first ("Budget and abstain fields are checked in L1" (`C-40b66881`), rows L1 to L7) and, in `src/authoring/format/doc-terms.test.ts`, the test for "The documentation names the budget and abstain terms" (`C-03d54007`); then add `budget` to the tuning schema and `abstain_outcome` to the decide schema in `src/authoring/validate/schema.ts`, `LlmTuning.budget` and `LlmDecideNode.abstain_outcome` to `src/authoring/format/types.ts`, the four terms to `src/authoring/format/doc-terms.ts` and the paragraph of design decision 10 to `docs/authoring/format.md`. Run both files, `pnpm run test src/authoring/validate/cases-l1.test.ts` and `src/authoring/validate/whole.test.ts` (frozen)
 
 ## 3. The error codes and the members
 
