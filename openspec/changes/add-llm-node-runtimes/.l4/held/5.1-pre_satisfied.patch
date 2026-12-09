@@ -1,0 +1,119 @@
+diff --git a/src/interpreter/runtimes/llm.test.ts b/src/interpreter/runtimes/llm.test.ts
+index 584ffbbe..aedb6c5a 100644
+--- a/src/interpreter/runtimes/llm.test.ts
++++ b/src/interpreter/runtimes/llm.test.ts
+@@ -362,3 +362,114 @@ test("C-1eb3fd5d a fenced or invalid answer is retried with the error text and t
+   assert.deepEqual(r8.error.details, { attempts: "1", path: "/", keyword: "type" });
+   assert.equal(r8.port.calls.length, 1);
+ });
++
++function withBudget(budget: { max_calls?: number; max_cost_micros?: number }): FlowNode {
++  return { ...(EX as LlmExtractNode), budget } as FlowNode;
++}
++
++const BAD: ScriptedAnswer = { text: '{"vendor":5}' };
++const OK: ScriptedAnswer = { text: '{"vendor":"Acme"}' };
++const EXTRACT_INPUT = { text: "Acme invoice" };
++
++test("C-f61fd05b call and cost budgets stop a visit", async () => {
++  const b1 = await failure(llmExtractRuntime, withBudget({ max_calls: 1 }), "llm.extract", [BAD], PINS.profiles, EXTRACT_INPUT);
++  assert.equal(b1.error.code, "INTERPRETER_LLM_BUDGET");
++  assert.deepEqual(b1.error.details, { limit: "max_calls" });
++  assert.equal(b1.port.calls.length, 1);
++
++  const b2 = await failure(
++    llmExtractRuntime,
++    withBudget({ max_cost_micros: 100 }),
++    "llm.extract",
++    [{ ...OK, costMicros: 300 }],
++    PINS.profiles,
++    EXTRACT_INPUT,
++  );
++  assert.equal(b2.error.code, "INTERPRETER_LLM_BUDGET");
++  assert.deepEqual(b2.error.details, { limit: "max_cost_micros", reason: "exceeded" });
++  assert.equal(b2.port.calls.length, 1);
++
++  const b3 = await failure(
++    llmExtractRuntime,
++    withBudget({ max_cost_micros: 300 }),
++    "llm.extract",
++    [{ ...BAD, costMicros: 300 }],
++    PINS.profiles,
++    EXTRACT_INPUT,
++  );
++  assert.deepEqual(b3.error.details, { limit: "max_cost_micros", reason: "reached" });
++  assert.equal(b3.port.calls.length, 1);
++
++  const b4 = await failure(llmExtractRuntime, withBudget({ max_cost_micros: 0 }), "llm.extract", [OK], PINS.profiles, EXTRACT_INPUT);
++  assert.equal(b4.error.code, "INTERPRETER_LLM_BUDGET");
++  assert.deepEqual(b4.error.details, { limit: "max_cost_micros", reason: "reached" });
++  assert.equal(b4.port.calls.length, 0);
++
++  const b5 = await run(llmExtractRuntime, withBudget({ max_cost_micros: 100 }), "llm.extract", "stub", [BAD, OK], {
++    inputs: EXTRACT_INPUT,
++  });
++  assert.deepEqual(b5.outcome.output, { vendor: "Acme" });
++  assert.equal(b5.port.calls.length, 2);
++  assert.equal(b5.outcome.llm?.costMicros, null);
++  assert.equal(b5.outcome.llm?.currency, null);
++});
++
++test("C-d72ff0bf failures carry codes and reasons only", async () => {
++  const f1 = await failure(llmExtractRuntime, EX, "llm.extract", [OK], {}, EXTRACT_INPUT);
++  assert.equal(f1.error.code, "INTERPRETER_NO_LLM");
++  assert.deepEqual(f1.error.details, { reason: "pin_missing", ref: "default@production" });
++  assert.equal(f1.port.calls.length, 0);
++
++  const noPort = llmServices({ pins: PINS.profiles, inputs: EXTRACT_INPUT });
++  await assert.rejects(llmExtractRuntime.execute(EX, stepCtx("llm.extract", "stub"), noPort.services), (e: unknown) => {
++    assert.ok(e instanceof InterpreterError);
++    assert.equal(e.code, "INTERPRETER_NO_LLM");
++    assert.deepEqual(e.details, { reason: "port_missing" });
++    return true;
++  });
++
++  const failing = (base: ScriptedPort, callError: Error | null, textError: Error | null): ScriptedPort => ({
++    calls: base.calls,
++    call: async (call) => {
++      if (callError !== null) throw callError;
++      return base.call(call);
++    },
++    text: async (tenant, outcome) => {
++      if (textError !== null) throw textError;
++      return base.text(tenant, outcome);
++    },
++  });
++  const exec = async (port: ScriptedPort): Promise<InterpreterError> => {
++    const built = llmServices({ port, pins: PINS.profiles, inputs: EXTRACT_INPUT });
++    let caught: InterpreterError | undefined = undefined;
++    await assert.rejects(llmExtractRuntime.execute(EX, stepCtx("llm.extract", "stub"), built.services), (e: unknown) => {
++      assert.ok(e instanceof InterpreterError);
++      caught = e;
++      return true;
++    });
++    assert.ok(caught !== undefined);
++    return caught;
++  };
++
++  const f3 = await exec(failing(scriptedPort([OK]), new Error("provider said secret-text"), null));
++  assert.equal(f3.code, "INTERPRETER_LLM_FAILED");
++  assert.deepEqual(f3.details, { reason: "port_failed" });
++  assert.ok(!f3.message.includes("secret-text"));
++
++  const denied = new InterpreterError("INTERPRETER_LLM_DENIED", "denied", null, { reason: "policy", decisionId: "pd_1" });
++  const f4 = await exec(failing(scriptedPort([OK]), denied, null));
++  assert.equal(f4.code, "INTERPRETER_LLM_DENIED");
++  assert.deepEqual(f4.details, { reason: "policy", decisionId: "pd_1" });
++
++  const missing = new InterpreterError("INTERPRETER_LLM_FAILED", "missing", null, { reason: "response_missing" });
++  const f5 = await exec(failing(scriptedPort([OK]), null, missing));
++  assert.equal(f5.code, "INTERPRETER_LLM_FAILED");
++  assert.deepEqual(f5.details, { reason: "response_missing" });
++
++  const decided: string[] = [];
++  const built = llmServices({ port: scriptedPort([{ ...OK, decisionId: "pd_7" }]), pins: PINS.profiles, inputs: EXTRACT_INPUT });
++  const services = { ...built.services, decided: (id: string): void => void decided.push(id) };
++  const done = await llmExtractRuntime.execute(EX, stepCtx("llm.extract", "stub"), services);
++  assert.deepEqual(done.output, { vendor: "Acme" });
++  assert.deepEqual(decided, ["pd_7"]);
++});
