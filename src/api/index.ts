@@ -123,3 +123,4 @@ export {
 } from "./profile-diff.ts";
 export { registerModelRoutes } from "./model-routes.ts";
 export { registerConfirmationRoutes } from "./llm-confirmation-routes.ts";
+export { registerProfileRoutes } from "./profile-routes.ts";

@@ -84,6 +84,7 @@ export {
 
 export type { ConfirmKind, HeldRow } from "./confirm.ts";
 export {
+  AUDITED_FLOWS_MAX,
   confirmTx,
   createConfirmationReader,
   headVersionTx,
@@ -91,6 +92,7 @@ export {
   holdTx,
   listHeld,
   lockMovesTx,
+  recordFirstBindingTx,
   releaseTx,
 } from "./confirm.ts";
 

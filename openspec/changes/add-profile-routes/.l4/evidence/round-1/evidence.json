@@ -1,0 +1,193 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/audit/event.ts",
+      "src/main.ts",
+      "docs/api/openapi.json",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "src/main.runs.test.ts",
+      "src/db/prepare.test.ts",
+      "src/api/error-codes.test.ts",
+      "test/arch",
+      "src/llm/index.ts",
+      "src/api/index.ts",
+      "src/api/profile-diff.ts",
+      "test/support/profile-editing-seed.ts",
+      "src/llm/first-binding.db.test.ts",
+      "src/llm/confirm.ts",
+      "src/api/profile-routes.db.test.ts",
+      "src/api/profile-confirm.db.test.ts",
+      "src/api/profile-routes.ts",
+      "src/api/profile-lock.db.test.ts",
+      "src/main.profile-routes.test.ts",
+      "**/^[a-z][a-z0-9_-]{0,63}$",
+      "**/^[a-z][a-z0-9_-]{0,31}$",
+      "**/[]",
+      "**/[",
+      "**/index.ts",
+      "module api",
+      "module audit",
+      "module db",
+      "module docs",
+      "module llm",
+      "module main",
+      "module main.conventions.test",
+      "module main.profile-routes.test",
+      "module main.runs.test",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/api/openapi.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-routes/.l4/ledger/r-20261209T0711Z-f423.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-routes/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/index.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/people-openapi.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/profile-confirm.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/profile-diff.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/profile-lock.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/profile-routes.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/profile-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/confirm.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/first-binding.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.conventions.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.profile-routes.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/index.ts, src/api/profile-diff.ts, src/api/profile-routes.ts, src/llm/confirm.ts, src/llm/index.ts and 1 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/index.ts",
+      "src/api/profile-diff.ts",
+      "src/api/profile-routes.ts",
+      "src/llm/confirm.ts",
+      "src/llm/index.ts",
+      "src/main.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4137,
+      "passed": 4137,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 15,
+      "new_passed": 15,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

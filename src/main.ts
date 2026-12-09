@@ -27,6 +27,7 @@ import {
   registerConfirmationRoutes,
   registerModelGrantRoutes,
   registerModelRoutes,
+  registerProfileRoutes,
   registerDryRunRoutes,
   registerFlowRoutes,
   registerGrantRoutes,
@@ -364,6 +365,12 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
     catalogueFor: pep.pool === null ? undefined : profileAwareCatalogue(pep.pool),
   });
   registerModelRoutes(server, {
+    pool: pep.pool,
+    clock: pep.clock,
+    engineKey: config.engineKey,
+    catalogueFor: pep.pool === null ? undefined : profileAwareCatalogue(pep.pool),
+  });
+  registerProfileRoutes(server, {
     pool: pep.pool,
     clock: pep.clock,
     engineKey: config.engineKey,
