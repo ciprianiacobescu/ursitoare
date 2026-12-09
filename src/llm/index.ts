@@ -82,6 +82,18 @@ export {
   revokeAliasGrantTx,
 } from "./alias-grants.ts";
 
+export type { ConfirmKind, HeldRow } from "./confirm.ts";
+export {
+  confirmTx,
+  createConfirmationReader,
+  headVersionTx,
+  heldRowsTx,
+  holdTx,
+  listHeld,
+  lockMovesTx,
+  releaseTx,
+} from "./confirm.ts";
+
 export type { LlmErrorCode } from "./errors.ts";
 export { LlmError } from "./errors.ts";
 

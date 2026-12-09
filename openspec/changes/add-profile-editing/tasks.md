@@ -6,7 +6,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 2. The store and the fragment
 
-- [ ] 2.1 In the red step write `test/support/profile-editing-seed.ts` (`editingCatalogue`, `seedEditingWorld`: `test-plan.md` § Fixtures) and `src/llm/confirm.db.test.ts` first ("A hold, a confirmation and a release each change one row and append one event, and the reader answers held versions only" (`C-1a4b16ac`), rows C1 to C10), then fill `src/llm/confirm.ts` (design decisions 2, 4 and 7: `createConfirmationReader`, `holdTx`, `confirmTx`, `releaseTx`, `heldRowsTx`, `listHeld`, `headVersionTx`, `lockMovesTx`, `lockMovesTx` proved by task 5.1) and add its export lines to `src/llm/index.ts`. Run it.
+- [x] 2.1 In the red step write `test/support/profile-editing-seed.ts` (`editingCatalogue`, `seedEditingWorld`: `test-plan.md` § Fixtures) and `src/llm/confirm.db.test.ts` first ("A hold, a confirmation and a release each change one row and append one event, and the reader answers held versions only" (`C-1a4b16ac`), rows C1 to C10), then fill `src/llm/confirm.ts` (design decisions 2, 4 and 7: `createConfirmationReader`, `holdTx`, `confirmTx`, `releaseTx`, `heldRowsTx`, `listHeld`, `headVersionTx`, `lockMovesTx`, `lockMovesTx` proved by task 5.1) and add its export lines to `src/llm/index.ts`. Run it.
 - [ ] 2.2 Write `src/llm/profiles-policy.test.ts` first ("The profiles fragment lets admins and authors edit profiles and nobody else" (`C-9fa58508`), rows F1 to F5; it imports `usesWholeArgs` from `src/grants/index.ts`), then create `src/llm/policy/profiles.cedar` (the text of row F1). Run it and `pnpm run test src/pdp/fragments.test.ts`, `src/api/credential-routes.test.ts`, `src/pdp/capabilities.test.ts` (held).
 
 ## 3. The differ
