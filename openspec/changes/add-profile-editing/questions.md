@@ -16,6 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | accepted | 3.1 | technical | src/api/profile-diff.db.test.ts line 330: D9 flow document has no `flow` member, so saveFlowVersion refuses it |
 | Q-004 | accepted | 5.1 | technical | src/api/profile-editing-race.db.test.ts line 276-279: X1 event filter ignores events written by the seed |
 | Q-005 | accepted | 6.1 | technical | src/main.profile-editing.test.ts:169 rejects the route's implied auth errors |
+| Q-006 | open | none | verdict | Hold H-eb222278: judge view: the diff of `docs/api/openapi.json` is longer than one part (120000 characters): the judge saw only its s... |
 <!-- l4:index:end -->
 
 ---
@@ -137,6 +138,30 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/main.profile-editing.test.ts`: at line 169 replace the `assert.deepEqual([...(errors as string[])].sort(), ["ALREADY_EXISTS", "IDEMPOTENCY_IN_PROGRESS", "IDEMPOTENCY_KEY_REUSED", "NOT_FOUND", "OPERATION_REFUSED", "VALIDATION_FAILED"], "post_api_v1_models lists its six errors")` block with a loop over those six codes that asserts `assert.ok((errors as string[]).includes(code), ...)`, so the six must be present and the implied auth codes are allowed
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-006: Hold H-eb222278: judge view: the diff of `docs/api/openapi.json` is longer than one part (120000 characters): the judge saw only its s...
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: judge view: the diff of `docs/api/openapi.json` is longer than one part (120000 characters): the judge saw only its start
+
+The files the judge did not see (1):
+- docs/api/openapi.json
+
+The judge could not see all of the diff, so it could not judge the files this hold names. Answer `accept` if you checked those files yourself and the unit can go on as it stands. A fix unit cannot shrink the diff, so `reject` stops the unit (escalated with judge_view_rejected): then split the change into smaller units.
+
+### Options
+1. accept
+2. reject: <reason>
 
 ### Answer
 <!-- write below this line -->
