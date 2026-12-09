@@ -317,3 +317,4 @@
 {"at":"2026-12-09T23:46:22Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"41b0b554be7dfd0f48af381e93048eb38fb8554c","status":"pass","type":"unit.postcheck","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T23:46:22Z","revision":"41b0b554be7dfd0f48af381e93048eb38fb8554c","type":"unit.integrated","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T23:46:22Z","attempt":1,"cost_usd":7.987695,"runs":3,"type":"plan.charged","unit":"openspec:add-llm-port"}
+{"at":"2026-12-09T23:48:28Z","branch":"l4/archive/openspec/add-llm-port","head":"29aa8d9a816e518195373588411606521ebfdb4b","type":"unit.branch_deleted","unit":"openspec:add-llm-port"}
