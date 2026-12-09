@@ -15,7 +15,7 @@ import type { Clock, IdSource } from "../core/index.ts";
 import type { DurableRuntime } from "../durable/index.ts";
 import type { Permit } from "../pdp/index.ts";
 import type { VersionState } from "../registry/index.ts";
-import type { RunRecord, RunStore, TenantContext } from "../runs/index.ts";
+import type { RunRecord, RunStore, StepLlm, TenantContext } from "../runs/index.ts";
 import type { WorkerSandbox } from "../sandbox/index.ts";
 import type { HookTraceEntry, NodeHooks } from "./hooks/types.ts";
 
@@ -91,6 +91,7 @@ export interface NodeOutcome {
   outcome: string | null;
   next: string | null;
   end: { status: "completed" | "failed" } | null;
+  llm?: StepLlm;
 }
 
 export interface NodeServices {
@@ -103,6 +104,9 @@ export interface NodeServices {
   hooks?: NodeHooks;
   inputTaint?: () => readonly string[];
   decided?: (decisionId: string) => void;
+  llm?: LlmPort;
+  pin?(ref: string): LlmPin | undefined;
+  ownerTeam?: string;
 }
 
 export interface NodeRuntime {
@@ -130,6 +134,12 @@ export interface InterpreterDeps {
   loadVersion: VersionLoader;
   catalogueFor: (ctx: TenantContext) => Promise<Catalogue>;
   invokerFor: (mode: EffectMode, run: RunRecord) => Promise<ToolInvoker>;
+  llmFor?: (mode: EffectMode, run: RunRecord) => Promise<LlmPort>;
+  pinsFor?: (
+    ctx: TenantContext,
+    flowId: string,
+    refs: readonly { nodeId: string; field: "profile" | "model_profile"; text: string }[],
+  ) => Promise<JsonValue>;
   effects: EffectGate;
   clock: Clock;
   ids: IdSource;

@@ -10,7 +10,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. The error codes and the members
 
-- [ ] 3.1 Write `src/interpreter/llm-errors.test.ts` first (a test named `C-d72ff0bf the five LLM error codes are interpreter codes` for scenario "Failures carry codes and reasons only", row F7), then add the five codes to the union and the list of `src/interpreter/errors.ts` and the members `NodeServices.llm`, `pin` and `ownerTeam`, `NodeOutcome.llm`, `InterpreterDeps.llmFor` and `pinsFor` to `src/interpreter/types.ts` (design decision 2). Run it and `pnpm run test src/interpreter/copied-errors.test.ts` (frozen)
+- [x] 3.1 Write `src/interpreter/llm-errors.test.ts` first (a test named `C-d72ff0bf the five LLM error codes are interpreter codes` for scenario "Failures carry codes and reasons only", row F7), then add the five codes to the union and the list of `src/interpreter/errors.ts` and the members `NodeServices.llm`, `pin` and `ownerTeam`, `NodeOutcome.llm`, `InterpreterDeps.llmFor` and `pinsFor` to `src/interpreter/types.ts` (design decision 2). Run it and `pnpm run test src/interpreter/copied-errors.test.ts` (frozen)
 
 ## 4. The prompt, the call and the retries
 
