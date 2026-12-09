@@ -10,7 +10,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. The whole flow
 
-- [ ] 3.1 Write `src/main.llmruns.test.ts` first ("rf-1-core completes in mock mode through memory and through main" (`C-67c24867`), the main half, in the pattern of `src/main.mockruns.test.ts::C-28603f65 main binds the interpreter before launching and completes a mock run`); then set `llmFor: testRunLlm(store)` in the interpreter deps of `src/main.ts` (design decision 3). Run it and `pnpm run test src/interpreter/llm-mock-run.test.ts`, `src/main.mockruns.test.ts` and `src/main.dryruns.test.ts` (frozen)
+- [x] 3.1 Write `src/main.llmruns.test.ts` first ("rf-1-core completes in mock mode through memory and through main" (`C-67c24867`), the main half, in the pattern of `src/main.mockruns.test.ts::C-28603f65 main binds the interpreter before launching and completes a mock run`); then set `llmFor: testRunLlm(store)` in the interpreter deps of `src/main.ts` (design decision 3). Run it and `pnpm run test src/interpreter/llm-mock-run.test.ts`, `src/main.mockruns.test.ts` and `src/main.dryruns.test.ts` (frozen)
 
 ## 4. Hooks fail closed
 
