@@ -43,3 +43,17 @@ The L1 schema SHALL accept `budget` on every node with the tuning fields and `ab
 #### Scenario: Budget and abstain fields are checked in L1
 - **WHEN** `validateFlow` runs `rf-1-core` with the `classify` node patched by rows L1 to L7 of `test-plan.md` § Schema rows
 - **THEN** `budget: 3` gives one error `L1_TYPE` at `/nodes/classify/budget`; `max_calls: 11` and `max_calls: 0` `L1_RANGE` at `/nodes/classify/budget/max_calls`; `max_cost_micros: -1` `L1_RANGE` at `/nodes/classify/budget/max_cost_micros`; `max_tokens: 5` `L1_ADDITIONAL_PROPERTY` at `/nodes/classify/budget/max_tokens`; `abstain_outcome: ""` `L1_MIN_LENGTH` at `/nodes/classify/abstain_outcome`; `abstain_outcome: "x"` with `budget: { max_cost_micros: 0 }` no error
+
+### Requirement: The test route runs a flow with LLM nodes in mock mode only with LLM mocks that fit
+`POST /api/v1/flows/{flowId}/versions/{hash}/test` SHALL run `checkMocks` before `startRun`, so a flow with `llm.*` nodes is accepted only when each reachable LLM node has a mock list that fits its output schema, and is otherwise refused 422 `TEST_MOCK_MISSING` or `TEST_MOCK_INVALID` before any run exists.
+
+#### Scenario: A flow with LLM nodes runs in mock mode and needs its LLM mocks
+- **WHEN** alice posts the validated version of `rf-1-core` with input `{ invoice_id: "inv-1" }` and `LLM_MOCKS`; then with the four block mocks only (`fetch_invoice`, `lookup_vendor`, `pay`, `notify_rejection`); then with `LLM_MOCKS` whose `extract` is `[{ output: { vendor_name: 5 } }]`
+- **THEN** the first answers 202 with a `run.id`, one run row `queued` in mode `mock` with no `pins` and one `enqueue` call; the second 422 `TEST_MOCK_MISSING` with message `A block node has no mock` and `details.nodes` `["classify", "extract"]`; the third 422 `TEST_MOCK_INVALID` with `details.problems` `[{ nodeId: "extract", index: 0, reason: "schema", detail: "/ required" }]`; the last two store no run
+
+### Requirement: rf-1-core runs in mock mode and main wires the mock port
+When `main` starts without egress configuration, `llmFor` SHALL answer `mock` runs through `testRunLlm(store)` and refuse `stub` and `live` with `INTERPRETER_NO_LLM`, and `pinsFor` SHALL be unset, so a mock run of a flow with LLM nodes completes through the test route and a stub or live start is refused `llm_unavailable`.
+
+#### Scenario: rf-1-core completes in mock mode through memory and through main
+- **WHEN** `startRun` and `executeRun` run `rf-1-core` in mode `mock` on the memory store with `LLM_MOCKS` and input `{ invoice_id: "inv-1" }`; then the same through `POST /api/v1/flows/rf-1-core/versions/<hash>/test` on `main` with a database and DBOS, polled with `waitForRun`; then a stub-mode start through `main` with no egress configuration
+- **THEN** both runs are `completed` with seven rows `fetch_invoice`, `extract`, `lookup_vendor`, `normalize`, `classify`, `pay`, `done` of `seq` 0 to 6, every row with no `llm` member and `policyDecisionId` null; the `taint` of the rows is `[]`, `["untrusted"]`, `["extracted"]`, `["extracted"]`, `["extracted"]`, `["extracted"]`, `["extracted"]`; `extract` stores input `{ text: "Invoice inv-1 from Acme: total 120.50 USD, due 2026-12-31" }`, `classify` stores outcome `auto_approve` and input `{ amount: 120.5, is_large: false, vendor_status: "active" }`; the stub start is refused `INTERPRETER_VERSION_NOT_RUNNABLE` `llm_unavailable`
