@@ -13,6 +13,7 @@ import { hookBlockRefs } from "./hooks/block-runner.ts";
 import { nodeRuntimeFor } from "./registry.ts";
 import type {
   InterpreterDeps,
+  LlmPort,
   LoadedVersion,
   NodeOutcome,
   RunScope,
@@ -227,6 +228,19 @@ export async function executeRun(
   }
 
   const flow = version.flow;
+  let llm: LlmPort | undefined;
+  if (Object.values(flow.nodes).some((node) => node.kind.startsWith("llm."))) {
+    try {
+      if (deps.llmFor === undefined) throw new Error("no llmFor");
+      llm = await deps.llmFor(loaded.run.mode, loaded.run);
+    } catch {
+      return finishFailed(ops, deps, ctx, runId, {
+        code: "INTERPRETER_NO_LLM",
+        message: `no LLM port is available for run "${runId}"`,
+        node: null,
+      });
+    }
+  }
   const usesInvoker = Object.values(flow.nodes).some((node) => node.kind === "block");
   let invoker: ToolInvoker;
   if (usesInvoker) {
@@ -312,6 +326,7 @@ export async function executeRun(
         catalogue,
         from,
         approvals: approvalsOnPath(path),
+        ...(llm === undefined ? {} : { llm }),
       }));
     } catch (error) {
       const interpreted = toInterpreterError(error);

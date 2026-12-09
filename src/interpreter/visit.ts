@@ -13,7 +13,7 @@ import { createHookPipeline } from "./hooks/pipeline.ts";
 import type { FusedStored, HookRetry } from "./hooks/pipeline.ts";
 import type { HookTraceEntry } from "./hooks/types.ts";
 import type { Approval } from "./hooks/approvals.ts";
-import type { RunError, RunRecord, StepWrite, TenantContext } from "../runs/index.ts";
+import type { RunError, RunRecord, StepLlm, StepWrite, TenantContext } from "../runs/index.ts";
 import { isDurableCancellation } from "../durable/index.ts";
 import { resolveValue } from "./refs.ts";
 import { InterpreterError, toInterpreterError } from "./errors.ts";
@@ -21,6 +21,8 @@ import type { RunTaints } from "./taint.ts";
 import type {
   EffectGate,
   InterpreterDeps,
+  LlmPin,
+  LlmPort,
   NodeOutcome,
   NodeRuntime,
   NodeServices,
@@ -66,6 +68,16 @@ export interface VisitRequest {
   readonly flow: Flow;
   readonly catalogue: Catalogue;
   readonly from: string | null;
+  readonly llm?: LlmPort;
+}
+
+function pinReader(run: RunRecord): (ref: string) => LlmPin | undefined {
+  const pins = run.pins as unknown as { profiles?: Record<string, LlmPin> } | undefined;
+  const profiles = pins?.profiles;
+  return (ref) =>
+    profiles !== undefined && typeof profiles === "object" && profiles !== null && Object.hasOwn(profiles, ref)
+      ? profiles[ref]
+      : undefined;
 }
 
 function hookInputFor(
@@ -85,6 +97,10 @@ function inputFor(node: FlowNode, resolve: (value: unknown) => JsonValue): JsonV
     case "block":
       return resolve(node.with);
     case "code":
+      return resolve(node.input);
+    case "llm.extract":
+    case "llm.generate":
+    case "llm.decide":
       return resolve(node.input);
     case "switch":
       return { on: resolve(node.on) };
@@ -217,6 +233,7 @@ async function visitAttempt(
     outcome: string | null,
     error: RunError | null,
     idemKey: string | null,
+    llmRecord?: StepLlm,
   ): Promise<void> => {
     const hookState = pipeline?.state;
     const skipped = hookState !== undefined && hookState.skipped !== null;
@@ -242,6 +259,7 @@ async function visitAttempt(
       startedAt: now,
       endedAt: deps.clock.now(),
     };
+    if (finalState === "completed" && llmRecord !== undefined) step.llm = llmRecord;
     if (entries.length > 0) {
       step.hooks = {
         inputOriginal: entries.some((entry) => entry.mutated === "input")
@@ -328,6 +346,9 @@ async function visitAttempt(
     block: (ref) => blocks[ref],
     ...(deps.sandbox === undefined ? {} : { sandbox: deps.sandbox }),
     ...(pipeline === null ? {} : { hooks: pipeline.hooks }),
+    ...(request.llm === undefined ? {} : { llm: request.llm }),
+    pin: pinReader(run),
+    ownerTeam: run.ownerTeam,
     inputTaint: () => pipeline?.state.taint ?? rowTaint,
     decided: (decisionId) => {
       decidedId = decisionId;
@@ -393,7 +414,9 @@ async function visitAttempt(
     }
   }
 
-  if (shouldFinalize()) await writeFinal("completed", outcome.output, outcome.outcome, null, idemKey);
+  if (shouldFinalize()) {
+    await writeFinal("completed", outcome.output, outcome.outcome, null, idemKey, outcome.llm);
+  }
   const produced =
     pipeline?.produced() ?? producedTaint(node, rowTaint, request.catalogue);
   return { outcome, retry: next, produced };
