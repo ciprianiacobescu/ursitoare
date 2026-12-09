@@ -279,3 +279,4 @@
 {"at":"2026-12-09T07:11:26Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-profile-routes"}
 {"at":"2026-12-09T07:11:26Z","run":"r-20261209T0711Z-f423","type":"unit.dispatched","unit":"openspec:add-profile-routes"}
 {"at":"2026-12-09T09:59:18Z","head":"c043a73124ca0c95cc8caf077fc24309081cad5b","pr":253,"target_before":"48823f938d9d3774351caa861d01da5aa0289381","type":"unit.merge_requested","unit":"openspec:add-profile-routes"}
+{"at":"2026-12-09T09:59:24Z","ci":"not_run","head":"c043a73124ca0c95cc8caf077fc24309081cad5b","merge_commit":"037260dab38f4f80135b65692594676d1183673d","method":"squash","pr":253,"raced":false,"type":"unit.merged","unit":"openspec:add-profile-routes"}
