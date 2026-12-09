@@ -6,6 +6,7 @@ import type { RunRecord, RunStore, TenantContext } from "../runs/index.ts";
 import type { EffectMode, InterpreterDeps, LlmPort, ToolInvoker } from "./types.ts";
 import { InterpreterError } from "./errors.ts";
 import { hookStepName } from "./hooks/names.ts";
+import { llmOutputSchema } from "./runtimes/llm.ts";
 
 export type MockEntry = { output: JsonValue } | { error: { code: string; message: string } };
 
@@ -30,6 +31,10 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   }
   const proto = Object.getPrototypeOf(value) as unknown;
   return proto === Object.prototype || proto === null;
+}
+
+function isLlmNode(node: FlowNode): boolean {
+  return node.kind === "llm.extract" || node.kind === "llm.generate" || node.kind === "llm.decide";
 }
 
 function isJsonValue(value: unknown, ancestors: Set<object>): value is JsonValue {
@@ -241,7 +246,7 @@ export function checkMocks(
       problems.push({ nodeId, index: null, reason: "unknown_node", detail: "no such node" });
       continue;
     }
-    if (node.kind !== "block") {
+    if (node.kind !== "block" && !isLlmNode(node)) {
       problems.push({ nodeId, index: null, reason: "not_a_block", detail: "node is not a block" });
       continue;
     }
@@ -255,7 +260,8 @@ export function checkMocks(
       });
       continue;
     }
-    const schema = catalogue.block(node.uses)?.output;
+    const schema =
+      node.kind === "block" ? catalogue.block(node.uses)?.output : llmOutputSchema(node) ?? undefined;
     for (let index = 0; index < list.length; index += 1) {
       const check = checkEntry(list[index], schema);
       if (check !== null) {
@@ -267,7 +273,7 @@ export function checkMocks(
   const needed: string[] = [];
   for (const nodeId of reachableNodeIds(flow, catalogue)) {
     const node: FlowNode | undefined = flow.nodes[nodeId];
-    if (node !== undefined && node.kind === "block") {
+    if (node !== undefined && (node.kind === "block" || isLlmNode(node))) {
       needed.push(nodeId);
     }
     for (const [key, hookMock] of hookKeys) {

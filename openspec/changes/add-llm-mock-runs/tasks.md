@@ -2,7 +2,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 1. The mock checks of LLM nodes
 
-- [ ] 1.1 Write `test/support/llm-runtime/mock-fixtures.ts` (the helper of the Interfaces, values of `test-plan.md` § Fixtures) and `src/interpreter/mocks-llm.test.ts` with one test first ("LLM nodes need mocks that fit their output schema" (`C-e9735a31`), cases M1 to M6); in `src/api/test-run-refusals.test.ts` add "A flow with LLM nodes runs in mock mode and needs its LLM mocks" (`C-ef3b47c1`, rows T1 to T3). Then make `checkMocks` in `src/interpreter/mocks.ts` need a non-empty list for each reachable `llm.extract`, `llm.generate` and `llm.decide` node and check each `{ output }` against `llmOutputSchema` (design decision 1). Run both files and `pnpm run test src/interpreter/mocks.test.ts`, `src/interpreter/mocks-hooks.test.ts` and `src/api/test-run-routes.test.ts` (frozen)
+- [x] 1.1 Write `test/support/llm-runtime/mock-fixtures.ts` (the helper of the Interfaces, values of `test-plan.md` § Fixtures) and `src/interpreter/mocks-llm.test.ts` with one test first ("LLM nodes need mocks that fit their output schema" (`C-e9735a31`), cases M1 to M6); in `src/api/test-run-refusals.test.ts` add "A flow with LLM nodes runs in mock mode and needs its LLM mocks" (`C-ef3b47c1`, rows T1 to T3). Then make `checkMocks` in `src/interpreter/mocks.ts` need a non-empty list for each reachable `llm.extract`, `llm.generate` and `llm.decide` node and check each `{ output }` against `llmOutputSchema` (design decision 1). Run both files and `pnpm run test src/interpreter/mocks.test.ts`, `src/interpreter/mocks-hooks.test.ts` and `src/api/test-run-routes.test.ts` (frozen)
 
 ## 2. The mock port
 
