@@ -2,12 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { withTestDatabase, type TestDatabase } from "../../../test/support/pg.ts";
-import {
-  seedTwoTenants,
-  TENANT_A_ID,
-  TENANT_B_ID,
-} from "../../../test/support/tenants.ts";
+import { seedTwoTenants } from "../../../test/support/tenants.ts";
 import type { TenantContext } from "../../tenancy/index.ts";
+import { withTenantTx } from "../../tenancy/index.ts";
 import { createMemoryRunStore, createRunStore, payloadDigest } from "../index.ts";
 import type { PayloadValue, RunStore } from "../index.ts";
 
@@ -35,11 +32,13 @@ async function putOk(store: RunStore, ctx: TenantContext, value: PayloadValue): 
   return result;
 }
 
-async function payloadCounts(db: TestDatabase): Promise<Map<string, number>> {
-  const { rows } = await db.ownerPool.query<{ tenant_id: string; n: string }>(
-    "SELECT tenant_id, COUNT(*)::text AS n FROM ursitoare.envelope_payload GROUP BY tenant_id ORDER BY tenant_id",
-  );
-  return new Map(rows.map((row) => [row.tenant_id, Number(row.n)]));
+async function payloadCounts(db: TestDatabase, ctx: TenantContext): Promise<number> {
+  return withTenantTx(db.appPool, ctx, async (tx) => {
+    const { rows } = await tx.query<{ n: string }>(
+      "SELECT count(*)::text AS n FROM ursitoare.envelope_payload",
+    );
+    return Number(rows[0]?.n);
+  });
 }
 
 test("C-24627d9a One value gives one digest and one row, and the same digest in the memory store", async () => {
@@ -71,9 +70,8 @@ test("C-24627d9a One value gives one digest and one row, and the same digest in 
       assert.equal(await store.getPayload(b, D_AB), null);
     }
 
-    const counts = await payloadCounts(db);
-    assert.equal(counts.get(TENANT_A_ID) ?? 0, 2);
-    assert.equal(counts.get(TENANT_B_ID) ?? 0, 0);
+    assert.equal(await payloadCounts(db, a), 2);
+    assert.equal(await payloadCounts(db, b), 0);
   } finally {
     await db.close();
   }
@@ -82,7 +80,7 @@ test("C-24627d9a One value gives one digest and one row, and the same digest in 
 test("C-5cae2f54 An oversized or unstorable value is refused and stores nothing", async () => {
   const db = await withTestDatabase();
   try {
-    const { a } = await seedTwoTenants(db);
+    const { a, b } = await seedTwoTenants(db);
     const database = createRunStore(db.appPool);
     const memory = createMemoryRunStore();
 
@@ -107,9 +105,8 @@ test("C-5cae2f54 An oversized or unstorable value is refused and stores nothing"
     assert.equal(await database.getPayload(a, payloadDigest(tooLarge)), null);
     assert.equal(await memory.getPayload(a, payloadDigest(tooLarge)), null);
 
-    const counts = await payloadCounts(db);
-    assert.equal(counts.get(TENANT_A_ID) ?? 0, 1);
-    assert.equal(counts.get(TENANT_B_ID) ?? 0, 0);
+    assert.equal(await payloadCounts(db, a), 1);
+    assert.equal(await payloadCounts(db, b), 0);
   } finally {
     await db.close();
   }
