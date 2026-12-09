@@ -1,0 +1,186 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/interpreter/mocks.test.ts",
+      "src/api/test-run-routes.test.ts",
+      "src/api/test-run-refusals.test.ts",
+      "src/main.{mockruns,dryruns,codeRuns,runs}.test.ts",
+      "test/arch",
+      "src/interpreter",
+      "src/runs",
+      "src/authoring",
+      "src/api",
+      "src/registry",
+      "src/runtimes",
+      "src/db",
+      "test/support",
+      "deploy/compose.yaml",
+      "src/interpreter/index.ts",
+      "test/support/llm-runtime/fixtures.ts",
+      "test/support/llm-runtime/mock-fixtures.ts",
+      "src/interpreter/mocks-llm.test.ts",
+      "src/interpreter/mocks.ts",
+      "src/interpreter/mocks-hooks.test.ts",
+      "src/interpreter/llm-mock-run.test.ts",
+      "src/main.llmruns.test.ts",
+      "src/main.mockruns.test.ts",
+      "src/main.ts",
+      "src/main.dryruns.test.ts",
+      "src/interpreter/llm-hooks.test.ts",
+      "src/interpreter/runtimes/llm.test.ts",
+      "src/interpreter/runtimes/llm.ts",
+      "src/interpreter/visit.ts",
+      "**/visit.ts",
+      "**/llm.*",
+      "src/interpreter/hooks/*.test.ts",
+      "src/main.*",
+      "**/[",
+      "**/index.ts",
+      "module api",
+      "module authoring",
+      "module db",
+      "module deploy",
+      "module interpreter",
+      "module llm",
+      "module main",
+      "module main.dryruns.test",
+      "module main.llmruns.test",
+      "module main.mockruns.test",
+      "module main.{mockruns,dryruns,codeRuns,runs}.test",
+      "module registry",
+      "module runs",
+      "module runtimes",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-llm-mock-runs/.l4/ledger/r-20261209T1637Z-4d00.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-mock-runs/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/test-run-refusals.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/index.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/llm-hooks.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/llm-mock-run.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/mocks-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/mocks.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/runtimes/llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/runtimes/llm.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/visit.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.llmruns.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/interpreter/index.ts, src/interpreter/mocks.ts, src/interpreter/runtimes/llm.ts, src/interpreter/visit.ts, src/main.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/interpreter/index.ts",
+      "src/interpreter/mocks.ts",
+      "src/interpreter/runtimes/llm.ts",
+      "src/interpreter/visit.ts",
+      "src/main.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4162,
+      "passed": 4162,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 7,
+      "new_passed": 7,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
