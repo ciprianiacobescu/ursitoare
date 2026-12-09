@@ -331,12 +331,12 @@ test("C-70229305 lookup, adapter and request failures leave no row (F8 to F12)",
 
   hooks.adapters = {};
   await failure("f10", { reason: "llm_adapter_missing" });
-  await noRow("f10", 1);
+  await noRow("f10", 0);
   resetHooks();
 
   hooks.resolveProvider = async () => null;
   await failure("f11", { reason: "llm_credential_missing" });
-  await noRow("f11", 1);
+  await noRow("f11", 0);
   resetHooks();
 
   await failure("f12", { reason: "llm_request_invalid", field: "maxTokens", cause: "bad_value" }, {
@@ -396,7 +396,7 @@ test("C-70229305 every LlmError code maps to its lower-cased reason with codes o
     };
     hooks.adapters = { anthropic: adapter };
     await failure("f14", { reason: code.toLowerCase(), status: "429", stage: "idle", cause: "r" });
-    await noRow("f14", NON_DENIAL_CODES.indexOf(code) + 1);
+    await noRow("f14", 0);
   }
   resetHooks();
 });

@@ -211,7 +211,15 @@ export async function startPortRig(opts: PortRigOptions = {}): Promise<PortRig> 
       },
       clock,
     };
-    const callBase: LlmCallDeps = { ...realCall, ...(opts.call?.(realCall) ?? {}) };
+    const callOver: Partial<LlmCallDeps> = opts.call?.(realCall) ?? {};
+    const callBase: LlmCallDeps = {
+      ...realCall,
+      ...callOver,
+      // read at each call, so an override that answers differently over time is honoured
+      get adapters(): LlmCallDeps["adapters"] {
+        return callOver.adapters ?? realCall.adapters;
+      },
+    };
 
     const realJournal = createLlmJournal(db.appPool);
     const journalBase: LlmJournal = { ...realJournal, ...(opts.journal?.(realJournal) ?? {}) };
@@ -260,7 +268,14 @@ export async function startPortRig(opts: PortRigOptions = {}): Promise<PortRig> 
     const deps: LlmPortDeps = {
       store,
       journal,
-      call: { ...callBase, policy, gateway },
+      call: {
+        ...callBase,
+        policy,
+        gateway,
+        get adapters(): LlmCallDeps["adapters"] {
+          return callBase.adapters;
+        },
+      },
       principals,
       clock,
     };

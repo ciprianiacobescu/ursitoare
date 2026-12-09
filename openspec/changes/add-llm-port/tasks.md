@@ -18,7 +18,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 5. The error table
 
-- [ ] 5.1 Write `src/runtimes/llm/port-errors.db.test.ts` first ("Each provider, call-path, journal and payload failure maps to one reason" (`C-70229305`), rows F1 to F21 of `test-plan-errors.md`); then add the mapping function (design decision 4) to `call` and `text`, and the `journal.fail` close after `begin` with `errorCode` and the swallowed rejection. Run it and `pnpm run test src/runtimes/llm/port.db.test.ts`, `port-refusals.db.test.ts` and `port-reuse.db.test.ts`
+- [x] 5.1 Write `src/runtimes/llm/port-errors.db.test.ts` first ("Each provider, call-path, journal and payload failure maps to one reason" (`C-70229305`), rows F1 to F21 of `test-plan-errors.md`); then add the mapping function (design decision 4) to `call` and `text`, and the `journal.fail` close after `begin` with `errorCode` and the swallowed rejection. Run it and `pnpm run test src/runtimes/llm/port.db.test.ts`, `port-refusals.db.test.ts` and `port-reuse.db.test.ts`
 
 ## 6. Pins
 
