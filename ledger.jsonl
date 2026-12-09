@@ -253,3 +253,5 @@
 {"at":"2026-12-09T01:30:16Z","revision":"8c8ec58aa0d34019df54ecde3b251b2907e84b21","type":"unit.integrated","unit":"openspec:add-models-seed"}
 {"at":"2026-12-09T01:30:16Z","attempt":1,"cost_usd":1.071033,"runs":1,"type":"plan.charged","unit":"openspec:add-models-seed"}
 {"at":"2026-12-09T01:32:41Z","branch":"l4/archive/openspec/add-models-seed","head":"fce7159b18b1f3fb40f64a9e131409f9ae5ba920","type":"unit.branch_deleted","unit":"openspec:add-models-seed"}
+{"at":"2026-12-09T01:32:42Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-profile-editing"}
+{"at":"2026-12-09T01:32:42Z","run":"r-20261209T0132Z-d840","type":"unit.dispatched","unit":"openspec:add-profile-editing"}
