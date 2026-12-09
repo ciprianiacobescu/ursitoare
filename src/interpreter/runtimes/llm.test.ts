@@ -15,7 +15,9 @@ import type {
   LlmPin,
   NodeOutcome,
   NodeRuntime,
+  NodeServices,
 } from "../types.ts";
+import type { NodeHooks } from "../hooks/types.ts";
 import {
   DEC,
   DECIDE_SCHEMA,
@@ -472,4 +474,38 @@ test("C-d72ff0bf failures carry codes and reasons only", async () => {
   const done = await llmExtractRuntime.execute(EX, stepCtx("llm.extract", "stub"), services);
   assert.deepEqual(done.output, { vendor: "Acme" });
   assert.deepEqual(decided, ["pd_7"]);
+});
+
+test("C-d09d39e4 an LLM runtime refuses hooks before any hook, port call or step", async () => {
+  const port = scriptedPort([OK]);
+  const built = llmServices({ port, pins: PINS.profiles, inputs: EXTRACT_INPUT });
+  const called: string[] = [];
+  const hooks: NodeHooks = {
+    async pre(_input: JsonValue | null): Promise<never> {
+      called.push("pre");
+      throw new Error("the pre hook ran");
+    },
+    async post(_result: {
+      output: JsonValue | null;
+      outcome: string | null;
+      next: string | null;
+    }): Promise<never> {
+      called.push("post");
+      throw new Error("the post hook ran");
+    },
+  };
+  const services: NodeServices = { ...built.services, hooks };
+  await assert.rejects(
+    llmExtractRuntime.execute(EX, stepCtx("llm.extract", "stub"), services),
+    (thrown: unknown) => {
+      assert.ok(thrown instanceof InterpreterError);
+      assert.equal(thrown.code, "INTERPRETER_LLM_FAILED");
+      assert.equal(thrown.node, "node_under_test");
+      assert.deepEqual(thrown.details, { reason: "hooks_unsupported" });
+      return true;
+    },
+  );
+  assert.deepEqual(called, [], "no hook ran");
+  assert.deepEqual(port.calls, [], "the port was not called");
+  assert.deepEqual(built.steps, [], "no step was recorded");
 });
