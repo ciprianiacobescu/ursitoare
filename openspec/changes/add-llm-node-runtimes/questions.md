@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 5.1 | harness | Task 5.1: the pre-satisfied check could not decide |
+| Q-001 | answered | 5.1 | harness | Task 5.1: the pre-satisfied check could not decide |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: Task 5.1: the pre-satisfied check could not decide
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 5.1
 - **Kind:** harness
 - **Asked:** 2026-12-09T12:29Z by claude-sonnet, run r-20261209T1011Z-c8da, task 5.1
@@ -173,3 +174,4 @@ A person answers; an agent only where `clarifier.answer_by_agents` is true on th
 
 ### Answer
 <!-- write below this line -->
+accept: Count the two tests on the evidence of the real run. The base run cannot fail by assertion for any test of this file: on the unit base the fixture helpers scriptedPort and llmServices are scaffold stubs that throw Error("not implemented"), and the failure helper calls scriptedPort outside any assertion wrapper, so the throw escapes as a plain error before the first assert; the base scaffold of llm.ts also fails lint on an unused import. Neither says anything about the tests. The tests themselves follow rows B1 to B5 and F1 to F6 of the test plan and each assertion is satisfied by a distinct branch of the runtime that task 4.1 already wrote under design decision 1: the max_calls check before a call, the reached check before a call, the exceeded check after a call, unknown cost counting as 0 with a null cost in the outcome, pin_missing with its ref, port_missing, the mapping of a foreign port rejection to port_failed with a fixed message, the pass-through of an InterpreterError from call and from text, and the decided callback. The already-satisfied claim is legitimate because task 4.1 names the whole of design decision 1, which includes the budget checks and failure codes. A retry would be inconclusive again for the same reasons.
