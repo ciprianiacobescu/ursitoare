@@ -22,6 +22,7 @@ import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
 import type { ToolServerRecord } from "../tools/index.ts";
 import { listToolServers } from "../tools/index.ts";
+import { ApiError } from "./errors.ts";
 
 export type DiffChange = Exclude<DiffSubject, { kind: "flow_versions" }>;
 
@@ -446,6 +447,31 @@ export async function settleFirstBindingTx(
   throw new Error("not implemented");
 }
 
-export function editingApiError(_error: unknown): unknown {
-  throw new Error("not implemented");
+export function editingApiError(error: unknown): unknown {
+  if (!(error instanceof ProfileError)) return error;
+  const details = error.details;
+  switch (error.code) {
+    case "PROFILE_INVALID":
+      return new ApiError(400, "VALIDATION_FAILED", "Request validation failed", {
+        fields: [
+          {
+            field: `body/${details["field"] ?? ""}`,
+            message: details["reason"] ?? "bad_value",
+          },
+        ],
+      });
+    case "PROFILE_EXISTS":
+      return new ApiError(409, "ALREADY_EXISTS", "Resource already exists", { ...details });
+    case "PROFILE_UNKNOWN":
+    case "MODEL_ALIAS_UNKNOWN":
+      return new ApiError(404, "NOT_FOUND", "Resource not found", { ...details });
+    case "PROVIDER_UNAVAILABLE":
+      if (details["reason"] === "disabled") {
+        return new ApiError(422, "OPERATION_REFUSED", "Operation is refused", {
+          reason: "provider_disabled",
+          providerId: details["providerId"] ?? "",
+        });
+      }
+      return new ApiError(404, "NOT_FOUND", "Resource not found", { ...details });
+  }
 }
