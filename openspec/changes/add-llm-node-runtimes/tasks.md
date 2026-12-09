@@ -18,7 +18,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 5. Budget and failures
 
-- [ ] 5.1 Add to `src/interpreter/runtimes/llm.test.ts` first "Call and cost budgets stop a visit" (`C-f61fd05b`, rows B1 to B5) and "Failures carry codes and reasons only" (`C-d72ff0bf`, rows F1 to F6); then add the budget checks, the pin and port failures and `services.decided` to `llm.ts` (design decision 1). Run the file
+- [x] 5.1 Add to `src/interpreter/runtimes/llm.test.ts` first "Call and cost budgets stop a visit" (`C-f61fd05b`, rows B1 to B5) and "Failures carry codes and reasons only" (`C-d72ff0bf`, rows F1 to F6); then add the budget checks, the pin and port failures and `services.decided` to `llm.ts` (design decision 1). Run the file
 
 ## 6. The registry
 
