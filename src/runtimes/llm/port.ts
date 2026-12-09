@@ -5,8 +5,9 @@ import type { Taint } from "../../authoring/index.ts";
 import type { Clock } from "../../core/index.ts";
 import { InterpreterError } from "../../interpreter/index.ts";
 import type { LlmCall, LlmOutcome, LlmPort } from "../../interpreter/index.ts";
-import { collectEvents, LlmError, prepareCall, sendCall } from "../../llm/index.ts";
+import { collectEvents, JournalError, LlmError, prepareCall, sendCall } from "../../llm/index.ts";
 import type {
+  BeginResult,
   CallRecord,
   LlmCallDeps,
   LlmJournal,
@@ -115,26 +116,36 @@ export function createLlmPort(deps: LlmPortDeps): LlmPort {
     }
 
     const requestRef = await deps.store.putPayload(input.tenant, request as unknown as PayloadValue);
-    const began = await deps.journal.begin(input.tenant, {
-      runId: input.runId,
-      key: {
-        lineageId: input.lineageId,
-        nodeId: input.nodeId,
-        effectSeq: 0,
-        turn: 0,
-        attempt: input.schemaAttempt,
-        generation: input.stepAttempt - 1,
-      },
-      requestDigest: prepared.bodyDigest,
-      requestRef,
-      modelAlias: pin.modelAlias,
-      providerId: pin.providerId,
-      snapshotResolved: pin.snapshot,
-      taint: outputLabels(input),
-      onMismatch: pin.onJournalMismatch,
-      at: deps.clock.now(),
-    });
-    if (began.action !== "call") throw new Error("not implemented");
+    let began: BeginResult;
+    try {
+      began = await deps.journal.begin(input.tenant, {
+        runId: input.runId,
+        key: {
+          lineageId: input.lineageId,
+          nodeId: input.nodeId,
+          effectSeq: 0,
+          turn: 0,
+          attempt: input.schemaAttempt,
+          generation: input.stepAttempt - 1,
+        },
+        requestDigest: prepared.bodyDigest,
+        requestRef,
+        modelAlias: pin.modelAlias,
+        providerId: pin.providerId,
+        snapshotResolved: pin.snapshot,
+        taint: outputLabels(input),
+        onMismatch: pin.onJournalMismatch,
+        at: deps.clock.now(),
+      });
+    } catch (error) {
+      if (error instanceof JournalError && error.code === "JOURNAL_MISMATCH") {
+        throw new InterpreterError("INTERPRETER_LLM_FAILED", "llm call failed", input.nodeId, {
+          reason: "journal_mismatch",
+        });
+      }
+      throw error;
+    }
+    if (began.action === "reuse") return outcomeOf(began.record, prepared.decisionId, true);
 
     const sent = await sendCall(deps.call, prepared, {
       callId: began.callId,

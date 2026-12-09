@@ -14,7 +14,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 4. Reuse and the mismatch rule
 
-- [ ] 4.1 Write `src/runtimes/llm/port-reuse.db.test.ts` first ("A repeat is a reuse, a changed request is refused or sent again, and the key follows the attempts" (`C-63860f56`), rows R1 to R6); then handle `begin` answering `reuse` (the record's reference, usage, snapshot, cost and call id, the new decision id, `reused: true`) and the refusal of a mismatch under `onJournalMismatch` `fail`. Run it
+- [x] 4.1 Write `src/runtimes/llm/port-reuse.db.test.ts` first ("A repeat is a reuse, a changed request is refused or sent again, and the key follows the attempts" (`C-63860f56`), rows R1 to R6); then handle `begin` answering `reuse` (the record's reference, usage, snapshot, cost and call id, the new decision id, `reused: true`) and the refusal of a mismatch under `onJournalMismatch` `fail`. Run it
 
 ## 5. The error table
 
