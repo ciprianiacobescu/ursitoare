@@ -257,3 +257,5 @@
 {"at":"2026-12-09T01:32:42Z","run":"r-20261209T0132Z-d840","type":"unit.dispatched","unit":"openspec:add-profile-editing"}
 {"at":"2026-12-09T01:36:38Z","attempt":1,"cost_usd":1.760314,"runs":2,"type":"plan.charged","unit":"openspec:add-profile-editing"}
 {"at":"2026-12-09T01:36:38Z","run":"r-20261209T0136Z-31d7","type":"unit.dispatched","unit":"openspec:add-profile-editing"}
+{"at":"2026-12-09T03:10:19Z","attempt":1,"cost_usd":5.324308,"runs":3,"type":"plan.charged","unit":"openspec:add-profile-editing"}
+{"at":"2026-12-09T03:10:19Z","run":"r-20261209T0310Z-fb13","type":"unit.dispatched","unit":"openspec:add-profile-editing"}
