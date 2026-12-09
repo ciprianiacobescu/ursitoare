@@ -7,6 +7,11 @@ import { registerNodeRuntime } from "./registry.ts";
 import { blockRuntime } from "./runtimes/block.ts";
 import { codeRuntime } from "./runtimes/code.ts";
 import { endRuntime } from "./runtimes/end.ts";
+import {
+  llmDecideRuntime,
+  llmExtractRuntime,
+  llmGenerateRuntime,
+} from "./runtimes/llm.ts";
 import { switchRuntime } from "./runtimes/switch.ts";
 import { waitRuntime } from "./runtimes/wait.ts";
 
@@ -16,6 +21,9 @@ registerNodeRuntime("block", blockRuntime);
 registerNodeRuntime("code", codeRuntime);
 registerNodeRuntime("switch", switchRuntime);
 registerNodeRuntime("end", endRuntime);
+registerNodeRuntime("llm.extract", llmExtractRuntime);
+registerNodeRuntime("llm.generate", llmGenerateRuntime);
+registerNodeRuntime("llm.decide", llmDecideRuntime);
 registerNodeRuntime("wait", waitRuntime);
 
 export type {

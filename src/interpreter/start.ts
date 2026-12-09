@@ -1,9 +1,10 @@
+import { effectiveProfileRef } from "../authoring/index.ts";
 import type { Flow, NodeKind } from "../authoring/index.ts";
 import type { NewRun, PayloadValue, RunRecord, TenantContext } from "../runs/index.ts";
 import { InterpreterError } from "./errors.ts";
 import { SUPPORTED_KINDS } from "./registry.ts";
 import { checkSchema } from "./schema.ts";
-import type { InterpreterDeps, StartRunRequest } from "./types.ts";
+import type { InterpreterDeps, LoadedVersion, StartRunRequest } from "./types.ts";
 import { RUN_WORKFLOW } from "./workflow.ts";
 
 const RUN_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
@@ -28,6 +29,71 @@ function missingBlocks(flow: Flow, deps: InterpreterDeps, ctx: TenantContext) {
     }
     return [...found].sort();
   });
+}
+
+type PinRef = Parameters<NonNullable<InterpreterDeps["pinsFor"]>>[2][number];
+
+function llmProfileRefs(flow: Flow): PinRef[] {
+  const refs: PinRef[] = [];
+  for (const [nodeId, node] of Object.entries(flow.nodes)) {
+    if (
+      node.kind === "llm.extract" ||
+      node.kind === "llm.generate" ||
+      node.kind === "llm.decide"
+    ) {
+      const { field, text } = effectiveProfileRef(node);
+      refs.push({ nodeId, field, text });
+    }
+  }
+  return refs;
+}
+
+function stringDetail(error: unknown, key: string): string {
+  const details = (error as { details?: unknown } | null)?.details;
+  if (typeof details === "object" && details !== null) {
+    const value = (details as Record<string, unknown>)[key];
+    if (typeof value === "string") {
+      return value;
+    }
+  }
+  return "";
+}
+
+async function pinsForRun(
+  deps: InterpreterDeps,
+  ctx: TenantContext,
+  version: LoadedVersion,
+  req: StartRunRequest,
+): Promise<PayloadValue | undefined> {
+  if (req.mode === "mock") {
+    return undefined;
+  }
+  const refs = llmProfileRefs(version.flow);
+  if (refs.length === 0) {
+    return undefined;
+  }
+  if (deps.pinsFor === undefined) {
+    throw new InterpreterError(
+      "INTERPRETER_VERSION_NOT_RUNNABLE",
+      `flow "${req.flowId}" uses LLM nodes but their pins are unavailable`,
+      null,
+      { reason: "llm_unavailable" },
+    );
+  }
+  try {
+    return await deps.pinsFor(ctx, version.flowId, refs);
+  } catch (error) {
+    throw new InterpreterError(
+      "INTERPRETER_VERSION_NOT_RUNNABLE",
+      "a profile of an LLM node could not be resolved",
+      null,
+      {
+        reason: "profile_unresolved",
+        nodeId: stringDetail(error, "nodeId"),
+        ref: stringDetail(error, "ref"),
+      },
+    );
+  }
 }
 
 export async function startRun(
@@ -76,6 +142,7 @@ export async function startRun(
       { reason: "block_missing", blocks },
     );
   }
+  const pins = await pinsForRun(deps, ctx, version, req);
   const input = checkSchema(version.flow.inputs, req.input);
   if (!input.ok) {
     throw new InterpreterError(
@@ -108,6 +175,7 @@ export async function startRun(
     actorChain: req.actorChain,
     input: req.input as PayloadValue,
     mocks: req.mocks as PayloadValue | null,
+    ...(pins === undefined ? {} : { pins }),
   };
   const stored = await deps.store.createRun(ctx, run, deps.clock.now());
 

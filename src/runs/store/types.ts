@@ -122,6 +122,7 @@ export interface StepWrite {
   policyDecisionId: string | null;
   idemKey: string | null;
   hooks?: StepHooksWrite | null;
+  llm?: StepLlm;
   startedAt: Date;
   endedAt: Date | null;
 }
@@ -144,6 +145,7 @@ export interface StepRecord {
   policyDecisionId: string | null;
   idemKey: string | null;
   hooks?: StepHooks;
+  llm?: StepLlm;
   startedAt: string;
   endedAt: string | null;
 }

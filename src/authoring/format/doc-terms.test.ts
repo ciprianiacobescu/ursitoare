@@ -92,3 +92,17 @@ test("C-0ec8f597 a document without the hooks term misses only hooks", () => {
   const markdown = readDoc();
   assert.deepEqual(missing(markdown.replaceAll("`hooks`", "")), ["hooks"]);
 });
+
+const BUDGET_PARAGRAPH =
+  "`budget` bounds one visit of an LLM node: `max_calls` is an integer from 1 to 10, and `max_cost_micros` is an integer from 0 in the micro-units of the alias price currency. `abstain_outcome` names one of the `outcomes` of an `llm.decide` node.";
+
+test("C-03d54007 the documentation names the budget and abstain terms", () => {
+  const listed = terms();
+  for (const term of ["budget", "max_calls", "max_cost_micros", "abstain_outcome"]) {
+    assert.ok(listed.includes(term), `documentedTerms includes ${term}`);
+  }
+  const markdown = readDoc();
+  assert.deepEqual(missing(markdown), []);
+  assert.deepEqual(missing(markdown.replaceAll("`abstain_outcome`", "")), ["abstain_outcome"]);
+  assert.ok(markdown.includes(BUDGET_PARAGRAPH), "format.md includes the budget paragraph verbatim");
+});

@@ -1,9 +1,9 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import type { Flow, FlowNode, JsonSchema, JsonValue, NodeKind } from "../../../src/authoring/index.ts";
+import { NO_EFFECT_GATE, memoryWorkflowOps, resolveValue } from "../../../src/interpreter/index.ts";
 import type {
   EffectMode,
   LlmCall,
+  LlmOutcome,
   LlmPin,
   LlmPort,
   NodeServices,
@@ -127,20 +127,93 @@ export interface ScriptedPort extends LlmPort {
   calls: LlmCall[];
 }
 
-export function scriptedPort(_answers: readonly ScriptedAnswer[]): ScriptedPort {
-  throw new Error("not implemented");
+export function scriptedPort(answers: readonly ScriptedAnswer[]): ScriptedPort {
+  const calls: LlmCall[] = [];
+  const texts = new Map<string, string>();
+  return {
+    calls,
+    async call(call: LlmCall): Promise<LlmOutcome> {
+      const index = calls.length;
+      calls.push(structuredClone(call));
+      const answer = answers[index];
+      if (answer === undefined) throw new Error("the scripted port has no answer left");
+      const cost = answer.costMicros ?? null;
+      const responseRef = `resp:${index + 1}`;
+      texts.set(responseRef, answer.text);
+      return {
+        responseRef,
+        usage: null,
+        snapshotReported: answer.snapshotReported ?? null,
+        costMicros: cost,
+        currency: cost === null ? null : "USD",
+        callId: `call:${index + 1}`,
+        decisionId: answer.decisionId ?? null,
+        reused: false,
+      };
+    },
+    async text(_tenant, outcome: LlmOutcome): Promise<string> {
+      const text = texts.get(outcome.responseRef);
+      if (text === undefined) throw new Error("unknown response");
+      return text;
+    },
+  };
 }
 
-export function stepCtx(_kind: NodeKind, _mode: EffectMode, _attempt?: number): StepContext {
-  throw new Error("not implemented");
+export function stepCtx(kind: NodeKind, mode: EffectMode, attempt = 1): StepContext {
+  return {
+    tenant: { tenantId: "tenant_a", reviewProfile: "solo" },
+    runId: "conformance",
+    lineageId: "conformance",
+    flowId: "conformance",
+    flowHash: `sha256:${"a".repeat(64)}`,
+    nodeId: "node_under_test",
+    kind,
+    mode,
+    attempt,
+    effect: null,
+    unsafeToRetry: false,
+    idemKey: null,
+    principal: { userId: "u_conformance", kind: "human" },
+    now: new Date("2026-11-02T10:00:00.000Z"),
+  };
 }
 
-export function llmServices(_opts: {
+export function llmServices(opts: {
   port?: LlmPort;
   pins?: Readonly<Record<string, LlmPin>>;
   inputs?: JsonValue;
   taint?: readonly string[];
   ownerTeam?: string;
 }): { services: NodeServices; steps: string[]; stored: JsonValue[] } {
-  throw new Error("not implemented");
+  const steps: string[] = [];
+  const stored: JsonValue[] = [];
+  const base = memoryWorkflowOps("conformance");
+  const pins = opts.pins ?? {};
+  const inputs = opts.inputs ?? {};
+  const taint = opts.taint;
+  const services: NodeServices = {
+    ops: {
+      workflowId: base.workflowId,
+      async runStep<T extends JsonValue>(name: string, fn: () => Promise<T>): Promise<T> {
+        steps.push(name);
+        const value = await base.runStep(name, fn);
+        stored.push(structuredClone(value));
+        return value;
+      },
+      sleep: (ms: number) => base.sleep(ms),
+    },
+    invoker: {
+      async invoke() {
+        throw new Error("no invoker");
+      },
+    },
+    effects: NO_EFFECT_GATE,
+    resolve: (value: unknown) => resolveValue(value, { inputs, nodes: new Map() }),
+    block: () => undefined,
+    pin: (ref: string) => (Object.hasOwn(pins, ref) ? pins[ref] : undefined),
+    ...(opts.port === undefined ? {} : { llm: opts.port }),
+    ...(taint === undefined ? {} : { inputTaint: () => taint }),
+    ...(opts.ownerTeam === undefined ? {} : { ownerTeam: opts.ownerTeam }),
+  };
+  return { services, steps, stored };
 }

@@ -37,6 +37,8 @@ carry the v0.2 tuning fields `profile`, `skills`, `skill_mode`, `context` and
 `context_budget`. `skill_mode` is `bound` or `catalog`. `context_budget`
 declares a `total_tokens` budget.
 
+`budget` bounds one visit of an LLM node: `max_calls` is an integer from 1 to 10, and `max_cost_micros` is an integer from 0 in the micro-units of the alias price currency. `abstain_outcome` names one of the `outcomes` of an `llm.decide` node.
+
 An LLM node names its model with `profile: name@alias`, for example
 `profile: invoice-extract@production`. The field `model_profile: name` stays
 accepted and means `name@production`. A node that names neither uses

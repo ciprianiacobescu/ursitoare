@@ -214,6 +214,9 @@ export function createMemoryRunStore(): RunStore {
       if (hooks !== undefined) {
         record.hooks = hooks;
       }
+      if (step.llm !== undefined) {
+        record.llm = copy(step.llm);
+      }
       steps.set(key, record);
       data.steps.set(step.runId, steps);
       return copy(record);

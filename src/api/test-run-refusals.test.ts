@@ -11,7 +11,7 @@ import { createLogger, noopTracer } from "../observability/index.ts";
 import type { LogDestination } from "../observability/index.ts";
 import { createPolicyEngine, defaultSrcDir } from "../pdp/index.ts";
 import type { PolicyEngine } from "../pdp/index.ts";
-import { loadRegistryCatalogue } from "../registry/index.ts";
+import { createFlow, loadRegistryCatalogue, saveFlowVersion, validateVersion } from "../registry/index.ts";
 import { createEffectIntents, createRunStore } from "../runs/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext } from "../tenancy/index.ts";
@@ -20,7 +20,9 @@ import {
   PAY_ONCE_INPUT,
   PAY_ONCE_PAID_OUTPUT,
 } from "../../test/support/crash/pay-once.ts";
+import { loadTestCatalogue } from "../../test/support/catalogue/loader.ts";
 import { seedFlowActors } from "../../test/support/flow-actors.ts";
+import { AWAIT_APPROVAL } from "../../test/support/llm-runtime/fixtures.ts";
 import { seedMockRunFlows } from "../../test/support/mock-run-seed.ts";
 import type { MockRunSeed } from "../../test/support/mock-run-seed.ts";
 import { withTestDatabase } from "../../test/support/pg.ts";
@@ -182,6 +184,35 @@ async function runCount(h: Harness): Promise<number> {
   });
 }
 
+async function seedApprovalFlow(h: Harness): Promise<string> {
+  return withTenantTx(h.db.appPool, h.a, async (tx) => {
+    const actor = { kind: "user", userId: (h.sessions["alice"] as Session).userId } as const;
+    await createFlow(tx, h.a, { name: "await-approval", ownerTeam: "finance" }, actor, {
+      clock: h.clock,
+    });
+    const saved = await saveFlowVersion(
+      tx,
+      h.a,
+      { flowId: "await-approval", format: "json", text: JSON.stringify(AWAIT_APPROVAL) },
+      actor,
+      { clock: h.clock },
+    );
+    await validateVersion(
+      tx,
+      h.a,
+      { flowId: "await-approval", hash: saved.version.hash, catalogue: loadTestCatalogue() },
+      actor,
+      { clock: h.clock },
+    );
+    return saved.version.hash;
+  });
+}
+
+function assertNotKindUnsupported(response: { statusCode: number; json(): unknown }): void {
+  const body = response.json() as { error?: { details?: { reason?: unknown } } };
+  assert.notEqual(body.error?.details?.["reason"], "kind_unsupported");
+}
+
 test("C-7d9b0050 versions, bodies and mocks are refused before a run exists", async () => {
   const h = await createHarness();
   const server = await makeServer(h, h.deps);
@@ -198,16 +229,17 @@ test("C-7d9b0050 versions, bodies and mocks are refused before a run exists", as
       cause: "draft",
     });
 
-    const llm = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
-      input: { invoice_id: "inv-1" },
-      mocks: LLM_MOCKS,
+    const approvalHash = await seedApprovalFlow(h);
+    const approval = await post(h, server, "alice", "await-approval", approvalHash, {
+      input: { vendor: "Acme" },
+      mocks: { lookup: [{ output: LOOKUP_OK }] },
     });
-    assert.equal(llm.statusCode, 422);
-    const llmError = llm.json() as ErrorBody;
-    assert.equal(llmError.error.code, "OPERATION_REFUSED");
-    assert.deepEqual(llmError.error.details, {
+    assert.equal(approval.statusCode, 422);
+    const approvalError = approval.json() as ErrorBody;
+    assert.equal(approvalError.error.code, "OPERATION_REFUSED");
+    assert.deepEqual(approvalError.error.details, {
       reason: "kind_unsupported",
-      kinds: ["llm.decide", "llm.extract"],
+      kinds: ["human.approval"],
     });
 
     const badInput = await post(h, server, "alice", "pay-once", h.seed.validated, {
@@ -287,6 +319,12 @@ test("C-7d9b0050 versions, bodies and mocks are refused before a run exists", as
 
     assert.equal(await runCount(h), 0);
     assert.equal(h.enqueue.calls.length, 0);
+
+    const llm = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
+      input: { invoice_id: "inv-1" },
+      mocks: LLM_MOCKS,
+    });
+    assertNotKindUnsupported(llm);
   } finally {
     await server.close();
     await h.db.close();
@@ -297,19 +335,54 @@ test("C-7d9b0050 kind_unsupported no longer lists code", async () => {
   const h = await createHarness();
   const server = await makeServer(h, h.deps);
   try {
-    const res = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
-      input: { invoice_id: "inv-1" },
-      mocks: LLM_MOCKS,
+    const hash = await seedApprovalFlow(h);
+    const res = await post(h, server, "alice", "await-approval", hash, {
+      input: { vendor: "Acme" },
+      mocks: { lookup: [{ output: LOOKUP_OK }] },
     });
     assert.equal(res.statusCode, 422);
     const body = res.json() as ErrorBody;
     assert.equal(body.error.code, "OPERATION_REFUSED");
     assert.deepEqual(body.error.details, {
       reason: "kind_unsupported",
-      kinds: ["llm.decide", "llm.extract"],
+      kinds: ["human.approval"],
     });
     assert.equal(await runCount(h), 0);
     assert.equal(h.enqueue.calls.length, 0);
+
+    const llm = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
+      input: { invoice_id: "inv-1" },
+      mocks: LLM_MOCKS,
+    });
+    assertNotKindUnsupported(llm);
+  } finally {
+    await server.close();
+    await h.db.close();
+  }
+});
+
+test("C-7d9b0050 an unsupported kind is refused and an LLM flow is not refused for its kinds", async () => {
+  const h = await createHarness();
+  const server = await makeServer(h, h.deps);
+  try {
+    const hash = await seedApprovalFlow(h);
+    const approval = await post(h, server, "alice", "await-approval", hash, {
+      input: { vendor: "Acme" },
+      mocks: { lookup: [{ output: LOOKUP_OK }] },
+    });
+    assert.equal(approval.statusCode, 422);
+    const approvalError = approval.json() as ErrorBody;
+    assert.equal(approvalError.error.code, "OPERATION_REFUSED");
+    assert.deepEqual(approvalError.error.details, {
+      reason: "kind_unsupported",
+      kinds: ["human.approval"],
+    });
+
+    const llm = await post(h, server, "alice", "rf-1-core", h.seed.llm, {
+      input: { invoice_id: "inv-1" },
+      mocks: LLM_MOCKS,
+    });
+    assertNotKindUnsupported(llm);
   } finally {
     await server.close();
     await h.db.close();

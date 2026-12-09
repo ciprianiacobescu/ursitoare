@@ -19,6 +19,7 @@ import type {
 } from "./index.ts";
 import { loadTestCatalogue } from "../../test/support/catalogue/loader.ts";
 import { loadTestFlow } from "../../test/support/catalogue/flows.ts";
+import { AWAIT_APPROVAL, PINS } from "../../test/support/llm-runtime/fixtures.ts";
 
 assert.equal(typeof startRun, "function");
 assert.equal(typeof workflowIdOf, "function");
@@ -178,6 +179,16 @@ const VERSIONS: ReadonlyMap<string, LoadedVersion> = new Map([
       flow: payCodeFlow(),
     },
   ],
+  [
+    "await-approval",
+    {
+      flowId: "await-approval",
+      hash: HASH,
+      state: "validated",
+      ownerTeam: "finance",
+      flow: structuredClone(AWAIT_APPROVAL),
+    },
+  ],
 ]);
 
 const defaultLoader: VersionLoader = async (_ctx, flowId) => {
@@ -320,21 +331,87 @@ async function expectRefusal(
   assert.equal(await rig.store.getRun(T_A, "r_7"), null, `${flowId}: no run is stored`);
 }
 
+type PinRefs = Parameters<NonNullable<InterpreterDeps["pinsFor"]>>[2];
+
+interface PinCall {
+  ctx: TenantContext;
+  flowId: string;
+  refs: PinRefs;
+}
+
+function failingProfile(nodeId: string, ref: string): Error {
+  const error = new Error("profile could not be resolved") as Error & {
+    details: { nodeId: string; ref: string };
+  };
+  error.details = { nodeId, ref };
+  return error;
+}
+
+function recordingPinsFor(answer: unknown): {
+  pinsFor: NonNullable<InterpreterDeps["pinsFor"]>;
+  calls: PinCall[];
+} {
+  const calls: PinCall[] = [];
+  return {
+    calls,
+    pinsFor: async (ctx, flowId, refs) => {
+      calls.push({ ctx, flowId, refs });
+      if (answer instanceof Error) throw answer;
+      return answer as JsonValue;
+    },
+  };
+}
+
 test("C-d807f118 startRun refuses missing draft unsupported and unknown block versions", async () => {
   await expectRefusal("missing-flow", {}, { code: "INTERPRETER_VERSION_NOT_FOUND" });
   await expectRefusal("pay-draft", {}, {
     code: "INTERPRETER_VERSION_NOT_RUNNABLE",
     reason: "draft",
   });
-  await expectRefusal("rf-1-core", {}, {
+  await expectRefusal("await-approval", {}, {
     code: "INTERPRETER_KIND_UNSUPPORTED",
-    kinds: ["llm.decide", "llm.extract"],
+    kinds: ["human.approval"],
   });
   await expectRefusal("pay-missing", {}, {
     code: "INTERPRETER_VERSION_NOT_RUNNABLE",
     reason: "block_missing",
     blocks: ["erp.unknown@1"],
   });
+  const rig = makeRig();
+  const llm = valueOf(
+    await startOn(rig, T_A, "rf-1-core", {
+      runId: "r_llm",
+      input: { invoice_id: "inv-1" },
+    }),
+    "LLM flow start",
+  );
+  assert.equal(llm.state, "queued");
+  assert.equal(llm.flowId, "rf-1-core");
+  assert.equal(llm.ownerTeam, "finance");
+});
+
+test("C-d807f118 an approval flow is refused for its kinds and an LLM flow starts in mock mode", async () => {
+  await expectRefusal("await-approval", {}, {
+    code: "INTERPRETER_KIND_UNSUPPORTED",
+    kinds: ["human.approval"],
+  });
+  const rig = makeRig();
+  const captured = await startOn(rig, T_A, "rf-1-core", {
+    runId: "r_8",
+    input: { invoice_id: "inv-1" },
+  });
+  const run = valueOf(captured, "LLM flow in mock mode");
+  assert.equal(run.state, "queued");
+  assert.equal(run.flowId, "rf-1-core");
+  assert.equal(run.ownerTeam, "finance");
+  assert.equal(run.mode, "mock");
+  assert.deepEqual(rig.calls, [
+    {
+      workflow: "ursitoare.run",
+      workflowId: "tenant_a:r_8",
+      input: { tenantId: "tenant_a", reviewProfile: "solo", runId: "r_8" },
+    },
+  ]);
 });
 
 test("C-d807f118 startRun admits a validated flow with code nodes", async () => {
@@ -498,4 +575,94 @@ test("C-d807f118 startRun propagates loader and catalogue rejections unchanged",
   assert.equal(catalogueCaptured.error, catalogueFailure);
   assert.equal(catalogueRig.calls.length, 0);
   assert.equal(await catalogueRig.store.getRun(T_A, "r_7"), null);
+});
+
+test("C-4bb46ff2 A flow with LLM nodes starts with pins outside mock mode", async () => {
+  const invoiceInput: JsonValue = { invoice_id: "inv-1" };
+  const expectedRefs: PinRefs = [
+    { nodeId: "extract", field: "profile", text: "default@production" },
+    { nodeId: "classify", field: "profile", text: "default@production" },
+  ];
+
+  const s1Pins = recordingPinsFor(failingProfile("extract", "default@production"));
+  const s1Rig = makeRig({ deps: { pinsFor: s1Pins.pinsFor } });
+  const s1 = valueOf(
+    await startOn(s1Rig, T_A, "rf-1-core", {
+      runId: "r_8",
+      mode: "mock",
+      input: invoiceInput,
+    }),
+    "S1 mock start",
+  );
+  assert.equal(s1.state, "queued", "S1 stores a queued run");
+  assert.equal(Object.hasOwn(s1, "pins"), false, "S1 stores no pins member");
+  assert.equal(s1Pins.calls.length, 0, "S1 does not ask for pins");
+  assert.deepEqual(await s1Rig.store.getRun(T_A, "r_8"), s1, "S1 stores the run");
+
+  const s2Pins = recordingPinsFor(PINS);
+  const s2Rig = makeRig({ deps: { pinsFor: s2Pins.pinsFor } });
+  const s2 = valueOf(
+    await startOn(s2Rig, T_A, "rf-1-core", {
+      runId: "r_8",
+      mode: "stub",
+      input: invoiceInput,
+    }),
+    "S2 stub start",
+  );
+  assert.equal(s2.state, "queued", "S2 stores a queued run");
+  assert.deepEqual(s2.pins, PINS, "S2 stores the pins returned by pinsFor");
+  assert.deepEqual(s2Pins.calls, [
+    { ctx: T_A, flowId: "rf-1-core", refs: expectedRefs },
+  ], "S2 asks for the effective refs of both LLM nodes in node order");
+  assert.deepEqual((await s2Rig.store.getRun(T_A, "r_8"))?.pins, PINS, "S2 reads back the pins");
+
+  const s3Rig = makeRig();
+  const s3 = await startOn(s3Rig, T_A, "rf-1-core", {
+    runId: "r_8",
+    mode: "stub",
+    input: invoiceInput,
+  });
+  const s3Error = interpreterError(s3, "S3 stub without pinsFor");
+  assert.equal(s3Error.code, "INTERPRETER_VERSION_NOT_RUNNABLE", "S3 code");
+  assert.equal(s3Error.details["reason"], "llm_unavailable", "S3 reason");
+  assert.equal(await s3Rig.store.getRun(T_A, "r_8"), null, "S3 stores no run");
+
+  const s4Pins = recordingPinsFor(failingProfile("classify", "default@production"));
+  const s4Rig = makeRig({ deps: { pinsFor: s4Pins.pinsFor } });
+  const s4 = await startOn(s4Rig, T_A, "rf-1-core", {
+    runId: "r_8",
+    mode: "live",
+    input: invoiceInput,
+  });
+  const s4Error = interpreterError(s4, "S4 live with a throwing pinsFor");
+  assert.equal(s4Error.code, "INTERPRETER_VERSION_NOT_RUNNABLE", "S4 code");
+  assert.equal(s4Error.details["reason"], "profile_unresolved", "S4 reason");
+  assert.equal(s4Error.details["nodeId"], "classify", "S4 node id from the thrown error");
+  assert.equal(s4Error.details["ref"], "default@production", "S4 ref from the thrown error");
+  assert.equal(await s4Rig.store.getRun(T_A, "r_8"), null, "S4 stores no run");
+
+  const s5Pins = recordingPinsFor(failingProfile("extract", "default@production"));
+  const s5Rig = makeRig({ deps: { pinsFor: s5Pins.pinsFor } });
+  const s5 = valueOf(
+    await startOn(s5Rig, T_A, "pay-code", { runId: "r_8", mode: "stub" }),
+    "S5 flow without LLM nodes",
+  );
+  assert.equal(s5.state, "queued", "S5 stores a queued run");
+  assert.equal(Object.hasOwn(s5, "pins"), false, "S5 stores no pins member");
+  assert.equal(s5Pins.calls.length, 0, "S5 does not ask for pins");
+
+  const s6Pins = recordingPinsFor(failingProfile("extract", "default@production"));
+  const s6Rig = makeRig({ deps: { pinsFor: s6Pins.pinsFor } });
+  const s6 = await startOn(s6Rig, T_A, "rf-1-core", {
+    runId: "r_8",
+    mode: "stub",
+    input: {},
+  });
+  const s6Error = interpreterError(s6, "S6 bad input with a throwing pinsFor");
+  assert.equal(s6Error.code, "INTERPRETER_VERSION_NOT_RUNNABLE", "S6 code");
+  assert.equal(s6Error.details["reason"], "profile_unresolved", "S6 reason");
+  assert.equal(s6Error.details["nodeId"], "extract", "S6 node id from the thrown error");
+  assert.equal(s6Error.details["ref"], "default@production", "S6 ref from the thrown error");
+  assert.notEqual(s6Error.code, "INTERPRETER_INPUT_INVALID", "S6 is refused before the input check");
+  assert.equal(await s6Rig.store.getRun(T_A, "r_8"), null, "S6 stores no run");
 });

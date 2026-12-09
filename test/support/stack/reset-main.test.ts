@@ -98,7 +98,7 @@ test("C-a4af60ed resetMain prepare wait refuse bad input and compose", async (t)
   const streams: string[] = [];
 
   const first = await run(["--prepare"], { engineOrigin: healthy.origin });
-  assert.deepEqual(first, { code: 0, out: "template: created; migrations applied: 27\nreset: engine database recreated; the engine stayed up\n", err: "" });
+  assert.deepEqual(first, { code: 0, out: "template: created; migrations applied: 28\nreset: engine database recreated; the engine stayed up\n", err: "" });
   streams.push(first.out, first.err);
 
   const second = await run(["--prepare"], { engineOrigin: healthy.origin });
