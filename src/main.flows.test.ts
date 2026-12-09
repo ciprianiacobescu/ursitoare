@@ -109,6 +109,18 @@ const FLOW_ROUTES: readonly FlowRouteRow[] = [
       "VALIDATION_FAILED",
     ],
   },
+  {
+    method: "GET",
+    url: "/api/v1/flows/:flowId/llm-confirmations",
+    action: "read_flow",
+    errors: ["NOT_FOUND"],
+  },
+  {
+    method: "POST",
+    url: "/api/v1/flows/:flowId/llm-confirmations",
+    action: "edit_flow",
+    errors: ["NOT_FOUND", "IN_USE", "OPERATION_REFUSED", "VALIDATION_FAILED"],
+  },
 ];
 
 const FLOW_OPENAPI_PATHS: readonly string[] = [
@@ -119,6 +131,7 @@ const FLOW_OPENAPI_PATHS: readonly string[] = [
   "/api/v1/flows/{flowId}/versions/{hash}/validate",
   "/api/v1/flows/{flowId}/versions/{hash}/test",
   "/api/v1/flows/{flowId}/versions/{hash}/dry-run",
+  "/api/v1/flows/{flowId}/llm-confirmations",
 ];
 
 function appConfig(): AppConfig {
@@ -184,7 +197,7 @@ test("C-f696603a the real engine serves and documents the flow routes", async ()
     assert.equal(
       flowRoutes.length,
       FLOW_ROUTES.length,
-      `the public server defines exactly the eight flow routes: ${JSON.stringify(
+      `the public server defines exactly the ten flow routes: ${JSON.stringify(
         flowRoutes.map((route) => `${route.method} ${route.url}`),
       )}`,
     );

@@ -1,0 +1,333 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/interpreter/start.ts",
+      "src/main.ts",
+      "test/support/stack/reset-template.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "src/main.flows.test.ts",
+      "src/main.runs.test.ts",
+      "src/db/prepare.test.ts",
+      "src/api/error-codes.test.ts",
+      "test/arch",
+      "src/api/decision.ts",
+      "src/llm/policy/profiles.cedar",
+      "src/llm/index.ts",
+      "src/api/index.ts",
+      "docs/api/openapi.json",
+      "src/llm/confirm-schema.db.test.ts",
+      "src/db/migrations/0675_llm_confirmation.sql",
+      "test/support/profile-editing-seed.ts",
+      "src/llm/confirm.db.test.ts",
+      "src/llm/confirm.ts",
+      "src/llm/profiles-policy.test.ts",
+      "src/grants/index.ts",
+      "src/api/credential-routes.test.ts",
+      "src/pdp/capabilities.test.ts",
+      "src/api/profile-diff.db.test.ts",
+      "src/api/profile-diff.ts",
+      "src/api/model-routes.db.test.ts",
+      "src/api/model-routes.ts",
+      "src/api/model-move.db.test.ts",
+      "src/api/llm-confirmation-routes.db.test.ts",
+      "src/api/llm-confirmation-routes.ts",
+      "src/api/profile-editing-race.db.test.ts",
+      "src/main.profile-editing.test.ts",
+      "**/^[a-z][a-z0-9_-]{0,63}$",
+      "**/^[a-z][a-z0-9_-]{0,63}",
+      "**/[]",
+      "src/main.*.test.ts",
+      "**/[",
+      "**/index.ts",
+      "module api",
+      "module db",
+      "module docs",
+      "module grants",
+      "module interpreter",
+      "module llm",
+      "module main",
+      "module main.conventions.test",
+      "module main.flows.test",
+      "module main.profile-editing.test",
+      "module main.runs.test",
+      "module pdp",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/api/openapi.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-editing/.l4/ledger/r-20261209T0132Z-d840.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-editing/.l4/ledger/r-20261209T0136Z-31d7.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-editing/.l4/ledger/r-20261209T0310Z-fb13.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-editing/.l4/ledger/r-20261209T0446Z-8087.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-editing/.l4/ledger/r-20261209T0532Z-0426.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-editing/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-profile-editing/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/index.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/llm-confirmation-routes.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/llm-confirmation-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/model-move.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/model-routes.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/model-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/people-openapi.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/profile-diff.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/profile-diff.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/profile-editing-race.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/db/migrations/0675_llm_confirmation.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/confirm-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/confirm.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/confirm.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/policy/profiles.cedar",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/profiles-policy.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.conventions.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.flows.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.profile-editing.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/profile-editing-seed.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/index.ts, src/api/llm-confirmation-routes.ts, src/api/model-routes.ts, src/api/profile-diff.ts, src/llm/confirm.ts and 3 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/index.ts",
+      "src/api/llm-confirmation-routes.ts",
+      "src/api/model-routes.ts",
+      "src/api/profile-diff.ts",
+      "src/llm/confirm.ts",
+      "src/llm/index.ts",
+      "src/main.ts",
+      "test/support/profile-editing-seed.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4122,
+      "passed": 4122,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 47,
+      "new_passed": 47,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
