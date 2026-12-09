@@ -1,0 +1,187 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "test/support/e2e-stack",
+      "src",
+      "parts/66-models.ts",
+      "test/support/README.md",
+      "src/main.runs.test.ts",
+      "src/db/prepare.test.ts",
+      "web/src",
+      "test/journeys/m6-grants.test.ts",
+      "e2e/test_m6_grants.py",
+      "e2e/test_m7_tools.py",
+      "test/journeys/journey-sources.test.ts",
+      "test/support/stack/seed-stack.test.ts",
+      "test/support/stack",
+      "test/support/crash",
+      "test/journeys",
+      "src/interpreter/hooks/crash.test.ts",
+      "e2e",
+      "deploy/e2e",
+      "test/support/e2e-stack/models-part.ts",
+      "test/support/e2e-stack/parts/66-models.ts",
+      "https://llm.fake.test",
+      "test/support/e2e-stack/part.ts",
+      "test/support/e2e-stack/models-part.test.ts",
+      "test/support/e2e-stack/models-seed.test.ts",
+      "test/support/e2e-stack/models-crash.test.ts",
+      "test/support/e2e-stack/models-seed-reset.test.ts",
+      "test/support/e2e-stack/models-seed-repeat.test.ts",
+      "test/support/e2e-stack/models-docs.test.ts",
+      "**/test_m6_grants.py",
+      "**/discover.test.ts",
+      "**/stack.db.test.ts",
+      "**/stack.test.ts",
+      "**/control.seed.test.ts",
+      "**/cluster.test.ts",
+      "**/cid.py",
+      "**/[",
+      "**/index.ts",
+      "module db",
+      "module deploy",
+      "module e2e",
+      "module https:",
+      "module interpreter",
+      "module main",
+      "module main.runs.test",
+      "module parts",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m6_grants.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "e2e/test_m7_tools.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "openspec/changes/add-models-seed/.l4/ledger/r-20261208T2209Z-e311.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-models-seed/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/journeys/m6-grants.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/README.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/e2e-stack/models-crash.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/models-docs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/models-part.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/models-part.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/e2e-stack/models-seed-repeat.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/models-seed-reset.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/models-seed.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/parts/66-models.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: test/support/e2e-stack/models-part.ts, test/support/e2e-stack/parts/66-models.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "test/support/e2e-stack/models-part.ts",
+      "test/support/e2e-stack/parts/66-models.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4075,
+      "passed": 4075,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 14,
+      "new_passed": 14,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
