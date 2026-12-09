@@ -2,10 +2,13 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 
 import {
   addModelAliasVersionTx,
+  createConfirmationReader,
   createModelAliasTx,
   listModelAliases,
+  moveModelAliasTx,
 } from "../llm/index.ts";
 import type { ModelAliasInput, ModelAliasRecord, Price } from "../llm/index.ts";
+import { loadRegistryCatalogue } from "../registry/index.ts";
 import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import { pageRows } from "./admin-page.ts";
 import { actorOf } from "./credential-routes.ts";
@@ -14,8 +17,8 @@ import type { CursorKey } from "./cursor.ts";
 import { pageSchema, unavailable } from "./flow-common.ts";
 import { IDEMPOTENCY_HEADER_SCHEMA, respondIdempotent } from "./idempotency.ts";
 import { PAGE_QUERY_SCHEMA, readPage } from "./pagination.ts";
-import { editingApiError } from "./profile-diff.ts";
-import type { EditingApiDeps } from "./profile-diff.ts";
+import { editingApiError, settleMoveTx } from "./profile-diff.ts";
+import type { DiffDeps, EditingApiDeps } from "./profile-diff.ts";
 import { defineRoute } from "./route.ts";
 
 const MODELS_SCOPE = "models";
@@ -99,6 +102,52 @@ const ALIAS_PARAMS = {
   additionalProperties: false,
   required: ["alias"],
   properties: { alias: { type: "string", pattern: ALIAS_PATTERN } },
+};
+
+const MOVE_BODY = {
+  type: "object",
+  additionalProperties: false,
+  required: ["version"],
+  properties: { version: { type: "integer", minimum: 1 } },
+};
+
+const MOVE_RESPONSE = {
+  type: "object",
+  additionalProperties: false,
+  required: [
+    "name",
+    "alias",
+    "kind",
+    "from",
+    "to",
+    "authorityChange",
+    "guardsConsequential",
+    "affectedFlows",
+  ],
+  properties: {
+    name: { type: "string" },
+    alias: { type: "string" },
+    kind: { type: "string" },
+    from: { type: ["integer", "null"] },
+    to: { type: "integer" },
+    authorityChange: { type: "boolean" },
+    guardsConsequential: { type: "boolean" },
+    affectedFlows: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["flowId", "flags", "needsConfirmation", "diffHash"],
+        properties: {
+          flowId: { type: "string" },
+          flags: { type: "array", items: { type: "string" } },
+          needsConfirmation: { type: "boolean" },
+          diffHash: { type: "string" },
+          firstBinding: { type: "boolean" },
+        },
+      },
+    },
+  },
 };
 
 const QUERY_SCHEMA = {
@@ -247,6 +296,64 @@ export function registerModelRoutes(server: FastifyInstance, deps: EditingApiDep
             clock: deps.clock,
           });
           return { status: 201, body: { alias, version: version.version } };
+        });
+      } catch (error) {
+        throw editingApiError(error);
+      }
+    },
+  });
+
+  defineRoute(server, {
+    method: "PUT",
+    url: "/api/v1/models/:alias/current",
+    auth: { kind: "session" },
+    action: "edit_profile",
+    schema: {
+      headers: IDEMPOTENCY_HEADER_SCHEMA,
+      params: ALIAS_PARAMS,
+      body: MOVE_BODY,
+      response: { 200: MOVE_RESPONSE },
+    },
+    errors: [
+      "IDEMPOTENCY_IN_PROGRESS",
+      "IDEMPOTENCY_KEY_REUSED",
+      "NOT_FOUND",
+      "VALIDATION_FAILED",
+    ],
+    handler: async (request, reply) => {
+      const { pool, tenant, principal } = context(request);
+      const { alias } = request.params as { alias: string };
+      const { version } = request.body as { version: number };
+      const actor = actorOf(principal);
+      const diffDeps: DiffDeps = {
+        pool,
+        confirmations: createConfirmationReader(pool),
+        catalogueFor: deps.catalogueFor ?? ((ctx) => loadRegistryCatalogue(pool, ctx)),
+      };
+      try {
+        return await respondIdempotent({ pool, clock: deps.clock }, request, reply, async (tx) => {
+          const moved = await moveModelAliasTx(tx, tenant, alias, version, actor, {
+            clock: deps.clock,
+          });
+          const settled = await settleMoveTx(
+            tx,
+            diffDeps,
+            tenant,
+            { kind: "alias_move", alias: moved.alias, fromVersion: moved.from, toVersion: moved.to },
+            actor.id,
+            deps.clock,
+          );
+          return {
+            status: 200,
+            body: {
+              name: moved.alias,
+              alias: moved.alias,
+              kind: "model_alias",
+              from: moved.from,
+              to: moved.to,
+              ...settled,
+            },
+          };
         });
       } catch (error) {
         throw editingApiError(error);

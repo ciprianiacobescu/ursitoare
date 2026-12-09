@@ -14,8 +14,8 @@ import { effectiveProfileRef, stableStringify } from "../authoring/index.ts";
 import type { Clock } from "../core/index.ts";
 import type { CredentialRecord } from "../credentials/index.ts";
 import { listCredentials } from "../credentials/index.ts";
-import type { ConfirmationReader, PinnedProfile, ProfileRefCopy } from "../llm/index.ts";
-import { ProfileError, resolveProfile } from "../llm/index.ts";
+import type { ConfirmKind, ConfirmationReader, PinnedProfile, ProfileRefCopy } from "../llm/index.ts";
+import { ProfileError, heldRowsTx, holdTx, releaseTx, resolveProfile } from "../llm/index.ts";
 import type { FlowRecord, VersionSummary } from "../registry/index.ts";
 import { getVersion, listFlows, listVersions } from "../registry/index.ts";
 import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
@@ -426,14 +426,43 @@ export async function diffForFlow(
 }
 
 export async function settleMoveTx(
-  _tx: TenantTx,
-  _deps: DiffDeps,
-  _ctx: TenantContext,
-  _change: DiffChange,
-  _by: string,
-  _clock: Clock,
+  tx: TenantTx,
+  deps: DiffDeps,
+  ctx: TenantContext,
+  change: DiffChange,
+  by: string,
+  clock: Clock,
 ): Promise<SettledMove> {
-  throw new Error("not implemented");
+  const settled: SettledMove = { authorityChange: false, guardsConsequential: false, affectedFlows: [] };
+  if (change.kind === "provider_region" || change.fromVersion === change.toVersion) return settled;
+  const kind: ConfirmKind = change.kind === "alias_move" ? "model_alias" : "profile";
+  const ref = change.kind === "alias_move" ? change.alias : `${change.name}@${change.alias}`;
+  const held = await heldRowsTx(tx, ctx, kind, ref);
+  for (const used of await usedBy(deps, ctx, change)) {
+    const flowId = used.flowId;
+    const heldVersion = held.get(flowId);
+    const effective = heldVersion ?? change.fromVersion;
+    const judged: DiffChange = { ...change, fromVersion: effective };
+    const diff = effective === change.fromVersion ? used.diff : await diffForFlow(deps, ctx, flowId, judged);
+    const needs = effective !== change.toVersion && diff.needsOwnerConfirmation;
+    let needsConfirmation: boolean;
+    if (heldVersion === undefined) {
+      needsConfirmation = needs;
+      if (needs) {
+        await holdTx(tx, ctx, { flowId, kind, ref, version: effective, diffHash: diff.diffHash, by }, { clock });
+      }
+    } else if (needs) {
+      needsConfirmation = true;
+    } else {
+      needsConfirmation = false;
+      await releaseTx(tx, ctx, flowId, kind, ref, effective);
+    }
+    const flags = AUTHORITY_FLAG_NAMES.filter((flag) => diff.flags[flag]);
+    if (diff.flags.widens_residency) settled.authorityChange = true;
+    if (diff.flags.guards_consequential) settled.guardsConsequential = true;
+    settled.affectedFlows.push({ flowId, flags, needsConfirmation, diffHash: diffHash(change) });
+  }
+  return settled;
 }
 
 export async function settleFirstBindingTx(
