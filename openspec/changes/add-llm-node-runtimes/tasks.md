@@ -14,7 +14,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 4. The prompt, the call and the retries
 
-- [ ] 4.1 Write `test/support/llm-runtime/fixtures.ts` (the helper of the Interfaces, values of `test-plan.md` § Fixtures) and `src/interpreter/runtimes/llm.test.ts` with two tests first ("Extract, generate and decide build their calls and answer" (`C-b9630fa2`), rows E1 to E4, and "A fenced or invalid answer is retried with the error text and the retries are bounded" (`C-1eb3fd5d`), rows R1 to R8); then create `src/interpreter/runtimes/llm.ts` with `LLM_LIMITS`, `llmOutputSchema` and the three runtimes (design decision 1). Run it
+- [x] 4.1 Write `test/support/llm-runtime/fixtures.ts` (the helper of the Interfaces, values of `test-plan.md` § Fixtures) and `src/interpreter/runtimes/llm.test.ts` with two tests first ("Extract, generate and decide build their calls and answer" (`C-b9630fa2`), rows E1 to E4, and "A fenced or invalid answer is retried with the error text and the retries are bounded" (`C-1eb3fd5d`), rows R1 to R8); then create `src/interpreter/runtimes/llm.ts` with `LLM_LIMITS`, `llmOutputSchema` and the three runtimes (design decision 1). Run it
 
 ## 5. Budget and failures
 
