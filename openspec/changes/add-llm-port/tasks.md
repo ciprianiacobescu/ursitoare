@@ -26,7 +26,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 7. The wiring in main
 
-- [ ] 7.1 Write `src/main.llmport.test.ts` first ("With egress stub and live runs reach the real port and without it they stay refused" (`C-261eaeb9`), rows M1 to M3); then make the named edit of `src/main.ts` (design decision 7). Run it and, as held checks, `pnpm run test src/main.llmruns.test.ts`, `src/main.dryruns.test.ts`, `src/main.mockruns.test.ts`, `src/main.codeblocks.test.ts`, `src/main.openapi-tools.test.ts` and `test/arch`
+- [x] 7.1 Write `src/main.llmport.test.ts` first ("With egress stub and live runs reach the real port and without it they stay refused" (`C-261eaeb9`), rows M1 to M3); then make the named edit of `src/main.ts` (design decision 7). Run it and, as held checks, `pnpm run test src/main.llmruns.test.ts`, `src/main.dryruns.test.ts`, `src/main.mockruns.test.ts`, `src/main.codeblocks.test.ts`, `src/main.openapi-tools.test.ts` and `test/arch`
 
 ## 8. The crash proof
 

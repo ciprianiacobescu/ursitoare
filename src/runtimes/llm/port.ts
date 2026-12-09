@@ -107,6 +107,12 @@ function outputLabels(call: LlmCall): readonly string[] {
 
 export function createLlmPort(deps: LlmPortDeps): LlmPort {
   async function call(input: LlmCall): Promise<LlmOutcome> {
+    const pin = input.pin;
+    if (pin === null) {
+      throw new InterpreterError("INTERPRETER_NO_LLM", "no llm pin is available", input.nodeId, {
+        reason: "pin_missing",
+      });
+    }
     let principal: PrincipalEntity | null;
     try {
       principal = await deps.principals(input.tenant, input.principal.userId);
@@ -122,12 +128,6 @@ export function createLlmPort(deps: LlmPortDeps): LlmPort {
         input.nodeId,
         { reason: "principal_unknown" },
       );
-    }
-    const pin = input.pin;
-    if (pin === null) {
-      throw new InterpreterError("INTERPRETER_NO_LLM", "no llm pin is available", input.nodeId, {
-        reason: "pin_missing",
-      });
     }
 
     const request = requestOf(input, pin);
