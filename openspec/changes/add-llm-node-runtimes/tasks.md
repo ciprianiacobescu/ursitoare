@@ -26,7 +26,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 7. Pins at start
 
-- [ ] 7.1 Add to `src/interpreter/start.test.ts` first "A flow with LLM nodes starts with pins outside mock mode" (`C-4bb46ff2`, rows S1 to S6); then add the pin step to `src/interpreter/start.ts` (design decision 3). Run the file
+- [x] 7.1 Add to `src/interpreter/start.test.ts` first "A flow with LLM nodes starts with pins outside mock mode" (`C-4bb46ff2`, rows S1 to S6); then add the pin step to `src/interpreter/start.ts` (design decision 3). Run the file
 
 ## 8. The visit and the run
 
