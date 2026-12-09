@@ -264,3 +264,4 @@
 {"at":"2026-12-09T05:32:46Z","attempt":1,"cost_usd":9.381615,"runs":5,"type":"plan.charged","unit":"openspec:add-profile-editing"}
 {"at":"2026-12-09T05:32:46Z","run":"r-20261209T0532Z-0426","type":"unit.dispatched","unit":"openspec:add-profile-editing"}
 {"at":"2026-12-09T06:42:28Z","detail":"awaiting_human: no new answers (verdicts open: Q-006)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-profile-editing"}
+{"at":"2026-12-09T06:47:28Z","by":"harness","reason":"the cause is gone: openspec:add-profile-editing is awaiting_human","type":"plan.resumed"}
