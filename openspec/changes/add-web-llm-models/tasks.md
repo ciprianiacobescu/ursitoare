@@ -2,7 +2,7 @@ Values: `test-plan.md`; steps: `test-plan-browser.md`. No `src/`, API, migration
 
 ## 1. Model aliases
 
-- [ ] 1.1 Write `web/src/llm/models.test.ts` ("A model alias is read, its body has no region and a move result may have no from" (`C-f2e88092`), rows A1 to A7) first, then create `web/src/llm/models.ts` with `parseModelAlias`, `modelBody`, `moveBody`, `parseMoveResult`, `moveText`, `moveLines`, `aliasRows` and `versionDraft`; `loadModels`, `createModel`, `addModelVersion` and `moveModel` stay stubs; run `pnpm run test web/src/llm/models.test.ts`
+- [x] 1.1 Write `web/src/llm/models.test.ts` ("A model alias is read, its body has no region and a move result may have no from" (`C-f2e88092`), rows A1 to A7) first, then create `web/src/llm/models.ts` with `parseModelAlias`, `modelBody`, `moveBody`, `parseMoveResult`, `moveText`, `moveLines`, `aliasRows` and `versionDraft`; `loadModels`, `createModel`, `addModelVersion` and `moveModel` stay stubs; run `pnpm run test web/src/llm/models.test.ts`
 
 ## 2. Region
 
