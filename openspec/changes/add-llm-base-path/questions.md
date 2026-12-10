@@ -12,6 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/llm/provider-schema.db.test.ts:119 (C-297bfcb9) asserts ten columns; migration 0645 makes eleven |
+| Q-002 | open | 5.1 | technical | src/llm/provider-region.db.test.ts line 48: regionOf queries nonexistent column id |
 <!-- l4:index:end -->
 
 ---
@@ -40,6 +41,29 @@ E2eStackError: Part failed: database
 
 ### Clarifier suggestion
 Edit `src/llm/provider-schema.db.test.ts`: at line 120 add `"base_path",` as the first element of the expected column list, making it `["base_path", "kind", "llm_provider_id", "local", "no_key_needed", "origin", "region", "registered_at", "registered_by", "state", "tenant_id"]`.
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-002: src/llm/provider-region.db.test.ts line 48: regionOf queries nonexistent column id
+
+- **Status:** open
+- **Blocking tasks:** 5.1
+- **Kind:** technical
+- **Asked:** 2026-12-10T11:22Z by claude-sonnet, run r-20261210T0903Z-8d10, task 5.1
+
+### Context
+regionOf runs `SELECT region FROM ursitoare.llm_provider WHERE id = 'fake_llm'`. The column is `llm_provider_id` (migration 0630), so the query fails with 42703 before any G1 assertion about the region can pass.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/llm/provider-region.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-llm-base-path`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/llm/provider-region.db.test.ts`: in `regionOf` (line 48) change `WHERE id = 'fake_llm'` to `WHERE llm_provider_id = 'fake_llm'`
+
+### Clarifier suggestion
+Edit `src/llm/provider-region.db.test.ts`: in `regionOf` (line 48) change `WHERE id = 'fake_llm'` to `WHERE llm_provider_id = 'fake_llm'`
 
 ### Answer
 <!-- write below this line -->
