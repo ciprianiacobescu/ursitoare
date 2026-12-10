@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 3.1 | technical | web/src/llm/calls.test.ts:104, 151 and 373 contradict the Interfaces and the test plan |
+| Q-001 | accepted | 3.1 | technical | web/src/llm/calls.test.ts:104, 151 and 373 contradict the Interfaces and the test plan |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: web/src/llm/calls.test.ts:104, 151 and 373 contradict the Interfaces and the test plan
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 3.1
 - **Kind:** technical
 - **Asked:** 2026-12-10T14:52Z by hy4, run r-20261210T1335Z-e7bd, task 3.1
