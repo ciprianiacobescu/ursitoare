@@ -1,0 +1,254 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web/src/llm/pages.ts",
+      "web/src/features/68-admin-models.tsx",
+      "tools",
+      "tools/credentials.ts",
+      "body/<field>",
+      "add-llm-base-path/specs/{llm-providers,llm-provider-region}/spec.md",
+      "body/basePath",
+      "web/src/tools/pages.ts",
+      "web/src/app/nav-group-map.test.ts",
+      "e2e/test_m6b_ui.py",
+      "e2e/test_m6b_shell.py",
+      "web/src",
+      "e2e/test_l4_c_b744f8ee.py",
+      "web/src/app",
+      "e2e/test_m9_llm_models.py",
+      "src/tools/types.ts",
+      "add-llm-base-path/specs/llm-providers/spec.md",
+      "web/src/app/nav-models.test.ts",
+      "web/src/kit/data/data-table.ts",
+      "web/src/admin/shared.ts",
+      "src",
+      "node:assert/strict",
+      "web/src/llm/common.ts",
+      "web/src/llm/pages.test.ts",
+      "web/src/app/nav-groups.ts",
+      "web/src/llm/providers.test.ts",
+      "web/src/llm/providers.ts",
+      "web/src/llm/keys.test.ts",
+      "web/src/llm/calls.test.ts",
+      "web/src/llm/names.test.ts",
+      "web/src/llm/messages.ts",
+      "web/src/llm/llm-sources.test.ts",
+      "e2e",
+      "web/src/llm/ModelsPage.tsx",
+      "**/providers.ts",
+      "**/messages.ts",
+      "**/common.ts",
+      "**/ModelsPage.tsx",
+      "**/ProvidersSection.tsx",
+      "**/ProviderPanel.tsx",
+      "**/?provider=<id>",
+      "**/pages.ts",
+      "**/?provider=",
+      "**/[",
+      "**/index.ts",
+      "module add-llm-base-path",
+      "module body",
+      "module e2e",
+      "module node:assert",
+      "module tools",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m9_llm_models.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-admin/.l4/ledger/r-20261210T1335Z-e7bd.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-admin/.l4/ledger/r-20261210T1456Z-87e3.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-admin/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-admin/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "web/src/app/nav-group-map.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/app/nav-groups.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/app/nav-models.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/features/68-admin-models.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ModelsPage.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ProviderPanel.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ProvidersSection.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/calls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/common.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/keys.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/llm-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/messages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/names.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/pages.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/pages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/providers.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/providers.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: web/src/app/nav-groups.ts, web/src/features/68-admin-models.tsx, web/src/llm/ModelsPage.tsx, web/src/llm/ProviderPanel.tsx, web/src/llm/ProvidersSection.tsx and 4 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "web/src/app/nav-groups.ts",
+      "web/src/features/68-admin-models.tsx",
+      "web/src/llm/ModelsPage.tsx",
+      "web/src/llm/ProviderPanel.tsx",
+      "web/src/llm/ProvidersSection.tsx",
+      "web/src/llm/common.ts",
+      "web/src/llm/messages.ts",
+      "web/src/llm/pages.ts",
+      "web/src/llm/providers.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4268,
+      "passed": 4268,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 23,
+      "new_passed": 23,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

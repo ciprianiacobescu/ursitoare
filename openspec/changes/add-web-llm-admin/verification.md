@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-llm-admin: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-web-llm-admin: PASS (round 2)
 
 traceability: 9/11 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 9/11 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base main@5905cc448d contained |
-| 1 | integrity | ok | 1251.3 | 11 sub-checks (+1 unfrozen by human answers); scope: 22 changed file(s) |
-| 2 | build | ok | 41.7 |  |
-| 3 | tests | ok | 637.4 |  |
-| 4 | traceability | ok | 0.2 | 8/11 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m9_llm_models.py) |
-| 5 | ui test generation | ok | 591.9 | 1 accepted, 2 fails_at_head, 7 not_testable; 7 not_testable covered by step 4: notes, no hold (L4-VER-067); 1 carried from the base (L4-VER-086); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/app/nav-groups.ts, web/src/features/68-admin-models.tsx, web/src/llm/ModelsPage.tsx, web/src/llm/ProviderPanel.tsx, web/src/llm/ProvidersSection.tsx and 4 more |
-| 8 | s1 judge | ok | 0.5 | 11/11 criteria judged by jev |
-| 9 | judge | ok | 1682.3 | 4 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 1) |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -387,6 +387,14 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-e722bbf4 | ok | 0.890 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-4ef0679b | ok | 0.920 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-002 accept C-71680526 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The committed browser test test_empty_tenant_registers_a_provider_and_stores_its_key in e2e/test_m9_llm_models.py follows Browser 1 of test-plan-browser.md step by step: it asserts the register post body, the single key post body, the empty key input, the absence of the k...
+- Q-003 accept C-6e420a59 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The committed browser test test_a_failed_key_submit_leaves_nothing_behind in e2e/test_m9_llm_models.py runs Browser 3 of test-plan-browser.md: a rotate answered 503 EGRESS_UNAVAILABLE vault_not_configured, the form alert with the fixed text, the empty input, no copy of sk...
+- Q-004 accept F-253e3ec8 by the delegate (claude-fable-5-1 via claude-code): The finding is waived. registerProvider takes no provider id: its signature in the unit's Interfaces is (api, body: unknown, key), so the spec's bad-id rejection applies to the two functions that take a providerId, which both call checkProviderId. The spec defines the scenario by the plan rows, and ...
+- Q-005 accept H-a59bf928 by the delegate (claude-fable-5-1 via claude-code): The unit can go on. The generated test failed for its own defects, not because of the code. Its mocked /api/v1/me answer is a flat object with id, username and capabilities, but the kit's parseMe requires user and tenant records and a csrfToken string, so the session state is failed, modelsAccess is...
+- Q-006 accept H-e135ee7c by the delegate (claude-fable-5-1 via claude-code): The unit can go on. The generated test signed in for real and chose the user whose seed record lists edit_profile among its capabilities, but the fake stack's /seed answer gives each user only username, password, displayName and tenantName, so the lookup fell back to the first user, alice. Alice is ...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -397,9 +405,9 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-fca2f8ef | web-llm › A key is shaped by the provider kind and never kept › A key body follows the kind and the key texts follow the credential | pass | pass | the judge passed it and a discriminating test passes |
 | C-173fc146 | web-llm › Each call uses its route and each refusal has its text › The calls use their routes and each refusal has its fixed text | pass | pass | the judge passed it and a discriminating test passes |
 | C-9a4e5247 | web-llm › The names are fixed and the page sources follow the rules › The names are fixed and the sources hold the markup the rules require | pass | pass | the judge passed it and a discriminating test passes |
-| C-71680526 | web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser | fail | needs_human | uncovered: no adequate discriminating test traces it |
+| C-71680526 | web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser | fail | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The committed browser test test_empty_tenant_registers_a_provider_and_stores_its_key in e2e/test_m9_llm_models.py follows Browser 1 of test-plan-browser.md step by step: it asserts the register post body, the si... |
 | C-3f0f69a0 | web-llm › The sections and the navigation follow the caller's capabilities › Models appears only for edit_profile and the provider controls only for manage_credentials | pass | pass | the judge passed it and a discriminating test passes |
-| C-6e420a59 | web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind | fail | needs_human | uncovered: no adequate discriminating test traces it |
+| C-6e420a59 | web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind | fail | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The committed browser test test_a_failed_key_submit_leaves_nothing_behind in e2e/test_m9_llm_models.py runs Browser 3 of test-plan-browser.md: a rotate answered 503 EGRESS_UNAVAILABLE vault_not_configured, the f... |
 | C-e722bbf4 | web-shell › Navigation entries are grouped by a fixed map › The map covers every navigation id and nothing else | pass | pass | the judge passed it and a discriminating test passes |
 | C-4ef0679b | web-shell › Navigation entries are grouped by a fixed map › Entries are grouped, ordered and passed through | pass | pass | the judge passed it and a discriminating test passes |
 - C-71680526: counterexample unexecuted (not executed in M0: the verifier worktree is M1 (verifier 1.5))
@@ -424,12 +432,7 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-6e420a59): The end-to-end test test_m9_llm_models::test_a_failed_key_submit_leaves_nothing_behind[chromium] traces criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-e722bbf4): No end-to-end test traces criterion C-e722bbf4 (web-shell › Navigation entries are grouped by a fixed map › The map covers every navigation id and nothing else); step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-4ef0679b): No end-to-end test traces criterion C-4ef0679b (web-shell › Navigation entries are grouped by a fixed map › Entries are grouped, ordered and passed through); it is unchanged on the base and its base tests pass, so step 5 generates none (L4-VER-086).
-- [major, judge] registerProvider does not reject a bad provider id before calling the API: The spec requires registerProvider, like storeProviderKey and rotateProviderKey, to reject RangeError before any call for a bad id. The committed registerProvider only validates the idempotency key and that the body is an object; it never validates body.id (no checkProviderId call), so a body whose id breaks the provider id rule is POSTed to /llm-providers instead of being rejected.
-
-## Needs a human
-
-- UI criterion C-71680526 has no end-to-end test; see the generated UI tests table
-- UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table
+- [minor, judge] registerProvider does not reject a bad provider id before calling the API: The spec requires registerProvider, like storeProviderKey and rotateProviderKey, to reject RangeError before any call for a bad id. The committed registerProvider only validates the idempotency key and that the body is an object; it never validates body.id (no checkProviderId call), so a body whose id breaks the provider id rule is POSTed to /llm-providers instead of being rejected. (waived by the delegate (claude-fable-5-1 via claude-code): The finding is waived. registerProvider takes no provider id: its signature in the unit's Interfaces is (api, body: unknown, key), so the spec's bad-id re...
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
