@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "An admin adds an alias, and its row shows the provider's region read-only" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A region change is confirmed before it is sent and lists the flows it touches" and "A failed key submit leaves nothing behind" conflict |
 | Q-003 | answered | none | verdict | Criterion C-23b5ca6e (web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only): accept as satisfied? |
-| Q-004 | open | none | verdict | Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as  |
+| Q-004 | answered | none | verdict | Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as |
 | Q-005 | open | none | verdict | Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie |
 | Q-006 | open | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
 | Q-007 | open | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
@@ -111,7 +111,8 @@ accept The criterion is satisfied. ModelsPage renders the Model aliases section 
 
 ## Q-004: Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as 
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -138,6 +139,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. modelsAccess maps edit_profile to editModels and manage_credentials to manageProviders; ModelsPage passes editModels as canEdit to the aliases section and manageProviders as canManage to the provider panel. The Add model alias form and the alias panel's forms render only when canEdit is true, and the Provider region form, its Change region button and the confirm dialog render only when canManage is true, so with read_registry and edit_profile alone the form and button have count 0. An alias query that names no alias in the list shows the paragraph No model alias has that name. The unit's browser test checks both capability sets and the unknown alias text.
 ---
 
 ## Q-005: Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie
