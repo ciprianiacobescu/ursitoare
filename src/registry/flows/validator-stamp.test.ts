@@ -66,6 +66,39 @@ async function force(
   });
 }
 
+test("C-5d4bb443 validateVersion stamps 3 and keeps 2 on a failing validation", async () => {
+  const db = await withTestDatabase();
+  try {
+    const { a } = await seedTwoTenants(db);
+    const seed = await seedMockRunFlows(db, a, fixedClock(NOW));
+    const draft = seed.draft;
+    const v = seed.validated;
+    await assert.doesNotReject(async () => {
+      const read = (hash: string) =>
+        withTenantTx(db.appPool, a, (tx) => validatorVersionOf(tx, a, "pay-once", hash));
+      assert.equal(await read(v), 3, "the seeded version is stamped 3");
+      assert.deepEqual(
+        await run(db, a, draft, payOnceCatalogue()),
+        { state: "validated", validationOk: true, stamp: 3 },
+        "a passing validation stamps 3",
+      );
+      await force(db, a, v, "validated", 2);
+      assert.deepEqual(
+        await run(db, a, v, emptyCatalogue),
+        { state: "draft", validationOk: false, stamp: 2 },
+        "a failing validation keeps the old stamp",
+      );
+      assert.deepEqual(
+        await run(db, a, v, payOnceCatalogue()),
+        { state: "validated", validationOk: true, stamp: 3 },
+        "passing again stamps 3",
+      );
+    });
+  } finally {
+    await db.close();
+  }
+});
+
 test("C-5d4bb443 validateVersion stamps a passing validation and keeps the stamp on a failing one", async () => {
   const db = await withTestDatabase();
   try {

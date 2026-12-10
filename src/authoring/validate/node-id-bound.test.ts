@@ -59,8 +59,19 @@ function tooLong(n: number): string[] {
   ];
 }
 
+test("C-02627857 128 characters pass and 129 are refused with a fixed message", () => {
+  assert.equal(VALIDATOR_VERSION, 3);
+  assert.equal(MAX_NODE_ID_LENGTH, 128);
+  assert.equal(FLOW_ERROR_CODES.length, 48);
+  const ok = run(mk(id(128)));
+  assert.equal(ok.ok, true, "128 characters pass");
+  const too = run(mk(id(129)));
+  assert.equal(too.ok, false, "129 characters are refused");
+  assert.deepEqual(brief(too), tooLong(129));
+});
+
 test("C-02627857 the constants are 2 and 128 and the codes stay at 47", () => {
-  assert.equal(VALIDATOR_VERSION, 2);
+  assert.equal(VALIDATOR_VERSION, 3);
   assert.equal(MAX_NODE_ID_LENGTH, 128);
   assert.equal(FLOW_ERROR_CODES.length, EXPECTED_ERROR_CODES.length);
 });
@@ -153,7 +164,7 @@ test("C-eaac02ef a 129-character selector entry no node has is H_SCHEMA", () => 
 });
 
 test("C-eaac02ef a selector naming the existing node done passes", () => {
-  assert.equal(VALIDATOR_VERSION, 2);
+  assert.equal(VALIDATOR_VERSION, 3);
   const r = run(mk("done", { hooks: [hook("done")] }));
   assert.equal(r.ok, true);
   assert.deepEqual(r.layers_run, ["L1", "L2", "L3", "H"]);

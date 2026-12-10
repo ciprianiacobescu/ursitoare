@@ -46,6 +46,47 @@ async function setStateAndStamp(
   });
 }
 
+test("C-2ebc322b the loader marks stamp 2 stale and stamps 3 and 4 current", async () => {
+  await assert.doesNotReject(async () => {
+    const db = await withTestDatabase();
+    try {
+      const { a } = await seedTwoTenants(db);
+      const seed = await seedMockRunFlows(db, a, fixedClock(NOW));
+      const loader = registryVersionLoader(db.appPool);
+      const validated = await withTenantTx(db.appPool, a, (tx) =>
+        getVersion(tx, a, "pay-once", seed.validated),
+      );
+      assert.ok(validated !== null, "the validated version is stored");
+      const base = {
+        flowId: "pay-once",
+        hash: seed.validated,
+        state: "validated",
+        ownerTeam: "finance",
+        flow: validated.canonical,
+      };
+
+      await setStamp(db, a, seed.validated, 2);
+      assert.deepEqual(
+        await loader(a, "pay-once", seed.validated),
+        { ...base, stale: true },
+        "stamp 2 is stale",
+      );
+
+      await setStamp(db, a, seed.validated, 3);
+      const l3 = await loader(a, "pay-once", seed.validated);
+      assert.deepEqual(l3, base, "stamp 3 is current");
+      assert.equal(Object.hasOwn(l3 ?? {}, "stale"), false, "stamp 3 carries no stale member");
+
+      await setStamp(db, a, seed.validated, 4);
+      const l4 = await loader(a, "pay-once", seed.validated);
+      assert.deepEqual(l4, base, "stamp 4 is current");
+      assert.equal(Object.hasOwn(l4 ?? {}, "stale"), false, "stamp 4 carries no stale member");
+    } finally {
+      await db.close();
+    }
+  });
+});
+
 test("C-2ebc322b the loader marks NULL and older rows and only those", async () => {
   await assert.doesNotReject(async () => {
     const db = await withTestDatabase();
