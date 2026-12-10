@@ -387,3 +387,5 @@
 {"at":"2026-12-10T22:56:39Z","branch":"l4/archive/openspec/add-web-llm-models","head":"0e40c1a95d6f23854ad405efbb8eecff9c477e60","type":"unit.branch_deleted","unit":"openspec:add-web-llm-models"}
 {"at":"2026-12-10T22:56:40Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-web-llm-profiles"}
 {"at":"2026-12-10T22:56:40Z","run":"r-20261210T2256Z-89b2","type":"unit.dispatched","unit":"openspec:add-web-llm-profiles"}
+{"at":"2026-12-10T23:01:35Z","attempt":1,"cost_usd":2.736706,"runs":2,"type":"plan.charged","unit":"openspec:add-web-llm-profiles"}
+{"at":"2026-12-10T23:01:35Z","run":"r-20261210T2301Z-17ab","type":"unit.dispatched","unit":"openspec:add-web-llm-profiles"}
