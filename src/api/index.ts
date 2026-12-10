@@ -124,3 +124,4 @@ export {
 export { registerModelRoutes } from "./model-routes.ts";
 export { registerConfirmationRoutes } from "./llm-confirmation-routes.ts";
 export { registerProfileRoutes } from "./profile-routes.ts";
+export { registerProviderRegionRoute } from "./provider-region-route.ts";
