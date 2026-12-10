@@ -136,3 +136,8 @@
 {"ts": "2026-12-10T07:48:20.727364Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 136, "type": "step.timed", "phase": "verify", "round": 1, "seconds": 4152.4}
 {"ts": "2026-12-10T07:48:20.727763Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 137, "type": "phase.changed", "from": "verifying", "to": "verified", "trigger": "verify_pass", "exit_code": null}
 {"ts": "2026-12-10T07:48:23.347467Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 138, "type": "pr.labels", "number": 263, "labels": ["l4:verified"]}
+{"ts": "2026-12-10T07:48:29.175690Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 139, "type": "pr.ready", "url": "<forge>/ciprianiacobescu/ursitoare/pull/263", "number": 263, "head": "9e053c02453973625a5c4f4f9704826b10a3126e"}
+{"ts": "2026-12-10T07:48:29.176470Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 140, "type": "phase.changed", "from": "verified", "to": "in_review", "trigger": "hand_off_pushed", "exit_code": 0}
+{"ts": "2026-12-10T07:48:31.701338Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 141, "type": "pr.labels", "number": 263, "labels": ["l4:in_review"]}
+{"ts": "2026-12-10T07:48:32.664808Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 142, "type": "lock.released"}
+{"ts": "2026-12-10T07:48:32.665205Z", "run_id": "r-20261210T0604Z-b80f", "unit": "openspec:add-trifecta-gate", "seq": 143, "type": "run.finished", "exit_code": 0}
