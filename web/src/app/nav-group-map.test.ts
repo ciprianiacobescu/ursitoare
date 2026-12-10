@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 import { ADMIN_PAGES } from "../admin/pages.ts";
 import { FLOW_PAGES } from "../flows/pages.ts";
+import { LLM_PAGES } from "../llm/pages.ts";
 import { RUN_PAGES } from "../runs/pages.ts";
 import { TOOL_PAGES } from "../tools/pages.ts";
 import { NAV_GROUP_LABELS, NAV_GROUP_OF } from "./nav-groups.ts";
@@ -19,12 +20,14 @@ const EXPECTED: Record<string, string> = {
   "admin-tool-servers": "admin",
   "admin-grants": "admin",
   "admin-policies": "admin",
+  "admin-models": "admin",
 };
 
 function navIds(): string[] {
   const pages: readonly { id: string; navLabel: string | null }[] = [
     ...ADMIN_PAGES,
     ...TOOL_PAGES,
+    ...LLM_PAGES,
     ...FLOW_PAGES,
     ...RUN_PAGES,
   ];

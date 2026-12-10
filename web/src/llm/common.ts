@@ -1,38 +1,62 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import type { Api } from "../admin/shared.ts";
-import type { ApiRequestError } from "../api/client.ts";
+import { ApiRequestError } from "../api/client.ts";
+import { parseCursorPage } from "../kit/data/page-fetcher.ts";
 
-export function isRecord(_v: unknown): _v is Record<string, unknown> {
-  throw new Error("not implemented");
+const PAGE_LIMIT = 200;
+const MAX_PAGES = 50;
+
+export function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-export function member(_s: Record<string, unknown>, _k: string): unknown {
-  throw new Error("not implemented");
+export function member(s: Record<string, unknown>, k: string): unknown {
+  return Object.hasOwn(s, k) ? s[k] : undefined;
 }
 
-export function str(_v: unknown, _min: number, _max: number): string | null {
-  throw new Error("not implemented");
+export function str(v: unknown, min: number, max: number): string | null {
+  if (typeof v !== "string" || v.length < min || v.length > max) return null;
+  return v;
 }
 
-export function int(_v: unknown, _min: number, _max?: number): number | null {
-  throw new Error("not implemented");
+export function int(v: unknown, min: number, max?: number): number | null {
+  if (typeof v !== "number" || !Number.isInteger(v) || v < min) return null;
+  if (max !== undefined && v > max) return null;
+  return v;
 }
 
-export function invalid(_what: string): ApiRequestError {
-  throw new Error("not implemented");
+export function invalid(what: string): ApiRequestError {
+  return new ApiRequestError(200, "INVALID_RESPONSE", `Invalid ${what}`);
 }
 
 export async function loadAll<T>(
-  _api: Api<"get">,
-  _path: string,
-  _parse: (raw: unknown) => T | null,
-  _what: string,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  path: string,
+  parse: (raw: unknown) => T | null,
+  what: string,
+  signal?: AbortSignal,
 ): Promise<readonly T[]> {
-  throw new Error("not implemented");
+  const items: T[] = [];
+  let cursor: string | undefined;
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const query: Record<string, string | number> = { limit: PAGE_LIMIT };
+    if (cursor !== undefined) query["cursor"] = cursor;
+    const opts = signal === undefined ? { query } : { query, signal };
+    const body: unknown = await api.get(path, opts);
+    const parsed = parseCursorPage(body);
+    if (parsed === null) throw invalid(what);
+    for (const raw of parsed.items) {
+      const item = parse(raw);
+      if (item === null) throw invalid(what);
+      items.push(item);
+    }
+    if (parsed.next_cursor === null) return items;
+    cursor = parsed.next_cursor;
+  }
+  throw invalid(what);
 }
 
-export function checkKey(_key: string): void {
-  throw new Error("not implemented");
+export function checkKey(key: string): void {
+  if (key.length < 1 || key.length > 128 || !/^[\x21-\x7e]+$/.test(key)) {
+    throw new RangeError("The idempotency key is not valid.");
+  }
 }

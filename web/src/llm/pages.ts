@@ -2,20 +2,43 @@
 
 import type { DataTableSpec } from "../kit/data/data-table.ts";
 
+const PROVIDER_ID_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
+
 export const LLM_PAGES: readonly {
   id: string;
   file: string;
   path: string;
   navLabel: string | null;
   capability: string;
-}[] = [];
+}[] = [
+  {
+    id: "admin-models",
+    file: "68-admin-models.tsx",
+    path: "/admin/models",
+    navLabel: "Models",
+    capability: "edit_profile",
+  },
+];
 
 export const LLM_TITLES: { models: string; profiles: string } = {
   models: "Models · Ursitoare",
   profiles: "Profiles · Ursitoare",
 };
 
-export const LLM_TABLES: Readonly<Record<string, DataTableSpec>> = {};
+export const LLM_TABLES: Readonly<Record<string, DataTableSpec>> = {
+  providers: {
+    caption: "Provider list",
+    columns: [
+      { key: "provider", header: "Provider", rowHeader: true },
+      { key: "kind", header: "Kind" },
+      { key: "origin", header: "Origin" },
+      { key: "region", header: "Region" },
+      { key: "state", header: "State" },
+      { key: "key", header: "Key" },
+    ],
+    emptyTitle: "No providers",
+  },
+};
 
 export interface ModelsAccess {
   readProviders: boolean;
@@ -23,12 +46,17 @@ export interface ModelsAccess {
   editModels: boolean;
 }
 
-export function modelsAccess(_capabilities: ReadonlySet<string>): ModelsAccess {
-  throw new Error("not implemented");
+export function modelsAccess(capabilities: ReadonlySet<string>): ModelsAccess {
+  return {
+    readProviders: capabilities.has("read_registry"),
+    manageProviders: capabilities.has("manage_credentials"),
+    editModels: capabilities.has("edit_profile"),
+  };
 }
 
-export function providerIdFromSearch(_search: string): string | null {
-  throw new Error("not implemented");
+export function providerIdFromSearch(search: string): string | null {
+  const first = new URLSearchParams(search).get("provider");
+  return first !== null && PROVIDER_ID_PATTERN.test(first) ? first : null;
 }
 
 export function aliasFromSearch(_search: string): string | null {

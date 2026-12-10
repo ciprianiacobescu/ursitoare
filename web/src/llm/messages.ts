@@ -1,11 +1,99 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
+import { registerAdminMessages } from "../admin/messages.ts";
+import { ApiRequestError } from "../api/client.ts";
+import { errorPanelModel } from "../kit/error-panel.ts";
 
-export const LLM_NAMES: Readonly<Record<string, string>> = {};
+export const LLM_NAMES: Readonly<Record<string, string>> = {
+  heading: "Models",
+  providersHeading: "Providers",
+  registerForm: "Register provider",
+  providerId: "Provider id",
+  kind: "Kind",
+  origin: "Origin",
+  basePath: "Base path",
+  basePathHint:
+    "Optional. Some providers serve under a path, for example /api for OpenRouter, /openai for Groq or /zen for OpenCode Zen.",
+  region: "Region",
+  local: "Local origin (http or a private address)",
+  noKey: "No key needed (local Ollama)",
+  chooseKind: "Choose a kind",
+  registered: "Provider registered. Open it to store its key.",
+  providerPanel: "Provider {id}",
+  keyForm: "Provider key",
+  apiKey: "API key",
+  headerName: "Header name",
+  headerNameHint:
+    "Leave empty for the usual header: x-api-key for Anthropic, a bearer token for the others.",
+  storeKey: "Store key",
+  rotateKey: "Rotate key",
+  keyStored: "A key is stored (version {n}).",
+  noKeyStored: "No key stored.",
+  noKeyNeeded: "No key needed.",
+  keyDone: "Key stored.",
+  keyRotated: "Key rotated.",
+  providerMissing: "No provider has that id.",
+  openProfiles: "Open profiles",
+};
 
 export function registerLlmMessages(): void {
-  throw new Error("not implemented");
+  registerAdminMessages();
 }
 
-export function llmErrorMessage(_error: unknown): string {
-  throw new Error("not implemented");
+const OPERATION_REFUSED_REASONS: Readonly<Record<string, string>> = {
+  no_key_needs_ollama: "Only a local Ollama provider can be registered without a key.",
+  scheme: "Use an https origin. Tick Local origin for an http or private-address origin.",
+  not_url: "Enter an origin such as https://api.example.com.",
+  credentials: "The origin must not contain a user name or password.",
+  path: "The origin must be a host only. Put a path in Base path.",
+  loopback: "A loopback address is not allowed.",
+  link_local: "A link-local address is not allowed.",
+  metadata: "A cloud metadata address is not allowed.",
+  private: "A private address needs Local origin ticked.",
+  service_name: "That host name belongs to an internal service.",
+  ipv6: "An IPv6 address is not supported. Use a host name.",
+  no_key_needed: "This provider needs no key.",
+};
+
+function detailsOf(error: unknown): Record<string, unknown> | null {
+  if (!(error instanceof ApiRequestError)) return null;
+  const details = error.details;
+  return typeof details === "object" && details !== null && !Array.isArray(details)
+    ? (details as Record<string, unknown>)
+    : null;
+}
+
+export function llmErrorMessage(error: unknown): string {
+  const model = errorPanelModel(error);
+  let message = model.message;
+  if (error instanceof ApiRequestError) {
+    const details = detailsOf(error);
+    if (error.code === "ALREADY_EXISTS") {
+      if (details !== null && Object.hasOwn(details, "id")) {
+        message = "A provider with that id already exists. Choose another id.";
+      } else if (details !== null && Object.hasOwn(details, "llmProviderId")) {
+        message = "This provider already has a key. Rotate it instead.";
+      }
+    } else if (error.code === "NOT_FOUND") {
+      if (
+        details !== null &&
+        (Object.hasOwn(details, "llmProviderId") || Object.hasOwn(details, "providerId"))
+      ) {
+        message = "That provider does not exist.";
+      }
+    } else if (error.code === "OPERATION_REFUSED" && details !== null) {
+      const reason = details["reason"];
+      if (typeof reason === "string" && Object.hasOwn(OPERATION_REFUSED_REASONS, reason)) {
+        message = OPERATION_REFUSED_REASONS[reason] ?? message;
+      }
+    } else if (error.code === "EGRESS_UNAVAILABLE") {
+      const reason = details === null ? undefined : details["reason"];
+      message =
+        reason === "vault_not_configured"
+          ? "The key vault is not configured. Ask an operator."
+          : "The key vault is unavailable. Try again in a moment.";
+    }
+  }
+  if (model.decisionId !== null) {
+    message = `${message} Decision id: ${model.decisionId}`;
+  }
+  return message;
 }
