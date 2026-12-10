@@ -357,3 +357,5 @@
 {"at":"2026-12-10T13:35:08Z","branch":"l4/archive/openspec/add-llm-base-path","head":"5905cc448d1254401fd2efab6fff397fa1648343","type":"unit.branch_deleted","unit":"openspec:add-llm-base-path"}
 {"at":"2026-12-10T13:35:10Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-web-llm-admin"}
 {"at":"2026-12-10T13:35:10Z","run":"r-20261210T1335Z-e7bd","type":"unit.dispatched","unit":"openspec:add-web-llm-admin"}
+{"at":"2026-12-10T14:56:20Z","attempt":1,"cost_usd":1.103445,"runs":2,"type":"plan.charged","unit":"openspec:add-web-llm-admin"}
+{"at":"2026-12-10T14:56:20Z","run":"r-20261210T1456Z-87e3","type":"unit.dispatched","unit":"openspec:add-web-llm-admin"}
