@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1 | technical | src/llm/provider-schema.db.test.ts:119 (C-297bfcb9) asserts ten columns; migration 0645 makes eleven |
+| Q-001 | accepted | 1.1 | technical | src/llm/provider-schema.db.test.ts:119 (C-297bfcb9) asserts ten columns; migration 0645 makes eleven |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: src/llm/provider-schema.db.test.ts:119 (C-297bfcb9) asserts ten columns; migration 0645 makes eleven
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-12-10T09:00Z by deepseek-free, run r-20261210T0811Z-51ea, task 1.1
