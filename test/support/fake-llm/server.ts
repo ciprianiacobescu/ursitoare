@@ -546,7 +546,17 @@ export async function startFakeServer(opts: FakeLlmOptions = {}): Promise<FakeLl
     }
 
     const path = pathOf(req.url ?? "/");
-    const shape = shapeForPath(path);
+    let lookup = path;
+    if (opts.basePath !== undefined) {
+      const prefix = `${opts.basePath}/`;
+      if (!path.startsWith(prefix)) {
+        req.resume();
+        respond(res, 404, { error: "not_found" }, diagnostics);
+        return;
+      }
+      lookup = path.slice(opts.basePath.length);
+    }
+    const shape = shapeForPath(lookup);
     if (shape === undefined) {
       req.resume();
       respond(res, 404, { error: "not_found" }, diagnostics);

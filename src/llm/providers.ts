@@ -25,6 +25,7 @@ export interface LlmProviderRecord {
   origin: string;
   local: boolean;
   region: string;
+  basePath?: string;
   state: "active" | "disabled";
   noKeyNeeded: boolean;
   registeredBy: string;
@@ -37,6 +38,7 @@ export interface LlmProviderInput {
   origin: string;
   local?: boolean;
   region: string;
+  basePath?: unknown;
   noKeyNeeded?: boolean;
 }
 
@@ -46,6 +48,7 @@ interface ProviderRow {
   origin: string;
   local: boolean;
   region: string;
+  base_path: string | null;
   state: "active" | "disabled";
   no_key_needed: boolean;
   registered_by: string;
@@ -55,11 +58,11 @@ interface ProviderRow {
 const PROVIDER_ID_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
 const REGION_PATTERN = /^[a-z][a-z0-9-]{0,31}$/;
 
-const PROVIDER_COLUMNS = `llm_provider_id, kind, origin, local, region, state, no_key_needed,
-  registered_by, registered_at`;
+const PROVIDER_COLUMNS = `llm_provider_id, kind, origin, local, region, base_path, state,
+  no_key_needed, registered_by, registered_at`;
 
 function toRecord(row: ProviderRow): LlmProviderRecord {
-  return {
+  const record: LlmProviderRecord = {
     id: row.llm_provider_id,
     kind: row.kind,
     origin: row.origin,
@@ -70,6 +73,8 @@ function toRecord(row: ProviderRow): LlmProviderRecord {
     registeredBy: row.registered_by,
     registeredAt: formatAt(row.registered_at),
   };
+  if (row.base_path !== null) record.basePath = row.base_path;
+  return record;
 }
 
 function invalid(field: string, reason: string): LlmError {
@@ -128,6 +133,14 @@ export async function registerLlmProviderTx(
   if (noKeyNeeded && kind !== "ollama") {
     throw invalid("noKeyNeeded", "no_key_needs_ollama");
   }
+  const basePathInput = input.basePath;
+  let basePath: string | undefined;
+  if (basePathInput !== undefined) {
+    if (!isValidBasePath(basePathInput)) {
+      throw invalid("basePath", "bad_value");
+    }
+    basePath = basePathInput;
+  }
 
   const now = deps.clock.now();
   let row: ProviderRow | undefined;
@@ -135,10 +148,10 @@ export async function registerLlmProviderTx(
     const inserted = await tx.query<ProviderRow>(
       `INSERT INTO ursitoare.llm_provider
          (tenant_id, llm_provider_id, kind, origin, local, region, state, no_key_needed,
-          registered_by, registered_at)
-       VALUES ($1, $2, $3, $4, $5, $6, 'active', $7, $8, $9)
+          registered_by, registered_at, base_path)
+       VALUES ($1, $2, $3, $4, $5, $6, 'active', $7, $8, $9, $10)
        RETURNING ${PROVIDER_COLUMNS}`,
-      [ctx.tenantId, id, kind, origin, local, region, noKeyNeeded, actor.id, now],
+      [ctx.tenantId, id, kind, origin, local, region, noKeyNeeded, actor.id, now, basePath ?? null],
     );
     row = inserted.rows[0];
   } catch (error) {
@@ -158,7 +171,10 @@ export async function registerLlmProviderTx(
       eventType: "llm_provider.registered",
       actor,
       target: { kind: "llm_provider", id },
-      payload: { kind, origin, region, local },
+      payload:
+        basePath === undefined
+          ? { kind, origin, region, local }
+          : { kind, origin, region, local, basePath },
     },
     { clock: deps.clock },
   );
@@ -207,6 +223,14 @@ export async function getLlmProvider(
   });
 }
 
-export function isValidBasePath(_value: unknown): _value is string {
-  throw new Error("not implemented");
+const BASE_PATH_PATTERN = /^(\/[A-Za-z0-9._~-]+)+$/;
+const DOT_SEGMENT = /(^|\/)\.\.?(\/|$)/;
+
+export function isValidBasePath(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    value.length <= BASE_PATH_MAX &&
+    BASE_PATH_PATTERN.test(value) &&
+    !DOT_SEGMENT.test(value)
+  );
 }

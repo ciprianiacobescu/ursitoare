@@ -12,6 +12,7 @@ import {
   PLACEHOLDER_HEADER,
   anthropicProvider,
   collectEvents,
+  isValidBasePath,
   ollamaProvider,
   openaiChatProvider,
 } from "../../../src/llm/index.ts";
@@ -35,6 +36,7 @@ export interface LegConfig {
   origin: string;
   model: string;
   local?: boolean;
+  basePath?: string;
 }
 
 export interface RealProviderTarget {
@@ -118,6 +120,10 @@ export function legProblems(config: unknown): string[] {
     const model = value["model"];
     if (typeof model !== "string" || model.length < 1 || model.length > 128) {
       problems.push(`${leg}: model must be 1 to 128 characters`);
+    }
+    const basePath = value["basePath"];
+    if (basePath !== undefined && !isValidBasePath(basePath)) {
+      problems.push(`${leg}: basePath refused`);
     }
   }
   return problems;
@@ -230,6 +236,7 @@ async function runLeg(
       messages: [{ role: "user", content: USER_TEXT }],
       maxTokens: MAX_TOKENS,
     });
+    const path = `${config.basePath ?? ""}${built.path}`;
     const tag: CallTag = {
       tenantId: AGENT,
       runId: AGENT,
@@ -240,7 +247,7 @@ async function runLeg(
     const permit = await issuedPermit({
       method: "POST",
       host: new URL(config.origin).host,
-      path: built.path,
+      path,
       bodyDigest: bodyDigest(built.body),
       serviceId,
       ttlSeconds: TTL_SECONDS,
@@ -251,7 +258,7 @@ async function runLeg(
       {
         method: built.method,
         origin: config.origin,
-        path: built.path,
+        path,
         headers: built.headers,
         body: built.body,
       },
