@@ -5118,6 +5118,9 @@
                       "items": {
                         "additionalProperties": false,
                         "properties": {
+                          "basePath": {
+                            "type": "string"
+                          },
                           "credential": {
                             "additionalProperties": false,
                             "properties": {
@@ -5303,6 +5306,11 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
+                  "basePath": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "id": {
                     "maxLength": 32,
                     "minLength": 1,
@@ -5353,6 +5361,9 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
+                    "basePath": {
+                      "type": "string"
+                    },
                     "credential": {
                       "additionalProperties": false,
                       "properties": {
@@ -5548,6 +5559,9 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
+                    "basePath": {
+                      "type": "string"
+                    },
                     "credential": {
                       "additionalProperties": false,
                       "properties": {
