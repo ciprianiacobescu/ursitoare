@@ -256,10 +256,12 @@ test("C-068f45cf a missing taint, an untrusted read and a rewriting pre-hook", a
     const absent = await authorizeFor(h, "r_a", undefined, undefined, 12.5);
     const empty = await authorizeFor(h, "r_b", [], undefined, 12.5);
     const extracted = await authorizeFor(h, "r_c", ["extracted"], undefined, 12.5);
-    assert.deepEqual([absent.allowed, empty.allowed, extracted.allowed], [false, true, true]);
+    assert.deepEqual([absent.allowed, empty.allowed, extracted.allowed], [false, true, false]);
     const absentRows = await h.decisions("r_a");
     assert.deepEqual(decisionIds(absentRows), [absent.decisionId]);
     assert.deepEqual(absentRows[0]?.reasons, ["platform-forbid-untrusted-egress"]);
+    const extractedRows = await h.decisions("r_c");
+    assert.deepEqual(extractedRows[0]?.reasons, ["platform-forbid-extracted-pay"]);
 
     const r1 = await settled("untrusted-into-write runs", () =>
       h.run("HU", { invoice_id: "INV-1001" }, "r_1"),
