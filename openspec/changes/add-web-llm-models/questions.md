@@ -22,7 +22,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-009 | answered | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
 | Q-010 | answered | none | verdict | Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table |
 | Q-011 | answered | none | verdict | Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table |
-| Q-012 | open | none | verdict | Hold H-85163b0e: UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table |
+| Q-012 | answered | none | verdict | Hold H-85163b0e: UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -719,7 +719,8 @@ accept The hold may be waived. The generated test ran against the stack with a r
 
 ## Q-012: Hold H-85163b0e: UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -847,3 +848,4 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_b3162759.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The generated test failed before reaching the page: it searched the seed users for a capability named editModels, which is the UI's internal access flag derived from the capability edit_profile and not a capability name, so it could find no user and stopped. The unit's own browser file holds a test tagged with C-b3162759 that runs every step of Browser 4 with mocked answers: the Add version form starts with the head version's values and has no Alias name or Region control, the version post to /models/haiku-fast/versions carries exactly providerId, model, snapshot and price, the status reads Version 6 added, a 404 with reason version shows That alias has no such version as the form's alert, the move puts version 6 and lists rf-1-core: widens_residency, needs confirmation and triage-reads: no flags, and the layout and accessibility checks run at both viewports. The code matches: the form state starts from versionDraft, the body is built with alias null, moveLines appends needs confirmation and reads no flags, and llmErrorMessage gives the fixed text for the version reason.
