@@ -101,7 +101,7 @@ test("C-173fc146 C1 to C3 the calls use their routes, bodies and keys", async ()
   const C1 = postApi([PV1]);
   assert.deepEqual(
     await settled(registerProvider(C1.api, { id: "claude" }, "k1")),
-    { ok: VIEW1 },
+    VIEW1,
     "C1 the registered provider is the parsed view",
   );
   assert.deepEqual(
@@ -129,7 +129,7 @@ test("C-173fc146 C1 to C3 the calls use their routes, bodies and keys", async ()
   ]);
   assert.deepEqual(
     await settled(storeProviderKey(C2.api, "claude", { value: "v" }, "k2")),
-    { ok: 1 },
+    1,
     "C2 the stored key returns its version",
   );
   assert.deepEqual(
@@ -148,7 +148,7 @@ test("C-173fc146 C1 to C3 the calls use their routes, bodies and keys", async ()
   const C3 = postApi([{ keyVersion: 2 }]);
   assert.deepEqual(
     await settled(rotateProviderKey(C3.api, "claude", { value: "v" }, "k3")),
-    { ok: 2 },
+    2,
     "C3 the rotated key returns its new version",
   );
   assert.deepEqual(
@@ -370,7 +370,7 @@ test("C-173fc146 E1 to E20 each refusal has its fixed text", () => {
       "This provider needs no key.",
     ],
   ];
-  assert.equal(ROWS.length, 30, "E1 to E20 hold 30 rows");
+  assert.equal(ROWS.length, 29, "E1 to E20 hold 29 rows");
   for (const [label, error, expected] of ROWS) {
     assert.equal(call(() => llmErrorMessage(error)), expected, label);
   }

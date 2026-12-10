@@ -1,5 +1,5 @@
 import type { Api } from "../admin/shared.ts";
-import { int, isRecord, loadAll, member, str } from "./common.ts";
+import { checkKey, int, invalid, isRecord, loadAll, member, str } from "./common.ts";
 
 export type ProviderKind = "anthropic" | "openai_responses" | "openai_chat" | "ollama";
 
@@ -256,29 +256,60 @@ export async function loadProviders(
 }
 
 export async function registerProvider(
-  _api: Api<"post">,
-  _body: unknown,
-  _key: string,
+  api: Api<"post">,
+  body: unknown,
+  key: string,
 ): Promise<ProviderView> {
-  throw new Error("not implemented");
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The provider body is not valid.");
+  const answer: unknown = await api.post("/llm-providers", body, {
+    headers: { "Idempotency-Key": key },
+  });
+  const view = parseProvider(answer);
+  if (view === null) throw invalid("provider");
+  return view;
+}
+
+function checkProviderId(providerId: string): void {
+  if (!PROVIDER_ID.test(providerId)) {
+    throw new RangeError("The provider id is not valid.");
+  }
+}
+
+function parseKeyVersion(raw: unknown): number {
+  const keyVersion = isRecord(raw) ? int(member(raw, "keyVersion"), 1, MAX_KEY_VERSION) : null;
+  if (keyVersion === null) throw invalid("key");
+  return keyVersion;
 }
 
 export async function storeProviderKey(
-  _api: Api<"post">,
-  _providerId: string,
-  _body: unknown,
-  _key: string,
+  api: Api<"post">,
+  providerId: string,
+  body: unknown,
+  key: string,
 ): Promise<number> {
-  throw new Error("not implemented");
+  checkProviderId(providerId);
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The key body is not valid.");
+  const answer: unknown = await api.post(`/llm-providers/${providerId}/credential`, body, {
+    headers: { "Idempotency-Key": key },
+  });
+  return parseKeyVersion(answer);
 }
 
 export async function rotateProviderKey(
-  _api: Api<"post">,
-  _providerId: string,
-  _body: unknown,
-  _key: string,
+  api: Api<"post">,
+  providerId: string,
+  body: unknown,
+  key: string,
 ): Promise<number> {
-  throw new Error("not implemented");
+  checkProviderId(providerId);
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The key body is not valid.");
+  const answer: unknown = await api.post(`/llm-providers/${providerId}/credential/rotate`, body, {
+    headers: { "Idempotency-Key": key },
+  });
+  return parseKeyVersion(answer);
 }
 
 export interface RegionResultView {

@@ -11,7 +11,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 3. Calls and messages
 
-- [ ] 3.1 Write `web/src/llm/calls.test.ts` ("The calls use their routes and each refusal has its fixed text" (`C-173fc146`), rows C1 to C3, X1 to X6, E1 to E20; call `registerLlmMessages()` twice first) first, then implement `registerProvider`, `storeProviderKey`, `rotateProviderKey`, `registerLlmMessages` and `llmErrorMessage`; run `pnpm run test web/src/llm/calls.test.ts`
+- [x] 3.1 Write `web/src/llm/calls.test.ts` ("The calls use their routes and each refusal has its fixed text" (`C-173fc146`), rows C1 to C3, X1 to X6, E1 to E20; call `registerLlmMessages()` twice first) first, then implement `registerProvider`, `storeProviderKey`, `rotateProviderKey`, `registerLlmMessages` and `llmErrorMessage`; run `pnpm run test web/src/llm/calls.test.ts`
 
 ## 4. The names
 
