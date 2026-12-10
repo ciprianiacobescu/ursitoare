@@ -85,6 +85,8 @@ export async function dryHarness(h: InvokeHarness): Promise<DryHarness> {
     effects: createEffectIntents(h.pool),
     clock,
     ids,
+    llmFor: h.llmFor,
+    pinsFor: h.pinsFor,
   };
 
   const session: Session = await createTestSession(h.db, h.ctx, "alice", clock);
@@ -117,6 +119,8 @@ export async function dryHarness(h: InvokeHarness): Promise<DryHarness> {
   const hashes = new Map<string, string>([
     ["read-then-pay", h.hashes.H1],
     ["hooked-pay", h.hashes.HP],
+    ["extract-then-pay", h.hashes.HX],
+    ["generate-then-pay", h.hashes.HG],
   ]);
 
   const headers = (): Record<string, string> => ({

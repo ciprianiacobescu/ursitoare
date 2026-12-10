@@ -66,6 +66,8 @@ test("C-370a5607 the platform source holds the four sorted policy ids", () => {
   assert.deepEqual(PLATFORM_POLICY_IDS, [
     "platform-cross-tenant-forbid",
     "platform-forbid-agent-consequential",
+    "platform-forbid-extracted-pay",
+    "platform-forbid-trifecta-unreviewed",
     "platform-forbid-untrusted-egress",
     "platform-read-self",
   ]);
