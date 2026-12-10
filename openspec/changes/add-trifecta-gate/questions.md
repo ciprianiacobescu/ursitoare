@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 2.1 | technical | src/runtimes/invoke/trifecta-runs.db.test.ts:110 asserts a null permit on the allowed fetch decision |
+| Q-001 | accepted | 2.1 | technical | src/runtimes/invoke/trifecta-runs.db.test.ts:110 asserts a null permit on the allowed fetch decision |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: src/runtimes/invoke/trifecta-runs.db.test.ts:110 asserts a null permit on the allowed fetch decision
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 2.1
 - **Kind:** technical
 - **Asked:** 2026-12-10T06:01Z by hy4, run r-20261210T0452Z-0c05, task 2.1
