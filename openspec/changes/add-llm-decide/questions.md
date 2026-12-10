@@ -12,6 +12,8 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/authoring/validate/l1-llm-tuning.test.ts:67 contradicts L2_DECIDE_ABSTAIN_UNKNOWN |
+| Q-002 | open | none | verdict | Criterion C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged): accept as satisfied? |
+| Q-003 | open | none | verdict | Finding F-7eff91d1: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged |
 <!-- l4:index:end -->
 
 ---
@@ -34,6 +36,62 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/authoring/validate/l1-llm-tuning.test.ts`: in row L7 replace abstain_outcome "x" with an actual outcome of classify (for example the first outcome of rf-1-core's classify node)
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-002: Criterion C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged)
+
+### Context
+Criterion C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the 16 tests listed in `FROZEN_TAINT_TESTS` of `src/authoring/taint/runtime.test.ts` (the seven files `src/authoring/taint/{analyze,capabilities,closed,hooks,labels,sources,surface}.test.ts`) run on the implemented change
+\- **THEN** all 16 pass; `analyze.test.ts`, `capabilities.test.ts`, `closed.test.ts`, `labels.test.ts` and `surface.test.ts` are not edited by this change, and the edits to `sources.test.ts` (C-9543ab61 and C-6b3829ee) and `hooks.test.ts` (C-218f2fa6) are the rows `design.md` § Frozen tests lists
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: fail
+Tracing tests: none
+Ignored tests: src.authoring.taint.runtime.test.ts::C-9dec3a38 the frozen taint tests are present and unchanged (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-003: Finding F-7eff91d1: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+The judge raised a major finding in round 1, and no deterministic check confirms it (criterion C-9dec3a38).
+
+Title: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged
+Detail: C-9dec3a38 requires that analyze.test.ts, capabilities.test.ts, closed.test.ts, labels.test.ts and surface.test.ts are not edited by this change, with edits limited to the sources.test.ts (C-9543ab61, C-6b3829ee) and hooks.test.ts (C-218f2fa6) rows that design.md § Frozen tests names. The diff changes the C-feb77bd3 assertion in analyze.test.ts (classify fields { outcome: [] } becomes { outcome: ["extracted"] }) and adds a second test 'RF-1 labels and edges with the extracted outcome' in that file. design.md § Frozen tests and tasks.md 4.1 both name this edit, so the implementation follows the design while the specification forbids it; nothing in the gate catches it, since the test named ...
+
+Answer `accept` to waive the finding, or `reject` and say why: a rejected finding is fixed by a fix unit, and your reason comes first in it.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against criterion C-9dec3a38 as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
 
 ### Answer
 <!-- write below this line -->
