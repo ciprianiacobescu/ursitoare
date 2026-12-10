@@ -45,7 +45,7 @@ async function change(
 async function regionOf(pool: TenantPool, ctx: TenantContext): Promise<string | undefined> {
   return withTenantTx(pool, ctx, async (tx) => {
     const rows = await tx.query<{ region: string }>(
-      "SELECT region FROM ursitoare.llm_provider WHERE id = 'fake_llm'",
+      "SELECT region FROM ursitoare.llm_provider WHERE llm_provider_id = 'fake_llm'",
     );
     return rows.rows[0]?.region;
   });

@@ -99,6 +99,7 @@ export {
 export type { LlmErrorCode } from "./errors.ts";
 export { LlmError } from "./errors.ts";
 
+export { changeProviderRegionTx } from "./provider-region.ts";
 export type { LlmProviderKind, LlmProviderRecord, LlmProviderInput } from "./providers.ts";
 export {
   BASE_PATH_MAX,

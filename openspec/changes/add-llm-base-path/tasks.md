@@ -18,7 +18,7 @@ Tests follow `test-plan.md` (migration, validator and store rows), `test-plan-ca
 
 ## 5. The provider region store
 
-- [ ] 5.1 Write `src/llm/provider-region.db.test.ts` first (scenario "A provider's region changes once, with its event, and an unknown provider changes nothing" (`C-f0f9c9fd`), rows G1 to G5), then implement `changeProviderRegionTx` in `src/llm/provider-region.ts` (design decision 9: validate the region first, then read the row `FOR UPDATE`, answer the same region without a write, update, append `llm_provider.region_changed` with at most `AUDITED_FLOWS_MAX` flows and the full `count`) and add its export line to `src/llm/index.ts`. Run `pnpm run test src/llm/provider-region.db.test.ts`
+- [x] 5.1 Write `src/llm/provider-region.db.test.ts` first (scenario "A provider's region changes once, with its event, and an unknown provider changes nothing" (`C-f0f9c9fd`), rows G1 to G5), then implement `changeProviderRegionTx` in `src/llm/provider-region.ts` (design decision 9: validate the region first, then read the row `FOR UPDATE`, answer the same region without a write, update, append `llm_provider.region_changed` with at most `AUDITED_FLOWS_MAX` flows and the full `count`) and add its export line to `src/llm/index.ts`. Run `pnpm run test src/llm/provider-region.db.test.ts`
 
 ## 6. The region route, main and the document
 
