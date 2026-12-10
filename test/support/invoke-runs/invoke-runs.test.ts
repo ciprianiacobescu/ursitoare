@@ -12,7 +12,15 @@ import { CatalogueDataError } from "../catalogue/errors.ts";
 import { acmeCatalogue } from "./harness.ts";
 import { invokeRunNames, invokeRunVersion, loadInvokeRun } from "./index.ts";
 
-const NAMES = ["hooked-pay", "read-then-pay", "untrusted-into-write"];
+const NAMES = [
+  "decide-then-pay",
+  "extract-then-pay",
+  "generate-then-pay",
+  "hooked-pay",
+  "outcome-then-pay",
+  "read-then-pay",
+  "untrusted-into-write",
+];
 const HASH = "sha256:" + "e".repeat(64);
 
 function names(): string[] {
