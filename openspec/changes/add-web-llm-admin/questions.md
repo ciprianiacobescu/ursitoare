@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | accepted | 3.1 | technical | web/src/llm/calls.test.ts:104, 151 and 373 contradict the Interfaces and the test plan |
 | Q-002 | answered | none | verdict | Criterion C-71680526 (web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser): accept |
 | Q-003 | answered | none | verdict | Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied? |
-| Q-004 | open | none | verdict | Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API |
+| Q-004 | answered | none | verdict | Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API |
 | Q-005 | open | none | verdict | Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-e135ee7c: UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -113,7 +113,8 @@ accept The criterion is satisfied. The committed browser test test_a_failed_key_
 
 ## Q-004: Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -133,6 +134,7 @@ This finding cites no criterion: end the reason with one sentence WHEN <the situ
 
 ### Answer
 <!-- write below this line -->
+accept The finding is waived. registerProvider takes no provider id: its signature in the unit's Interfaces is (api, body: unknown, key), so the spec's bad-id rejection applies to the two functions that take a providerId, which both call checkProviderId. The spec defines the scenario by the plan rows, and rows X1 to X3 of test-plan-calls.md test the bad id on storeProviderKey only, while row C1 passes registerProvider a body of just { id: "claude" } and expects the call to go through, so registerProvider is specified as not inspecting the body beyond it being an object. The id of a registration is checked first by providerBody, which is the only producer of the body the page sends, and the engine validates it again. No test or scenario of the unit expects registerProvider to reject a body id, and the criterion C-173fc146 that covers these calls passed.
 ---
 
 ## Q-005: Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table
