@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-23b5ca6e (web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as |
 | Q-005 | answered | none | verdict | Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie |
-| Q-006 | open | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
+| Q-006 | answered | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
 | Q-007 | open | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
 | Q-008 | open | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
@@ -177,7 +177,8 @@ accept The criterion is satisfied. The Provider region form's submit first runs 
 
 ## Q-006: Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -204,6 +205,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The alias panel Model alias <name> holds the Add version form, whose state starts from versionDraft of the alias's list item (its provider, model, snapshot, both prices as text, currency, empty Retires on) and which has no Alias name or Region field; its submit builds modelBody with alias null, so the post to /models/<alias>/versions carries providerId, model, snapshot and price only. The returned version number gives the status Version N added. The Move alias form posts moveBody to /models/<alias>/current; a success shows moveText as the status and moveLines, which append needs confirmation to a flagged flow and read no flags for an empty list, in the list Affected flows. A refusal maps through llmErrorMessage, which gives That alias has no such version for a 404 with reason version, and the kit form renders it as the form's alert. The unit's browser test asserts the prefilled values, both bodies, the two statuses, the alert text, the two items and the layout and accessibility checks at both viewports.
 ---
 
 ## Q-007: Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table
