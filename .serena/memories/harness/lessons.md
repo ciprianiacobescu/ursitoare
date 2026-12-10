@@ -11,7 +11,7 @@ Both handlers ask the store for page.limit + 1 rows to detect a next page, so li
 - **Scope:** `web/**`
 - **Source:** verifier round 2
 - **Dedupe key:** ui-criterion-without-e2e-test
-- **Reinforced:** 6 · 2026-11-21
+- **Reinforced:** 7 · 2026-12-10
 A criterion about what a user sees or does needs a browser test that traces it by id (`C-<hex>` in the test name). A unit test does not cover it. Put the browser test in the end-to-end directory (`e2e/`, not under `tests/`, whose gate has no server) and write it with the change, not after the verifier asks.
 
 ## L-a59d24a6 · Guard rule repeated: opened file
