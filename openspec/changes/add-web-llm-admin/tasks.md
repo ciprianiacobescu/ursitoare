@@ -15,7 +15,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 4. The names
 
-- [ ] 4.1 Write `web/src/llm/names.test.ts` ("The names are fixed and the sources hold the markup the rules require" (`C-9a4e5247`), rows N1 and N2) first, then fill `LLM_NAMES` in `web/src/llm/messages.ts`; run `pnpm run test web/src/llm/names.test.ts`
+- [x] 4.1 Write `web/src/llm/names.test.ts` ("The names are fixed and the sources hold the markup the rules require" (`C-9a4e5247`), rows N1 and N2) first, then fill `LLM_NAMES` in `web/src/llm/messages.ts`; run `pnpm run test web/src/llm/names.test.ts`
 
 ## 5. The page
 

@@ -2,7 +2,37 @@ import { registerAdminMessages } from "../admin/messages.ts";
 import { ApiRequestError } from "../api/client.ts";
 import { errorPanelModel } from "../kit/error-panel.ts";
 
-export const LLM_NAMES: Readonly<Record<string, string>> = {};
+export const LLM_NAMES: Readonly<Record<string, string>> = {
+  heading: "Models",
+  providersHeading: "Providers",
+  registerForm: "Register provider",
+  providerId: "Provider id",
+  kind: "Kind",
+  origin: "Origin",
+  basePath: "Base path",
+  basePathHint:
+    "Optional. Some providers serve under a path, for example /api for OpenRouter, /openai for Groq or /zen for OpenCode Zen.",
+  region: "Region",
+  local: "Local origin (http or a private address)",
+  noKey: "No key needed (local Ollama)",
+  chooseKind: "Choose a kind",
+  registered: "Provider registered. Open it to store its key.",
+  providerPanel: "Provider {id}",
+  keyForm: "Provider key",
+  apiKey: "API key",
+  headerName: "Header name",
+  headerNameHint:
+    "Leave empty for the usual header: x-api-key for Anthropic, a bearer token for the others.",
+  storeKey: "Store key",
+  rotateKey: "Rotate key",
+  keyStored: "A key is stored (version {n}).",
+  noKeyStored: "No key stored.",
+  noKeyNeeded: "No key needed.",
+  keyDone: "Key stored.",
+  keyRotated: "Key rotated.",
+  providerMissing: "No provider has that id.",
+  openProfiles: "Open profiles",
+};
 
 export function registerLlmMessages(): void {
   registerAdminMessages();
