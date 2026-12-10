@@ -1,0 +1,233 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/pdp/platform.ts",
+      "src/runtimes/invoke/request.ts",
+      "src/runtimes/invoke/path.ts:121-127",
+      "src/interpreter/registry.ts",
+      "src/authoring/taint/runtime.ts",
+      "src/pdp/egress.test.ts",
+      "src/pdp/contexts.ts",
+      "src/authoring/taint/capabilities.ts",
+      "src/pdp/cedar-schema.ts",
+      "test/support/policy-samples.ts:120-130",
+      "src/grants/args.ts",
+      "src/grants/policy-runtime.test.ts",
+      "src/grants/policy-deploy.test.ts",
+      "src/grants/policy-deploy-stays.test.ts",
+      "test/support/invoke-runs/harness.ts",
+      "test/support/invoke-runs/dry-runs.ts",
+      "src/pdp/platform-trifecta.test.ts",
+      "src/runtimes/invoke/trifecta-approval.db.test.ts",
+      "web/src",
+      "openspec/specs",
+      "src/pdp/platform.test.ts",
+      "src/runtimes/invoke/policy-runs.db.test.ts",
+      "test/support/invoke-runs/invoke-runs.test.ts",
+      "src/pdp/agent.test.ts",
+      "src/pdp/cross-tenant.test.ts",
+      "src/pdp/policy-engine.test.ts",
+      "src/pdp/capabilities.test.ts",
+      "src/runtimes/invoke/policy-request.test.ts",
+      "src/pdp/log-own-tx.db.test.ts",
+      "src/runtimes/invoke/dry-run.db.test.ts",
+      "test/support/README.md",
+      "openspec/specs/policy-catalogue/spec.md",
+      "openspec/specs/tool-invocation/spec.md",
+      "web",
+      "e2e",
+      "deploy/e2e",
+      "test/support/llm-runtime/fixtures.ts",
+      "test/support/fake-tools/fixtures.ts",
+      "src/pdp/platform-extracted.test.ts",
+      "src/authoring/index.ts",
+      "src/runtimes/invoke/trifecta-runs.db.test.ts",
+      "test/support/invoke-runs/flows/{extract-then-pay,generate-then-pay,decide-then-pay,outcome-then-pay}.yaml",
+      "**/execute.ts",
+      "**/[\"extracted\"]",
+      "**/[]",
+      "**/[\"platform-forbid-extracted-pay\"]",
+      "src/**",
+      "test/**",
+      "**/platform.test.ts",
+      "**/[\"untrusted\"]",
+      "**/harness.ts",
+      "**/[",
+      "**/*.test.ts",
+      "**/index.ts",
+      "module authoring",
+      "module deploy",
+      "module grants",
+      "module interpreter",
+      "module llm",
+      "module openspec",
+      "module pdp",
+      "module runtimes",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-trifecta-gate/.l4/ledger/r-20261210T0452Z-0c05.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-trifecta-gate/.l4/ledger/r-20261210T0604Z-b80f.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-trifecta-gate/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-trifecta-gate/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/pdp/platform-extracted.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/pdp/platform-trifecta.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/pdp/platform.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/platform.ts",
+        "module": "pdp",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/invoke/policy-runs.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/invoke/trifecta-approval.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/invoke/trifecta-runs.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/invoke-runs/dry-runs.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/invoke-runs/flows/decide-then-pay.yaml",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/invoke-runs/flows/extract-then-pay.yaml",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/invoke-runs/flows/generate-then-pay.yaml",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/invoke-runs/flows/outcome-then-pay.yaml",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/invoke-runs/harness.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/invoke-runs/invoke-runs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/pdp/platform.ts, test/support/invoke-runs/dry-runs.ts, test/support/invoke-runs/harness.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/pdp/platform.ts",
+      "test/support/invoke-runs/dry-runs.ts",
+      "test/support/invoke-runs/harness.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": false,
+    "summary": {
+      "total": 4218,
+      "passed": 4216,
+      "failed": 2,
+      "errored": 0,
+      "skipped": 0,
+      "new": 12,
+      "new_passed": 12,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
