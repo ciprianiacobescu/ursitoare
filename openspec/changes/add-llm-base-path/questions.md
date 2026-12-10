@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/llm/provider-schema.db.test.ts:119 (C-297bfcb9) asserts ten columns; migration 0645 makes eleven |
-| Q-002 | open | 5.1 | technical | src/llm/provider-region.db.test.ts line 48: regionOf queries nonexistent column id |
+| Q-002 | accepted | 5.1 | technical | src/llm/provider-region.db.test.ts line 48: regionOf queries nonexistent column id |
 <!-- l4:index:end -->
 
 ---
@@ -49,7 +49,8 @@ Edit `src/llm/provider-schema.db.test.ts`: at line 120 add `"base_path",` as the
 
 ## Q-002: src/llm/provider-region.db.test.ts line 48: regionOf queries nonexistent column id
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-10T11:22Z by claude-sonnet, run r-20261210T0903Z-8d10, task 5.1
