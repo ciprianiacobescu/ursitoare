@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-10T08:08:43Z",
+  "integrated_revision": "4501f3696d6a23496db6506aba770eb0898f4995",
+  "merge_commit": "4501f3696d6a23496db6506aba770eb0898f4995",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 263,
+  "receipt_id": "m9/openspec:add-trifecta-gate/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "9e053c02453973625a5c4f4f9704826b10a3126e",
+  "spec_digest": "3819caae85d82d58",
+  "target": "main",
+  "unit_id": "openspec:add-trifecta-gate"
+}
