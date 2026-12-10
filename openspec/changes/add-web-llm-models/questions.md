@@ -20,7 +20,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-007 | answered | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
 | Q-008 | answered | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
 | Q-009 | answered | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
-| Q-010 | open | none | verdict | Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table |
+| Q-010 | answered | none | verdict | Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-85163b0e: UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -498,7 +498,8 @@ accept The hold may be waived. The generated test never ran: it imports APIReque
 
 ## Q-010: Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -594,6 +595,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_5d967ac2.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The generated test failed inside its own sign-in step: the banner never showed the display name, before any page of this unit was reached, so the failure is the test's login flow and not the code. Its later locators also contradict the unit's fixed names: it waits for a button Add alias where the form and its submit are named Add model alias, and for the text Alias not found where the page shows No model alias has that name. The unit's own browser file holds a test tagged with C-5d967ac2 parametrized over the two capability sets of the scenario: with read_registry, manage_credentials and edit_profile it sees the alias form, the Provider region form and the Change region button and then the unknown alias text; with read_registry and edit_profile it sees the alias form while the region form and button have count 0. The code matches: modelsAccess maps edit_profile to editModels and manage_credentials to manageProviders, the alias forms render only with canEdit, the region form and its dialog only with canManage, and an alias query that names no listed alias shows the fixed sentence.
 ---
 
 ## Q-011: Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table
