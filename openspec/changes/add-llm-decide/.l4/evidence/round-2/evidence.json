@@ -1,0 +1,378 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "taint/runtime.ts",
+      "taint/analyze.ts",
+      "test/support/taint-runs/markers.ts",
+      "test/support/error-codes.ts",
+      "src/authoring/validate/codes.test.ts",
+      "src/authoring/validate/whole.test.ts",
+      "src/authoring/validate/diagnostics.test.ts",
+      "src/authoring/taint/runtime.test.ts",
+      "src/authoring/validate/node-id-bound.test.ts",
+      "src/authoring/taint/sources.test.ts",
+      "src/authoring/taint/hooks.test.ts",
+      "src/authoring/taint/analyze.test.ts",
+      "test/support/flow-cases/invalid",
+      "docs/authoring/diagnostics.md",
+      "src/authoring",
+      "src/interpreter",
+      "src/registry/flows",
+      "src/api",
+      "web/src",
+      "e2e",
+      "test/support",
+      "src/authoring/validate/l2-abstain.test.ts",
+      "test/support/flow-cases/invalid/l2-decide-abstain-unknown.yaml",
+      "src/authoring/validate/codes.ts",
+      "src/authoring/validate/l2.ts",
+      "src/authoring/validate/diagnostics.ts",
+      "src/authoring/validate",
+      "src/authoring/hooks",
+      "src/registry/flows/validator-version.test.ts",
+      "src/registry/flows/validator-stamp.test.ts",
+      "src/api/test-run-loader-stale.test.ts",
+      "src/api/stale-round-trip.test.ts",
+      "src/api/stale-failing-validation.test.ts",
+      "src/authoring/validate/version.ts",
+      "src/api/test-run-routes.test.ts",
+      "src/interpreter/start-stale.test.ts",
+      "src/interpreter/start.test.ts",
+      "test/support/fake-tools/injected-invoice.test.ts",
+      "test/support/fake-llm/injected-rule.test.ts",
+      "test/support/fake-tools/fixtures.ts",
+      "test/support/fake-tools/index.ts",
+      "test/support/fake-llm/stack-rules.ts",
+      "test/support/fake-llm",
+      "src/authoring/taint/generated-pay.test.ts",
+      "test/support/taint-runs/markers.test.ts",
+      "src/authoring/taint/runtime.ts",
+      "src/authoring/taint/analyze.ts",
+      "src/interpreter/taint-rows.test.ts",
+      "src/interpreter/hook-taint-inclusion.test.ts",
+      "test/support/taint-runs",
+      "src/registry",
+      "test/arch",
+      "**/l2.ts",
+      "**/diagnostics.ts",
+      "**/analyze.ts",
+      "**/visit.ts",
+      "**/pipeline.ts",
+      "**/version.ts",
+      "**/inclusion.ts",
+      "**/[\"untrusted\"]",
+      "**/[",
+      "**/*.test.ts",
+      "**/analyze.test.ts",
+      "**/sources.test.ts",
+      "**/hooks.test.ts",
+      "**/[\"extracted\"]",
+      "module api",
+      "module authoring",
+      "module docs",
+      "module interpreter",
+      "module llm",
+      "module registry",
+      "module taint",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/authoring/diagnostics.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-decide/.l4/ledger/r-20261209T2348Z-ccd1.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-decide/.l4/ledger/r-20261210T0040Z-0c93.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-decide/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-decide/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/stale-failing-validation.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/stale-round-trip.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/test-run-loader-stale.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/taint/analyze.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/taint/analyze.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/taint/generated-pay.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/taint/hooks.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/taint/runtime.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/taint/runtime.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/taint/sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/codes.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/codes.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/diagnostics.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/diagnostics.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/l1-llm-tuning.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/l2-abstain.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/validate/l2.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/node-id-bound.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/version.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/whole.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/flows/validator-stamp.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/flows/validator-version.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/error-codes.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/injected-rule.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/stack-rules.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-tools/fixtures.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-tools/index.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-tools/injected-invoice.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/flow-cases/invalid/l2-decide-abstain-unknown.yaml",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/taint-runs/markers.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/taint-runs/markers.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/authoring/taint/analyze.ts, src/authoring/taint/runtime.ts, src/authoring/validate/codes.ts, src/authoring/validate/diagnostics.ts, src/authoring/validate/l2.ts and 6 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/authoring/taint/analyze.ts",
+      "src/authoring/taint/runtime.ts",
+      "src/authoring/validate/codes.ts",
+      "src/authoring/validate/diagnostics.ts",
+      "src/authoring/validate/l2.ts",
+      "src/authoring/validate/version.ts",
+      "test/support/error-codes.ts",
+      "test/support/fake-llm/stack-rules.ts",
+      "test/support/fake-tools/fixtures.ts",
+      "test/support/fake-tools/index.ts",
+      "test/support/taint-runs/markers.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4206,
+      "passed": 4206,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 21,
+      "new_passed": 21,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

@@ -288,6 +288,13 @@ const ENTRIES: readonly Entry[] = [
     fix: "Remove cases keys that are not outcomes.",
   },
   {
+    code: "L2_DECIDE_ABSTAIN_UNKNOWN",
+    layer: "L2",
+    severity: "error",
+    summary: "The abstain outcome is not one of the outcomes.",
+    fix: "Name one of the outcomes in abstain_outcome, or remove the field.",
+  },
+  {
     code: "L3_REF_UNKNOWN_NODE",
     layer: "L3",
     severity: "error",

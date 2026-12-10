@@ -179,6 +179,32 @@ function assertRefused(res: { statusCode: number; json(): unknown }, label: stri
   );
 }
 
+test("C-d9e1c4a3 a stamp of 2 is refused by both routes until the author validates again", async () => {
+  const h = await createHarness();
+  try {
+    const testBody = { input: PAY_ONCE_INPUT, mocks: MOCKS };
+    const dryBody = { input: PAY_ONCE_INPUT, fakes: FK };
+
+    await setStamp(h, 2);
+    assertRefused(await post(h, "test", testBody), "stamp 2 test");
+    assertRefused(await post(h, "dry-run", dryBody), "stamp 2 dry-run");
+    assert.equal(await runCount(h), 0, "the refused routes store no run");
+
+    const r4 = await post(h, "validate", undefined);
+    assert.equal(r4.statusCode, 200, "validate");
+    const version = (r4.json() as { version: { state: string; validationOk: boolean } }).version;
+    assert.equal(version.state, "validated", "state after validate");
+    assert.equal(version.validationOk, true, "validationOk after validate");
+    assert.equal(await stampOf(h), 3, "validate stamps 3");
+
+    const r5 = await post(h, "test", testBody);
+    assert.equal(r5.statusCode, 202, "the test route runs again");
+    assert.equal(await runCount(h), 1, "the released version stores one run");
+  } finally {
+    await closeHarness(h);
+  }
+});
+
 test("C-d9e1c4a3 stale versions are refused by both routes until the author validates again", async () => {
   const h = await createHarness();
   try {

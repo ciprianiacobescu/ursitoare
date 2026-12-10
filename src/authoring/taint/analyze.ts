@@ -37,6 +37,7 @@ export interface TaintAnalysis {
 }
 
 const UNTRUSTED: Taint = Object.freeze(["untrusted"] as const);
+const EXTRACTED: Taint = Object.freeze(["extracted"] as const);
 
 interface Occurrence {
   path: string;
@@ -105,10 +106,18 @@ const UNRESOLVED: ResolvedReference = { taint: UNTRUSTED, resolved: false };
 
 function producedOf(id: string, state: State, node: unknown): ProducedTaint {
   const kind = kindOf(node);
+  let outcome: Taint;
+  if (kind === "llm.decide") {
+    outcome = EXTRACTED;
+  } else if (kind === "human.approval") {
+    outcome = NO_TAINT;
+  } else {
+    outcome = state.output;
+  }
   return {
     output: state.output,
     fields: Object.fromEntries(state.fields),
-    outcome: kind === "llm.decide" || kind === "human.approval" ? NO_TAINT : state.output,
+    outcome,
   };
 }
 

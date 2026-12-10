@@ -116,7 +116,7 @@ const sources = {
 test("C-9543ab61 sources of untrusted data and the closed outcome", () => {
   const result = analyze(sources);
 
-  for (const id of ["h", "ag", "sf", "d1", "d3", "fe1", "fe3", "dec", "ap"]) {
+  for (const id of ["h", "ag", "sf", "d1", "d3", "fe1", "fe3", "ap"]) {
     assert.deepEqual(nodeAt(result, id).output, ["untrusted"], `${id} output`);
   }
   for (const id of ["w", "ag2", "d2", "fe2", "after"]) {
@@ -124,11 +124,12 @@ test("C-9543ab61 sources of untrusted data and the closed outcome", () => {
   }
 
   assert.deepEqual(nodeAt(result, "w").fields, { notes: ["untrusted"] });
-  assert.deepEqual(nodeAt(result, "dec").fields, { outcome: [] });
+  assert.deepEqual(nodeAt(result, "dec").output, ["extracted", "untrusted"], "dec output");
+  assert.deepEqual(nodeAt(result, "dec").fields, { outcome: ["extracted"] });
 
-  assert.deepEqual(edgeAt(result, "/nodes/use/input/o").taint, []);
-  assert.deepEqual(edgeAt(result, "/nodes/use/input/p").taint, []);
-  assert.deepEqual(edgeAt(result, "/nodes/use/input/r").taint, ["untrusted"]);
+  assert.deepEqual(edgeAt(result, "/nodes/use/input/o").taint, ["extracted"]);
+  assert.deepEqual(edgeAt(result, "/nodes/use/input/p").taint, ["extracted"]);
+  assert.deepEqual(edgeAt(result, "/nodes/use/input/r").taint, ["extracted", "untrusted"]);
 
   const fe1 = edgeAt(result, "/nodes/fe1/with/q");
   assert.equal(fe1.ref, "item.name");
@@ -137,6 +138,23 @@ test("C-9543ab61 sources of untrusted data and the closed outcome", () => {
   assert.deepEqual(edgeAt(result, "/nodes/fe2/with/q").taint, []);
 
   assert.deepEqual(nodeAt(result, "after").input, []);
+});
+
+test("C-9543ab61 Sources of untrusted data and the extracted outcome", () => {
+  const result = analyze(sources);
+
+  assert.deepEqual(nodeAt(result, "dec").output, ["extracted", "untrusted"], "dec output");
+  assert.deepEqual(nodeAt(result, "dec").fields, { outcome: ["extracted"] }, "dec fields");
+
+  assert.deepEqual(edgeAt(result, "/nodes/use/input/o").taint, ["extracted"], "outcome edge");
+  assert.deepEqual(edgeAt(result, "/nodes/use/input/p").taint, ["extracted"], "record outcome edge");
+  assert.deepEqual(
+    edgeAt(result, "/nodes/use/input/r").taint,
+    ["extracted", "untrusted"],
+    "rationale edge",
+  );
+  assert.deepEqual(edgeAt(result, "/nodes/after/input/o").taint, [], "approval outcome edge");
+  assert.deepEqual(nodeAt(result, "after").input, [], "after input");
 });
 
 const contexts = {
@@ -173,9 +191,22 @@ test("C-6b3829ee context sources are untrusted unless approved", () => {
   assert.deepEqual(nodeAt(result, "a").input, ["untrusted"]);
   assert.deepEqual(nodeAt(result, "a").output, ["extracted"]);
   assert.deepEqual(nodeAt(result, "b").input, ["untrusted"]);
-  assert.deepEqual(nodeAt(result, "b").output, ["untrusted"]);
+  assert.deepEqual(nodeAt(result, "b").output, ["extracted", "untrusted"]);
   assert.deepEqual(nodeAt(result, "c").input, []);
-  assert.deepEqual(nodeAt(result, "c").output, []);
+  assert.deepEqual(nodeAt(result, "c").output, ["extracted"]);
   assert.deepEqual(nodeAt(result, "d").input, ["untrusted"]);
-  assert.deepEqual(nodeAt(result, "d").output, ["untrusted"]);
+  assert.deepEqual(nodeAt(result, "d").output, ["extracted", "untrusted"]);
+});
+
+test("C-6b3829ee Context sources are untrusted unless approved, generated values extracted", () => {
+  const result = analyze(contexts);
+
+  assert.deepEqual(nodeAt(result, "a").input, ["untrusted"], "a input");
+  assert.deepEqual(nodeAt(result, "a").output, ["extracted"], "a output");
+  assert.deepEqual(nodeAt(result, "b").input, ["untrusted"], "b input");
+  assert.deepEqual(nodeAt(result, "b").output, ["extracted", "untrusted"], "b output");
+  assert.deepEqual(nodeAt(result, "c").input, [], "c input");
+  assert.deepEqual(nodeAt(result, "c").output, ["extracted"], "c output");
+  assert.deepEqual(nodeAt(result, "d").input, ["untrusted"], "d input");
+  assert.deepEqual(nodeAt(result, "d").output, ["extracted", "untrusted"], "d output");
 });

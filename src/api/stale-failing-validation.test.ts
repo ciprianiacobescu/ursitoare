@@ -123,6 +123,53 @@ async function load(h: Harness): Promise<LoadedVersion | null> {
   return h.loader(h.a, "pay-once", h.v);
 }
 
+test("C-b8043656 a tested version stamped 2 is still refused and a passing validation releases it", async () => {
+  await assert.doesNotReject(async () => {
+    const h = await createHarness();
+    try {
+      await withTenantTx(h.db.ownerPool, h.a, async (tx) => {
+        await tx.query(
+          "UPDATE ursitoare.flow_version SET validator_version = $2 WHERE content_hash = $1",
+          [h.v, 2],
+        );
+      });
+
+      assertStale(await failure(start(h, "r_h0")), "H0");
+      assert.equal(await h.deps.store.getRun(h.a, "r_h0"), null, "H0 stores no run");
+
+      assert.deepEqual(
+        await validate(h, emptyCatalogue),
+        { state: "tested", validationOk: false, stamp: 2 },
+        "H1 keeps the failed version tested and stamped 2",
+      );
+      const h1 = await load(h);
+      assert.ok(h1 !== null, "H1 loads the version");
+      assert.equal(h1.state, "tested", "H1 state");
+      assert.equal(Object.hasOwn(h1, "stale"), true, "H1 is marked stale");
+      assert.equal(h1.stale, true, "H1 stale is true");
+
+      assertStale(await failure(start(h, "r_h2")), "H2");
+      assert.equal(await h.deps.store.getRun(h.a, "r_h2"), null, "H2 stores no run");
+
+      assert.deepEqual(
+        await validate(h, payOnceCatalogue()),
+        { state: "tested", validationOk: true, stamp: 3 },
+        "H3 stamps the passing validation with 3",
+      );
+      const h3 = await load(h);
+      assert.ok(h3 !== null, "H3 loads the version");
+      assert.equal(h3.state, "tested", "H3 state");
+      assert.equal(Object.hasOwn(h3, "stale"), false, "H3 carries no stale member");
+
+      const h4 = await start(h, "r_h4");
+      assert.equal(h4.state, "queued", "H4 starts the released version");
+      assert.equal(h.enqueued.length, 1, "H4 enqueues once");
+    } finally {
+      await h.db.close();
+    }
+  });
+});
+
 test("C-b8043656 a tested version that fails validation is still refused and a passing validation releases it", async () => {
   await assert.doesNotReject(async () => {
     const h = await createHarness();

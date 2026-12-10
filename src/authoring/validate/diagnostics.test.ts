@@ -36,7 +36,7 @@ test("C-73b013e5: the committed document equals renderDiagnosticsDoc and ends wi
 });
 
 test("C-73b013e5: DIAGNOSTICS has one entry per code in list order with single-line text", () => {
-  assert.equal(DIAGNOSTICS.length, 62);
+  assert.equal(DIAGNOSTICS.length, 63);
   assert.deepEqual(
     DIAGNOSTICS.map((d) => d.code),
     allCodes(),
