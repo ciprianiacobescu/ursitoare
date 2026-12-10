@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/authoring/validate/l1-llm-tuning.test.ts:67 contradicts L2_DECIDE_ABSTAIN_UNKNOWN |
 | Q-002 | answered | none | verdict | Criterion C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged): accept as satisfied? |
-| Q-003 | open | none | verdict | Finding F-7eff91d1: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged |
+| Q-003 | answered | none | verdict | Finding F-7eff91d1: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged |
 <!-- l4:index:end -->
 
 ---
@@ -77,7 +77,8 @@ accept The criterion holds in substance and its one unmet clause is a drafting e
 
 ## Q-003: Finding F-7eff91d1: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -97,3 +98,4 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The finding is waived. The edit of analyze.test.ts is required by the specification itself: the scenario RF-1 labels and edges in the same taint spec requires classify fields { outcome: ["extracted"] }, the production rule in analyze.ts gives a decide outcome EXTRACTED, and the frozen test asserting an empty outcome could not pass unchanged. design.md § Frozen tests and tasks.md 4.1 both name the line 170 edit, and the new test C-feb77bd3 RF-1 labels and edges with the extracted outcome was added beside it as the project rules require for an in-place frozen edit. The clause of C-9dec3a38 that lists analyze.test.ts among the unedited files contradicts the sibling criterion and the design, so reverting the edit would break C-feb77bd3; no fix can satisfy both.
