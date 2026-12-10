@@ -6,7 +6,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 2. Profiles
 
-- [ ] 2.1 Write `web/src/llm/profiles.test.ts` ("A profile is read strictly and the version, new-profile and alias-move forms become bodies" (`C-bea7b368`), rows P1 to P7) first, then implement the parsers, checks, bodies, rows and texts of `web/src/llm/profiles.ts` (the four call functions stay stubs); run `pnpm run test web/src/llm/profiles.test.ts`
+- [x] 2.1 Write `web/src/llm/profiles.test.ts` ("A profile is read strictly and the version, new-profile and alias-move forms become bodies" (`C-bea7b368`), rows P1 to P7) first, then implement the parsers, checks, bodies, rows and texts of `web/src/llm/profiles.ts` (the four call functions stay stubs); run `pnpm run test web/src/llm/profiles.test.ts`
 
 ## 3. Confirmations
 
