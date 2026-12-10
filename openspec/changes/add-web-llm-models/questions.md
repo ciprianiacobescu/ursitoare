@@ -18,7 +18,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-005 | answered | none | verdict | Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie |
 | Q-006 | answered | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
 | Q-007 | answered | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
-| Q-008 | open | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
+| Q-008 | answered | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table |
@@ -286,7 +286,8 @@ accept The hold may be waived. Criterion C-f2e88092 is not a browser criterion: 
 
 ## Q-008: Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -340,6 +341,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_2b2b3e6e.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. Criterion C-2b2b3e6e is not a browser criterion: its scenario is that alias-pages.test.ts and alias-sources.test.ts read aliasFromSearch, LLM_TABLES, LLM_NAMES and the sources, rows N1 to N4 of the unit's Node test plan. Both files exist, each test is named with this criterion's id, and together they assert the aliases table with its caption, eight columns and empty title, the 26 names, the three aliasFromSearch cases and the source scanners. The generated browser test failed for a reason of its own: it asked for a table role named Model alias list while the list was empty, but the kit's DataTable renders the EmptyState inside a group named by the caption and renders the table element only when there are rows, so a table with eight column headers and the empty title can never be visible at the same time. The unit's own browser test reads the empty title through that group. The code satisfies the criterion and the generated test cannot pass against the kit as designed.
 ---
 
 ## Q-009: Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table
