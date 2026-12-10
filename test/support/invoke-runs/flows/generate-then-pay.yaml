@@ -1,0 +1,41 @@
+ursitoare: "0.1"
+flow: generate-then-pay
+version: 1.0.0
+inputs:
+  type: object
+  properties:
+    vendor_name: { type: string }
+  required: [vendor_name]
+start: lookup
+nodes:
+  lookup:
+    kind: block
+    uses: acme.lookup_vendor@1
+    with:
+      vendor_name: "${{ inputs.vendor_name }}"
+    next: gen
+  gen:
+    kind: llm.generate
+    input:
+      vendor_id: "${{ nodes.lookup.output.vendor_id }}"
+    instructions: Propose the amount to pay this vendor.
+    output_schema:
+      type: object
+      properties:
+        amount: { type: number }
+      required: [amount]
+    next: pay
+  pay:
+    kind: block
+    uses: acme.create_payment@1
+    with:
+      vendor_id: "${{ nodes.lookup.output.vendor_id }}"
+      amount: "${{ nodes.gen.output.amount }}"
+      currency: EUR
+      reference: inv-1
+    next: done
+  done:
+    kind: end
+    status: completed
+    output:
+      payment_id: "${{ nodes.pay.output.payment_id }}"

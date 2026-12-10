@@ -1,0 +1,50 @@
+ursitoare: "0.1"
+flow: outcome-then-pay
+version: 1.0.0
+inputs:
+  type: object
+  properties:
+    vendor_name: { type: string }
+  required: [vendor_name]
+start: lookup
+nodes:
+  lookup:
+    kind: block
+    uses: acme.lookup_vendor@1
+    with:
+      vendor_name: "${{ inputs.vendor_name }}"
+    next: classify
+  classify:
+    kind: llm.decide
+    input:
+      vendor_id: "${{ nodes.lookup.output.vendor_id }}"
+    instructions: Pay this vendor or hold the payment.
+    outcomes: [pay, hold]
+    cases:
+      pay: shape
+      hold: done
+  shape:
+    kind: code
+    language: js
+    input:
+      choice: "${{ nodes.classify.outcome }}"
+    source: |
+      return { ref: input.choice };
+    output_schema:
+      type: object
+      properties:
+        ref: { type: string }
+      required: [ref]
+    next: pay
+  pay:
+    kind: block
+    uses: acme.create_payment@1
+    with:
+      vendor_id: "${{ nodes.lookup.output.vendor_id }}"
+      amount: 10
+      currency: EUR
+      reference: "${{ nodes.shape.output.ref }}"
+    next: done
+  done:
+    kind: end
+    status: completed

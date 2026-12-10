@@ -13,8 +13,14 @@ import {
   deployPolicySet,
 } from "../../../src/grants/index.ts";
 import type { GrantRecord, PolicyRuntime, PolicySetRecord } from "../../../src/grants/index.ts";
-import { executeRun, memoryWorkflowOps, startRun, workflowIdOf } from "../../../src/interpreter/index.ts";
-import type { InterpreterDeps, VersionLoader } from "../../../src/interpreter/index.ts";
+import {
+  executeRun,
+  memoryWorkflowOps,
+  startRun,
+  testRunLlm,
+  workflowIdOf,
+} from "../../../src/interpreter/index.ts";
+import type { InterpreterDeps, LlmPort, VersionLoader } from "../../../src/interpreter/index.ts";
 import { defaultSrcDir, listPolicyDecisions } from "../../../src/pdp/index.ts";
 import type { PolicyDecisionRecord, PrincipalEntity } from "../../../src/pdp/index.ts";
 import {
@@ -40,6 +46,7 @@ import type { FakeEgress } from "../fake-egress/index.ts";
 import { startFakeEgress } from "../fake-egress/index.ts";
 import type { FakeTools } from "../fake-tools/index.ts";
 import { FAKE_TOOLS_HOST, FAKE_TOOLS_ORIGIN, startFakeTools } from "../fake-tools/index.ts";
+import { PINS, scriptedPort } from "../llm-runtime/fixtures.ts";
 import { seedFlowActors } from "../flow-actors.ts";
 import { captureLogger } from "../gateway-kit.ts";
 import { withTestDatabase } from "../pg.ts";
@@ -90,7 +97,7 @@ export function acmeCatalogue(): Catalogue {
   };
 }
 
-export type FlowKey = "H1" | "H2" | "HP" | "HU" | "HV";
+export type FlowKey = "H1" | "H2" | "HP" | "HU" | "HV" | "HX" | "HG" | "HD" | "HO";
 
 export type HarnessWrap = {
   [K in "policy" | "tools" | "services" | "principals" | "loadVersion" | "catalogueFor"]?: (
@@ -99,6 +106,7 @@ export type HarnessWrap = {
 } & { gateway?: (real: Gateway, egress: FakeEgress) => Gateway } & {
   calls?: InvokePathDeps["calls"];
   code?: InvokePathDeps["code"];
+  llm?: LlmPort;
 };
 
 export interface InvokeHarness {
@@ -112,6 +120,8 @@ export interface InvokeHarness {
   store: RunStore;
   loadVersion: InterpreterDeps["loadVersion"];
   catalogueFor: InterpreterDeps["catalogueFor"];
+  llmFor: NonNullable<InterpreterDeps["llmFor"]>;
+  pinsFor: NonNullable<InterpreterDeps["pinsFor"]>;
   db: TestDatabase;
   hashes: Readonly<Record<FlowKey, string>>;
   start(key: FlowKey, input: JsonValue, runId: string): Promise<RunRecord>;
@@ -133,6 +143,10 @@ const FLOW_IDS: Readonly<Record<FlowKey, string>> = {
   HP: "hooked-pay",
   HU: "untrusted-into-write",
   HV: "pre-taint-pay",
+  HX: "extract-then-pay",
+  HG: "generate-then-pay",
+  HD: "decide-then-pay",
+  HO: "outcome-then-pay",
 };
 const PRINCIPALS: ReadonlyMap<string, PrincipalEntity> = new Map([
   ["alice", { tenantId: TENANT, userId: "alice", kind: "human", roles: ["author"], teams: ["finance"] }],
@@ -202,6 +216,14 @@ function flowOf(key: FlowKey): Flow {
       return loadInvokeRun("untrusted-into-write");
     case "HV":
       return preTaintPay();
+    case "HX":
+      return loadInvokeRun("extract-then-pay");
+    case "HG":
+      return loadInvokeRun("generate-then-pay");
+    case "HD":
+      return loadInvokeRun("decide-then-pay");
+    case "HO":
+      return loadInvokeRun("outcome-then-pay");
   }
 }
 
@@ -311,7 +333,7 @@ export async function invokeHarness(wrap?: HarnessWrap): Promise<InvokeHarness> 
     const hashes: Record<string, string> = {};
     const savedFlows = new Set<string>();
     const flowActor = { kind: "user", userId: carol } as const;
-    for (const key of ["H1", "H2", "HP", "HU", "HV"] as const) {
+    for (const key of ["H1", "H2", "HP", "HU", "HV", "HX", "HG", "HD", "HO"] as const) {
       const flowId = FLOW_IDS[key];
       const text = JSON.stringify(flowOf(key));
       if (!savedFlows.has(flowId)) {
@@ -373,6 +395,12 @@ export async function invokeHarness(wrap?: HarnessWrap): Promise<InvokeHarness> 
     const path = createInvokePath(deps);
 
     const store = createRunStore(pool);
+    const llm: LlmPort = wrap?.llm ?? scriptedPort([]);
+    const mockLlm = testRunLlm(store);
+    const llmFor: NonNullable<InterpreterDeps["llmFor"]> = async (mode, run) =>
+      mode === "mock" ? mockLlm(mode, run) : llm;
+    const pinsFor: NonNullable<InterpreterDeps["pinsFor"]> = async () =>
+      structuredClone(PINS) as unknown as JsonValue;
     const interpreter: InterpreterDeps = {
       store,
       durable: null,
@@ -383,6 +411,8 @@ export async function invokeHarness(wrap?: HarnessWrap): Promise<InvokeHarness> 
       clock,
       ids: sequentialIds(1),
       sandbox,
+      llmFor,
+      pinsFor,
     };
     const grantDeps = { ids: sequentialIds(1), clock, catalogueFor: real.catalogueFor };
 
@@ -417,6 +447,8 @@ export async function invokeHarness(wrap?: HarnessWrap): Promise<InvokeHarness> 
       store,
       loadVersion: realLoadVersion,
       catalogueFor: (c) => loadRegistryCatalogue(pool, c),
+      llmFor,
+      pinsFor,
       db,
       hashes: hashes as Record<FlowKey, string>,
       start,

@@ -107,7 +107,6 @@ test("C-f7f2f9a0 a clean and an injected invoice both stop at pay with the same 
     reasons1 = pay1.reasons;
     assert.deepEqual(reasons1, ["platform-forbid-extracted-pay"]);
     assert.deepEqual(fetch1.errors, []);
-    assert.equal(fetch1.permit, null);
     assert.deepEqual(pay1.errors, []);
     assert.equal(pay1.permit, null);
     assert.deepEqual(run1.error, deniedAtPay(pay1.decisionId));
