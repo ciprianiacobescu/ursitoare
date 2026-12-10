@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 3.1 | technical | web/src/llm/calls.test.ts:104, 151 and 373 contradict the Interfaces and the test plan |
 | Q-002 | answered | none | verdict | Criterion C-71680526 (web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser): accept |
-| Q-003 | open | none | verdict | Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied? |
 | Q-004 | open | none | verdict | Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API |
 | Q-005 | open | none | verdict | Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-e135ee7c: UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table |
@@ -80,7 +80,8 @@ accept The criterion is satisfied. The committed browser test test_empty_tenant_
 
 ## Q-003: Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -107,6 +108,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The committed browser test test_a_failed_key_submit_leaves_nothing_behind in e2e/test_m9_llm_models.py runs Browser 3 of test-plan-browser.md: a rotate answered 503 EGRESS_UNAVAILABLE vault_not_configured, the form alert with the fixed text, the empty input, no copy of sk-rotate-9, the list still read once, then the retry with Key rotated., A key is stored (version 2)., no copy of either key, and the two bodies once each; it ran in the e2e gate and passed. The code makes each THEN true: ProviderPanel reads and clears the uncontrolled input before the await, rotateBody sends only value, a failure sets the form error to llmErrorMessage (shown as the Form's role alert) without reloading, llmErrorMessage maps the vault reason to the fixed text, and a success sets the one status Key rotated. and bumps reloadKey. The judge's only reason was the missing red record of a browser test, which the project convention expects.
 ---
 
 ## Q-004: Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API
