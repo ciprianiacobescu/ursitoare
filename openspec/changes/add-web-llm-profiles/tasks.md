@@ -2,7 +2,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 1. The entry, the tables and the access
 
-- [ ] 1.1 Write `web/src/llm/profile-pages.test.ts` ("The Profiles entry, the tables, the access rules and the search values are fixed" (`C-7aac531c`), rows Q1 to Q5) first, then in `web/src/llm/pages.ts` append `admin-profiles` to `LLM_PAGES`, add the three entries to `LLM_TABLES` and implement `profilesAccess`, `profileFromSearch`, `flowFromSearch` and `reviewHref`; U70's `pages.test.ts` and `web/src/app/nav-group-map.test.ts` stay green and unedited; run `pnpm run test web/src/llm/profile-pages.test.ts`
+- [x] 1.1 Write `web/src/llm/profile-pages.test.ts` ("The Profiles entry, the tables, the access rules and the search values are fixed" (`C-7aac531c`), rows Q1 to Q5) first, then in `web/src/llm/pages.ts` append `admin-profiles` to `LLM_PAGES`, add the three entries to `LLM_TABLES` and implement `profilesAccess`, `profileFromSearch`, `flowFromSearch` and `reviewHref`; U70's `pages.test.ts` and `web/src/app/nav-group-map.test.ts` stay green and unedited; run `pnpm run test web/src/llm/profile-pages.test.ts`
 
 ## 2. Profiles
 
