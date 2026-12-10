@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A region change is confirmed before it is sent and lists the flows it touches" and "A failed key submit leaves nothing behind" conflict |
 | Q-003 | answered | none | verdict | Criterion C-23b5ca6e (web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as |
-| Q-005 | open | none | verdict | Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie |
+| Q-005 | answered | none | verdict | Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie |
 | Q-006 | open | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
 | Q-007 | open | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
 | Q-008 | open | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
@@ -144,7 +144,8 @@ accept The criterion is satisfied. modelsAccess maps edit_profile to editModels 
 
 ## Q-005: Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -171,6 +172,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The Provider region form's submit first runs regionBody; a bad region such as EU sets the field error under New region and returns without opening the dialog or sending anything. A valid region opens the kit ConfirmDialog whose description is the regionNote sentence and whose confirm action is Apply region change; the dialog's Cancel button only closes it. Only the confirm action calls changeProviderRegion with a fresh idempotency key and the body from regionBody, which is exactly region eu. The result goes through regionResultText: the summary Region of claude changed from us to eu becomes the panel's one status and the per-flow lines, rf-1-core: widens_residency and triage-reads: no flags, fill the list Affected flows. onChanged then re-reads providers and aliases, so the alias row shows the new region. The unit's browser test asserts the zero-call cases, the single put with its body, the status, the two items and the eu cells.
 ---
 
 ## Q-006: Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie
