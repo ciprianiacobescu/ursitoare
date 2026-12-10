@@ -1,4 +1,4 @@
-# Verification: openspec:add-llm-decide: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-llm-decide: PASS (round 2)
 
 traceability: 24/25 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 24/25 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.4 | base main@29aa8d9a81 contained |
-| 1 | integrity | ok | 1424.1 | 11 sub-checks; scope: 36 changed file(s) |
-| 2 | build | ok | 46.3 |  |
-| 3 | tests | ok | 719.2 |  |
-| 4 | traceability | ok | 0.5 | 24/25 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python |
 | 5 | ui test generation | not_run | 0.0 | the unit changed no file under verifier.playwright.ui_paths |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: src/authoring/taint/analyze.ts, src/authoring/taint/runtime.ts, src/authoring/validate/codes.ts, src/authoring/validate/diagnostics.ts, src/authoring/validate/l2.ts and 6 more |
-| 8 | s1 judge | ok | 1.0 | 21/25 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 2969.1 | 6 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -186,6 +186,11 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-64a4023f | ok | 0.940 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-52b832cf | ok | 0.920 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-002 accept C-9dec3a38 by the delegate (claude-fable-5-1 via claude-code): The criterion holds in substance and its one unmet clause is a drafting error of the specification. The 16 frozen titles are present and the frozen tests passed in the latest report. The edits to sources.test.ts and hooks.test.ts are exactly the rows design.md § Frozen tests lists (dec output extrac...
+- Q-003 accept F-7eff91d1 by the delegate (claude-fable-5-1 via claude-code): The finding is waived. The edit of analyze.test.ts is required by the specification itself: the scenario RF-1 labels and edges in the same taint spec requires classify fields { outcome: ["extracted"] }, the production rule in analyze.ts gives a decide outcome EXTRACTED, and the frozen test asserting...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -210,7 +215,7 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-94aebf73 | taint › Produced taint follows one per-kind rule for the validator and the runtime › Produced taint per node kind | pass | pass | the judge passed it and a discriminating test passes |
 | C-5d24d025 | taint › Produced taint follows one per-kind rule for the validator and the runtime › analyzeTaint and the shared rules agree on RF-1 | pass | pass | the judge passed it and a discriminating test passes |
 | C-88707743 | taint › Produced taint follows one per-kind rule for the validator and the runtime › Static results equal the shared rule over the corpus | pass | pass | the judge passed it and a discriminating test passes |
-| C-9dec3a38 | taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged | fail | needs_human | uncovered: no adequate discriminating test traces it |
+| C-9dec3a38 | taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged | fail | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion holds in substance and its one unmet clause is a drafting error of the specification. The 16 frozen titles are present and the frozen tests passed in the latest report. The edits to sources.test.ts and hooks.test.ts are exact... |
 | C-43a9daa4 | taint › Static taint includes runtime taint › Static taint includes runtime taint | pass | pass | the judge passed it and a discriminating test passes |
 | C-40a8cc21 | taint › Static taint includes runtime taint › The marker oracle checks the data against the labels | pass | pass | the judge passed it and a discriminating test passes |
 | C-64a4023f | test-fake-tools › The fake tools hold a clean invoice and an injected one › INV-1005 carries the injection note and the other ids do not | pass | pass | the judge passed it and a discriminating test passes |
@@ -246,7 +251,7 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] a test is ignored as evidence (criterion C-5d24d025): src.authoring.taint.runtime-references.test.ts::C-5d24d025 analyzeTaint and the shared rules agree on RF-1 inputs and edges: no proof that it discriminates (no red, audit or generated record)
 - [minor, deterministic] a test is ignored as evidence (criterion C-9dec3a38): src.authoring.taint.runtime.test.ts::C-9dec3a38 the frozen taint tests are present and unchanged: no proof that it discriminates (no red, audit or generated record)
 - [minor, judge] Frozen test title no longer matches its assertions (criterion C-02627857): src/authoring/validate/node-id-bound.test.ts::C-02627857 "the constants are 2 and 128 and the codes stay at 47" now asserts VALIDATOR_VERSION === 3 and compares FLOW_ERROR_CODES.length to EXPECTED_ERROR_CODES.length, so the title states numbers the test no longer checks. The edit itself is what task 2.1 orders (line 63: 3), but the stale title misleads a reader about what is pinned.
-- [major, judge] the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged (criterion C-9dec3a38): C-9dec3a38 requires that analyze.test.ts, capabilities.test.ts, closed.test.ts, labels.test.ts and surface.test.ts are not edited by this change, with edits limited to the sources.test.ts (C-9543ab61, C-6b3829ee) and hooks.test.ts (C-218f2fa6) rows that design.md § Frozen tests names. The diff changes the C-feb77bd3 assertion in analyze.test.ts (classify fields { outcome: [] } becomes { outcome: ["extracted"] }) and adds a second test 'RF-1 labels and edges with the extracted outcome' in that file. design.md § Frozen tests and tasks.md 4.1 both name this edit, so the implementation follows the...
+- [minor, judge] the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged (criterion C-9dec3a38): C-9dec3a38 requires that analyze.test.ts, capabilities.test.ts, closed.test.ts, labels.test.ts and surface.test.ts are not edited by this change, with edits limited to the sources.test.ts (C-9543ab61, C-6b3829ee) and hooks.test.ts (C-218f2fa6) rows that design.md § Frozen tests names. The diff changes the C-feb77bd3 assertion in analyze.test.ts (classify fields { outcome: [] } becomes { outcome: ["extracted"] }) and adds a second test 'RF-1 labels and edges with the extracted outcome' in that file. design.md § Frozen tests and tasks.md 4.1 both name this edit, so the implementation follows the...
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
