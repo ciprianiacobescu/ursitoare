@@ -380,3 +380,4 @@
 {"at":"2026-12-10T22:34:21Z","run":"r-20261210T2234Z-2fd3","type":"unit.dispatched","unit":"openspec:add-web-llm-models"}
 {"at":"2026-12-10T22:45:13Z","head":"7786cfff59b0e439b0d5631e0da9e76062acbbfb","pr":269,"target_before":"9e400a935af1f0718d98a8863d9f927f8bbb6152","type":"unit.merge_requested","unit":"openspec:add-web-llm-models"}
 {"at":"2026-12-10T22:45:19Z","ci":"not_run","head":"7786cfff59b0e439b0d5631e0da9e76062acbbfb","merge_commit":"3add6e78ffabc97091d77e4c5bfe69dc3858c8a3","method":"squash","pr":269,"raced":false,"type":"unit.merged","unit":"openspec:add-web-llm-models"}
+{"at":"2026-12-10T22:45:25Z","branch":"l4/openspec/add-web-llm-models","head":"7786cfff59b0e439b0d5631e0da9e76062acbbfb","type":"unit.branch_deleted","unit":"openspec:add-web-llm-models"}
