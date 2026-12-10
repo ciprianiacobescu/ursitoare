@@ -315,8 +315,8 @@ test("C-218f2fa6 Malformed hook structures fail closed", () => {
   });
   assert.deepEqual(nodeAt(nodeHooks, "c"), {
     input: ["untrusted"],
-    output: ["untrusted"],
-    fields: { outcome: [] },
+    output: ["extracted", "untrusted"],
+    fields: { outcome: ["extracted"] },
   });
   assert.deepEqual(nodeAt(nodeHooks, "w"), { input: [], output: [], fields: {} });
   assert.deepEqual(nodeHooks.edges, []);
@@ -334,4 +334,15 @@ test("C-218f2fa6 Malformed hook structures fail closed", () => {
   const malformedField = analyze(malformedHooksField);
   assert.deepEqual(nodeAt(malformedField, "w").input, ["untrusted"]);
   assert.deepEqual(nodeAt(malformedField, "w").output, ["untrusted"]);
+});
+
+test("C-218f2fa6 Malformed hook structures fail closed with extracted outputs", () => {
+  const nodeHooks = analyze(malformedNodeHooks);
+
+  assert.deepEqual(nodeAt(nodeHooks, "c"), {
+    input: ["untrusted"],
+    output: ["extracted", "untrusted"],
+    fields: { outcome: ["extracted"] },
+  });
+  assert.deepEqual(nodeHooks.edges, []);
 });

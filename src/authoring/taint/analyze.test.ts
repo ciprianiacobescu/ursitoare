@@ -167,7 +167,7 @@ test("C-feb77bd3 RF-1 labels and edges", () => {
   assert.deepEqual(nodeAt(result, "classify"), {
     input: ["extracted"],
     output: ["extracted"],
-    fields: { outcome: [] },
+    fields: { outcome: ["extracted"] },
   });
   assert.deepEqual(nodeAt(result, "archive"), {
     input: ["extracted"],
@@ -230,6 +230,16 @@ test("C-feb77bd3 RF-1 labels and edges", () => {
   assert.equal(invoiceId.ref, "inputs.invoice_id");
   assert.equal(invoiceId.from, null);
   assert.deepEqual(invoiceId.taint, []);
+});
+
+test("C-feb77bd3 RF-1 labels and edges with the extracted outcome", () => {
+  const result = analyze(rf1);
+
+  assert.deepEqual(nodeAt(result, "classify"), {
+    input: ["extracted"],
+    output: ["extracted"],
+    fields: { outcome: ["extracted"] },
+  });
 });
 
 test("C-7e5f540a Code does not launder and fields are precise", () => {

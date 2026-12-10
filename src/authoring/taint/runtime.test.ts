@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import type { BlockDef, Catalogue, DelegateTargetDef, Flow } from "../format/index.ts";
+import { scanTemplate } from "../format/index.ts";
 import { CatalogueDataError } from "../../../test/support/catalogue/errors.ts";
 import { loadTestCatalogue } from "../../../test/support/catalogue/loader.ts";
 import { loadTestFlow, parseCatalogueFlow, TEST_FLOW_NAMES } from "../../../test/support/catalogue/flows.ts";
@@ -172,9 +173,23 @@ test("C-94aebf73 Produced taint per node kind", () => {
     "llm decide untrusted",
     { kind: "llm.decide" },
     U,
-    { output: U, fields: { outcome: N }, outcome: N },
+    { output: EU, fields: { outcome: E }, outcome: E },
     catalogue,
   );
+  expectProduced(
+    "llm decide none",
+    { kind: "llm.decide" },
+    N,
+    { output: E, fields: { outcome: E }, outcome: E },
+    catalogue,
+  );
+  for (const [label, input, expected] of [
+    ["none", N, { output: E, fields: {}, outcome: E }],
+    ["untrusted", U, { output: EU, fields: {}, outcome: EU }],
+    ["extracted untrusted", EU, { output: EU, fields: {}, outcome: EU }],
+  ] as const) {
+    expectProduced(`llm generate ${label}`, { kind: "llm.generate" }, input, expected, catalogue);
+  }
 
   for (const [label, input] of [
     ["none", N],
@@ -267,6 +282,27 @@ test("C-94aebf73 Produced taint per node kind", () => {
   const surface = authoring as unknown as Record<string, unknown>;
   for (const name of ["producedTaint", "referenceTaint", "valueTaint", "nodeInputTaint"]) {
     assert.equal(typeof surface[name], "function", `authoring.${name}`);
+  }
+});
+
+test("C-94aebf73 Produced taint per node kind with extracted on generated values", () => {
+  const catalogue = c40();
+
+  for (const [label, input, expected] of [
+    ["none", N, { output: E, fields: {}, outcome: E }],
+    ["extracted", E, { output: E, fields: {}, outcome: E }],
+    ["untrusted", U, { output: EU, fields: {}, outcome: EU }],
+    ["extracted untrusted", EU, { output: EU, fields: {}, outcome: EU }],
+  ] as const) {
+    expectProduced(`llm generate ${label}`, { kind: "llm.generate" }, input, expected, catalogue);
+  }
+
+  for (const [label, input, expected] of [
+    ["none", N, { output: E, fields: { outcome: E }, outcome: E }],
+    ["untrusted", U, { output: EU, fields: { outcome: E }, outcome: E }],
+    ["extracted untrusted", EU, { output: EU, fields: { outcome: E }, outcome: E }],
+  ] as const) {
+    expectProduced(`llm decide ${label}`, { kind: "llm.decide" }, input, expected, catalogue);
   }
 });
 
@@ -415,6 +451,69 @@ test("C-5d24d025 analyzeTaint and the shared rules agree on the RF-1 nodes", () 
 
   const core = analyzeTaint(loadTestFlow("rf-1-core"), catalogue);
   assert.deepEqual(core.nodes["classify"]?.fields["outcome"], ["extracted"], "rf-1-core classify outcome");
+
+  const intake = analyzeTaint(loadTestFlow("rf-1-invoice-intake"), catalogue);
+  assert.deepEqual(intake.nodes["pay"]?.input, ["extracted"], "rf-1-invoice-intake pay input");
+});
+
+test("C-5d24d025 analyzeTaint and the shared rules agree on the RF-1 nodes with the extracted outcome", () => {
+  const catalogue = loadTestCatalogue();
+  const expectedCounts: Record<string, number> = {
+    "rf-1-invoice-intake": 11,
+    "rf-1-core": 9,
+    "rf-1-core-approval": 10,
+  };
+
+  let nodeTotal = 0;
+  let edgeTotal = 0;
+  for (const name of TEST_FLOW_NAMES) {
+    const flow = loadTestFlow(name);
+    const analysis = analyzeTaint(flow, catalogue);
+    const flowNodes = flow.nodes as unknown as Record<string, unknown>;
+
+    const taintOf: TaintOf = (id: string): ProducedTaint | undefined => {
+      const node = analysis.nodes[id];
+      if (node === undefined) return undefined;
+      const kind = kindOf(flowNodes[id]);
+      return {
+        output: node.output,
+        fields: node.fields,
+        outcome: kind === "llm.decide" ? E : kind === "human.approval" ? N : node.output,
+      };
+    };
+
+    const ids = Object.keys(analysis.nodes);
+    assert.equal(ids.length, expectedCounts[name], `${name}: node count`);
+    nodeTotal += ids.length;
+
+    for (const id of ids) {
+      const staticNode: NodeTaint | undefined = analysis.nodes[id];
+      assert.ok(staticNode, `${name}: ${id}: analysis entry`);
+      const node = flowNodes[id];
+      const produced = producedTaint(node, staticNode.input, catalogue);
+      assert.deepEqual(produced.output, staticNode.output, `${name}: ${id}: output`);
+      assert.deepEqual(produced.fields, staticNode.fields, `${name}: ${id}: fields`);
+      assert.deepEqual(produced.outcome, taintOf(id)?.outcome, `${name}: ${id}: outcome`);
+      assert.deepEqual(nodeInputTaint(node, taintOf), staticNode.input, `${name}: ${id}: input`);
+    }
+
+    for (const edge of analysis.edges) {
+      edgeTotal += 1;
+      const segment = scanTemplate("${{ " + edge.ref + " }}").find(
+        (candidate) => candidate.type === "ref",
+      );
+      const ref = segment?.type === "ref" ? segment.ref : undefined;
+      assert.deepEqual(referenceTaint(ref, taintOf), edge.taint, `${name}: ${edge.path}: edge taint`);
+    }
+  }
+  assert.equal(nodeTotal, 30, "RF-1 node total");
+  assert.equal(edgeTotal, 50, "RF-1 edge total");
+
+  assert.deepEqual(
+    producedTaint({ kind: "llm.decide" }, U, catalogue),
+    { output: EU, fields: { outcome: E }, outcome: E },
+    "a decide over untrusted input",
+  );
 
   const intake = analyzeTaint(loadTestFlow("rf-1-invoice-intake"), catalogue);
   assert.deepEqual(intake.nodes["pay"]?.input, ["extracted"], "rf-1-invoice-intake pay input");
