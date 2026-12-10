@@ -320,3 +320,5 @@
 {"at":"2026-12-09T23:48:28Z","branch":"l4/archive/openspec/add-llm-port","head":"29aa8d9a816e518195373588411606521ebfdb4b","type":"unit.branch_deleted","unit":"openspec:add-llm-port"}
 {"at":"2026-12-09T23:48:29Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-llm-decide"}
 {"at":"2026-12-09T23:48:29Z","run":"r-20261209T2348Z-ccd1","type":"unit.dispatched","unit":"openspec:add-llm-decide"}
+{"at":"2026-12-10T00:40:46Z","attempt":1,"cost_usd":2.375053,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-decide"}
+{"at":"2026-12-10T00:40:46Z","run":"r-20261210T0040Z-0c93","type":"unit.dispatched","unit":"openspec:add-llm-decide"}
