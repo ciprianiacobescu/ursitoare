@@ -51,6 +51,7 @@ const OPERATION_REFUSED_REASONS: Readonly<Record<string, string>> = {
   service_name: "That host name belongs to an internal service.",
   ipv6: "An IPv6 address is not supported. Use a host name.",
   no_key_needed: "This provider needs no key.",
+  provider_disabled: "That provider is disabled.",
 };
 
 function detailsOf(error: unknown): Record<string, unknown> | null {
@@ -71,9 +72,16 @@ export function llmErrorMessage(error: unknown): string {
         message = "A provider with that id already exists. Choose another id.";
       } else if (details !== null && Object.hasOwn(details, "llmProviderId")) {
         message = "This provider already has a key. Rotate it instead.";
+      } else if (details !== null && details["kind"] === "model_alias") {
+        message = "A model alias with that name already exists. Choose another name.";
       }
     } else if (error.code === "NOT_FOUND") {
-      if (
+      if (details !== null && Object.hasOwn(details, "modelAlias")) {
+        message =
+          details["reason"] === "version"
+            ? "That alias has no such version."
+            : "That model alias does not exist.";
+      } else if (
         details !== null &&
         (Object.hasOwn(details, "llmProviderId") || Object.hasOwn(details, "providerId"))
       ) {

@@ -10,7 +10,7 @@ Values: `test-plan.md`; steps: `test-plan-browser.md`. No `src/`, API, migration
 
 ## 3. Calls and messages
 
-- [ ] 3.1 Write `web/src/llm/alias-calls.test.ts` ("The alias calls use their routes and each alias refusal has its fixed text" (`C-eded972b`), rows C1 to C5, X1 to X5, E1 to E5) first, then implement `loadModels`, `createModel`, `addModelVersion` and `moveModel` and add the three branches of `llmErrorMessage` in `web/src/llm/messages.ts`; run `pnpm run test web/src/llm/alias-calls.test.ts`
+- [x] 3.1 Write `web/src/llm/alias-calls.test.ts` ("The alias calls use their routes and each alias refusal has its fixed text" (`C-eded972b`), rows C1 to C5, X1 to X5, E1 to E5) first, then implement `loadModels`, `createModel`, `addModelVersion` and `moveModel` and add the three branches of `llmErrorMessage` in `web/src/llm/messages.ts`; run `pnpm run test web/src/llm/alias-calls.test.ts`
 
 ## 4. Names and the page
 

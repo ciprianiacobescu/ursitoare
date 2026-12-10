@@ -1,7 +1,7 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
 import type { Api } from "../admin/shared.ts";
-import { int, isRecord, member, str } from "./common.ts";
+import { checkKey, int, invalid, isRecord, loadAll, member, str } from "./common.ts";
 
 export interface ModelAliasView {
   alias: string;
@@ -305,34 +305,65 @@ export function versionDraft(view: ModelAliasView): ModelDraft {
 }
 
 export async function loadModels(
-  _api: Api<"get">,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  signal?: AbortSignal,
 ): Promise<readonly ModelAliasView[]> {
-  throw new Error("not implemented");
+  return loadAll(api, "/models", parseModelAlias, "model alias list", signal);
+}
+
+function checkAlias(alias: string): void {
+  if (!ALIAS.test(alias)) throw new RangeError("The model alias is not valid.");
 }
 
 export async function createModel(
-  _api: Api<"post">,
-  _body: unknown,
-  _key: string,
+  api: Api<"post">,
+  body: unknown,
+  key: string,
 ): Promise<ModelAliasView> {
-  throw new Error("not implemented");
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The model alias body is not valid.");
+  const answer: unknown = await api.post("/models", body, {
+    headers: { "Idempotency-Key": key },
+  });
+  const view = parseModelAlias(answer);
+  if (view === null) throw invalid("model alias");
+  return view;
+}
+
+function parseVersion(raw: unknown): number {
+  const version = isRecord(raw) ? int(member(raw, "version"), 1, MAX_INT32) : null;
+  if (version === null) throw invalid("model version");
+  return version;
 }
 
 export async function addModelVersion(
-  _api: Api<"post">,
-  _alias: string,
-  _body: unknown,
-  _key: string,
+  api: Api<"post">,
+  alias: string,
+  body: unknown,
+  key: string,
 ): Promise<number> {
-  throw new Error("not implemented");
+  checkAlias(alias);
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The model alias body is not valid.");
+  const answer: unknown = await api.post(`/models/${alias}/versions`, body, {
+    headers: { "Idempotency-Key": key },
+  });
+  return parseVersion(answer);
 }
 
 export async function moveModel(
-  _api: Api<"put">,
-  _alias: string,
-  _body: unknown,
-  _key: string,
+  api: Api<"put">,
+  alias: string,
+  body: unknown,
+  key: string,
 ): Promise<MoveResultView> {
-  throw new Error("not implemented");
+  checkAlias(alias);
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The model alias body is not valid.");
+  const answer: unknown = await api.put(`/models/${alias}/current`, body, {
+    headers: { "Idempotency-Key": key },
+  });
+  const view = parseMoveResult(answer);
+  if (view === null) throw invalid("move result");
+  return view;
 }
