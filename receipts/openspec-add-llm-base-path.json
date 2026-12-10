@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-10T13:33:01Z",
+  "integrated_revision": "f60221ffbedb3c79bd47bc19b50600e2e7c26f97",
+  "merge_commit": "f60221ffbedb3c79bd47bc19b50600e2e7c26f97",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 265,
+  "receipt_id": "m9/openspec:add-llm-base-path/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "2ea2e502e6e0a42a136b8bbe65bb7674530d31d6",
+  "spec_digest": "489312448f6dd19a",
+  "target": "main",
+  "unit_id": "openspec:add-llm-base-path"
+}
