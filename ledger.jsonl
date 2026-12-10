@@ -364,3 +364,6 @@
 {"at":"2026-12-10T17:35:12Z","head":"11522a5a457592f1e518abb6efc31d3dd770c2a5","pr":267,"target_before":"5905cc448d1254401fd2efab6fff397fa1648343","type":"unit.merge_requested","unit":"openspec:add-web-llm-admin"}
 {"at":"2026-12-10T17:35:17Z","ci":"not_run","head":"11522a5a457592f1e518abb6efc31d3dd770c2a5","merge_commit":"469bf3204e031670deb885d22ac69922a37af8f7","method":"squash","pr":267,"raced":false,"type":"unit.merged","unit":"openspec:add-web-llm-admin"}
 {"at":"2026-12-10T17:35:24Z","branch":"l4/openspec/add-web-llm-admin","head":"11522a5a457592f1e518abb6efc31d3dd770c2a5","type":"unit.branch_deleted","unit":"openspec:add-web-llm-admin"}
+{"at":"2026-12-10T17:46:41Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"469bf3204e031670deb885d22ac69922a37af8f7","status":"pass","type":"unit.postcheck","unit":"openspec:add-web-llm-admin"}
+{"at":"2026-12-10T17:46:41Z","revision":"469bf3204e031670deb885d22ac69922a37af8f7","type":"unit.integrated","unit":"openspec:add-web-llm-admin"}
+{"at":"2026-12-10T17:46:41Z","attempt":1,"cost_usd":6.680207,"runs":3,"type":"plan.charged","unit":"openspec:add-web-llm-admin"}
