@@ -12,6 +12,7 @@ import { CatalogueDataError } from "../catalogue/errors.ts";
 import { FIXTURE_REFS, fixtureFor } from "./fixtures.ts";
 
 export * from "./contract.ts";
+export { INJECTED_INVOICE_ID, UNTRUSTED_MARKER } from "./fixtures.ts";
 
 export const FAKE_TOOLS_HOST: string = "tools.fake.test";
 

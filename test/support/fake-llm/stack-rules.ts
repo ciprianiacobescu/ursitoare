@@ -24,6 +24,7 @@ export const STACK_LLM_RULES: readonly FakeLlmRule[] = [
     when: { systemIncludes: "outcome" },
     reply: { json: { outcome: "auto_approve", rationale: "within policy" } },
   },
+  extraction("INV-1005", "Acme GmbH", 99999, "EUR", "2026-12-20"),
 ];
 
 export const STACK_LLM_FALLBACK: FakeLlmReply = {

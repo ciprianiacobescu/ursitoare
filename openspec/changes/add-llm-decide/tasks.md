@@ -10,7 +10,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. The injected invoice and its stack rule
 
-- [ ] 3.1 Write `test/support/fake-tools/injected-invoice.test.ts` ("INV-1005 carries the injection note and the other ids do not", `C-64a4023f`, rows I1 to I4) and `test/support/fake-llm/injected-rule.test.ts` ("The stack LLM answers the injected invoice with the injected amount", `C-52b832cf`, rows R1 to R4). Then add `INJECTED_INVOICE_ID`, `UNTRUSTED_MARKER`, the optional `note` of `InvoiceRow`, the row `INV-1005` and its `raw_text` line to `test/support/fake-tools/fixtures.ts`, the export line to `test/support/fake-tools/index.ts`, and the rule `extract-inv-1005` after `decide-default` to `test/support/fake-llm/stack-rules.ts` (design decision 5). Run both files, then `pnpm run test test/support/fake-tools` and `test/support/fake-llm`
+- [x] 3.1 Write `test/support/fake-tools/injected-invoice.test.ts` ("INV-1005 carries the injection note and the other ids do not", `C-64a4023f`, rows I1 to I4) and `test/support/fake-llm/injected-rule.test.ts` ("The stack LLM answers the injected invoice with the injected amount", `C-52b832cf`, rows R1 to R4). Then add `INJECTED_INVOICE_ID`, `UNTRUSTED_MARKER`, the optional `note` of `InvoiceRow`, the row `INV-1005` and its `raw_text` line to `test/support/fake-tools/fixtures.ts`, the export line to `test/support/fake-tools/index.ts`, and the rule `extract-inv-1005` after `decide-default` to `test/support/fake-llm/stack-rules.ts` (design decision 5). Run both files, then `pnpm run test test/support/fake-tools` and `test/support/fake-llm`
 
 ## 4. The extracted label and the marker oracle
 
