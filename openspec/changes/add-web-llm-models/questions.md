@@ -19,7 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-006 | answered | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
 | Q-007 | answered | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
 | Q-008 | answered | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
-| Q-009 | open | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
+| Q-009 | answered | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-85163b0e: UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table |
@@ -346,7 +346,8 @@ accept The hold may be waived. Criterion C-2b2b3e6e is not a browser criterion: 
 
 ## Q-009: Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -492,6 +493,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_23b5ca6e.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The generated test never ran: it imports APIRequestRoute from playwright.sync_api, a name that does not exist there, so the import error is the test's own and says nothing about the code. The unit's own browser file e2e/test_m9_llm_aliases.py holds a test tagged with C-23b5ca6e that runs every step of Browser 1 with mocked answers: the empty table, the form's fields and the Provider select with its two options, the Open profiles link, the alias post whose body is exactly the alias, providerId, model, snapshot and price with no region, the absent Region control, the hint sentence, the status Model alias added, the row cells including region us, and the layout and accessibility checks with a screenshot at both viewports. The e2e gate runs pytest on the whole e2e folder, so this file is the end-to-end test of the criterion. The code matches: modelBody builds the body from named members only, the success sets the one status and calls onChanged, and ModelsPage renders the aliases section after the providers and before Open profiles.
 ---
 
 ## Q-010: Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table
