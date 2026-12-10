@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
-| Q-002 | open | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
+| Q-002 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
 <!-- l4:index:end -->
 
 ---
@@ -43,7 +43,8 @@ Both behaviours are wanted; neither scenario is wrong and neither is deleted. Th
 
 ## Q-002: Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1, 2.1, 3.1, 4.1, 5.1, 6.1
 - **Kind:** ambiguous
 - **Asked:** intake lint (L4-ODD-004)
@@ -61,3 +62,4 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 
 ### Answer
 <!-- write below this line -->
+Both behaviours are wanted; neither scenario is wrong and neither is deleted. The two WHEN clauses collide only in their text: each unit's spec refers to the test-plan-browser.md of its own change folder, and the two § Browser 1 journeys run on different pages. The base spec's scenario "An admin adds an alias, and its row shows the provider's region read-only" comes from add-web-llm-models (U70d): its requirement starts "On /admin/models with edit_profile", its journey is the Models page alias add (the models post with no region, no Region control, the row with region us, the link "Open profiles" still present), and it is already covered by that unit's merged, frozen browser test test_an_admin_adds_an_alias_and_its_row_shows_the_provider_region, tagged C-23b5ca6e, which goes to /admin/models. It stays as it is and no code of this unit may change it. This unit's scenario is § Browser 1 of openspec/changes/add-web-llm-profiles/test-plan-browser.md (C-9ee3f7b3): start on /admin/models/profiles with mocked models, flows and profiles, the refused Bad Name and temperature 3, the profile post {"modelAlias": "haiku-fast"}, the version post with params temperature 0.2, the move put {"version": 1} and the status "Bound default@production to version 1 (first binding). It takes effect at once.". The Models page and the Profiles page are distinct routes, so one UI satisfies both. To remove the textual collision, as Q-001 already directed for the add-web-llm-admin pair, reword only this unit's WHEN at openspec/changes/add-web-llm-profiles/specs/web-llm/spec.md line 46 to name its own plan and page, for example: WHEN the steps of this unit's test-plan-browser.md (add-web-llm-profiles) § Browser 1 "an admin of an empty tenant creates a profile and binds its first alias" run on /admin/models/profiles at 1366x860 and 390x844 (answers mocked, nobody signed in). Leave the THEN unchanged, change nothing in the base spec openspec/specs/web-llm/spec.md and no existing test file, and keep e2e/test_m9_llm_profiles.py as the new browser file of this unit.
