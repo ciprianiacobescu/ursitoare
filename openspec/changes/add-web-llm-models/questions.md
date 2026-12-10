@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "An admin adds an alias, and its row shows the provider's region read-only" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
-| Q-002 | open | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A region change is confirmed before it is sent and lists the flows it touches" and "A failed key submit leaves nothing behind" conflict |
+| Q-002 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A region change is confirmed before it is sent and lists the flows it touches" and "A failed key submit leaves nothing behind" conflict |
 <!-- l4:index:end -->
 
 ---
@@ -43,7 +43,8 @@ Both behaviours are wanted; neither scenario is wrong and neither is deleted. Th
 
 ## Q-002: Scenarios "A region change is confirmed before it is sent and lists the flows it touches" and "A failed key submit leaves nothing behind" conflict
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1, 2.1, 3.1, 4.1
 - **Kind:** ambiguous
 - **Asked:** intake lint (L4-ODD-004)
@@ -61,3 +62,4 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 
 ### Answer
 <!-- write below this line -->
+Both behaviours are wanted; neither scenario is wrong and neither is deleted. The two WHEN clauses only look identical: each spec refers to the test-plan-browser.md of its own change folder, and the two documents' § Browser 3 describe different journeys on the same Models page. The base spec's scenario "A failed key submit leaves nothing behind" comes from add-web-llm-admin (U70), whose archived plan's § Browser 3 is "a key stays write-only": a rotate answered 503 vault_not_configured, the empty input, the retry and the two bodies. It is already covered by U70's merged browser test and stays as it is. This unit's scenario "A region change is confirmed before it is sent and lists the flows it touches" is § Browser 3 of add-web-llm-models/test-plan-browser.md, "a region change waits for its dialog": EU refused with a field error, eu then Cancel, eu then "Apply region change" sending {"region":"eu"} once, the status "Region of claude changed from us to eu.", the two "Affected flows" items and the alias row reading eu. The page implements both: this unit's spec says the Providers section, the key form and "Open profiles" behave as in add-web-llm-admin, and the provider panel gains the "Provider region" form and its dialog on top. To remove the textual collision, reword only this unit's WHEN in openspec/changes/add-web-llm-models/specs/web-llm/spec.md to name its own plan, for example: WHEN the steps of this unit's test-plan-browser.md (add-web-llm-models) § Browser 3 "a region change waits for its dialog" run. Leave the THEN unchanged, change nothing in the base spec and no existing test file, and keep e2e/test_m9_llm_aliases.py as the new browser file of tasks.md 4.1, as Q-001 already settled for Browser 1.
