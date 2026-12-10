@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "An admin adds an alias, and its row shows the provider's region read-only" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A region change is confirmed before it is sent and lists the flows it touches" and "A failed key submit leaves nothing behind" conflict |
-| Q-003 | open | none | verdict | Criterion C-23b5ca6e (web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-23b5ca6e (web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as  |
 | Q-005 | open | none | verdict | Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie |
 | Q-006 | open | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
@@ -78,7 +78,8 @@ Both behaviours are wanted; neither scenario is wrong and neither is deleted. Th
 
 ## Q-003: Criterion C-23b5ca6e (web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -105,6 +106,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. ModelsPage renders the Model aliases section after the Providers section and before the Open profiles link. The section holds the table Model alias list with the empty title No model aliases and, with edit_profile, the form Add model alias whose fields are Alias name, a Provider select of the active providers with the first option Choose a provider, Model, Snapshot, both prices, Currency defaulting to USD and Retires on. The form has no Region control; the sentence Region of this alias comes from its provider is the Provider field's hint. modelBody builds the body from named members only, so the post is exactly the alias, providerId, model, snapshot and price of the scenario with no region. A success sets the one status Model alias added and calls onChanged, which re-reads providers and aliases; the row cell for region is the alias's own region from the list, so it reads us. The unit's browser test asserts each of these outcomes, including the body, the absent Region control, the row, Open profiles, and runs the layout and accessibility checks with two screenshots at both viewports.
 ---
 
 ## Q-004: Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as 
