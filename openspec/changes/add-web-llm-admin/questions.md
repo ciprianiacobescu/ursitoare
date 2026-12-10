@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 3.1 | technical | web/src/llm/calls.test.ts:104, 151 and 373 contradict the Interfaces and the test plan |
-| Q-002 | open | none | verdict | Criterion C-71680526 (web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser): accept  |
+| Q-002 | answered | none | verdict | Criterion C-71680526 (web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser): accept |
 | Q-003 | open | none | verdict | Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied? |
 | Q-004 | open | none | verdict | Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API |
 | Q-005 | open | none | verdict | Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table |
@@ -47,7 +47,8 @@ Edit `web/src/llm/calls.test.ts`: replace `{ ok: VIEW1 }` with `VIEW1` (line 104
 
 ## Q-002: Criterion C-71680526 (web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser): accept 
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -74,6 +75,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The committed browser test test_empty_tenant_registers_a_provider_and_stores_its_key in e2e/test_m9_llm_models.py follows Browser 1 of test-plan-browser.md step by step: it asserts the register post body, the single key post body, the empty key input, the absence of the key in page content and body text, the row text A key is stored (version 1)., the Open profiles href, and runs the layout and accessibility checks with two screenshots at both sizes; it ran in the e2e gate of this round and passed. The judge marked the criterion uncovered only because that test has no red record, which is the project's own convention for browser-only criteria (AGENTS.md says the verifier checks them). The code implements each THEN: providerBody sends only id, kind, origin and region; keyBody for anthropic sends API_KEY_HEADER with x-api-key; ProviderPanel clears the uncontrolled input before the await; the success bumps reloadKey so the row shows keyText of the reloaded view; ModelsPage links to /admin/models/profiles.
 ---
 
 ## Q-003: Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied?
