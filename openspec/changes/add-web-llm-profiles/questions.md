@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
+| Q-001 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
 | Q-002 | open | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
 <!-- l4:index:end -->
 
@@ -19,7 +19,8 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1, 2.1, 3.1, 4.1, 5.1, 6.1
 - **Kind:** ambiguous
 - **Asked:** intake lint (L4-ODD-004)
@@ -37,6 +38,7 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 
 ### Answer
 <!-- write below this line -->
+Both behaviours are wanted; neither scenario is wrong and neither is deleted. The two WHEN clauses only look identical: each unit's spec refers to the test-plan-browser.md of its own change folder, and the two documents' § Browser 1 describe journeys on different pages. The base spec's scenario (from add-web-llm-admin, U70) is § Browser 1 of the archived add-web-llm-admin plan: start on /admin/models, the register post, the key post and the link "Open profiles"; it is already covered by U70's merged, frozen browser test test_empty_tenant_registers_a_provider_and_stores_its_key in e2e/test_m9_llm_models.py, tagged C-71680526, and stays as it is. This unit's scenario is § Browser 1 of openspec/changes/add-web-llm-profiles/test-plan-browser.md: start on /admin/models/profiles with mocked models, flows and profiles, the refused Bad Name and temperature 3, the profile post {"modelAlias": "haiku-fast"}, the version post with params temperature 0.2, the move put {"version": 1} and the status "Bound default@production to version 1 (first binding). It takes effect at once.". The two pages are distinct routes, so one UI satisfies both: the Models page keeps the behaviour of add-web-llm-admin and the new Profiles page implements this unit's requirement. To remove the textual collision, reword only this unit's WHEN in openspec/changes/add-web-llm-profiles/specs/web-llm/spec.md line 46 to name its own plan and page, for example: WHEN the steps of this unit's test-plan-browser.md (add-web-llm-profiles) § Browser 1 "an admin of an empty tenant creates a profile and binds its first alias" run on /admin/models/profiles at 1366x860 and 390x844 (answers mocked, nobody signed in). Leave the THEN unchanged, change nothing in the base spec openspec/specs/web-llm/spec.md and no existing test file, and keep e2e/test_m9_llm_profiles.py as the new browser file of this unit. The earlier unit add-web-llm-models met the same lint collision with the base spec and resolved it the same way.
 ---
 
 ## Q-002: Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict
