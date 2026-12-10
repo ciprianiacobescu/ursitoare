@@ -326,24 +326,82 @@ export interface RegionResultView {
 }
 
 export function regionBody(
-  _region: string,
+  region: string,
 ): { ok: true; body: { region: string } } | { ok: false; message: string } {
-  throw new Error("not implemented");
+  const trimmed = region.trim();
+  if (!REGION.test(trimmed)) return { ok: false, message: REGION_MESSAGE };
+  return { ok: true, body: { region: trimmed } };
 }
 
-export function parseRegionResult(_raw: unknown): RegionResultView | null {
-  throw new Error("not implemented");
+function parseRegionFlags(raw: unknown): string[] | null {
+  if (!Array.isArray(raw)) return null;
+  const flags: string[] = [];
+  for (const value of raw) {
+    const flag = str(value, 1, 64);
+    if (flag === null || !/^[a-z][a-z0-9_]{0,63}$/.test(flag)) return null;
+    flags.push(flag);
+  }
+  return flags;
 }
 
-export function regionResultText(_r: RegionResultView): { summary: string; lines: string[] } {
-  throw new Error("not implemented");
+function parseRegionFlow(raw: unknown): RegionResultView["affectedFlows"][number] | null {
+  if (!isRecord(raw)) return null;
+  const flowId = str(member(raw, "flowId"), 1, 128);
+  if (flowId === null) return null;
+  const flags = parseRegionFlags(member(raw, "flags"));
+  if (flags === null) return null;
+  const diffHash = str(member(raw, "diffHash"), 1, 128);
+  if (diffHash === null) return null;
+  return { flowId, flags, diffHash };
+}
+
+export function parseRegionResult(raw: unknown): RegionResultView | null {
+  if (!isRecord(raw)) return null;
+  const providerId = str(member(raw, "providerId"), 1, 32);
+  if (providerId === null || !PROVIDER_ID.test(providerId)) return null;
+  const from = str(member(raw, "from"), 1, 32);
+  if (from === null || !REGION.test(from)) return null;
+  const to = str(member(raw, "to"), 1, 32);
+  if (to === null || !REGION.test(to)) return null;
+  const authorityChange = member(raw, "authorityChange");
+  if (typeof authorityChange !== "boolean") return null;
+  const givenFlows = member(raw, "affectedFlows");
+  if (!Array.isArray(givenFlows)) return null;
+  const affectedFlows: RegionResultView["affectedFlows"] = [];
+  for (const rawFlow of givenFlows) {
+    const flow = parseRegionFlow(rawFlow);
+    if (flow === null) return null;
+    affectedFlows.push(flow);
+  }
+  return { providerId, from, to, authorityChange, affectedFlows };
+}
+
+export function regionResultText(r: RegionResultView): { summary: string; lines: string[] } {
+  const summary =
+    r.from === r.to
+      ? `Region of ${r.providerId} is already ${r.to}.`
+      : `Region of ${r.providerId} changed from ${r.from} to ${r.to}.`;
+  if (r.affectedFlows.length === 0) return { summary, lines: ["No flow is affected."] };
+  const lines = r.affectedFlows.map((flow) => {
+    const flags = flow.flags.length === 0 ? "no flags" : flow.flags.join(", ");
+    return `${flow.flowId}: ${flags}`;
+  });
+  return { summary, lines };
 }
 
 export async function changeProviderRegion(
-  _api: Api<"put">,
-  _providerId: string,
-  _body: unknown,
-  _key: string,
+  api: Api<"put">,
+  providerId: string,
+  body: unknown,
+  key: string,
 ): Promise<RegionResultView> {
-  throw new Error("not implemented");
+  checkProviderId(providerId);
+  if (!isRecord(body)) throw new RangeError("The region body is not valid.");
+  checkKey(key);
+  const answer: unknown = await api.put(`/llm-providers/${providerId}/region`, body, {
+    headers: { "Idempotency-Key": key },
+  });
+  const view = parseRegionResult(answer);
+  if (view === null) throw invalid("region result");
+  return view;
 }

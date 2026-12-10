@@ -32,6 +32,32 @@ export const LLM_NAMES: Readonly<Record<string, string>> = {
   keyRotated: "Key rotated.",
   providerMissing: "No provider has that id.",
   openProfiles: "Open profiles",
+  regionForm: "Provider region",
+  changeRegion: "Change region",
+  newRegion: "New region",
+  regionApply: "Apply region change",
+  regionNote: "New runs use the new region; runs already started keep theirs.",
+  aliasesHeading: "Model aliases",
+  addAlias: "Add model alias",
+  aliasName: "Alias name",
+  provider: "Provider",
+  chooseProvider: "Choose a provider",
+  model: "Model",
+  snapshot: "Snapshot",
+  inputPrice: "Input price per million tokens (micro units)",
+  outputPrice: "Output price per million tokens (micro units)",
+  currency: "Currency",
+  retireOn: "Retires on",
+  regionFromProvider: "Region of this alias comes from its provider.",
+  aliasAdded: "Model alias added.",
+  aliasPanel: "Model alias {alias}",
+  addVersion: "Add version",
+  versionAdded: "Version {n} added.",
+  moveForm: "Move alias",
+  moveTo: "Move to version",
+  moveSubmit: "Move head",
+  affected: "Affected flows",
+  aliasMissing: "No model alias has that name.",
 };
 
 export function registerLlmMessages(): void {
@@ -51,6 +77,7 @@ const OPERATION_REFUSED_REASONS: Readonly<Record<string, string>> = {
   service_name: "That host name belongs to an internal service.",
   ipv6: "An IPv6 address is not supported. Use a host name.",
   no_key_needed: "This provider needs no key.",
+  provider_disabled: "That provider is disabled.",
 };
 
 function detailsOf(error: unknown): Record<string, unknown> | null {
@@ -71,9 +98,16 @@ export function llmErrorMessage(error: unknown): string {
         message = "A provider with that id already exists. Choose another id.";
       } else if (details !== null && Object.hasOwn(details, "llmProviderId")) {
         message = "This provider already has a key. Rotate it instead.";
+      } else if (details !== null && details["kind"] === "model_alias") {
+        message = "A model alias with that name already exists. Choose another name.";
       }
     } else if (error.code === "NOT_FOUND") {
-      if (
+      if (details !== null && Object.hasOwn(details, "modelAlias")) {
+        message =
+          details["reason"] === "version"
+            ? "That alias has no such version."
+            : "That model alias does not exist.";
+      } else if (
         details !== null &&
         (Object.hasOwn(details, "llmProviderId") || Object.hasOwn(details, "providerId"))
       ) {

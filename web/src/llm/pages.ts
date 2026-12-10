@@ -3,6 +3,7 @@
 import type { DataTableSpec } from "../kit/data/data-table.ts";
 
 const PROVIDER_ID_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
+const ALIAS_PATTERN = /^[a-z][a-z0-9_-]{0,63}$/;
 
 export const LLM_PAGES: readonly {
   id: string;
@@ -38,6 +39,20 @@ export const LLM_TABLES: Readonly<Record<string, DataTableSpec>> = {
     ],
     emptyTitle: "No providers",
   },
+  aliases: {
+    caption: "Model alias list",
+    columns: [
+      { key: "alias", header: "Alias", rowHeader: true },
+      { key: "head", header: "Head version" },
+      { key: "provider", header: "Provider" },
+      { key: "region", header: "Region" },
+      { key: "model", header: "Model" },
+      { key: "snapshot", header: "Snapshot" },
+      { key: "price", header: "Price" },
+      { key: "retires", header: "Retires on" },
+    ],
+    emptyTitle: "No model aliases",
+  },
 };
 
 export interface ModelsAccess {
@@ -59,8 +74,9 @@ export function providerIdFromSearch(search: string): string | null {
   return first !== null && PROVIDER_ID_PATTERN.test(first) ? first : null;
 }
 
-export function aliasFromSearch(_search: string): string | null {
-  throw new Error("not implemented");
+export function aliasFromSearch(search: string): string | null {
+  const first = new URLSearchParams(search).get("alias");
+  return first !== null && ALIAS_PATTERN.test(first) ? first : null;
 }
 
 export interface ProfilesAccess {

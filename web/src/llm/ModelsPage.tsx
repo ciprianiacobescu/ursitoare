@@ -7,8 +7,9 @@ import { useSession } from "../auth/use-session.ts";
 import { PageHeader } from "../kit/layout/PageHeader.tsx";
 import { PAGE_WIDTHS } from "../kit/layout/layout.ts";
 import { cn } from "../ui/cn.ts";
+import { AliasesSection } from "./AliasesSection.tsx";
 import { LLM_NAMES } from "./messages.ts";
-import { LLM_TITLES, modelsAccess, providerIdFromSearch } from "./pages.ts";
+import { LLM_TITLES, aliasFromSearch, modelsAccess, providerIdFromSearch } from "./pages.ts";
 import { ProviderPanel } from "./ProviderPanel.tsx";
 import { ProvidersSection } from "./ProvidersSection.tsx";
 import { loadProviders } from "./providers.ts";
@@ -18,6 +19,7 @@ export function ModelsPage(): ReactNode {
   const location = useLocation();
   const session = useSession();
   const selectedId = providerIdFromSearch(location.search);
+  const selectedAlias = aliasFromSearch(location.search);
 
   const [providers, setProviders] = useState<readonly ProviderView[]>([]);
   const [listError, setListError] = useState<unknown>(null);
@@ -57,6 +59,7 @@ export function ModelsPage(): ReactNode {
       ? modelsAccess(session.me.capabilities)
       : null;
   const canManage = access?.manageProviders ?? false;
+  const canEdit = access?.editModels ?? false;
   const provider =
     selectedId === null
       ? null
@@ -79,6 +82,13 @@ export function ModelsPage(): ReactNode {
         <ProviderPanel provider={provider} canManage={canManage} onChanged={onChanged} />
       )}
       {missing ? <p>{LLM_NAMES["providerMissing"]}</p> : null}
+      <AliasesSection
+        providers={providers}
+        reloadKey={reloadKey}
+        selectedAlias={selectedAlias}
+        canEdit={canEdit}
+        onChanged={onChanged}
+      />
       <p>
         <Link to="/admin/models/profiles">{LLM_NAMES["openProfiles"]}</Link>
       </p>

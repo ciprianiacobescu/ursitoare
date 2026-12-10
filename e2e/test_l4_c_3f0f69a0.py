@@ -39,18 +39,19 @@ def test_models_follows_capabilities(page: Page, users, fresh_state) -> None:
     # 1: edit_profile + manage_credentials -> link and register form
     _mock_me(page, ["edit_profile", "manage_credentials"])
     page.goto(BASE + "/admin/models")
+    providers = page.get_by_role("region", name="Providers", exact=True)
     expect(models_link).to_be_visible()
     expect(page.get_by_role("heading", name="Models").first).to_be_visible()
-    expect(page.get_by_role("textbox").first).to_be_visible()
+    expect(providers.get_by_role("textbox").first).to_be_visible()
 
     # 2: edit_profile only -> table, no provider forms
     _mock_me(page, ["edit_profile"])
     page.goto(BASE + "/admin/models")
     expect(models_link).to_be_visible()
     expect(page.get_by_role("heading", name="Models").first).to_be_visible()
-    expect(page.get_by_role("table")).to_be_visible()
-    expect(page.get_by_role("textbox")).to_have_count(0)
-    expect(page.get_by_role("combobox")).to_have_count(0)
+    expect(providers.get_by_role("table", name="Provider list", exact=True)).to_be_visible()
+    expect(providers.get_by_role("textbox")).to_have_count(0)
+    expect(providers.get_by_role("combobox")).to_have_count(0)
 
     # 3: neither -> no link, an alert
     _mock_me(page, [])
