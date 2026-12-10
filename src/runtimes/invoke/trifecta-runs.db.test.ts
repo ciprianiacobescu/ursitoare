@@ -7,6 +7,7 @@ import { createRunStore } from "../../runs/index.ts";
 import type { RunRecord, StepRecord } from "../../runs/index.ts";
 import type { FlowKey, HarnessWrap, InvokeHarness } from "../../../test/support/invoke-runs/harness.ts";
 import { invokeHarness } from "../../../test/support/invoke-runs/harness.ts";
+import { dryHarness } from "../../../test/support/invoke-runs/dry-runs.ts";
 import { INJECTED_INVOICE_ID, UNTRUSTED_MARKER } from "../../../test/support/fake-tools/index.ts";
 import { scriptedPort } from "../../../test/support/llm-runtime/fixtures.ts";
 import type { ScriptedPort } from "../../../test/support/llm-runtime/fixtures.ts";
@@ -329,5 +330,65 @@ test("C-fa42530f an amount a model generated from clean input stops at pay", asy
     assert.equal(decidedAgain.calls[0]?.kind, "llm.decide");
   } finally {
     await ho.close();
+  }
+});
+
+test("C-24874fd0 a dry run is denied at pay before it is stubbed and shows the reason", async () => {
+  assert.equal(typeof dryHarness, "function");
+  const runId = "run_00000000-0000-7000-8000-000000000000";
+  const double = scriptedPort([{ text: '{"vendor_name":"Acme GmbH","amount":2450,"currency":"EUR"}' }]);
+  const h = await openHarness(double);
+  try {
+    await grantTools(h, GRANTS_X);
+    const dry = await settled("dryHarness resolves", () => dryHarness(h));
+    try {
+      const post = await settled("the dry run is posted", () =>
+        dry.post(
+          {
+            input: { invoice_id: "INV-1001" },
+            fakes: { pay: [{ output: { payment_id: "PAY-1", status: "created" } }] },
+          },
+          "extract-then-pay",
+        ),
+      );
+      assert.equal(post.status, 202);
+      const body = post.body as { run: Record<string, unknown> };
+      assert.equal(body.run["id"], runId);
+      assert.equal(body.run["mode"], "stub");
+
+      await settled("the run executes", () => dry.execute(runId));
+      const run = await settled("the run is stored", () => h.store.getRun(h.ctx, runId));
+      assert.ok(run !== null, "the run is stored");
+      assert.equal(run.state, "failed");
+
+      const read = await settled("the decisions are read", () =>
+        dry.get(`/api/v1/runs/${runId}/decisions`),
+      );
+      assert.equal(read.status, 200);
+      const items = (read.body as { items: Record<string, unknown>[] }).items;
+      assert.deepEqual(
+        items.map((i) => [i["nodeId"], i["decision"]]),
+        [
+          ["fetch", "allow"],
+          ["pay", "deny"],
+        ],
+      );
+      const payItem = items[1];
+      assert.ok(payItem !== undefined, "the pay item exists");
+      assert.deepEqual(payItem["reasons"], ["platform-forbid-extracted-pay"]);
+      assert.equal(payItem["permit"], null);
+      assert.deepEqual(run.error, deniedAtPay(String(payItem["decisionId"])));
+
+      const steps = await settled("the steps are listed", () => dry.steps(runId));
+      const payStep = finalRowOf(steps, "pay");
+      assert.equal(payStep.state, "failed");
+      assert.equal(payStep.policyDecisionId, payItem["decisionId"]);
+      assert.equal(await h.intents(runId), 0);
+      assert.deepEqual(h.tools.calls().map((c) => c.ref), ["invoices.get@1"]);
+    } finally {
+      await dry.close();
+    }
+  } finally {
+    await h.close();
   }
 });
