@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 1.1 | technical | src/authoring/validate/l1-llm-tuning.test.ts:67 contradicts L2_DECIDE_ABSTAIN_UNKNOWN |
-| Q-002 | open | none | verdict | Criterion C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged): accept as satisfied? |
+| Q-002 | answered | none | verdict | Criterion C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged): accept as satisfied? |
 | Q-003 | open | none | verdict | Finding F-7eff91d1: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged |
 <!-- l4:index:end -->
 
@@ -44,7 +44,8 @@ Edit `src/authoring/validate/l1-llm-tuning.test.ts`: in row L7 replace abstain_o
 
 ## Q-002: Criterion C-9dec3a38 (taint › Produced taint follows one per-kind rule for the validator and the runtime › The frozen taint tests stay green unchanged): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -71,6 +72,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion holds in substance and its one unmet clause is a drafting error of the specification. The 16 frozen titles are present and the frozen tests passed in the latest report. The edits to sources.test.ts and hooks.test.ts are exactly the rows design.md § Frozen tests lists (dec output extracted and untrusted with fields outcome extracted, edges o and p extracted and r extracted and untrusted, context b and d extracted and untrusted and c extracted; hook node c output extracted and untrusted with fields outcome extracted). The clause that analyze.test.ts is not edited cannot be met together with the sibling scenario RF-1 labels and edges of the same spec, which requires classify fields { outcome: ["extracted"] }, and with the production rule in analyze.ts that gives a decide outcome EXTRACTED: the frozen assertion of an empty outcome would fail. design.md § Frozen tests and tasks.md 4.1 both name the analyze.test.ts line 170 edit, and a new test with the C-feb77bd3 id was added beside it as AGENTS.md requires for an in-place frozen edit. The criterion is accepted with that clause waived.
 ---
 
 ## Q-003: Finding F-7eff91d1: the frozen test file src/authoring/taint/analyze.test.ts was edited although the criterion keeps it unchanged
