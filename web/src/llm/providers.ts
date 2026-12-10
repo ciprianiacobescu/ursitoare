@@ -43,9 +43,25 @@ const BASE_PATH = /^(?:\/[A-Za-z0-9._~-]+)+$/;
 const CREDENTIAL_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const HEADER_NAME = /^[A-Za-z0-9-]{1,64}$/;
 const ORIGIN = /^https?:\/\/\S+$/;
+const VALUE = /^[\x21-\x7e]+$/;
 const MAX_ORIGIN_LENGTH = 2048;
 const MAX_BASE_PATH_LENGTH = 128;
 const MAX_KEY_VERSION = 2147483647;
+const MAX_VALUE_LENGTH = 4096;
+
+const RESERVED_HEADERS: readonly string[] = [
+  "authorization",
+  "x-ursitoare-call",
+  "host",
+  "cookie",
+  "proxy-authorization",
+  "connection",
+  "content-length",
+  "transfer-encoding",
+  "upgrade",
+  "te",
+  "trailer",
+];
 
 const ID_MESSAGE =
   "Use 1 to 32 characters: lower-case letters, digits and underscores, starting with a letter.";
@@ -54,6 +70,9 @@ const ORIGIN_MESSAGE = "Enter an origin such as https://api.example.com.";
 const BASE_PATH_MESSAGE = "Enter a path such as /api, without a trailing slash or a . or .. segment.";
 const REGION_MESSAGE =
   "Enter a region of 1 to 32 characters: lower-case letters, digits and hyphens, starting with a letter.";
+const HEADER_MESSAGE = "Enter a header name of 1 to 64 letters, digits and hyphens.";
+const RESERVED_MESSAGE = "That header name is reserved.";
+const VALUE_MESSAGE = "Enter the key: 1 to 4096 printable ASCII characters, no spaces.";
 
 function isKind(v: unknown): v is ProviderKind {
   return v === "anthropic" || v === "openai_responses" || v === "openai_chat" || v === "ollama";
@@ -153,35 +172,80 @@ export function providerBody(
   return { ok: true, body };
 }
 
+function validValue(value: string): boolean {
+  return value.length >= 1 && value.length <= MAX_VALUE_LENGTH && VALUE.test(value);
+}
+
 export function keyBody(
-  _kind: ProviderKind,
-  _d: KeyDraft,
+  kind: ProviderKind,
+  d: KeyDraft,
 ): { ok: true; body: unknown } | { ok: false; field: "headerName" | "value"; message: string } {
-  throw new Error("not implemented");
+  const typedHeader = d.headerName.trim();
+  if (typedHeader !== "") {
+    if (!HEADER_NAME.test(typedHeader)) {
+      return { ok: false, field: "headerName", message: HEADER_MESSAGE };
+    }
+    if (RESERVED_HEADERS.includes(typedHeader.toLowerCase())) {
+      return { ok: false, field: "headerName", message: RESERVED_MESSAGE };
+    }
+  }
+  if (!validValue(d.value)) {
+    return { ok: false, field: "value", message: VALUE_MESSAGE };
+  }
+  if (typedHeader !== "") {
+    return {
+      ok: true,
+      body: { authScheme: "API_KEY_HEADER", headerName: typedHeader, value: d.value },
+    };
+  }
+  if (kind === "anthropic") {
+    return {
+      ok: true,
+      body: { authScheme: "API_KEY_HEADER", headerName: "x-api-key", value: d.value },
+    };
+  }
+  return { ok: true, body: { authScheme: "BEARER_TOKEN", value: d.value } };
 }
 
 export function rotateBody(
-  _d: KeyDraft,
+  d: KeyDraft,
 ): { ok: true; body: { value: string } } | { ok: false; field: "value"; message: string } {
-  throw new Error("not implemented");
+  if (!validValue(d.value)) {
+    return { ok: false, field: "value", message: VALUE_MESSAGE };
+  }
+  return { ok: true, body: { value: d.value } };
 }
 
-export function keyAction(_p: ProviderView): "store" | "rotate" | "none" {
-  throw new Error("not implemented");
+export function keyAction(p: ProviderView): "store" | "rotate" | "none" {
+  if (p.noKeyNeeded) return "none";
+  if (p.credential === null) return "store";
+  return "rotate";
 }
 
-export function keyText(_p: ProviderView): string {
-  throw new Error("not implemented");
+export function keyText(p: ProviderView): string {
+  if (p.noKeyNeeded) return "No key needed.";
+  if (p.credential === null) return "No key stored.";
+  return `A key is stored (version ${p.credential.keyVersion}).`;
 }
 
-export function keyDetail(_p: ProviderView): string | null {
-  throw new Error("not implemented");
+export function keyDetail(p: ProviderView): string | null {
+  if (p.noKeyNeeded || p.credential === null) return null;
+  if (p.credential.authScheme === "BEARER_TOKEN") return "Bearer token";
+  if (p.credential.headerName === null) return null;
+  return `Header name: ${p.credential.headerName}`;
 }
 
 export function providerRows(
-  _list: readonly ProviderView[],
+  list: readonly ProviderView[],
 ): { id: string; kind: string; origin: string; region: string; state: string; key: string }[] {
-  throw new Error("not implemented");
+  return list.map((p) => ({
+    id: p.id,
+    kind: p.kind,
+    origin: p.basePath === null ? p.origin : `${p.origin}${p.basePath}`,
+    region: p.region,
+    state: p.state,
+    key: keyText(p),
+  }));
 }
 
 export async function loadProviders(
