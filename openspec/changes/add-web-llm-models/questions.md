@@ -21,7 +21,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-008 | answered | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
 | Q-009 | answered | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
 | Q-010 | answered | none | verdict | Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table |
-| Q-011 | open | none | verdict | Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table |
+| Q-011 | answered | none | verdict | Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-85163b0e: UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -600,7 +600,8 @@ accept The hold may be waived. The generated test failed inside its own sign-in 
 
 ## Q-011: Hold H-8c48bdab: UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -713,6 +714,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_28a20897.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The generated test ran against the stack with a real sign-in and waited for a link named claude on the Models page without registering or mocking any provider, so it timed out before the first step of the scenario; the unit's plan and spec say the answers are mocked and nobody signs in. The unit's own browser file holds a test tagged with C-28a20897 that runs every step of Browser 3: EU gives the field error, no dialog and 0 calls; eu opens the dialog with the description sentence, Cancel closes it with 0 calls; eu then Apply region change sends one PUT with body region eu and an Idempotency-Key, the panel's status reads Region of claude changed from us to eu, the list Affected flows holds rf-1-core: widens_residency and triage-reads: no flags, and the provider row and the alias row then read eu. The code matches: the submit runs regionBody first and sets a field error without opening the dialog, a valid region opens the ConfirmDialog with the regionNote description, only its action calls changeProviderRegion, the result goes through regionResultText into the one status and the list, and onChanged re-reads both lists.
 ---
 
 ## Q-012: Hold H-85163b0e: UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table
