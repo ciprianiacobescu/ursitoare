@@ -6,7 +6,7 @@ Values: `test-plan.md`; steps: `test-plan-browser.md`. No `src/`, API, migration
 
 ## 2. Region
 
-- [ ] 2.1 Write `web/src/llm/region.test.ts` ("A region is checked, sent and reported" (`C-28452763`), rows G1 to G5) first, then implement `regionBody`, `parseRegionResult`, `regionResultText` and `changeProviderRegion` in `web/src/llm/providers.ts`; run `pnpm run test web/src/llm/region.test.ts`
+- [x] 2.1 Write `web/src/llm/region.test.ts` ("A region is checked, sent and reported" (`C-28452763`), rows G1 to G5) first, then implement `regionBody`, `parseRegionResult`, `regionResultText` and `changeProviderRegion` in `web/src/llm/providers.ts`; run `pnpm run test web/src/llm/region.test.ts`
 
 ## 3. Calls and messages
 
