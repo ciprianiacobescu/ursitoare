@@ -65,6 +65,20 @@ export interface FakeLlmOptions {
   strict?: boolean;
   cassette?: Cassette;
   cassetteOnly?: boolean;
+  basePath?: string;
+}
+
+const BASE_PATH_MAX = 128;
+const BASE_PATH_PATTERN = /^(\/[A-Za-z0-9._~-]+)+$/;
+const DOT_SEGMENT = /(^|\/)\.\.?(\/|$)/;
+
+function validBasePath(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    value.length <= BASE_PATH_MAX &&
+    BASE_PATH_PATTERN.test(value) &&
+    !DOT_SEGMENT.test(value)
+  );
 }
 
 export interface FakeLlm {
@@ -77,6 +91,9 @@ export interface FakeLlm {
 }
 
 export async function startFakeLlm(opts: FakeLlmOptions = {}): Promise<FakeLlm> {
+  if (opts.basePath !== undefined && !validBasePath(opts.basePath)) {
+    throw new Error("fake_llm_bad_base_path");
+  }
   const server = await startFakeServer(opts);
   return {
     origin: server.origin,

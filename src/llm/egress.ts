@@ -22,6 +22,7 @@ import type {
 import type { TenantContext, TenantPool } from "../tenancy/index.ts";
 import type { AdapterTable } from "./adapters.ts";
 import { LlmError } from "./errors.ts";
+import { isValidBasePath } from "./providers.ts";
 import type { LlmProviderRecord } from "./providers.ts";
 import { invokeLlmRequest } from "./request.ts";
 import type { BuiltRequest, LlmEvent, LlmProvider, LlmRequest } from "./types.ts";
@@ -105,6 +106,13 @@ export async function prepareCall(deps: LlmCallDeps, input: LlmCallInput): Promi
     throw new LlmError("LLM_PROVIDER_REFUSED", "llm provider is refused", { reason: "disabled" });
   }
 
+  if (provider.basePath !== undefined && !isValidBasePath(provider.basePath)) {
+    throw new LlmError("LLM_REQUEST_INVALID", "llm request is invalid", {
+      field: "basePath",
+      reason: "bad_value",
+    });
+  }
+
   const adapter = Object.hasOwn(deps.adapters, provider.kind)
     ? deps.adapters[provider.kind]
     : undefined;
@@ -124,7 +132,11 @@ export async function prepareCall(deps: LlmCallDeps, input: LlmCallInput): Promi
     });
   }
 
-  const built = adapter.build(input.request);
+  const adapted = adapter.build(input.request);
+  const built: BuiltRequest =
+    provider.basePath === undefined
+      ? adapted
+      : { ...adapted, path: provider.basePath + adapted.path };
   const digest = bodyDigest(built.body);
   const egress: Egress = {
     method: "POST",

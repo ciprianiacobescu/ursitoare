@@ -75,6 +75,7 @@ const VIEW_PROPERTIES = {
   origin: { type: "string" },
   local: { type: "boolean" },
   region: { type: "string" },
+  basePath: { type: "string" },
   state: { type: "string", enum: ["active", "disabled"] },
   noKeyNeeded: { type: "boolean" },
   registeredBy: { type: "string" },
@@ -85,7 +86,7 @@ const VIEW_PROPERTIES = {
 const VIEW_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: Object.keys(VIEW_PROPERTIES),
+  required: Object.keys(VIEW_PROPERTIES).filter((name) => name !== "basePath"),
   properties: VIEW_PROPERTIES,
 };
 
@@ -99,6 +100,7 @@ const REGISTER_BODY = {
     origin: { type: "string", minLength: 1, maxLength: 2048 },
     local: { type: "boolean" },
     region: { type: "string", minLength: 1, maxLength: 32 },
+    basePath: { type: "string", minLength: 1, maxLength: 128 },
     noKeyNeeded: { type: "boolean" },
   },
 };
@@ -259,6 +261,7 @@ export function registerLlmProviderRoutes(server: FastifyInstance, deps: LlmProv
         kind: body.kind,
         origin: body.origin,
         region: body.region,
+        ...(body.basePath === undefined ? {} : { basePath: body.basePath }),
         ...(body.local === undefined ? {} : { local: body.local }),
         ...(body.noKeyNeeded === undefined ? {} : { noKeyNeeded: body.noKeyNeeded }),
       };
