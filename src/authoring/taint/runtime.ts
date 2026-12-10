@@ -96,11 +96,11 @@ export function producedTaint(node: unknown, input: Taint, catalogue: Catalogue)
       return produced(output, [], output);
     }
     case "llm.decide": {
-      const outcomes = isRecord(node) ? node.outcomes : undefined;
-      if (!Array.isArray(outcomes) || outcomes.length === 0) {
-        return produced(input, [["outcome", NO_TAINT]], NO_TAINT);
-      }
-      return produced(input, [["outcome", EXTRACTED]], EXTRACTED);
+      return produced(joinTaint(input, EXTRACTED), [["outcome", EXTRACTED]], EXTRACTED);
+    }
+    case "llm.generate": {
+      const output = joinTaint(input, EXTRACTED);
+      return produced(output, [], output);
     }
     case "agent": {
       const tools = isRecord(node) ? node.tools : undefined;
@@ -128,7 +128,6 @@ export function producedTaint(node: unknown, input: Taint, catalogue: Catalogue)
       return produced(output, [], output);
     }
     case "code":
-    case "llm.generate":
     case "human.approval":
     case "human.form":
     case "switch":

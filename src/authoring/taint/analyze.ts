@@ -37,6 +37,7 @@ export interface TaintAnalysis {
 }
 
 const UNTRUSTED: Taint = Object.freeze(["untrusted"] as const);
+const EXTRACTED: Taint = Object.freeze(["extracted"] as const);
 
 interface Occurrence {
   path: string;
@@ -107,7 +108,7 @@ function producedOf(id: string, state: State, node: unknown): ProducedTaint {
   const kind = kindOf(node);
   let outcome: Taint;
   if (kind === "llm.decide") {
-    outcome = state.fields.get("outcome") ?? NO_TAINT;
+    outcome = EXTRACTED;
   } else if (kind === "human.approval") {
     outcome = NO_TAINT;
   } else {
