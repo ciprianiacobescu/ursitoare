@@ -17,7 +17,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-004 | answered | none | verdict | Criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials): accept as |
 | Q-005 | answered | none | verdict | Criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches): accept as satisfie |
 | Q-006 | answered | none | verdict | Criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags): accept as satisfie |
-| Q-007 | open | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
+| Q-007 | answered | none | verdict | Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table |
 | Q-008 | open | none | verdict | Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-12d61944: UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-bf7d662a: UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table |
@@ -210,7 +210,8 @@ accept The criterion is satisfied. The alias panel Model alias <name> holds the 
 
 ## Q-007: Hold H-170a9bd0: UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -280,6 +281,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_f2e88092.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. Criterion C-f2e88092 is not a browser criterion: its scenario is that rows A1 to A7 of the unit's test-plan.md run, and that plan states its rows are Node tests with no DOM. The functions it covers, parseModelAlias, modelBody, moveBody, parseMoveResult, moveText, moveLines, aliasRows and versionDraft, are pure helpers in web/src/llm/models.ts with no page of their own. The unit's Node test file for models holds one test per row, each named with this criterion's id, and the judge already passed the criterion with a discriminating test. The browser behaviour that builds on these helpers is covered by the four browser criteria and their own tests. An end-to-end test adds nothing here, and the generated one could not even be collected because of a harness import error.
 ---
 
 ## Q-008: Hold H-88d22bc6: UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table
