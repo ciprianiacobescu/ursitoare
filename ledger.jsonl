@@ -341,3 +341,4 @@
 {"at":"2026-12-10T08:08:43Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"4501f3696d6a23496db6506aba770eb0898f4995","status":"pass","type":"unit.postcheck","unit":"openspec:add-trifecta-gate"}
 {"at":"2026-12-10T08:08:43Z","revision":"4501f3696d6a23496db6506aba770eb0898f4995","type":"unit.integrated","unit":"openspec:add-trifecta-gate"}
 {"at":"2026-12-10T08:08:43Z","attempt":1,"cost_usd":2.392889,"runs":2,"type":"plan.charged","unit":"openspec:add-trifecta-gate"}
+{"at":"2026-12-10T08:11:11Z","branch":"l4/archive/openspec/add-trifecta-gate","head":"2dd791e28c775cf8d98a63c0b3fe38e6262aaf01","type":"unit.branch_deleted","unit":"openspec:add-trifecta-gate"}
