@@ -1,0 +1,197 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web/src/llm/models.ts",
+      "add-llm-base-path/specs/llm-provider-region/spec.md",
+      "src",
+      "web/src/llm/pages.ts",
+      "node:assert/strict",
+      "web/src/llm/models.test.ts",
+      "web/src/llm/region.test.ts",
+      "web/src/llm/providers.ts",
+      "web/src/llm/alias-calls.test.ts",
+      "web/src/llm/messages.ts",
+      "web/src/llm/alias-pages.test.ts",
+      "web/src/llm/alias-sources.test.ts",
+      "e2e/test_m9_llm_aliases.py",
+      "e2e",
+      "web/src/llm/AliasesSection.tsx",
+      "**/AliasesSection.tsx",
+      "**/pages.ts",
+      "**/providers.ts",
+      "**/messages.ts",
+      "**/ModelsPage.tsx",
+      "**/ProviderPanel.tsx",
+      "**/common.ts",
+      "**/?alias=<name>",
+      "**/?alias=",
+      "**/models.ts",
+      "**/[",
+      "**/index.ts",
+      "module add-llm-base-path",
+      "module e2e",
+      "module node:assert",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m9_llm_aliases.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-models/.l4/ledger/r-20261210T1750Z-265a.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-models/.l4/ledger/r-20261210T1755Z-ca55.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-models/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-models/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "web/src/llm/AliasesSection.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ModelsPage.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ProviderPanel.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/alias-calls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/alias-pages.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/alias-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/messages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/models.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/models.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/pages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/providers.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/region.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: web/src/llm/AliasesSection.tsx, web/src/llm/ModelsPage.tsx, web/src/llm/ProviderPanel.tsx, web/src/llm/messages.ts, web/src/llm/models.ts and 2 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "web/src/llm/AliasesSection.tsx",
+      "web/src/llm/ModelsPage.tsx",
+      "web/src/llm/ProviderPanel.tsx",
+      "web/src/llm/messages.ts",
+      "web/src/llm/models.ts",
+      "web/src/llm/pages.ts",
+      "web/src/llm/providers.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": false,
+    "summary": {
+      "total": 4296,
+      "passed": 4295,
+      "failed": 1,
+      "errored": 0,
+      "skipped": 0,
+      "new": 27,
+      "new_passed": 27,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
