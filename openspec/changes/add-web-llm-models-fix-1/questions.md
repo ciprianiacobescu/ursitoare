@@ -19,6 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 ## Q-001: Update stale e2e test for the two-table Models page
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The failing test e2e/test_l4_c_3f0f69a0.py is a harness-generated frozen test of the base unit (add-web-llm-admin, criterion C-3f0f69a0). Its step 2 asserts for edit_profile alone one visible table (strict get_by_role("table")), zero textboxes and zero comboboxes. This unit's spec (specs/web-llm/spec.md line 36) requires, with edit_profile, the table "Model alias list" and the form "Add model alias" with text fields and a Provider select, so no production-code change can make both hold. design.md § Frozen tests claims no frozen test changes and that U70's browser tests stay byte-equal, which this failure shows is wrong. Resolving it means a person editing another unit's frozen test (or re-scoping the spec); an answer cannot name a frozen path and no clarifier suggestion is attached to accept, so only a person can decide which of the two implementer options (or another) to commit.
 - **Blocking tasks:** 1.1
 - **Kind:** ambiguous
 - **Asked:** 2026-12-10T20:19Z by claude-sonnet, run r-20261210T1755Z-ca55, task 1.1
