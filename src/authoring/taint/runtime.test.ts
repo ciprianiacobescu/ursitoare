@@ -301,8 +301,8 @@ test("C-88707743 Static results equal the shared rule over the corpus", () => {
     documents.push({ name, flow: loadTestFlow(name) });
   }
 
-  assert.equal(documents.length, 157, "document count");
-  assert.deepEqual(parsedByGroup, { invalid: 112, valid: 29, warnings: 13 }, "parsed cases per group");
+  assert.equal(documents.length, 158, "document count");
+  assert.deepEqual(parsedByGroup, { invalid: 113, valid: 29, warnings: 13 }, "parsed cases per group");
   assert.deepEqual(
     [...unparsed].sort(),
     ["invalid/l1-parse-custom-tag", "invalid/l1-parse-duplicate-key", "invalid/l1-parse-invalid-yaml"],
@@ -327,12 +327,37 @@ test("C-88707743 Static results equal the shared rule over the corpus", () => {
       assert.deepEqual(produced.output, staticNode.output, `${document.name}: node ${id}: output`);
       assert.deepEqual(produced.fields, staticNode.fields, `${document.name}: node ${id}: fields`);
       const kind = kindOf(node);
-      const expectedOutcome: Taint = kind === "llm.decide" || kind === "human.approval" ? N : staticNode.output;
+      const expectedOutcome: Taint =
+        kind === "llm.decide"
+          ? (staticNode.fields["outcome"] ?? N)
+          : kind === "human.approval"
+            ? N
+            : staticNode.output;
       assert.deepEqual(produced.outcome, expectedOutcome, `${document.name}: node ${id}: outcome`);
+      if (kind === "llm.decide") {
+        assert.deepEqual(produced.outcome, ["extracted"], `${document.name}: node ${id}: decide outcome is extracted`);
+      }
     }
   }
 
-  assert.equal(nodeCount, 631, "node count");
+  assert.equal(nodeCount, 633, "node count");
+});
+
+test("C-88707743 Static results equal the shared rule over the corpus with the abstain case", () => {
+  const catalogue = caseCatalogue();
+  const found = flowCases("invalid").find((c) => c.name === "l2-decide-abstain-unknown");
+  assert.ok(found, "the abstain case exists");
+  const flow = parseCatalogueFlow(found.text, "invalid/l2-decide-abstain-unknown");
+  const analysis = analyzeTaint(flow, catalogue);
+  const flowNodes = flow.nodes as unknown as Record<string, unknown>;
+  assert.deepEqual(Object.keys(analysis.nodes).sort(), ["classify", "done"]);
+  const classify = analysis.nodes["classify"];
+  assert.ok(classify, "classify analysis");
+  const produced = producedTaint(flowNodes["classify"], classify.input, catalogue);
+  assert.deepEqual(produced.output, classify.output);
+  assert.deepEqual(produced.fields, classify.fields);
+  assert.deepEqual(classify.fields["outcome"], ["extracted"], "static outcome of the decide");
+  assert.deepEqual(produced.outcome, ["extracted"]);
 });
 
 test("C-5d24d025 analyzeTaint and the shared rules agree on the RF-1 nodes", () => {
@@ -356,7 +381,12 @@ test("C-5d24d025 analyzeTaint and the shared rules agree on the RF-1 nodes", () 
       return {
         output: node.output,
         fields: node.fields,
-        outcome: kind === "llm.decide" || kind === "human.approval" ? N : node.output,
+        outcome:
+          kind === "llm.decide"
+            ? (node.fields["outcome"] ?? N)
+            : kind === "human.approval"
+              ? N
+              : node.output,
       };
     };
 
@@ -382,6 +412,9 @@ test("C-5d24d025 analyzeTaint and the shared rules agree on the RF-1 nodes", () 
   }
 
   assert.equal(total, 30, "RF-1 node total");
+
+  const core = analyzeTaint(loadTestFlow("rf-1-core"), catalogue);
+  assert.deepEqual(core.nodes["classify"]?.fields["outcome"], ["extracted"], "rf-1-core classify outcome");
 
   const intake = analyzeTaint(loadTestFlow("rf-1-invoice-intake"), catalogue);
   assert.deepEqual(intake.nodes["pay"]?.input, ["extracted"], "rf-1-invoice-intake pay input");

@@ -109,7 +109,7 @@ test("C-a609469d non-object documents fail in L1", () => {
 
 test("C-7dd08673 each invalid case yields exactly its codes", () => {
   const all = cases("invalid");
-  assert.equal(all.length, 115);
+  assert.equal(all.length, 116);
   const seen = new Set<string>();
   for (const c of all) {
     const r = checkText(c.text, c.format, caseCatalogue());
