@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | none | verdict | Criterion C-71680526 (web-llm › A UI-only admin registers a provider, stores its key and reaches Profiles › An admin of an empty tenant registers a provider and stores its key in the browser): accept |
 | Q-003 | answered | none | verdict | Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied? |
 | Q-004 | answered | none | verdict | Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API |
-| Q-005 | open | none | verdict | Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table |
+| Q-005 | answered | none | verdict | Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-e135ee7c: UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -139,7 +139,8 @@ accept The finding is waived. registerProvider takes no provider id: its signatu
 
 ## Q-005: Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -301,6 +302,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_71680526.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The unit can go on. The generated test failed for its own defects, not because of the code. Its mocked /api/v1/me answer is a flat object with id, username and capabilities, but the kit's parseMe requires user and tenant records and a csrfToken string, so the session state is failed, modelsAccess is never computed, canManage stays false and ProvidersSection renders no register form, which is exactly the element the test could not find. Its mocked list page also uses nextCursor where parseCursorPage reads next_cursor, so the list read would be INVALID_RESPONSE as well. The committed test test_empty_tenant_registers_a_provider_and_stores_its_key mocks /me with the real shape, follows Browser 1 of the plan and passed in the e2e gate, so the criterion has a working end-to-end test.
 ---
 
 ## Q-006: Hold H-e135ee7c: UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table
