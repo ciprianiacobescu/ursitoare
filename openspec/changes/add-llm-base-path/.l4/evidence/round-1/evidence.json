@@ -1,0 +1,341 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/gateway/client.ts:141-153",
+      "src/gateway/client.ts",
+      "<proxyUrl>/<serviceId><path>",
+      "body/basePath",
+      "test/support/fake-llm/index.ts",
+      "src",
+      "src/llm/confirm.ts",
+      "src/audit/event.ts",
+      "test/support/stack/real-provider.ts",
+      "src/llm/provider-schema.db.test.ts",
+      "src/main.llm-providers.test.ts",
+      "test/support/stack/reset-template.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "src/main.runs.test.ts",
+      "src/db/prepare.test.ts",
+      "src/llm/providers.ts",
+      "src/llm/index.ts",
+      "src/api/index.ts",
+      "src/main.ts",
+      "docs/api/openapi.json",
+      "test/support",
+      "src/llm/provider-region.ts",
+      "src/api/provider-region-route.ts",
+      "src/llm/provider-base-path-schema.db.test.ts",
+      "src/db/migrations/0645_llm_provider_settings.sql",
+      "test/support/stack/real-provider-base-path.test.ts",
+      "src/llm/provider-base-path.db.test.ts",
+      "src/api/llm-provider-base-path.db.test.ts",
+      "src/api/llm-provider-routes.ts",
+      "src/llm/base-path-prepare.db.test.ts",
+      "src/llm/base-path-send.db.test.ts",
+      "test/support/fake-llm/server.ts",
+      "src/llm/egress.ts",
+      "src/llm/provider-region.db.test.ts",
+      "src/api/provider-region-route.db.test.ts",
+      "src/main.provider-region.test.ts",
+      "specs/llm-provider-region/spec.md",
+      "**/server.ts",
+      "**/egress.ts",
+      "**/[",
+      "**/index.ts",
+      "module <proxyUrl>",
+      "module api",
+      "module audit",
+      "module body",
+      "module db",
+      "module docs",
+      "module gateway",
+      "module llm",
+      "module main",
+      "module main.conventions.test",
+      "module main.llm-providers.test",
+      "module main.provider-region.test",
+      "module main.runs.test",
+      "module specs",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/api/openapi.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-base-path/.l4/ledger/r-20261210T0811Z-51ea.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-base-path/.l4/ledger/r-20261210T0903Z-8d10.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-base-path/.l4/ledger/r-20261210T1125Z-54e0.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-base-path/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-base-path/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/index.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/llm-provider-base-path.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/llm-provider-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/people-openapi.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/provider-region-route.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/provider-region-route.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/db/migrations/0645_llm_provider_settings.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/base-path-prepare.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/base-path-send.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/egress.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/index.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/provider-base-path-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/provider-base-path.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/provider-region.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/llm/provider-region.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/provider-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/llm/providers.ts",
+        "module": "llm",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.conventions.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.provider-region.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/index.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/server.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/real-provider-base-path.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/real-provider.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/index.ts, src/api/llm-provider-routes.ts, src/api/provider-region-route.ts, src/llm/egress.ts, src/llm/index.ts and 6 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/index.ts",
+      "src/api/llm-provider-routes.ts",
+      "src/api/provider-region-route.ts",
+      "src/llm/egress.ts",
+      "src/llm/index.ts",
+      "src/llm/provider-region.ts",
+      "src/llm/providers.ts",
+      "src/main.ts",
+      "test/support/fake-llm/index.ts",
+      "test/support/fake-llm/server.ts",
+      "test/support/stack/real-provider.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4245,
+      "passed": 4245,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 27,
+      "new_passed": 27,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
