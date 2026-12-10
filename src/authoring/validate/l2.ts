@@ -154,6 +154,16 @@ export function checkL2(doc: unknown, catalogue: Catalogue, s: Sink): void {
             s.err("L2", "L2_DECIDE_CASE_EXTRA", id, nodePath(id, `/cases/${escapePointer(key)}`), `case "${key}" is not one of the outcomes (${outcomes.join(", ")})`);
           }
         }
+        const abstain = node.abstain_outcome;
+        if (typeof abstain === "string" && !outcomes.includes(abstain)) {
+          s.err(
+            "L2",
+            "L2_DECIDE_ABSTAIN_UNKNOWN",
+            id,
+            nodePath(id, "/abstain_outcome"),
+            `abstain_outcome "${abstain}" is not one of the outcomes (${outcomes.join(", ")})`,
+          );
+        }
         break;
       }
       case "agent": {

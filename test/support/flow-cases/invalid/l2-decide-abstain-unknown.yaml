@@ -1,0 +1,29 @@
+# expect: L2_DECIDE_ABSTAIN_UNKNOWN
+# note: abstain_outcome 'spam' is not an outcome
+ursitoare: "0.1"
+flow: fixture
+version: 1.0.0
+inputs:
+  type: object
+  properties:
+    text:
+      type: string
+  required:
+    - text
+start: classify
+nodes:
+  classify:
+    kind: llm.decide
+    input:
+      text: ${{ inputs.text }}
+    instructions: Is this urgent?
+    outcomes:
+      - urgent
+      - routine
+    cases:
+      urgent: done
+      routine: done
+    abstain_outcome: spam
+  done:
+    kind: end
+    status: completed

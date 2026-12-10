@@ -64,7 +64,7 @@ test("C-40b66881 the L1 schema checks the node budget and abstain fields", () =>
     },
     {
       name: "L7 accepts budget and abstain_outcome",
-      patch: { abstain_outcome: "x", budget: { max_cost_micros: 0 } },
+      patch: { abstain_outcome: "auto_approve", budget: { max_cost_micros: 0 } },
       errors: [],
     },
   ];

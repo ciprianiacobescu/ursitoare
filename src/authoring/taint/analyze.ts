@@ -105,10 +105,18 @@ const UNRESOLVED: ResolvedReference = { taint: UNTRUSTED, resolved: false };
 
 function producedOf(id: string, state: State, node: unknown): ProducedTaint {
   const kind = kindOf(node);
+  let outcome: Taint;
+  if (kind === "llm.decide") {
+    outcome = state.fields.get("outcome") ?? NO_TAINT;
+  } else if (kind === "human.approval") {
+    outcome = NO_TAINT;
+  } else {
+    outcome = state.output;
+  }
   return {
     output: state.output,
     fields: Object.fromEntries(state.fields),
-    outcome: kind === "llm.decide" || kind === "human.approval" ? NO_TAINT : state.output,
+    outcome,
   };
 }
 

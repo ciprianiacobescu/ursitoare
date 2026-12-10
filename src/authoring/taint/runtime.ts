@@ -18,6 +18,7 @@ export interface HookTaintScope {
 }
 
 const UNTRUSTED: Taint = Object.freeze(["untrusted"] as const);
+const EXTRACTED: Taint = Object.freeze(["extracted"] as const);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -94,8 +95,13 @@ export function producedTaint(node: unknown, input: Taint, catalogue: Catalogue)
       const output = relabelExtract(input);
       return produced(output, [], output);
     }
-    case "llm.decide":
-      return produced(input, [["outcome", NO_TAINT]], NO_TAINT);
+    case "llm.decide": {
+      const outcomes = isRecord(node) ? node.outcomes : undefined;
+      if (!Array.isArray(outcomes) || outcomes.length === 0) {
+        return produced(input, [["outcome", NO_TAINT]], NO_TAINT);
+      }
+      return produced(input, [["outcome", EXTRACTED]], EXTRACTED);
+    }
     case "agent": {
       const tools = isRecord(node) ? node.tools : undefined;
       let untrusted = !Array.isArray(tools);

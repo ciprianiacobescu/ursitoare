@@ -284,6 +284,14 @@ A cases key is not an outcome.
 
 Fix: Remove cases keys that are not outcomes.
 
+### L2_DECIDE_ABSTAIN_UNKNOWN
+
+L2 error
+
+The abstain outcome is not one of the outcomes.
+
+Fix: Name one of the outcomes in abstain_outcome, or remove the field.
+
 ### L3_REF_UNKNOWN_NODE
 
 L3 error
