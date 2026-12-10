@@ -2,6 +2,7 @@ import { useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { browserSession } from "../auth/browser-session.ts";
+import { ConfirmDialog } from "../kit/ConfirmDialog.tsx";
 import { Field } from "../kit/data/Field.tsx";
 import { Form } from "../kit/data/Form.tsx";
 import { FORM_ERROR_KEY } from "../kit/data/form-errors.ts";
@@ -11,10 +12,13 @@ import { actionState } from "../tools/pages.ts";
 import type { ActionPhase } from "../tools/pages.ts";
 import { LLM_NAMES, llmErrorMessage } from "./messages.ts";
 import {
+  changeProviderRegion,
   keyAction,
   keyBody,
   keyDetail,
   keyText,
+  regionBody,
+  regionResultText,
   rotateBody,
   rotateProviderKey,
   storeProviderKey,
@@ -36,6 +40,10 @@ export function ProviderPanel(props: {
   const [headerName, setHeaderName] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [action, setAction] = useState<ActionPhase>({ phase: "idle" });
+  const [newRegion, setNewRegion] = useState("");
+  const [regionErrors, setRegionErrors] = useState<FormErrors>({});
+  const [regionOpen, setRegionOpen] = useState(false);
+  const [regionLines, setRegionLines] = useState<readonly string[]>([]);
 
   const current = keyAction(provider);
   const actionView = actionState(action);
@@ -53,6 +61,46 @@ export function ProviderPanel(props: {
   const fail = (error: unknown): void => {
     setErrors({ [FORM_ERROR_KEY]: llmErrorMessage(error) });
     setAction({ phase: "idle" });
+  };
+
+  const askRegion = (): void => {
+    if (busy) return;
+    const checked = regionBody(newRegion);
+    if (!checked.ok) {
+      setRegionErrors({ newRegion: checked.message });
+      return;
+    }
+    setRegionErrors({});
+    setRegionOpen(true);
+  };
+
+  const changeRegion = (): void => {
+    setRegionOpen(false);
+    if (busy) return;
+    const checked = regionBody(newRegion);
+    if (!checked.ok) {
+      setRegionErrors({ newRegion: checked.message });
+      return;
+    }
+    setRegionErrors({});
+    setAction({ phase: "busy" });
+    void (async () => {
+      try {
+        const result = await changeProviderRegion(
+          browserSession.api,
+          provider.id,
+          checked.body,
+          crypto.randomUUID(),
+        );
+        const text = regionResultText(result);
+        setRegionLines(text.lines);
+        setAction({ phase: "done", text: text.summary });
+        onChanged();
+      } catch (error) {
+        setRegionErrors({ [FORM_ERROR_KEY]: llmErrorMessage(error) });
+        setAction({ phase: "idle" });
+      }
+    })();
   };
 
   const submit = (): void => {
@@ -75,6 +123,7 @@ export function ProviderPanel(props: {
             checked.body,
             crypto.randomUUID(),
           );
+          setRegionLines([]);
           setAction({ phase: "done", text: label("keyDone") });
           onChanged();
         } catch (error) {
@@ -98,6 +147,7 @@ export function ProviderPanel(props: {
           rotated.body,
           crypto.randomUUID(),
         );
+        setRegionLines([]);
         setAction({ phase: "done", text: label("keyRotated") });
         onChanged();
       } catch (error) {
@@ -159,9 +209,53 @@ export function ProviderPanel(props: {
           </Field>
         </Form>
       ) : null}
+      {canManage ? (
+        <Form
+          label={label("regionForm")}
+          submitLabel={label("changeRegion")}
+          fields={["newRegion"]}
+          errors={regionErrors}
+          busy={busy}
+          onSubmit={askRegion}
+        >
+          <Field
+            idPrefix={idPrefix}
+            name="newRegion"
+            label={label("newRegion")}
+            error={regionErrors["newRegion"] ?? null}
+          >
+            {(control) => (
+              <input
+                {...control}
+                className="ui-input"
+                type="text"
+                value={newRegion}
+                onChange={(event) => setNewRegion(event.target.value)}
+              />
+            )}
+          </Field>
+        </Form>
+      ) : null}
       {actionView.status === null ? null : (
         <p role={actionView.status.role}>{actionView.status.text}</p>
       )}
+      {regionLines.length === 0 ? null : (
+        <ul aria-label={label("affected")}>
+          {regionLines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      )}
+      {canManage ? (
+        <ConfirmDialog
+          open={regionOpen}
+          title={`${label("changeRegion")} of ${provider.id}`}
+          description={label("regionNote")}
+          action={LLM_NAMES["regionApply"] ?? "Apply region change"}
+          onConfirm={changeRegion}
+          onCancel={() => setRegionOpen(false)}
+        />
+      ) : null}
     </Section>
   );
 }
