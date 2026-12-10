@@ -1,6 +1,5 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import type { Api } from "../admin/shared.ts";
+import { int, isRecord, loadAll, member, str } from "./common.ts";
 
 export type ProviderKind = "anthropic" | "openai_responses" | "openai_chat" | "ollama";
 
@@ -38,14 +37,120 @@ export interface KeyDraft {
   headerName: string;
 }
 
-export function parseProvider(_raw: unknown): ProviderView | null {
-  throw new Error("not implemented");
+const PROVIDER_ID = /^[a-z][a-z0-9_]{0,31}$/;
+const REGION = /^[a-z][a-z0-9-]{0,31}$/;
+const BASE_PATH = /^(?:\/[A-Za-z0-9._~-]+)+$/;
+const CREDENTIAL_ID = /^[A-Za-z0-9_-]{1,128}$/;
+const HEADER_NAME = /^[A-Za-z0-9-]{1,64}$/;
+const ORIGIN = /^https?:\/\/\S+$/;
+const MAX_ORIGIN_LENGTH = 2048;
+const MAX_BASE_PATH_LENGTH = 128;
+const MAX_KEY_VERSION = 2147483647;
+
+const ID_MESSAGE =
+  "Use 1 to 32 characters: lower-case letters, digits and underscores, starting with a letter.";
+const KIND_MESSAGE = "Choose a kind.";
+const ORIGIN_MESSAGE = "Enter an origin such as https://api.example.com.";
+const BASE_PATH_MESSAGE = "Enter a path such as /api, without a trailing slash or a . or .. segment.";
+const REGION_MESSAGE =
+  "Enter a region of 1 to 32 characters: lower-case letters, digits and hyphens, starting with a letter.";
+
+function isKind(v: unknown): v is ProviderKind {
+  return v === "anthropic" || v === "openai_responses" || v === "openai_chat" || v === "ollama";
+}
+
+function isAuthScheme(v: unknown): v is "API_KEY_HEADER" | "BEARER_TOKEN" {
+  return v === "API_KEY_HEADER" || v === "BEARER_TOKEN";
+}
+
+function validBasePath(v: unknown): v is string {
+  if (typeof v !== "string" || v.length < 1 || v.length > MAX_BASE_PATH_LENGTH) return false;
+  if (!BASE_PATH.test(v)) return false;
+  for (const segment of v.split("/")) {
+    if (segment === "." || segment === "..") return false;
+  }
+  return true;
+}
+
+function parseCredential(raw: unknown): ProviderView["credential"] {
+  if (!isRecord(raw)) return null;
+  const id = str(member(raw, "id"), 1, 128);
+  if (id === null || !CREDENTIAL_ID.test(id)) return null;
+  const authScheme = member(raw, "authScheme");
+  if (!isAuthScheme(authScheme)) return null;
+  const givenHeader = member(raw, "headerName");
+  let headerName: string | null;
+  if (givenHeader === null) {
+    headerName = null;
+  } else if (typeof givenHeader === "string" && HEADER_NAME.test(givenHeader)) {
+    headerName = givenHeader;
+  } else {
+    return null;
+  }
+  const keyVersion = int(member(raw, "keyVersion"), 1, MAX_KEY_VERSION);
+  if (keyVersion === null) return null;
+  return { id, authScheme, headerName, keyVersion };
+}
+
+export function parseProvider(raw: unknown): ProviderView | null {
+  if (!isRecord(raw)) return null;
+  const id = str(member(raw, "id"), 1, 32);
+  if (id === null || !PROVIDER_ID.test(id)) return null;
+  const kind = member(raw, "kind");
+  if (!isKind(kind)) return null;
+  const origin = str(member(raw, "origin"), 1, MAX_ORIGIN_LENGTH);
+  if (origin === null) return null;
+  for (let index = 0; index < origin.length; index += 1) {
+    const code = origin.charCodeAt(index);
+    if (code < 0x20 || code > 0x7e) return null;
+  }
+  const givenBasePath = member(raw, "basePath");
+  let basePath: string | null;
+  if (givenBasePath === undefined || givenBasePath === null) {
+    basePath = null;
+  } else if (validBasePath(givenBasePath)) {
+    basePath = givenBasePath;
+  } else {
+    return null;
+  }
+  const local = member(raw, "local");
+  if (typeof local !== "boolean") return null;
+  const noKeyNeeded = member(raw, "noKeyNeeded");
+  if (typeof noKeyNeeded !== "boolean") return null;
+  const region = str(member(raw, "region"), 1, 32);
+  if (region === null || !REGION.test(region)) return null;
+  const state = member(raw, "state");
+  if (state !== "active" && state !== "disabled") return null;
+  const givenCredential = member(raw, "credential");
+  let credential: ProviderView["credential"];
+  if (givenCredential === null) {
+    credential = null;
+  } else {
+    credential = parseCredential(givenCredential);
+    if (credential === null) return null;
+  }
+  return { id, kind, origin, basePath, local, region, state, noKeyNeeded, credential };
 }
 
 export function providerBody(
-  _d: ProviderDraft,
+  d: ProviderDraft,
 ): { ok: true; body: unknown } | { ok: false; field: string; message: string } {
-  throw new Error("not implemented");
+  if (!PROVIDER_ID.test(d.id)) return { ok: false, field: "id", message: ID_MESSAGE };
+  if (!isKind(d.kind)) return { ok: false, field: "kind", message: KIND_MESSAGE };
+  const origin = d.origin.trim();
+  if (origin.length < 1 || origin.length > MAX_ORIGIN_LENGTH || !ORIGIN.test(origin)) {
+    return { ok: false, field: "origin", message: ORIGIN_MESSAGE };
+  }
+  const basePath = d.basePath;
+  if (basePath !== "" && !validBasePath(basePath)) {
+    return { ok: false, field: "basePath", message: BASE_PATH_MESSAGE };
+  }
+  if (!REGION.test(d.region)) return { ok: false, field: "region", message: REGION_MESSAGE };
+  const body: Record<string, unknown> = { id: d.id, kind: d.kind, origin, region: d.region };
+  if (basePath !== "") body["basePath"] = basePath;
+  if (d.local) body["local"] = true;
+  if (d.kind === "ollama" && d.noKeyNeeded) body["noKeyNeeded"] = true;
+  return { ok: true, body };
 }
 
 export function keyBody(
@@ -80,10 +185,10 @@ export function providerRows(
 }
 
 export async function loadProviders(
-  _api: Api<"get">,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  signal?: AbortSignal,
 ): Promise<readonly ProviderView[]> {
-  throw new Error("not implemented");
+  return loadAll(api, "/llm-providers", parseProvider, "provider list", signal);
 }
 
 export async function registerProvider(

@@ -6,7 +6,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 2. Providers
 
-- [ ] 2.1 Write `web/src/llm/providers.test.ts` ("A provider view is read strictly and the list is paged" (`C-9ae405d3`), rows P1 to P4; "A provider form becomes the body and each bad field is named" (`C-d178bbb8`), rows B1 to B4) first, then fill the helpers of `web/src/llm/common.ts` and implement `parseProvider`, `providerBody` and `loadProviders` in `web/src/llm/providers.ts`; the other names of the file stay stubs; run `pnpm run test web/src/llm/providers.test.ts`
+- [x] 2.1 Write `web/src/llm/providers.test.ts` ("A provider view is read strictly and the list is paged" (`C-9ae405d3`), rows P1 to P4; "A provider form becomes the body and each bad field is named" (`C-d178bbb8`), rows B1 to B4) first, then fill the helpers of `web/src/llm/common.ts` and implement `parseProvider`, `providerBody` and `loadProviders` in `web/src/llm/providers.ts`; the other names of the file stay stubs; run `pnpm run test web/src/llm/providers.test.ts`
 - [ ] 2.2 Write `web/src/llm/keys.test.ts` ("A key body follows the kind and the key texts follow the credential" (`C-fca2f8ef`), rows K1 to K4) first, then implement `keyBody`, `rotateBody`, `keyAction`, `keyText`, `keyDetail` and `providerRows`; run `pnpm run test web/src/llm/keys.test.ts`
 
 ## 3. Calls and messages
