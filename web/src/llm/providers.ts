@@ -3,7 +3,12 @@ import { checkKey, int, invalid, isRecord, loadAll, member, str } from "./common
 
 export type ProviderKind = "anthropic" | "openai_responses" | "openai_chat" | "ollama";
 
-export const PROVIDER_KINDS: readonly ProviderKind[] = [];
+export const PROVIDER_KINDS: readonly ProviderKind[] = [
+  "anthropic",
+  "openai_responses",
+  "openai_chat",
+  "ollama",
+];
 
 export interface ProviderView {
   id: string;
