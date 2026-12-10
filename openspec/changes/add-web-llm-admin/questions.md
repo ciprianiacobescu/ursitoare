@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-6e420a59 (web-llm › A key stays write-only whatever the answer › A failed key submit leaves nothing behind): accept as satisfied? |
 | Q-004 | answered | none | verdict | Finding F-253e3ec8: registerProvider does not reject a bad provider id before calling the API |
 | Q-005 | answered | none | verdict | Hold H-a59bf928: UI criterion C-71680526 has no end-to-end test; see the generated UI tests table |
-| Q-006 | open | none | verdict | Hold H-e135ee7c: UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table |
+| Q-006 | answered | none | verdict | Hold H-e135ee7c: UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -307,7 +307,8 @@ accept The unit can go on. The generated test failed for its own defects, not be
 
 ## Q-006: Hold H-e135ee7c: UI criterion C-6e420a59 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -421,3 +422,4 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_6e420a59.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The unit can go on. The generated test signed in for real and chose the user whose seed record lists edit_profile among its capabilities, but the fake stack's /seed answer gives each user only username, password, displayName and tenantName, so the lookup fell back to the first user, alice. Alice is in ursitoare-authors, mapped to the author role, which the policies grant edit_profile but not manage_credentials, so the page correctly showed the provider table and no register form, as the spec requires without manage_credentials, and the test's locator for a form with text inputs found nothing. Its 503 mock would also have failed later: it used vault_not_configured as the error code instead of EGRESS_UNAVAILABLE with that reason, which llmErrorMessage does not map to the expected text. The committed test test_a_failed_key_submit_leaves_nothing_behind mocks the answers as the plan says, follows Browser 3 and passed in the e2e gate.
