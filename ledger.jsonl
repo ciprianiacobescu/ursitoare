@@ -344,3 +344,5 @@
 {"at":"2026-12-10T08:11:11Z","branch":"l4/archive/openspec/add-trifecta-gate","head":"2dd791e28c775cf8d98a63c0b3fe38e6262aaf01","type":"unit.branch_deleted","unit":"openspec:add-trifecta-gate"}
 {"at":"2026-12-10T08:11:12Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-llm-base-path"}
 {"at":"2026-12-10T08:11:12Z","run":"r-20261210T0811Z-51ea","type":"unit.dispatched","unit":"openspec:add-llm-base-path"}
+{"at":"2026-12-10T09:03:57Z","attempt":1,"cost_usd":0.82179,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-base-path"}
+{"at":"2026-12-10T09:03:57Z","run":"r-20261210T0903Z-8d10","type":"unit.dispatched","unit":"openspec:add-llm-base-path"}
