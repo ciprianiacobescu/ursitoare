@@ -117,6 +117,7 @@ test("C-297bfcb9 migration 0630 stores providers and constrains them", async () 
     assert.deepEqual(
       columns.rows.map((r) => r.column_name),
       [
+        "base_path",
         "kind",
         "llm_provider_id",
         "local",
