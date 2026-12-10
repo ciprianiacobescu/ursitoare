@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-llm-models: NEEDS_HUMAN (round 2)
+# Verification: openspec:add-web-llm-models: PASS (round 3)
 
 traceability: 4/8 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 4/8 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.5 | base main@9e400a935a contained |
-| 1 | integrity | ok | 444.2 | 11 sub-checks; scope: 28 changed file(s) |
-| 2 | build | ok | 43.2 |  |
-| 3 | tests | ok | 682.2 |  |
-| 4 | traceability | ok | 0.3 | 4/8 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 2) |
+| 1 | integrity | reused | 0.0 | reused (round 2) |
+| 2 | build | reused | 0.0 | reused (round 2) |
+| 3 | tests | reused | 0.0 | reused (round 2) |
+| 4 | traceability | reused | 0.0 | reused (round 2) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_l4_c_3f0f69a0.py, e2e/test_m9_llm_aliases.py) |
-| 5 | ui test generation | ok | 3689.8 | 3 fails_at_head, 2 not_testable, 2 uncollectable, 1 writer_failed; 2 not_testable covered by step 4: notes, no hold (L4-VER-067); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/llm/AliasesSection.tsx, web/src/llm/ModelsPage.tsx, web/src/llm/ProviderPanel.tsx, web/src/llm/messages.ts, web/src/llm/models.ts and 2 more |
-| 8 | s1 judge | ok | 0.7 | 7/8 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 298.6 | 1 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 2) |
+| 6 | quality | reused | 0.0 | reused (round 2) |
+| 8 | s1 judge | reused | 0.0 | reused (round 2) |
+| 9 | judge | reused | 0.0 | reused (round 2) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -627,6 +627,19 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-28a20897 | ok | 0.100 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-b3162759 | ok | 0.160 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-003 accept C-23b5ca6e by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. ModelsPage renders the Model aliases section after the Providers section and before the Open profiles link. The section holds the table Model alias list with the empty title No model aliases and, with edit_profile, the form Add model alias whose fields are Alias name, a P...
+- Q-004 accept C-5d967ac2 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. modelsAccess maps edit_profile to editModels and manage_credentials to manageProviders; ModelsPage passes editModels as canEdit to the aliases section and manageProviders as canManage to the provider panel. The Add model alias form and the alias panel's forms render only ...
+- Q-005 accept C-28a20897 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The Provider region form's submit first runs regionBody; a bad region such as EU sets the field error under New region and returns without opening the dialog or sending anything. A valid region opens the kit ConfirmDialog whose description is the regionNote sentence and w...
+- Q-006 accept C-b3162759 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The alias panel Model alias <name> holds the Add version form, whose state starts from versionDraft of the alias's list item (its provider, model, snapshot, both prices as text, currency, empty Retires on) and which has no Alias name or Region field; its submit builds mod...
+- Q-007 accept H-170a9bd0 by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. Criterion C-f2e88092 is not a browser criterion: its scenario is that rows A1 to A7 of the unit's test-plan.md run, and that plan states its rows are Node tests with no DOM. The functions it covers, parseModelAlias, modelBody, moveBody, parseMoveResult, moveText, moveLines, a...
+- Q-008 accept H-88d22bc6 by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. Criterion C-2b2b3e6e is not a browser criterion: its scenario is that alias-pages.test.ts and alias-sources.test.ts read aliasFromSearch, LLM_TABLES, LLM_NAMES and the sources, rows N1 to N4 of the unit's Node test plan. Both files exist, each test is named with this criterio...
+- Q-009 accept H-12d61944 by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The generated test never ran: it imports APIRequestRoute from playwright.sync_api, a name that does not exist there, so the import error is the test's own and says nothing about the code. The unit's own browser file e2e/test_m9_llm_aliases.py holds a test tagged with C-23b5ca...
+- Q-010 accept H-bf7d662a by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The generated test failed inside its own sign-in step: the banner never showed the display name, before any page of this unit was reached, so the failure is the test's login flow and not the code. Its later locators also contradict the unit's fixed names: it waits for a butto...
+- Q-011 accept H-8c48bdab by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The generated test ran against the stack with a real sign-in and waited for a link named claude on the Models page without registering or mocking any provider, so it timed out before the first step of the scenario; the unit's plan and spec say the answers are mocked and nobod...
+- Q-012 accept H-85163b0e by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The generated test failed before reaching the page: it searched the seed users for a capability named editModels, which is the UI's internal access flag derived from the capability edit_profile and not a capability name, so it could find no user and stopped. The unit's own br...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -635,10 +648,10 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-28452763 | web-llm › A region is checked, sent and reported › A region is checked, sent and reported | pass | pass | the judge passed it and a discriminating test passes |
 | C-eded972b | web-llm › The alias calls use their routes and the alias refusals have their texts › The alias calls use their routes and each alias refusal has its fixed text | pass | pass | the judge passed it and a discriminating test passes |
 | C-2b2b3e6e | web-llm › The alias names, the table and the sources follow the rules › The alias names are fixed and the sources hold the markup the rules require | pass | pass | the judge passed it and a discriminating test passes |
-| C-23b5ca6e | web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-5d967ac2 | web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-28a20897 | web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-b3162759 | web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-23b5ca6e | web-llm › An admin adds a model alias whose region comes from its provider › An admin adds an alias, and its row shows the provider's region read-only | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. ModelsPage renders the Model aliases section after the Providers section and before the Open profiles link. The section holds the table Model alias list with the empty title No model aliases and, with edit_profi... |
+| C-5d967ac2 | web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. modelsAccess maps edit_profile to editModels and manage_credentials to manageProviders; ModelsPage passes editModels as canEdit to the aliases section and manageProviders as canManage to the provider panel. The ... |
+| C-28a20897 | web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The Provider region form's submit first runs regionBody; a bad region such as EU sets the field error under New region and returns without opening the dialog or sending anything. A valid region opens the kit Con... |
+| C-b3162759 | web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The alias panel Model alias <name> holds the Add version form, whose state starts from versionDraft of the alias's list item (its provider, model, snapshot, both prices as text, currency, empty Retires on) and w... |
 
 ## Findings
 
@@ -655,15 +668,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-5d967ac2): The end-to-end test test_m9_llm_aliases::test_aliases_need_edit_profile_and_the_region_form_needs_manage_credentials[chromium-edit], test_m9_llm_aliases::test_aliases_need_edit_profile_and_the_region_form_needs_manage_credentials[chromium-full] traces criterion C-5d967ac2 (web-llm › The alias forms follow edit_profile and the region form follows manage_credentials › Aliases need edit_profile and the region form needs manage_credentials), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-28a20897): The end-to-end test test_m9_llm_aliases::test_a_region_change_waits_for_its_dialog_and_lists_the_flows[chromium] traces criterion C-28a20897 (web-llm › A region change waits for its dialog and its answer lists the flows › A region change is confirmed before it is sent and lists the flows it touches), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-b3162759): The end-to-end test test_m9_llm_aliases::test_an_alias_gets_a_version_and_moves_and_lists_each_flow[chromium] traces criterion C-b3162759 (web-llm › An alias gets versions and moves, and the result lists the flows › An alias gets a version and moves, and the result lists each flow with its flags), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
-
-## Needs a human
-
-- UI criterion C-f2e88092 has no end-to-end test; see the generated UI tests table
-- UI criterion C-2b2b3e6e has no end-to-end test; see the generated UI tests table
-- UI criterion C-23b5ca6e has no end-to-end test; see the generated UI tests table
-- UI criterion C-5d967ac2 has no end-to-end test; see the generated UI tests table
-- UI criterion C-28a20897 has no end-to-end test; see the generated UI tests table
-- UI criterion C-b3162759 has no end-to-end test; see the generated UI tests table
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
