@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
 | Q-003 | answered | none | verdict | Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as |
-| Q-004 | open | none | verdict | Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the  |
+| Q-004 | answered | none | verdict | Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the |
 | Q-005 | open | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
 | Q-006 | open | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
 | Q-007 | open | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
@@ -109,7 +109,8 @@ accept The criterion is satisfied. The browser test test_an_admin_of_an_empty_te
 
 ## Q-004: Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the 
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -136,6 +137,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The browser test test_a_confirmation_sends_the_shown_head_and_a_moved_head_is_reported in e2e/test_m9_llm_profiles.py runs § Browser 2 of the unit's test-plan-browser.md: after the move it asserts the Affected flows list shows "rf-1-core: guards_consequential, needs confirmation", that the confirmation sentence appears exactly once and the link "Review rf-1-core" has the expected href; cancelling the dialog leaves the confirmation post at zero hits; the first confirmation posts to 2 and, answered 409 IN_USE head_moved, shows exactly one alert with the moved-head text while the row reads Version 3 and the list has been read again; the second posts to 3, is answered 403 and the alert shows "Decision id: dec_1"; the third posts to 3 and the section's status reads "Confirmed default@production for rf-1-core: it now uses version 3.". The code gives those behaviours: confirmBody sends the headVersion the row showed, PendingSection reads the list again only on 409 head_moved and 422 nothing_pending, llmErrorMessage has the moved-head text and appends the decision id, and ProfilePanel renders confirmNotes with a Link to reviewHref.
 ---
 
 ## Q-005: Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied?
