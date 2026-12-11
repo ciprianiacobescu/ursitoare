@@ -9,6 +9,7 @@ import {
   rowSyncStart,
   rowSyncStep,
   rowSyncView,
+  seedMockText,
 } from "./mock-rows.ts";
 import type { MockNode } from "./mock-rows.ts";
 
@@ -18,6 +19,18 @@ assert.equal(typeof mockTextFromRows, "function");
 assert.equal(typeof rowSyncStart, "function");
 assert.equal(typeof rowSyncStep, "function");
 assert.equal(typeof rowSyncView, "function");
+assert.equal(typeof seedMockText, "function");
+
+const NOT_SET = Symbol("not set");
+
+function call<T>(run: () => T): T {
+  let value: T | typeof NOT_SET = NOT_SET;
+  assert.doesNotThrow(() => {
+    value = run();
+  }, "the call must not throw");
+  assert.ok(value !== NOT_SET, "the call returned a value");
+  return value as T;
+}
 
 type MockableWithLlm = (canonical: unknown, opts?: { llm?: boolean }) => MockNode[];
 
@@ -259,4 +272,81 @@ test("C-9d92e3e9 LLM answers write and read the same text as block answers", () 
   const rows = mockRowsFromText(t3, nl);
   assert.notEqual(rows, null);
   assert.deepEqual(mockTextFromRows(rows ?? []), { ok: true, text: t3 });
+});
+
+test("C-94b40ff0 A starting answer is seeded once into an untouched text", () => {
+  const nl = withLlm(RF1, { llm: true });
+
+  const s1 = JSON.stringify(
+    {
+      extract: [{ output: {} }],
+      classify: [{ output: { outcome: "auto_approve", rationale: "ok" } }],
+    },
+    null,
+    2,
+  );
+
+  assert.equal(call(() => seedMockText(RF1, "{}")), s1);
+
+  const t3 = JSON.stringify(
+    {
+      extract: [{ output: { vendor_name: "Acme", amount: 120.5, currency: "USD" } }],
+      classify: [{ output: { outcome: "reject", rationale: "r" } }],
+    },
+    null,
+    2,
+  );
+  for (const t of ['{"pay":[]}', "{ }", "", t3]) {
+    assert.equal(call(() => seedMockText(RF1, t)), t);
+  }
+
+  assert.equal(call(() => seedMockText(D, "{}")), "{}");
+  assert.equal(call(() => seedMockText(null, "{}")), "{}");
+  assert.equal(call(() => seedMockText({ nodes: [] }, "{}")), "{}");
+
+  const dec = (outcomes: unknown): unknown => {
+    const d: Record<string, unknown> = { kind: "llm.decide" };
+    if (outcomes !== undefined) d["outcomes"] = outcomes;
+    return { start: "g", nodes: { g: { kind: "llm.generate", next: "d" }, d } };
+  };
+
+  const decideCases: { outcomes: unknown; expected: string }[] = [
+    { outcomes: undefined, expected: "" },
+    { outcomes: [], expected: "" },
+    { outcomes: [5, "b"], expected: "" },
+    { outcomes: "yes", expected: "" },
+    { outcomes: ["yes", "no"], expected: "yes" },
+  ];
+  for (const { outcomes, expected } of decideCases) {
+    const parsed = JSON.parse(call(() => seedMockText(dec(outcomes), "{}"))) as Record<
+      string,
+      unknown
+    >;
+    assert.deepEqual(parsed, {
+      g: [{ output: {} }],
+      d: [{ output: { outcome: expected, rationale: "ok" } }],
+    });
+  }
+
+  const s5 = rowSyncStart(nl, s1);
+  assert.equal(s5.text, s1);
+  assert.equal(s5.source, "json");
+  assert.deepEqual(s5.rows, [
+    { nodeId: "fetch_invoice", answers: [] },
+    { nodeId: "extract", answers: ["{}"] },
+    { nodeId: "lookup_vendor", answers: [] },
+    {
+      nodeId: "classify",
+      answers: ['{\n  "outcome": "auto_approve",\n  "rationale": "ok"\n}'],
+    },
+    { nodeId: "notify_rejection", answers: [] },
+    { nodeId: "pay", answers: [] },
+  ]);
+  assert.deepEqual(rowSyncView(nl, s5), {
+    answerErrors: {},
+    jsonError: null,
+    hint: "Kept in step with the answers above.",
+    formError: null,
+    blocked: false,
+  });
 });
