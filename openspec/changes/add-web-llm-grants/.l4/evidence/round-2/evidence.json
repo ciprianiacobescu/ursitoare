@@ -1,0 +1,177 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web/src/llm/grants.ts",
+      "web/src/app/nav-group-map.test.ts",
+      "e2e/test_l4_c_b744f8ee.py",
+      "src",
+      "node:assert/strict",
+      "web/src/llm/grant-pages.test.ts",
+      "web/src/llm/grants.test.ts",
+      "web/src/llm/pages.ts",
+      "web/src/llm/grant-calls.test.ts",
+      "web/src/llm/messages.ts",
+      "web/src/llm/grant-names.test.ts",
+      "web/src/llm/grants-sources.test.ts",
+      "e2e/test_m9_llm_grants.py",
+      "e2e",
+      "web/src/llm/GrantsSection.tsx",
+      "**/GrantsSection.tsx",
+      "**/pages.ts",
+      "**/messages.ts",
+      "**/ModelsPage.tsx",
+      "**/common.ts",
+      "**/[",
+      "**/index.ts",
+      "**/pages.test.ts",
+      "module e2e",
+      "module grants",
+      "module node:assert",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m9_llm_grants.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-grants/.l4/ledger/r-20261211T0340Z-1078.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-grants/.l4/ledger/r-20261211T0346Z-0da5.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-grants/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-grants/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "web/src/llm/GrantsSection.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ModelsPage.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/grant-calls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/grant-names.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/grant-pages.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/grants-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/grants.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/grants.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/messages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/pages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: web/src/llm/GrantsSection.tsx, web/src/llm/ModelsPage.tsx, web/src/llm/grants.ts, web/src/llm/messages.ts, web/src/llm/pages.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "web/src/llm/GrantsSection.tsx",
+      "web/src/llm/ModelsPage.tsx",
+      "web/src/llm/grants.ts",
+      "web/src/llm/messages.ts",
+      "web/src/llm/pages.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4343,
+      "passed": 4343,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 19,
+      "new_passed": 19,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

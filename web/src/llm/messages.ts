@@ -58,6 +58,21 @@ export const LLM_NAMES: Readonly<Record<string, string>> = {
   moveSubmit: "Move head",
   affected: "Affected flows",
   aliasMissing: "No model alias has that name.",
+  grantsHeading: "Alias grants",
+  createGrant: "Create grant",
+  grantTo: "Grant to",
+  roleField: "Role",
+  userField: "User",
+  grantAlias: "Model alias",
+  revoke: "Revoke",
+  grantNote: "A grant takes effect at the next policy deploy.",
+  waitingForDeploy: "Waiting for deploy",
+  openPolicies: "Open policies",
+  grantCreated: "Grant created.",
+  grantRevoked: "Grant revoked.",
+  roleHint: "A role name such as author.",
+  userHint: "A user id such as u_alice.",
+  grantAliasHint: "The name of an existing model alias, such as haiku-fast.",
   profilesHeading: "Profiles",
   savedProfiles: "Saved profiles",
   profileName: "Profile name",
@@ -108,6 +123,7 @@ const OPERATION_REFUSED_REASONS: Readonly<Record<string, string>> = {
   ipv6: "An IPv6 address is not supported. Use a host name.",
   no_key_needed: "This provider needs no key.",
   provider_disabled: "That provider is disabled.",
+  limit: "This tenant already has 256 active alias grants. Revoke one first.",
   nothing_pending:
     "Nothing is waiting for confirmation on this flow any more. The list shows the current state.",
 };
@@ -151,6 +167,8 @@ export function llmErrorMessage(error: unknown): string {
         (Object.hasOwn(details, "llmProviderId") || Object.hasOwn(details, "providerId"))
       ) {
         message = "That provider does not exist.";
+      } else if (details !== null && Object.hasOwn(details, "id")) {
+        message = "That grant does not exist.";
       }
     } else if (error.code === "OPERATION_REFUSED" && details !== null) {
       const reason = details["reason"];

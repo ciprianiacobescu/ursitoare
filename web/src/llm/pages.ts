@@ -48,6 +48,17 @@ export const LLM_TABLES: Readonly<Record<string, DataTableSpec>> = {
     ],
     emptyTitle: "No providers",
   },
+  grants: {
+    caption: "Alias grant list",
+    columns: [
+      { key: "grant", header: "Grant", rowHeader: true },
+      { key: "subject", header: "Subject" },
+      { key: "modelAlias", header: "Model alias" },
+      { key: "state", header: "State" },
+      { key: "action", header: "Action" },
+    ],
+    emptyTitle: "No alias grants",
+  },
   aliases: {
     caption: "Model alias list",
     columns: [
@@ -154,6 +165,6 @@ export function reviewHref(profile: string | null, flowId: string): string {
   return `?${query.toString()}`;
 }
 
-export function canManageGrants(_capabilities: ReadonlySet<string>): boolean {
-  throw new Error("not implemented");
+export function canManageGrants(capabilities: ReadonlySet<string>): boolean {
+  return capabilities.has("deploy_policy") && capabilities.has("read_registry");
 }

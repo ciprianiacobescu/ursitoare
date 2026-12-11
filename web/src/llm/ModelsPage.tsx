@@ -8,6 +8,7 @@ import { PageHeader } from "../kit/layout/PageHeader.tsx";
 import { PAGE_WIDTHS } from "../kit/layout/layout.ts";
 import { cn } from "../ui/cn.ts";
 import { AliasesSection } from "./AliasesSection.tsx";
+import { GrantsSection } from "./GrantsSection.tsx";
 import { LLM_NAMES } from "./messages.ts";
 import { LLM_TITLES, aliasFromSearch, modelsAccess, providerIdFromSearch } from "./pages.ts";
 import { ProviderPanel } from "./ProviderPanel.tsx";
@@ -89,6 +90,7 @@ export function ModelsPage(): ReactNode {
         canEdit={canEdit}
         onChanged={onChanged}
       />
+      <GrantsSection />
       <p>
         <Link to="/admin/models/profiles">{LLM_NAMES["openProfiles"]}</Link>
       </p>
