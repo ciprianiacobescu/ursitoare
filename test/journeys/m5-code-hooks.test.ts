@@ -103,7 +103,7 @@ const MOCKS_HOOKS: Record<string, unknown> = {
   pay: [{ output: { payment_id: "P-1", status: "created" } }],
   "pay:post:notify": [{ output: { ts: "1" } }],
 };
-const MISSING = "A block node has no mock. Add a list of mocks for every block node.";
+const MISSING = "A node has no mock. Add a list of mocks for every node.";
 const IDEM_KEY = /^ik1_[0-9a-f]{64}$/;
 
 const G = {
