@@ -406,3 +406,4 @@
 {"at":"2026-12-11T03:46:24Z","run":"r-20261211T0346Z-0da5","type":"unit.dispatched","unit":"openspec:add-web-llm-grants"}
 {"at":"2026-12-11T06:40:13Z","attempt":1,"cost_usd":6.746095,"runs":3,"type":"plan.charged","unit":"openspec:add-web-llm-grants"}
 {"at":"2026-12-11T06:40:13Z","run":"r-20261211T0640Z-4dba","type":"unit.dispatched","unit":"openspec:add-web-llm-grants"}
+{"at":"2026-12-11T06:50:57Z","head":"7d8ad848f4b7eb4cc3b4cfc1bb02f1719d53e155","pr":273,"target_before":"73dcc53fb17e0db373ca5f683852da9690659ae0","type":"unit.merge_requested","unit":"openspec:add-web-llm-grants"}
