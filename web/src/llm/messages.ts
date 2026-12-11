@@ -78,6 +78,8 @@ const OPERATION_REFUSED_REASONS: Readonly<Record<string, string>> = {
   ipv6: "An IPv6 address is not supported. Use a host name.",
   no_key_needed: "This provider needs no key.",
   provider_disabled: "That provider is disabled.",
+  nothing_pending:
+    "Nothing is waiting for confirmation on this flow any more. The list shows the current state.",
 };
 
 function detailsOf(error: unknown): Record<string, unknown> | null {
@@ -102,7 +104,14 @@ export function llmErrorMessage(error: unknown): string {
         message = "A model alias with that name already exists. Choose another name.";
       }
     } else if (error.code === "NOT_FOUND") {
-      if (details !== null && Object.hasOwn(details, "modelAlias")) {
+      if (details !== null && Object.hasOwn(details, "ref")) {
+        message =
+          details["reason"] === "version"
+            ? "That profile has no such version."
+            : "That profile does not exist.";
+      } else if (details !== null && Object.hasOwn(details, "name")) {
+        message = "That profile does not exist.";
+      } else if (details !== null && Object.hasOwn(details, "modelAlias")) {
         message =
           details["reason"] === "version"
             ? "That alias has no such version."
@@ -117,6 +126,11 @@ export function llmErrorMessage(error: unknown): string {
       const reason = details["reason"];
       if (typeof reason === "string" && Object.hasOwn(OPERATION_REFUSED_REASONS, reason)) {
         message = OPERATION_REFUSED_REASONS[reason] ?? message;
+      }
+    } else if (error.code === "IN_USE") {
+      if (details !== null && details["reason"] === "head_moved") {
+        message =
+          "The change moved after you reviewed it. The list now shows the new state; review it and confirm again.";
       }
     } else if (error.code === "EGRESS_UNAVAILABLE") {
       const reason = details === null ? undefined : details["reason"];

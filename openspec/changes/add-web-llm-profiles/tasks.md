@@ -14,7 +14,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 4. Calls and messages
 
-- [ ] 4.1 Write `web/src/llm/profile-calls.test.ts` ("The profile and confirmation calls use their routes and each refusal has its fixed text" (`C-b22a6cce`), rows L1 to L11, E1 to E5; it calls `registerLlmMessages()` twice first) first, then implement the seven call functions of the two files and add the branches of E1 to E4 to `llmErrorMessage` without changing an existing branch; run `pnpm run test web/src/llm/profile-calls.test.ts`
+- [x] 4.1 Write `web/src/llm/profile-calls.test.ts` ("The profile and confirmation calls use their routes and each refusal has its fixed text" (`C-b22a6cce`), rows L1 to L11, E1 to E5; it calls `registerLlmMessages()` twice first) first, then implement the seven call functions of the two files and add the branches of E1 to E4 to `llmErrorMessage` without changing an existing branch; run `pnpm run test web/src/llm/profile-calls.test.ts`
 
 ## 5. The names
 

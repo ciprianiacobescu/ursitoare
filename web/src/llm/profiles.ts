@@ -1,6 +1,6 @@
 import type { Api } from "../admin/shared.ts";
-import { int, isRecord, member, str } from "./common.ts";
-import { moveBody, type MoveResultView } from "./models.ts";
+import { checkKey, int, invalid, isRecord, loadAll, member, str } from "./common.ts";
+import { moveBody, parseMoveResult, type MoveResultView } from "./models.ts";
 
 const NAME = /^[a-z][a-z0-9_-]{0,63}$/;
 const ALIAS = /^[a-z][a-z0-9_-]{0,31}$/;
@@ -294,35 +294,71 @@ export function confirmNotes(r: MoveResultView): { flowId: string; text: string 
 }
 
 export async function loadProfiles(
-  _api: Api<"get">,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  signal?: AbortSignal,
 ): Promise<readonly ProfileSummary[]> {
-  throw new Error("not implemented");
+  return loadAll(api, "/profiles", parseProfile, "profile list", signal);
+}
+
+function checkProfileName(name: string): void {
+  if (!profileNameOk(name)) throw new RangeError("The profile name is not valid.");
+}
+
+function checkProfileAlias(alias: string): void {
+  if (!aliasNameOk(alias)) throw new RangeError("The profile alias is not valid.");
 }
 
 export async function loadProfile(
-  _api: Api<"get">,
-  _name: string,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  name: string,
+  signal?: AbortSignal,
 ): Promise<ProfileDetail> {
-  throw new Error("not implemented");
+  checkProfileName(name);
+  const answer: unknown = await api.get(
+    `/profiles/${name}`,
+    signal === undefined ? undefined : { signal },
+  );
+  const view = parseProfileDetail(answer);
+  if (view === null || view.name !== name) throw invalid("profile");
+  return view;
 }
 
 export async function saveProfileVersion(
-  _api: Api<"post">,
-  _name: string,
-  _body: unknown,
-  _key: string,
+  api: Api<"post">,
+  name: string,
+  body: unknown,
+  key: string,
 ): Promise<number> {
-  throw new Error("not implemented");
+  checkProfileName(name);
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The profile version body is not valid.");
+  const answer: unknown = await api.post(`/profiles/${name}/versions`, body, {
+    headers: { "Idempotency-Key": key },
+  });
+  if (!isRecord(answer)) throw invalid("profile version");
+  const answeredName = str(member(answer, "name"), 1, 64);
+  const version = int(member(answer, "version"), 1, MAX_INT32);
+  if (answeredName !== name || version === null) throw invalid("profile version");
+  return version;
 }
 
 export async function moveProfileAlias(
-  _api: Api<"put">,
-  _name: string,
-  _alias: string,
-  _body: unknown,
-  _key: string,
+  api: Api<"put">,
+  name: string,
+  alias: string,
+  body: unknown,
+  key: string,
 ): Promise<MoveResultView> {
-  throw new Error("not implemented");
+  checkProfileName(name);
+  checkProfileAlias(alias);
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The profile alias body is not valid.");
+  const answer: unknown = await api.put(`/profiles/${name}/aliases/${alias}`, body, {
+    headers: { "Idempotency-Key": key },
+  });
+  const view = parseMoveResult(answer);
+  if (view === null || view.kind !== "profile" || view.name !== name || view.alias !== alias) {
+    throw invalid("move result");
+  }
+  return view;
 }

@@ -1,9 +1,10 @@
 import type { Api } from "../admin/shared.ts";
-import { int, isRecord, member, str } from "./common.ts";
+import { checkKey, int, invalid, isRecord, loadAll, member, str } from "./common.ts";
 
 const PROFILE_NAME = /^[a-z][a-z0-9_-]{0,63}$/;
 const PROFILE_ALIAS = /^[a-z][a-z0-9_-]{0,31}$/;
 const MODEL_ALIAS = /^[a-z][a-z0-9_-]{0,63}$/;
+const FLOW_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const FLAG = /^[a-z][a-z0-9_]{0,63}$/;
 const MAX_INT32 = 2147483647;
 const MAX_FLAGS = 16;
@@ -111,26 +112,73 @@ export function confirmDialogText(
   return { title, description, action };
 }
 
+function checkFlowId(flowId: string): void {
+  if (flowId.length > 64 || !FLOW_ID.test(flowId)) {
+    throw new RangeError("The flow id is not valid.");
+  }
+}
+
+function parseFlowId(raw: unknown): string | null {
+  if (!isRecord(raw)) return null;
+  const flowId = str(member(raw, "flowId"), 1, 64);
+  if (flowId === null || !FLOW_ID.test(flowId)) return null;
+  return flowId;
+}
+
+function parseConfirmationList(raw: unknown): ConfirmationView[] | null {
+  if (!isRecord(raw)) return null;
+  const items = member(raw, "items");
+  if (!Array.isArray(items)) return null;
+  const views: ConfirmationView[] = [];
+  for (const item of items) {
+    const view = parseConfirmation(item);
+    if (view === null) return null;
+    views.push(view);
+  }
+  return views;
+}
+
 export async function loadFlowIds(
-  _api: Api<"get">,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  signal?: AbortSignal,
 ): Promise<readonly string[]> {
-  throw new Error("not implemented");
+  return loadAll(api, "/flows", parseFlowId, "flow list", signal);
 }
 
 export async function loadConfirmations(
-  _api: Api<"get">,
-  _flowId: string,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  flowId: string,
+  signal?: AbortSignal,
 ): Promise<readonly ConfirmationView[]> {
-  throw new Error("not implemented");
+  checkFlowId(flowId);
+  const answer: unknown = await api.get(
+    `/flows/${flowId}/llm-confirmations`,
+    signal === undefined ? undefined : { signal },
+  );
+  const views = parseConfirmationList(answer);
+  if (views === null) throw invalid("confirmation list");
+  return views;
 }
 
 export async function confirmChange(
-  _api: Api<"post">,
-  _flowId: string,
-  _c: ConfirmationView,
-  _key: string,
+  api: Api<"post">,
+  flowId: string,
+  c: ConfirmationView,
+  key: string,
 ): Promise<{ kind: "model_alias" | "profile"; ref: string; from: number; to: number }> {
-  throw new Error("not implemented");
+  checkFlowId(flowId);
+  checkKey(key);
+  const answer: unknown = await api.post(`/flows/${flowId}/llm-confirmations`, confirmBody(c), {
+    headers: { "Idempotency-Key": key },
+  });
+  if (!isRecord(answer)) throw invalid("confirmation");
+  const kind = member(answer, "kind");
+  if (kind !== "model_alias" && kind !== "profile") throw invalid("confirmation");
+  const ref = str(member(answer, "ref"), 1, 128);
+  const from = int(member(answer, "from"), 1, MAX_INT32);
+  const to = int(member(answer, "to"), 1, MAX_INT32);
+  if (ref !== c.ref || kind !== c.kind || from === null || to === null) {
+    throw invalid("confirmation");
+  }
+  return { kind, ref, from, to };
 }
