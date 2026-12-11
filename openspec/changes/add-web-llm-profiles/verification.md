@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-llm-profiles: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-web-llm-profiles: PASS (round 2)
 
 traceability: 5/8 criteria covered by a discriminating test
 
@@ -16,17 +16,17 @@ traceability: 5/8 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.4 | base main@0e40c1a95d contained |
-| 1 | integrity | ok | 1895.3 | 11 sub-checks; scope: 19 changed file(s) |
-| 2 | build | ok | 62.1 |  |
-| 3 | tests | ok | 938.6 |  |
-| 4 | traceability | ok | 0.3 | 5/8 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m9_llm_profiles.py) |
-| 5 | ui test generation | ok | 276.1 | 1 fails_at_head, 7 not_testable; 5 not_testable covered by step 4: notes, no hold (L4-VER-067); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/features/69-admin-profiles.tsx, web/src/llm/PendingSection.tsx, web/src/llm/ProfilePanel.tsx, web/src/llm/ProfilesPage.tsx, web/src/llm/confirmations.ts and 3 more |
-| 8 | s1 judge | ok | 0.7 | 8/8 criteria judged by jev |
-| 9 | judge | ok | 573.2 | 2 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 1) |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -251,6 +251,17 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-8e23f0e0 | ok | 0.150 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-6b891688 | ok | 0.180 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-003 accept C-9ee3f7b3 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The browser test test_an_admin_of_an_empty_tenant_creates_a_profile_and_binds_its_first_alias in e2e/test_m9_llm_profiles.py follows § Browser 1 of the unit's test-plan-browser.md step by step: it mocks me, models, flows, profiles, the version post and the alias put, asse...
+- Q-004 accept C-8e23f0e0 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The browser test test_a_confirmation_sends_the_shown_head_and_a_moved_head_is_reported in e2e/test_m9_llm_profiles.py runs § Browser 2 of the unit's test-plan-browser.md: after the move it asserts the Affected flows list shows "rf-1-core: guards_consequential, needs confi...
+- Q-005 accept C-6b891688 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The without-edit_profile variant is enforced by the application shell, not by ProfilesPage: the feature file registers admin-profiles with capability edit_profile, and FeaturePage in web/src/app/App.tsx renders the kit ErrorPanel with a 403 FORBIDDEN error instead of the ...
+- Q-006 accept F-4ed16a7b by the delegate (claude-fable-5-1 via claude-code): The finding is waived. Its conclusion that the page does not enforce the capability gating is contradicted by the code: the Profiles feature is registered with capability edit_profile, and FeaturePage in web/src/app/App.tsx renders the kit ErrorPanel (role alert, FORBIDDEN text "You are not allowed ...
+- Q-007 accept F-838abe42 by the delegate (claude-fable-5-1 via claude-code): The finding is waived because its premise is wrong. ProfilesPage does not need to render the not-allowed alert or hide its own heading: the feature file registers admin-profiles with capability edit_profile, and FeaturePage in web/src/app/App.tsx returns the kit ErrorPanel with a 403 FORBIDDEN error...
+- Q-008 accept H-f34a512b by the delegate (claude-fable-5-1 via claude-code): The hold can be waived: criterion C-9ee3f7b3 has an end-to-end test in the unit's own browser file. The test test_an_admin_of_an_empty_tenant_creates_a_profile_and_binds_its_first_alias in e2e/test_m9_llm_profiles.py is tagged with the criterion id and follows § Browser 1 of the unit's test-plan-bro...
+- Q-009 accept H-357c56ed by the delegate (claude-fable-5-1 via claude-code): The hold can be waived: criterion C-8e23f0e0 has an end-to-end test in the unit's own browser file. The test test_a_confirmation_sends_the_shown_head_and_a_moved_head_is_reported in e2e/test_m9_llm_profiles.py is tagged with the criterion id and runs § Browser 2 of the unit's test-plan-browser.md wi...
+- Q-010 accept H-6356c003 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived: criterion C-6b891688 has an end-to-end test in the unit's own browser file, and the generated test failed for a reason unrelated to the code. The test test_the_profiles_page_needs_edit_profile_and_the_confirm_button_needs_edit_flow in e2e/test_m9_llm_profiles.py is tagged wit...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -260,9 +271,9 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-f1d56654 | web-llm › A confirmation is read strictly and sent with the head version the owner saw › A confirmation is read strictly, sent with its head version and described in its dialog | pass | pass | the judge passed it and a discriminating test passes |
 | C-b22a6cce | web-llm › Each profile and confirmation call uses its route and each refusal has its text › The profile and confirmation calls use their routes and each refusal has its fixed text | pass | pass | the judge passed it and a discriminating test passes |
 | C-de173ea4 | web-llm › The profile names are fixed and the page sources follow the rules › The profile names are fixed and the sources hold the markup the rules require | pass | pass | the judge passed it and a discriminating test passes |
-| C-9ee3f7b3 | web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-8e23f0e0 | web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the new state and a refusal is shown | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-6b891688 | web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow | fail | needs_human | uncovered: no adequate discriminating test traces it |
+| C-9ee3f7b3 | web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The browser test test_an_admin_of_an_empty_tenant_creates_a_profile_and_binds_its_first_alias in e2e/test_m9_llm_profiles.py follows § Browser 1 of the unit's test-plan-browser.md step by step: it mocks me, mode... |
+| C-8e23f0e0 | web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the new state and a refusal is shown | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The browser test test_a_confirmation_sends_the_shown_head_and_a_moved_head_is_reported in e2e/test_m9_llm_profiles.py runs § Browser 2 of the unit's test-plan-browser.md: after the move it asserts the Affected f... |
+| C-6b891688 | web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow | fail | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The without-edit_profile variant is enforced by the application shell, not by ProfilesPage: the feature file registers admin-profiles with capability edit_profile, and FeaturePage in web/src/app/App.tsx renders ... |
 - C-6b891688: counterexample unexecuted (not executed in M0: the verifier worktree is M1 (verifier 1.5))
 
 ## Findings
@@ -281,15 +292,9 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-9ee3f7b3): The end-to-end test test_m9_llm_profiles::test_an_admin_of_an_empty_tenant_creates_a_profile_and_binds_its_first_alias[chromium] traces criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-8e23f0e0): The end-to-end test test_m9_llm_profiles::test_a_confirmation_sends_the_shown_head_and_a_moved_head_is_reported[chromium] traces criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the new state and a refusal is shown), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-6b891688): The end-to-end test test_m9_llm_profiles::test_the_profiles_page_needs_edit_profile_and_the_confirm_button_needs_edit_flow[chromium-full], test_m9_llm_profiles::test_the_profiles_page_needs_edit_profile_and_the_confirm_button_needs_edit_flow[chromium-noedit], test_m9_llm_profiles::test_the_profiles_page_needs_edit_profile_and_the_confirm_button_needs_edit_flow[chromium-noprof] traces criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow), but it was never proved to fail without the chang...
-- [major, judge] Profiles capability gating criterion not satisfied per verifier test (criterion C-6b891688): The verifier-generated discriminating e2e test e2e/test_l4_c_6b891688.py fails at head for C-6b891688 (base fail, head fail). The criterion requires: without edit_profile, one alert "You are not allowed to do this." with no heading/form; without edit_flow, the pending row shows but no confirm button; full caller sees table, both forms, and confirm button. Although the implementer's own e2e tests pass, the verifier's failing test is gate-report evidence that the committed page does not reliably enforce the capability gating.
+- [minor, judge] Profiles capability gating criterion not satisfied per verifier test (criterion C-6b891688): The verifier-generated discriminating e2e test e2e/test_l4_c_6b891688.py fails at head for C-6b891688 (base fail, head fail). The criterion requires: without edit_profile, one alert "You are not allowed to do this." with no heading/form; without edit_flow, the pending row shows but no confirm button; full caller sees table, both forms, and confirm button. Although the implementer's own e2e tests pass, the verifier's failing test is gate-report evidence that the committed page does not reliably enforce the capability gating. (waived by the delegate (claude-fable-5-1 via claude-code): The findin...
 - [minor, judge] reviewHref input validation not pinned down by any scenario (spec gap) (criterion C-7aac531c): reviewHref(profile, flowId) builds ?profile=<p>&flow=<f> for any profile/flowId strings without validating them against the profile name or flow id patterns. The specification only says reviewHref SHALL build the href; no scenario pins down behavior for invalid inputs, so two reasonable implementations differ (pass through vs reject/return null).
-- [major, judge] Profiles page omits the not-allowed alert and still renders the heading without edit_profile (criterion C-6b891688): Without edit_profile the criterion requires one alert reading 'You are not allowed to do this.' with the heading and form absent. Committed web/src/llm/ProfilesPage.tsx renders <PageHeader title={label('profilesHeading')}> unconditionally and only gates NewProfileForm behind `canEdit`; it never renders the not-allowed alert. The gate report's verifier-generated discriminating test e2e/test_l4_c_6b891688.py fails at head (base fail, head fail), confirming the without-edit_profile variant is not satisfied.
-
-## Needs a human
-
-- UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table
-- UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table
-- UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table
+- [minor, judge] Profiles page omits the not-allowed alert and still renders the heading without edit_profile (criterion C-6b891688): Without edit_profile the criterion requires one alert reading 'You are not allowed to do this.' with the heading and form absent. Committed web/src/llm/ProfilesPage.tsx renders <PageHeader title={label('profilesHeading')}> unconditionally and only gates NewProfileForm behind `canEdit`; it never renders the not-allowed alert. The gate report's verifier-generated discriminating test e2e/test_l4_c_6b891688.py fails at head (base fail, head fail), confirming the without-edit_profile variant is not satisfied. (waived by the delegate (claude-fable-5-1 via claude-code): The finding is waived because ...
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
