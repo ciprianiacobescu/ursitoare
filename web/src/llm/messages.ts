@@ -58,6 +58,36 @@ export const LLM_NAMES: Readonly<Record<string, string>> = {
   moveSubmit: "Move head",
   affected: "Affected flows",
   aliasMissing: "No model alias has that name.",
+  profilesHeading: "Profiles",
+  savedProfiles: "Saved profiles",
+  profileName: "Profile name",
+  newProfile: "New profile",
+  profileModelAlias: "Model alias of this profile",
+  chooseModelAlias: "Choose a model alias",
+  temperature: "Temperature",
+  maxTokens: "Max tokens",
+  schemaRetries: "Schema retries",
+  journalMismatch: "On journal mismatch",
+  mismatchDefault: "Default (fail the run)",
+  mismatchFail: "Fail the run",
+  mismatchLive: "Call the provider live",
+  notes: "Notes",
+  saveVersion: "Save version",
+  profileAliasField: "Alias",
+  profileVersionField: "Version",
+  profileMoveForm: "Move alias",
+  profileCreated: "Profile {name} created with version {n}.",
+  versionSaved: "Version {n} saved.",
+  profilePanel: "Profile {name}",
+  profileMissing: "No profile has that name.",
+  openModels: "Open models",
+  pendingHeading: "Pending confirmations",
+  flowField: "Flow",
+  chooseFlow: "Choose a flow",
+  confirmFor: "Confirm for {flow}",
+  confirmNeeds: "This change needs the owner team to confirm it before {flow} uses it.",
+  reviewFlow: "Review {flow}",
+  confirmedText: "Confirmed {ref} for {flow}: it now uses version {n}.",
 };
 
 export function registerLlmMessages(): void {
@@ -78,6 +108,8 @@ const OPERATION_REFUSED_REASONS: Readonly<Record<string, string>> = {
   ipv6: "An IPv6 address is not supported. Use a host name.",
   no_key_needed: "This provider needs no key.",
   provider_disabled: "That provider is disabled.",
+  nothing_pending:
+    "Nothing is waiting for confirmation on this flow any more. The list shows the current state.",
 };
 
 function detailsOf(error: unknown): Record<string, unknown> | null {
@@ -102,7 +134,14 @@ export function llmErrorMessage(error: unknown): string {
         message = "A model alias with that name already exists. Choose another name.";
       }
     } else if (error.code === "NOT_FOUND") {
-      if (details !== null && Object.hasOwn(details, "modelAlias")) {
+      if (details !== null && Object.hasOwn(details, "ref")) {
+        message =
+          details["reason"] === "version"
+            ? "That profile has no such version."
+            : "That profile does not exist.";
+      } else if (details !== null && Object.hasOwn(details, "name")) {
+        message = "That profile does not exist.";
+      } else if (details !== null && Object.hasOwn(details, "modelAlias")) {
         message =
           details["reason"] === "version"
             ? "That alias has no such version."
@@ -117,6 +156,11 @@ export function llmErrorMessage(error: unknown): string {
       const reason = details["reason"];
       if (typeof reason === "string" && Object.hasOwn(OPERATION_REFUSED_REASONS, reason)) {
         message = OPERATION_REFUSED_REASONS[reason] ?? message;
+      }
+    } else if (error.code === "IN_USE") {
+      if (details !== null && details["reason"] === "head_moved") {
+        message =
+          "The change moved after you reviewed it. The list now shows the new state; review it and confirm again.";
       }
     } else if (error.code === "EGRESS_UNAVAILABLE") {
       const reason = details === null ? undefined : details["reason"];

@@ -4,6 +4,8 @@ import type { DataTableSpec } from "../kit/data/data-table.ts";
 
 const PROVIDER_ID_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
 const ALIAS_PATTERN = /^[a-z][a-z0-9_-]{0,63}$/;
+const PROFILE_NAME_PATTERN = /^[a-z][a-z0-9_-]{0,63}$/;
+const FLOW_ID_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
 export const LLM_PAGES: readonly {
   id: string;
@@ -17,6 +19,13 @@ export const LLM_PAGES: readonly {
     file: "68-admin-models.tsx",
     path: "/admin/models",
     navLabel: "Models",
+    capability: "edit_profile",
+  },
+  {
+    id: "admin-profiles",
+    file: "69-admin-profiles.tsx",
+    path: "/admin/models/profiles",
+    navLabel: null,
     capability: "edit_profile",
   },
 ];
@@ -53,6 +62,39 @@ export const LLM_TABLES: Readonly<Record<string, DataTableSpec>> = {
     ],
     emptyTitle: "No model aliases",
   },
+  profiles: {
+    caption: "Profile list",
+    columns: [
+      { key: "profile", header: "Profile", rowHeader: true },
+      { key: "aliases", header: "Aliases" },
+      { key: "latest", header: "Latest version" },
+    ],
+    emptyTitle: "No profiles yet",
+  },
+  versions: {
+    caption: "Profile versions",
+    columns: [
+      { key: "version", header: "Version", rowHeader: true },
+      { key: "modelAlias", header: "Model alias" },
+      { key: "params", header: "Parameters" },
+      { key: "retries", header: "Schema retries" },
+      { key: "mismatch", header: "On journal mismatch" },
+      { key: "notes", header: "Notes" },
+    ],
+    emptyTitle: "No versions",
+  },
+  confirmations: {
+    caption: "Waiting for owner confirmation",
+    columns: [
+      { key: "change", header: "Change", rowHeader: true },
+      { key: "held", header: "Held at" },
+      { key: "now", header: "Now" },
+      { key: "flags", header: "Flags" },
+      { key: "heldBy", header: "Held by" },
+      { key: "confirm", header: "Confirm" },
+    ],
+    emptyTitle: "Nothing waits for this flow",
+  },
 };
 
 export interface ModelsAccess {
@@ -86,20 +128,30 @@ export interface ProfilesAccess {
   confirm: boolean;
 }
 
-export function profilesAccess(_capabilities: ReadonlySet<string>): ProfilesAccess {
-  throw new Error("not implemented");
+export function profilesAccess(capabilities: ReadonlySet<string>): ProfilesAccess {
+  return {
+    readProfiles: capabilities.has("read_registry"),
+    editProfiles: capabilities.has("edit_profile"),
+    readFlows: capabilities.has("read_flow"),
+    confirm: capabilities.has("edit_flow"),
+  };
 }
 
-export function profileFromSearch(_search: string): string | null {
-  throw new Error("not implemented");
+export function profileFromSearch(search: string): string | null {
+  const first = new URLSearchParams(search).get("profile");
+  return first !== null && PROFILE_NAME_PATTERN.test(first) ? first : null;
 }
 
-export function flowFromSearch(_search: string): string | null {
-  throw new Error("not implemented");
+export function flowFromSearch(search: string): string | null {
+  const first = new URLSearchParams(search).get("flow");
+  return first !== null && first.length <= 64 && FLOW_ID_PATTERN.test(first) ? first : null;
 }
 
-export function reviewHref(_profile: string | null, _flowId: string): string {
-  throw new Error("not implemented");
+export function reviewHref(profile: string | null, flowId: string): string {
+  const query = new URLSearchParams();
+  if (profile !== null) query.set("profile", profile);
+  query.set("flow", flowId);
+  return `?${query.toString()}`;
 }
 
 export function canManageGrants(_capabilities: ReadonlySet<string>): boolean {

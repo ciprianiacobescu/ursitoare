@@ -1,0 +1,218 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web/src/llm/{profiles,confirmations}.ts",
+      "web/src/features/69-admin-profiles.tsx",
+      "body/params",
+      "web/src/app/nav-group-map.test.ts",
+      "web/src/llm/pages.test.ts",
+      "src",
+      "node:assert/strict",
+      "web/src/llm/models.ts",
+      "web/src/llm/profile-pages.test.ts",
+      "web/src/llm/pages.ts",
+      "web/src/llm/profiles.test.ts",
+      "web/src/llm/profiles.ts",
+      "web/src/llm/confirmations.test.ts",
+      "web/src/llm/profile-calls.test.ts",
+      "web/src/llm/profile-names.test.ts",
+      "web/src/llm/profile-sources.test.ts",
+      "web/src/llm",
+      "e2e/test_m9_llm_profiles.py",
+      "e2e",
+      "**/ProfilesPage.tsx",
+      "**/ProfilePanel.tsx",
+      "**/PendingSection.tsx",
+      "**/pages.ts",
+      "**/messages.ts",
+      "**/common.ts",
+      "**/?profile=<name>",
+      "**/?profile=",
+      "**/?flow=",
+      "**/profiles.ts",
+      "**/confirmations.ts",
+      "**/pages.test.ts",
+      "**/[",
+      "**/index.ts",
+      "module body",
+      "module e2e",
+      "module node:assert",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m9_llm_profiles.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-profiles/.l4/ledger/r-20261210T2256Z-89b2.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-profiles/.l4/ledger/r-20261210T2301Z-17ab.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-profiles/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-profiles/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "web/src/features/69-admin-profiles.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/PendingSection.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ProfilePanel.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/ProfilesPage.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/confirmations.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/confirmations.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/messages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/pages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/llm/profile-calls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/profile-names.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/profile-pages.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/profile-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/profiles.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/llm/profiles.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: web/src/features/69-admin-profiles.tsx, web/src/llm/PendingSection.tsx, web/src/llm/ProfilePanel.tsx, web/src/llm/ProfilesPage.tsx, web/src/llm/confirmations.ts and 3 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "web/src/features/69-admin-profiles.tsx",
+      "web/src/llm/PendingSection.tsx",
+      "web/src/llm/ProfilePanel.tsx",
+      "web/src/llm/ProfilesPage.tsx",
+      "web/src/llm/confirmations.ts",
+      "web/src/llm/messages.ts",
+      "web/src/llm/pages.ts",
+      "web/src/llm/profiles.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4324,
+      "passed": 4324,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 28,
+      "new_passed": 28,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
