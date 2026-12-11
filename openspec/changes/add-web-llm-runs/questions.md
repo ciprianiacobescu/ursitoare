@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 5.1 | technical | e2e/test_m9_llm.py:344-345 |
+| Q-001 | accepted | 5.1 | technical | e2e/test_m9_llm.py:344-345 |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: e2e/test_m9_llm.py:344-345
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-11T16:54Z by hy4, run r-20261211T1404Z-ff16, task 5.1
