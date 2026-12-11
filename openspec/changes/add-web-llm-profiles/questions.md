@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
-| Q-003 | open | none | verdict | Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as |
+| Q-003 | answered | none | verdict | Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as |
 | Q-004 | open | none | verdict | Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the  |
 | Q-005 | open | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
 | Q-006 | open | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
@@ -76,7 +76,8 @@ Both behaviours are wanted; neither scenario is wrong and neither is deleted. Th
 
 ## Q-003: Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -103,6 +104,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The browser test test_an_admin_of_an_empty_tenant_creates_a_profile_and_binds_its_first_alias in e2e/test_m9_llm_profiles.py follows § Browser 1 of the unit's test-plan-browser.md step by step: it mocks me, models, flows, profiles, the version post and the alias put, asserts that the malformed name and the temperature of 3 leave the version post at zero hits, asserts the profile post body {"modelAlias": "haiku-fast"}, the version post body with params temperature 0.2 and an Idempotency-Key header, the move put body {"version": 1}, the status text "Bound default@production to version 1 (first binding). It takes effect at once.", and ends with both(), which runs assert_layout and assert_accessible at 1366x860 and 390x844 and writes a non-empty screenshot at each size. The code gives those behaviours: newProfileCheck and versionBody run before any call in ProfilesPage, profileMoveText returns the first-binding sentence when from is null, and ProfilePanel shows it as the panel's status. The test was only ignored for lacking a red record, which a browser test cannot have under the project's rules (a red step runs only the Node gate).
 ---
 
 ## Q-004: Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the 
