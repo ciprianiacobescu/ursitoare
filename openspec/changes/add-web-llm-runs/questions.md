@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | accepted | 5.1 | technical | e2e/test_m9_llm.py:344-345 |
 | Q-002 | accepted | 5.1 | technical | e2e/test_m9_llm_calls.py:200 the block-only run cannot find a hits key that is only set on a request |
 | Q-003 | answered | none | verdict | Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied? |
-| Q-004 | open | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
+| Q-004 | answered | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
 | Q-005 | answered | none | verdict | Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table |
 | Q-006 | answered | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -116,7 +116,7 @@ accept The criterion is satisfied as it stands. The journey test in e2e/test_m9_
 
 ## Q-004: Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep
 
-- **Status:** open
+- **Status:** answered
 - **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The criterion is STACK-ONLY: its proof is a run of the journey on the stack profile against the real broker, vault and proxy with exit 11 of the ladder recorded, performed outside L4 (docs/testing.md says once per milestone, outside L4). Nothing in the repository records such a run, its m9-llm: ok line, or the ladder result, and I cannot run anything, so I cannot check whether it happened or passed. The judge also noted no stack-profile run was confirmed. A person who ran or can run the stack profile must decide this.
 - **Blocking tasks:** none
 - **Kind:** verdict
@@ -144,6 +144,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The delegate's stack run happened and passed on this unit's code. Stack run 20261211T193025Z (scripts/stack-e2e.sh, project ursitoare-e2e, the six real containers with the real Mintkey broker, vault and proxy) ran on 8132fa64, whose product code is that of the verified head 6a8f31d7. Step 50 ran e2e/test_m9_llm.py::test_a_clean_and_an_injected_invoice_are_refused_at_pay on the stack profile: it passed (6.9 s in e2e-junit.xml) and printed "m9-llm: ok" and its screenshots line. It could not pass hollow: the stack starts with no provider ("No providers" on the Models page), so ensure_models created provider fake_llm, the key, alias haiku-fast, profile default bound to production and the author grant through the pages. The key is a random value made in the test; the test asserts it is on neither page, and it is never printed or used in a file name. Exit 11 of the ladder is recorded in the same run: rungs 1, 2, 4, 8 and 16 ok, rung 16 with 16 of 16 calls complete, no 5xx, and the fake saw the key only in x-api-key, injected by the proxy. Contracts were 24 rows with 0 not ok. Two other journeys failed in that run, both outside this unit: a generated Models test that expects a seeded provider (to be marked fake-only on main), and the known ERR_ABORTED flake of C-133bb26a.
 ---
 
 ## Q-005: Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table
