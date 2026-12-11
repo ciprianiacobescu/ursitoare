@@ -17,7 +17,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-004 | answered | none | verdict | Criterion C-fc0964f4 (web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happ |
 | Q-005 | answered | none | verdict | Criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry): accept as satisfied? |
 | Q-006 | answered | none | verdict | Hold H-e07e6cc0: UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table |
-| Q-007 | open | none | verdict | Hold H-03addb21: UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table |
+| Q-007 | answered | none | verdict | Hold H-03addb21: UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -188,7 +188,8 @@ accept The unit can go on. The hold says C-fc0964f4 has no end-to-end test, but 
 
 ## Q-007: Hold H-03addb21: UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -269,3 +270,4 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_8d6ed0d4.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The unit can go on. The hold says C-8d6ed0d4 has no end-to-end test, but the unit ships one: the parametrized second test of e2e/test_m9_llm_grants.py is tagged with the criterion and runs the three variants of test-plan-browser.md § Browser 2, asserting no Alias grants region and no GET /model-grants for the caller without deploy_policy and for the caller without read_registry, and the region, the form Create grant and one request for the caller with both. The verifier set it aside only for lack of a red record, which a red step cannot produce for e2e/ here. The test step 5 wrote failed to collect because it imports a login helper, takes a users fixture and reads an environment variable that this mocked, no-sign-in suite does not provide; that says nothing about the code. canManageGrants, the early returns of GrantsSection and the ModelsPage edit give the behaviour the shipped test asserts.
