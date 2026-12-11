@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 5.1 | technical | e2e/test_m9_llm.py:344-345 |
 | Q-002 | accepted | 5.1 | technical | e2e/test_m9_llm_calls.py:200 the block-only run cannot find a hits key that is only set on a request |
-| Q-003 | open | none | verdict | Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
 | Q-005 | open | none | verdict | Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
@@ -83,7 +83,8 @@ Edit `e2e/test_m9_llm_calls.py`: change `assert hits["runs/run_1/llm-calls"] == 
 
 ## Q-003: Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -110,6 +111,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied as it stands. The journey test in e2e/test_m9_llm.py carries the marker for this criterion and asserts every item of the scenario: State: failed on each run page, the six step buttons in order, the extract details (Output taint extracted, Model alias haiku-fast, Snapshot by the given pattern, Calls 1 call), the classify Outcome auto_approve, the INTERPRETER_TOOL_DENIED text, the pay · deny item with the Reason sentence and no stubbed, the extract Output 2450 then 99999, assert_accessible and assert_layout on every page, an empty CSP violation list, and the four screenshots per run at 1366 and 390 wide. The browser gate runs on the fake profile in every unit's verification and the latest report lists this test as passed; the only reason it was ignored as evidence is the missing red proof, which the project's rules expect for browser-only criteria, since a red step runs only the Node gate.
 ---
 
 ## Q-004: Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep
