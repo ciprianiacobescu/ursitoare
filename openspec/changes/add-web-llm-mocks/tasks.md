@@ -6,7 +6,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. No `src/`, API or
 
 ## 2. The starting answers
 
-- [ ] 2.1 Add to `web/src/runs/mock-rows-llm.test.ts` first "A starting answer is seeded once into an untouched text" (`C-94b40ff0`, rows S1 to S5); then implement `seedMockText` in `web/src/runs/mock-rows.ts` (design 3). Run the file
+- [x] 2.1 Add to `web/src/runs/mock-rows-llm.test.ts` first "A starting answer is seeded once into an untouched text" (`C-94b40ff0`, rows S1 to S5); then implement `seedMockText` in `web/src/runs/mock-rows.ts` (design 3). Run the file
 
 ## 3. The refusal notes
 

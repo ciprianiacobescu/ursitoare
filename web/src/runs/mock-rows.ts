@@ -206,8 +206,26 @@ export function rowSyncView(nodes: readonly MockNode[], sync: RowSync): RowSyncV
   };
 }
 
-export function seedMockText(_canonical: unknown, _text: string): string {
-  throw new Error("not implemented");
+export function seedMockText(canonical: unknown, text: string): string {
+  if (text !== "{}") return text;
+  const nodes = mockableNodes(canonical, { llm: true });
+  const source: Record<string, unknown> =
+    isRecord(canonical) && isRecord(canonical["nodes"]) ? canonical["nodes"] : {};
+  const entries = new Map<string, unknown[]>();
+  for (const node of nodes) {
+    if (!isLlmKind(node.kind)) continue;
+    if (node.kind === "llm.decide") {
+      const raw = source[node.nodeId];
+      const outcomes = isRecord(raw) ? raw["outcomes"] : undefined;
+      const first =
+        Array.isArray(outcomes) && typeof outcomes[0] === "string" ? outcomes[0] : "";
+      entries.set(node.nodeId, [{ output: { outcome: first, rationale: "ok" } }]);
+    } else {
+      entries.set(node.nodeId, [{ output: {} }]);
+    }
+  }
+  if (entries.size === 0) return text;
+  return JSON.stringify(Object.fromEntries(entries), null, 2);
 }
 
 export function mockNotes(_error: unknown): Record<string, string> {
