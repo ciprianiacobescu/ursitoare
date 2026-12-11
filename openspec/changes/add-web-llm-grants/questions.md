@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin of an empty tenant registers a provider and stores its key in the browser" con |
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
 | Q-003 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin of an empty tenant creates a profile and binds its first alias in the browser" |
-| Q-004 | open | none | verdict | Criterion C-fc0964f4 (web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happ |
+| Q-004 | answered | none | verdict | Criterion C-fc0964f4 (web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happ |
 | Q-005 | open | none | verdict | Criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry): accept as satisfied? |
 | Q-006 | open | none | verdict | Hold H-e07e6cc0: UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table |
 | Q-007 | open | none | verdict | Hold H-03addb21: UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table |
@@ -97,7 +97,8 @@ Both behaviours are wanted; neither scenario is wrong and neither is deleted. Th
 
 ## Q-004: Criterion C-fc0964f4 (web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happ
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -124,6 +125,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The unit's browser test e2e/test_m9_llm_grants.py, written in the red step of task 4.1 as tasks.md requires, traces C-fc0964f4 and asserts every clause of the THEN in the order of test-plan-browser.md § Browser 1: the malformed role leaves the creation fake at zero hits, the role grant posts the role body with an Idempotency-Key and its row reads Active, waiting for deploy, the user grant posts the user body with the count at 2, the fresh load shows Active, deployed with the count at 1 and each Revoke button described by its grant id, the revocation posts an empty object and the row reads Revoked, still in force until the next deploy with no button and the count at 2, the second fresh load reads Revoked and Active, deployed with the count at 0, and both() runs assert_layout and assert_accessible at 1366x860 and 390x844 and writes a non-empty screenshot at each. The production code gives those behaviours: grantStateText returns the four texts from state and deployed, waitingText counts undeployed grants, the Revoke button is rendered only for an active grant with aria-describedby pointing at the span holding the grant id, revokeAliasGrant posts {} to the revoke route, and a success reloads the list. The judge discounted the test only because it has no red record, which a red step cannot produce for e2e/ in this repository.
 ---
 
 ## Q-005: Criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry): accept as satisfied?
