@@ -1,3 +1,5 @@
+import { callsOfStep } from "./llm-calls.ts";
+import type { LlmCallView } from "./llm-calls.ts";
 import { stepRendererFor } from "./step-renderers.ts";
 import type { PayloadValue, RunError, RunState, StepState, StepView } from "./types.ts";
 import { runErrorMessage } from "./messages.ts";
@@ -16,6 +18,7 @@ export type PayloadLoad =
 const TERMINAL_RUN_STATES: readonly RunState[] = ["completed", "failed", "cancelled"];
 const LIVE_RUN_STATES: readonly RunState[] = ["queued", "running"];
 const DECISION_ID_PATTERN = /^[A-Za-z0-9_.:-]{1,128}$/;
+const LLM_KINDS: ReadonlySet<string> = new Set(["llm.extract", "llm.generate", "llm.decide"]);
 
 function stateText(state: StepState, runState: RunState): string {
   const { label, note } = stepStateLabel(state, runState);
@@ -50,7 +53,19 @@ export function timelineItems(
     }));
 }
 
-export function stepDetailRows(step: StepView, runState: RunState): DetailRow[] {
+export function stepDetailRows(
+  step: StepView,
+  runState: RunState,
+  calls?: readonly LlmCallView[],
+): DetailRow[] {
+  const renderer = stepRendererFor(step.kind);
+  let details: readonly { term: string; value: string }[];
+  if (calls !== undefined && LLM_KINDS.has(step.kind)) {
+    const ownCalls = callsOfStep(calls, step.nodeId);
+    details = renderer.details(step, { calls: ownCalls.length > 0 ? ownCalls : calls });
+  } else {
+    details = renderer.details(step);
+  }
   const rows: DetailRow[] = [
     { term: "Node", value: step.nodeId, href: null },
     { term: "Kind", value: step.kind, href: null },
@@ -58,13 +73,13 @@ export function stepDetailRows(step: StepView, runState: RunState): DetailRow[] 
     { term: "Outcome", value: step.outcome ?? "none", href: null },
     { term: "Started", value: step.startedAt, href: null },
     { term: "Ended", value: step.endedAt ?? "not ended", href: null },
-    ...stepRendererFor(step.kind).details(step).map((row) => ({
+    ...details.map((row) => ({
       term: row.term,
       value: row.value,
       href: null,
     })),
   ];
-  if (!rows.some((row) => row.term === "Taint")) {
+  if (!rows.some((row) => row.term === "Taint" || row.term === "Input taint")) {
     rows.push({ term: "Taint", value: step.taint.length > 0 ? step.taint.join(", ") : "none", href: null });
   }
   if (step.error !== null) {

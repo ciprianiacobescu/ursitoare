@@ -1,7 +1,7 @@
 import type { Api } from "../admin/shared.ts";
 import { ApiRequestError } from "../api/client.ts";
 import { parseCursorPage } from "../kit/data/page-fetcher.ts";
-import type { StepRenderer } from "./step-renderers.ts";
+import type { StepRenderer, StepRendererExtra } from "./step-renderers.ts";
 import type { StepView } from "./types.ts";
 
 const RUN_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
@@ -311,4 +311,64 @@ export function llmCallsSection(
   throw new Error("not implemented");
 }
 
-export const llmRenderers: readonly StepRenderer[] = [];
+type DetailPair = { term: string; value: string };
+
+function lastCall(calls: readonly LlmCallView[]): LlmCallView | null {
+  let last: LlmCallView | null = null;
+  for (const call of calls) {
+    if (
+      last === null ||
+      call.attempt > last.attempt ||
+      (call.attempt === last.attempt && call.generation > last.generation)
+    ) {
+      last = call;
+    }
+  }
+  return last;
+}
+
+function outputTaintText(calls: readonly LlmCallView[]): string {
+  if (calls.length === 0) return "unknown";
+  const labels = calls.flatMap((call) => call.taint);
+  if (labels.length === 0) return "none";
+  return taintBadges(labels)
+    .map((badge) => badge.text)
+    .join(", ");
+}
+
+function costOfCalls(calls: readonly LlmCallView[]): string {
+  let total = 0;
+  let reported = false;
+  for (const call of calls) {
+    if (call.costMicros !== null) {
+      total += call.costMicros;
+      reported = true;
+    }
+  }
+  if (!reported) return "cost unknown";
+  return costText(total, lastCall(calls)?.currency ?? null);
+}
+
+function llmDetails(step: StepView, extra?: StepRendererExtra): DetailPair[] {
+  const calls = (extra?.calls ?? []) as readonly LlmCallView[];
+  const last = lastCall(calls);
+  return [
+    { term: "Input taint", value: step.taint.length > 0 ? step.taint.join(", ") : "none" },
+    { term: "Output taint", value: outputTaintText(calls) },
+    { term: "Model alias", value: last?.modelAlias ?? "unknown" },
+    { term: "Snapshot", value: snapshotText(last) },
+    { term: "Calls", value: callsText(calls) },
+    { term: "Tokens", value: tokensText(calls) },
+    { term: "Cost", value: costOfCalls(calls) },
+  ];
+}
+
+function llmLabel(step: StepView): string {
+  return step.outcome === null ? step.kind : `${step.kind}: ${step.outcome}`;
+}
+
+export const llmRenderers: readonly StepRenderer[] = ["llm.extract", "llm.generate", "llm.decide"].map((kind) => ({
+  kind,
+  label: llmLabel,
+  details: llmDetails,
+}));
