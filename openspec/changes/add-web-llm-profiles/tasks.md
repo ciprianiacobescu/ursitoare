@@ -18,7 +18,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 5. The names
 
-- [ ] 5.1 Write `web/src/llm/profile-names.test.ts` ("The profile names are fixed and the sources hold the markup the rules require" (`C-de173ea4`), rows N1 and N2) first, then add the keys of N1 to `LLM_NAMES`; run `pnpm run test web/src/llm/profile-names.test.ts`
+- [x] 5.1 Write `web/src/llm/profile-names.test.ts` ("The profile names are fixed and the sources hold the markup the rules require" (`C-de173ea4`), rows N1 and N2) first, then add the keys of N1 to `LLM_NAMES`; run `pnpm run test web/src/llm/profile-names.test.ts`
 
 ## 6. The Profiles page
 
