@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-11T20:01:17Z",
+  "integrated_revision": "694d177f2c6c243ad15d234daf28fab47999a861",
+  "merge_commit": "694d177f2c6c243ad15d234daf28fab47999a861",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 277,
+  "receipt_id": "m9/openspec:add-web-llm-runs/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "068e548d510b3a99e17987ebceb5af9cc19e9590",
+  "spec_digest": "d99b0134c361da73",
+  "target": "main",
+  "unit_id": "openspec:add-web-llm-runs"
+}
