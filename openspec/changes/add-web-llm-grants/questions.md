@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin of an empty tenant creates a profile and binds its first alias in the browser" |
 | Q-004 | answered | none | verdict | Criterion C-fc0964f4 (web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happ |
 | Q-005 | answered | none | verdict | Criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry): accept as satisfied? |
-| Q-006 | open | none | verdict | Hold H-e07e6cc0: UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table |
+| Q-006 | answered | none | verdict | Hold H-e07e6cc0: UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table |
 | Q-007 | open | none | verdict | Hold H-03addb21: UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -163,7 +163,8 @@ accept The criterion is satisfied. The parametrized browser test in e2e/test_m9_
 
 ## Q-006: Hold H-e07e6cc0: UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -182,6 +183,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept The unit can go on. The hold says C-fc0964f4 has no end-to-end test, but the unit ships one: the first test of e2e/test_m9_llm_grants.py is tagged with the criterion and follows the eight steps of test-plan-browser.md § Browser 1, asserting the refused malformed role, both posted bodies, the four state texts, the counts 1, 2 and 0, the accessible description of each Revoke button, the empty revocation body and the layout, accessibility and screenshot checks at both sizes. The verifier set the test aside only because a red step cannot run e2e/ in this repository, so it has no red record, and step 5 could not write a replacement because the plan was outside its view. The production code matches the test, so the criterion is covered as it stands.
 ---
 
 ## Q-007: Hold H-03addb21: UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table
