@@ -8,9 +8,12 @@ import { registerCodeRenderer } from "./code-renderer.ts";
 import { decisionReasonText, decisionRows } from "./decisions.ts";
 import type { DecisionViewWeb } from "./decisions.ts";
 import {
+  callRows,
   callsOfStep,
   callsText,
   costText,
+  llmCallsSection,
+  llmCallsWanted,
   llmRenderers,
   loadLlmCalls,
   parseLlmCall,
@@ -612,4 +615,74 @@ test("C-1746e48c: a platform denial shows its reason as a sentence", () => {
     pair("Reasons", "No grant or policy allows this call."),
   ]);
   assert.deepEqual(legacy[1]?.[0]?.details, [...base, pair("Reasons", "g-pay, g-hook")]);
+});
+
+test("C-0e8c260b: Section states and call rows", () => {
+  assert.equal(typeof callRows, "function");
+  assert.equal(typeof llmCallsWanted, "function");
+  assert.equal(typeof llmCallsSection, "function");
+
+  const firstCall = CALL();
+  const failed = CALL({
+    state: "failed",
+    errorCode: "LLM_PROVIDER_ERROR",
+    attempt: 2,
+    costMicros: null,
+    currency: null,
+    taint: ["extracted", "untrusted"],
+  });
+  const blockStep = step(0, "a", "block");
+  const llmStep = step(0, "extract", "llm.extract");
+
+  let rows: ReturnType<typeof callRows>[] = [];
+  let sections: ReturnType<typeof llmCallsSection>[] = [];
+  let wanted: boolean[] = [];
+  assert.doesNotThrow(() => {
+    rows = [callRows(firstCall), callRows(failed)];
+    sections = [
+      llmCallsSection([blockStep], undefined),
+      llmCallsSection([llmStep], undefined),
+      llmCallsSection([llmStep], { phase: "loading" }),
+      llmCallsSection([llmStep], { phase: "error", error: new ApiRequestError(500, "INTERNAL", "m") }),
+      llmCallsSection([llmStep], { phase: "error", error: new TypeError("boom") }),
+      llmCallsSection([llmStep], { phase: "ready", calls: [] }),
+      llmCallsSection([llmStep], { phase: "ready", calls: [firstCall, failed] }),
+    ];
+    wanted = [
+      llmCallsWanted([blockStep]),
+      llmCallsWanted([llmStep]),
+      llmCallsWanted([step(0, "gen", "llm.generate")]),
+    ];
+  });
+
+  assert.deepEqual(sections[0], { kind: "hidden" });
+  assert.deepEqual(sections[1], { kind: "loading" });
+  assert.deepEqual(sections[2], { kind: "loading" });
+  assert.deepEqual(sections[3], { kind: "error", message: "LLM call details could not be loaded." });
+  assert.deepEqual(sections[4], { kind: "error", message: "LLM call details could not be loaded." });
+  assert.deepEqual(sections[5], { kind: "empty", text: "No LLM calls were recorded." });
+  assert.deepEqual(sections[6], { kind: "rows", rows });
+  assert.deepEqual(wanted, [false, true, true]);
+
+  assert.deepEqual(rows[0], {
+    text: "extract · attempt 1 · received",
+    badges: [{ text: "extracted", tone: "warning" }],
+    details: [
+      pair("Call id", "run_1:extract:0:0:1:0"),
+      pair("Model alias", "haiku-fast"),
+      pair("Snapshot", "fake-haiku-2026-12-01"),
+      pair("Tokens", "in 120, out 45"),
+      pair("Cost", "0.000303 USD"),
+      pair("Attempts", "1: received"),
+    ],
+  });
+  const second = rows[1];
+  assert.ok(second);
+  assert.equal(second.text, "extract · attempt 2 · failed");
+  assert.deepEqual(second.badges, [
+    { text: "untrusted", tone: "danger" },
+    { text: "extracted", tone: "warning" },
+  ]);
+  assert.deepEqual(second.details.filter((row) => row.term === "Cost"), [pair("Cost", "cost unknown")]);
+  assert.deepEqual(second.details[second.details.length - 1], pair("Error code", "LLM_PROVIDER_ERROR"));
 });
