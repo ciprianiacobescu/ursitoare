@@ -284,8 +284,26 @@ export interface LlmCallRow {
   details: { term: string; value: string }[];
 }
 
-export function callRows(_call: LlmCallView): LlmCallRow {
-  throw new Error("not implemented");
+export function callRows(call: LlmCallView): LlmCallRow {
+  const details: { term: string; value: string }[] = [
+    { term: "Call id", value: call.callId },
+    { term: "Model alias", value: call.modelAlias },
+    { term: "Snapshot", value: snapshotText(call) },
+    { term: "Tokens", value: tokensText([call]) },
+    { term: "Cost", value: costText(call.costMicros, call.currency) },
+    {
+      term: "Attempts",
+      value: call.attempts.map((attempt, index) => `${index + 1}: ${attempt.outcome}`).join(", "),
+    },
+  ];
+  if (call.errorCode !== null) {
+    details.push({ term: "Error code", value: call.errorCode });
+  }
+  return {
+    text: `${call.nodeId} · attempt ${call.attempt} · ${call.state}`,
+    badges: taintBadges(call.taint),
+    details,
+  };
 }
 
 export type LlmCallsLoad =
@@ -300,15 +318,16 @@ export type LlmCallsSection =
   | { kind: "empty"; text: string }
   | { kind: "rows"; rows: LlmCallRow[] };
 
-export function llmCallsWanted(_steps: readonly StepView[]): boolean {
-  throw new Error("not implemented");
+export function llmCallsWanted(steps: readonly StepView[]): boolean {
+  return steps.some((step) => step.kind.startsWith("llm."));
 }
 
-export function llmCallsSection(
-  _steps: readonly StepView[],
-  _load: LlmCallsLoad | undefined,
-): LlmCallsSection {
-  throw new Error("not implemented");
+export function llmCallsSection(steps: readonly StepView[], load: LlmCallsLoad | undefined): LlmCallsSection {
+  if (!llmCallsWanted(steps)) return { kind: "hidden" };
+  if (load === undefined || load.phase === "loading") return { kind: "loading" };
+  if (load.phase === "error") return { kind: "error", message: "LLM call details could not be loaded." };
+  if (load.calls.length === 0) return { kind: "empty", text: "No LLM calls were recorded." };
+  return { kind: "rows", rows: load.calls.map(callRows) };
 }
 
 type DetailPair = { term: string; value: string };

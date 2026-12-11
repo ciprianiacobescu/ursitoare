@@ -14,7 +14,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. Each task writes 
 
 ## 4. Sections and rows
 
-- [ ] 4.1 Add "Section states and call rows" (`C-0e8c260b`, rows V1 to V7 and the two `callRows`) to `web/src/runs/llm-calls.test.ts`; then implement `callRows`, `llmCallsWanted` and `llmCallsSection`. Run `pnpm run test web/src/runs/llm-calls.test.ts`
+- [x] 4.1 Add "Section states and call rows" (`C-0e8c260b`, rows V1 to V7 and the two `callRows`) to `web/src/runs/llm-calls.test.ts`; then implement `callRows`, `llmCallsWanted` and `llmCallsSection`. Run `pnpm run test web/src/runs/llm-calls.test.ts`
 
 ## 5. The page and the journey
 
