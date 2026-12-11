@@ -13,6 +13,14 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin of an empty tenant registers a provider and stores its key in the browser" conflict |
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
+| Q-003 | open | none | verdict | Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as |
+| Q-004 | open | none | verdict | Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the  |
+| Q-005 | open | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
+| Q-006 | open | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
+| Q-007 | open | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
+| Q-008 | open | none | verdict | Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table |
+| Q-009 | open | none | verdict | Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table |
+| Q-010 | open | none | verdict | Hold H-6356c003: UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -63,3 +71,313 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 ### Answer
 <!-- write below this line -->
 Both behaviours are wanted; neither scenario is wrong and neither is deleted. The two WHEN clauses collide only in their text: each unit's spec refers to the test-plan-browser.md of its own change folder, and the two § Browser 1 journeys run on different pages. The base spec's scenario "An admin adds an alias, and its row shows the provider's region read-only" comes from add-web-llm-models (U70d): its requirement starts "On /admin/models with edit_profile", its journey is the Models page alias add (the models post with no region, no Region control, the row with region us, the link "Open profiles" still present), and it is already covered by that unit's merged, frozen browser test test_an_admin_adds_an_alias_and_its_row_shows_the_provider_region, tagged C-23b5ca6e, which goes to /admin/models. It stays as it is and no code of this unit may change it. This unit's scenario is § Browser 1 of openspec/changes/add-web-llm-profiles/test-plan-browser.md (C-9ee3f7b3): start on /admin/models/profiles with mocked models, flows and profiles, the refused Bad Name and temperature 3, the profile post {"modelAlias": "haiku-fast"}, the version post with params temperature 0.2, the move put {"version": 1} and the status "Bound default@production to version 1 (first binding). It takes effect at once.". The Models page and the Profiles page are distinct routes, so one UI satisfies both. To remove the textual collision, as Q-001 already directed for the add-web-llm-admin pair, reword only this unit's WHEN at openspec/changes/add-web-llm-profiles/specs/web-llm/spec.md line 46 to name its own plan and page, for example: WHEN the steps of this unit's test-plan-browser.md (add-web-llm-profiles) § Browser 1 "an admin of an empty tenant creates a profile and binds its first alias" run on /admin/models/profiles at 1366x860 and 390x844 (answers mocked, nobody signed in). Leave the THEN unchanged, change nothing in the base spec openspec/specs/web-llm/spec.md and no existing test file, and keep e2e/test_m9_llm_profiles.py as the new browser file of this unit.
+
+---
+
+## Q-003: Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser)
+
+### Context
+Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the steps of test-plan-browser.md § Browser 1 run at 1366x860 and 390x844 (answers mocked, nobody signed in)
+\- **THEN** a malformed name and a temperature of 3 send nothing; the profile post is `{"modelAlias": "haiku-fast"}`, the version post adds `"params": {"temperature": 0.2}` and the move put is `{"version": 1}`; the page says "Bound default@production to version 1 (first binding). It takes effect at once."; layout and accessibility pass and two screenshots are written
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m9_llm_profiles::test_an_admin_of_an_empty_tenant_creates_a_profile_and_binds_its_first_alias[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-004: Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the 
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the new state and a refusal is shown)
+
+### Context
+Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the new state and a refusal is shown) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the steps of test-plan-browser.md § Browser 2 run
+\- **THEN** the move lists `rf-1-core: guards_consequential, needs confirmation` with one sentence and one link; cancelling sends nothing; the first confirmation posts `to` 2, is answered 409 `head_moved`, shows "The change moved after you reviewed it. The list now shows the new state; review it and confirm again." and the row reads `Version 3`; the second posts `to` 3, is answered 403 and shows the decision id; the third posts `to` 3 and the section says "Confirmed default@production for rf-1-core: it now uses version 3."
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m9_llm_profiles::test_a_confirmation_sends_the_shown_head_and_a_moved_head_is_reported[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-005: Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow)
+
+### Context
+Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the steps of test-plan-browser.md § Browser 3 run for its three variants
+\- **THEN** the full caller sees the table, both forms and the confirm button; without `edit_flow` the row shows and the button does not; without `edit_profile` one alert reads "You are not allowed to do this." and the heading and form are absent
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: fail
+Tracing tests: none
+Ignored tests: test_m9_llm_profiles::test_the_profiles_page_needs_edit_profile_and_the_confirm_button_needs_edit_flow[chromium-full] (no proof that it discriminates (no red, audit or generated record)); test_m9_llm_profiles::test_the_profiles_page_needs_edit_profile_and_the_confirm_button_needs_edit_flow[chromium-noedit] (no proof that it discriminates (no red, audit or generated record)); test_m9_llm_profiles::test_the_profiles_page_needs_edit_profile_and_the_confirm_button_needs_edit_flow[chromium-noprof] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-006: Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+The judge raised a major finding in round 1, and no deterministic check confirms it (criterion C-6b891688).
+
+Title: Profiles capability gating criterion not satisfied per verifier test
+Detail: The verifier-generated discriminating e2e test e2e/test_l4_c_6b891688.py fails at head for C-6b891688 (base fail, head fail). The criterion requires: without edit_profile, one alert "You are not allowed to do this." with no heading/form; without edit_flow, the pending row shows but no confirm button; full caller sees table, both forms, and confirm button. Although the implementer's own e2e tests pass, the verifier's failing test is gate-report evidence that the committed page does not reliably enforce the capability gating.
+
+Answer `accept` to waive the finding, or `reject` and say why: a rejected finding is fixed by a fix unit, and your reason comes first in it.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against criterion C-6b891688 as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-007: Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+The judge raised a major finding in round 1, and no deterministic check confirms it (criterion C-6b891688).
+
+Title: Profiles page omits the not-allowed alert and still renders the heading without edit_profile
+Detail: Without edit_profile the criterion requires one alert reading 'You are not allowed to do this.' with the heading and form absent. Committed web/src/llm/ProfilesPage.tsx renders <PageHeader title={label('profilesHeading')}> unconditionally and only gates NewProfileForm behind `canEdit`; it never renders the not-allowed alert. The gate report's verifier-generated discriminating test e2e/test_l4_c_6b891688.py fails at head (base fail, head fail), confirming the without-edit_profile variant is not satisfied.
+
+Answer `accept` to waive the finding, or `reject` and say why: a rejected finding is fixed by a fix unit, and your reason comes first in it.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against criterion C-6b891688 as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-008: Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-9ee3f7b3: not_testable after 1 attempt(s); The steps live in test-plan-browser.md § Browser 1, which isn't shown. The mocked API routes, response shapes and sign-in handling aren't visible either, so a reliable e2e test can't be written..
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-009: Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-8e23f0e0: not_testable after 1 attempt(s); Depends on test-plan-browser.md § Browser 2, which is not provided: seed user, profile/alias to move and the fake stack's scripted 409/403 answers are unknown..
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-010: Hold H-6356c003: UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-6b891688: fails_at_head after 2 attempt(s); the test fails at the head: test_l4_c_6b891688::test_profiles_page_follows_capabilities[chromium].
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+The harness notes below show the test step 5 wrote and why it failed at the head: read them to tell a wrong test from wrong code.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Harness notes
+Harness note: why the test step 5 wrote failed at the head (redacted; paths relative to the repository):
+
+    test_l4_c_6b891688::test_profiles_page_follows_capabilities[chromium]:
+      >               pytest.fail(f"no seed user for variant {key}")
+      E               Failed: no seed user for variant full
+      e2e/test_l4_c_6b891688.py:47: Failed
+
+Harness note: the last test step 5 wrote, e2e/test_l4_c_6b891688.py (step 5 ended fails_at_head; not committed, the file is removed after the run; at most 200 lines and 6,000 characters):
+
+       1  import os
+       2  import re
+       3
+       4  import pytest
+       5  from playwright.sync_api import Page, expect
+       6
+       7  from conftest import is_me_response, login
+       8
+       9  BASE = os.environ["L4_E2E_BASE_URL"]
+      10  PATH = "/admin/models/profiles"
+      11  DENIED = "You are not allowed to do this."
+      12
+      13
+      14  def _granted(browser, user):
+      15      context = browser.new_context(base_url=BASE)
+      16      try:
+      17          page = context.new_page()
+      18          seen = []
+      19          page.on("response", lambda r: seen.append(r.json().get("capabilities", [])) if is_me_response(r) else None)
+      20          plain = {k: v for k, v in user.items() if k != "capabilities"}
+      21          try:
+      22              login(page, plain)
+      23          except Exception:
+      24              return None
+      25          return set(seen[-1]) if seen else None
+      26      finally:
+      27          context.close()
+      28
+      29
+      30  @pytest.mark.l4("C-6b891688")
+      31  def test_profiles_page_follows_capabilities(page: Page, users):
+      32      browser = page.context.browser
+      33      chosen = {}
+      34      for user in users.values():
+      35          caps = _granted(browser, user)
+      36          if caps is None:
+      37              continue
+      38          if "edit_profile" in caps and "edit_flow" in caps:
+      39              chosen.setdefault("full", user)
+      40          elif "edit_profile" in caps:
+      41              chosen.setdefault("noflow", user)
+      42          else:
+      43              chosen.setdefault("noprofile", user)
+      44      for key in ("full", "noflow", "noprofile"):
+      45          if key not in chosen:
+      46              pytest.fail(f"no seed user for variant {key}")
+      47
+      48      confirm = page.get_by_role("button", name=re.compile(r"^Confirm for "))
+      49      row = page.get_by_role("row").filter(has_text=re.compile(r"Model alias |Profile "))
+      50
+      51      # full caller
+      52      login(page, {k: v for k, v in chosen["full"].items() if k != "capabilities"})
+      53      page.goto(PATH)
+      54      expect(page.get_by_role("button", name="New profile", exact=True)).to_be_visible()
+      55      expect(page.get_by_role("table").first).to_be_visible()
+      56      flow_select = page.get_by_label("Flow")
+      57      values = [
+      58          o for o in flow_select.locator("option").evaluate_all("els => els.map(e => e.value)") if o
+      59      ]
+      60      flow = None
+      61      for value in values:
+      62          flow_select.select_option(value)
+      63          try:
+      64              expect(confirm.first).to_be_visible(timeout=3000)
+      65              flow = value
+      66              break
+      67          except AssertionError:
+      68              continue
+      69      assert flow is not None, "no flow shows a confirm button for the full caller"
+      70      expect(page.get_by_role("button", name="Move alias", exact=True).first).to_be_visible()
+      71
+      72      # without edit_flow
+      73      page.context.clear_cookies()
+      74      login(page, {k: v for k, v in chosen["noflow"].items() if k != "capabilities"})
+      75      page.goto(PATH)
+      76      expect(page.get_by_role("button", name="New profile", exact=True)).to_be_visible()
+      77      page.get_by_label("Flow").select_option(flow)
+      78      expect(row.first).to_be_visible()
+      79      expect(confirm).to_have_count(0)
+      80
+      81      # without edit_profile
+      82      page.context.clear_cookies()
+      83      login(page, {k: v for k, v in chosen["noprofile"].items() if k != "capabilities"})
+      84      page.goto(PATH)
+      85      expect(page.get_by_role("alert").filter(has_text=DENIED)).to_have_count(1)
+      86      expect(page.get_by_role("button", name="New profile", exact=True)).to_have_count(0)
+      87      expect(page.get_by_role("table")).to_have_count(0)
+
+### Answer
+<!-- write below this line -->
