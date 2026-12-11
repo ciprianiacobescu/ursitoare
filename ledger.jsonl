@@ -440,3 +440,5 @@
 {"at":"2026-12-11T17:57:32Z","run":"r-20261211T1757Z-3362","type":"unit.dispatched","unit":"openspec:add-web-llm-runs"}
 {"at":"2026-12-11T19:34:53Z","detail":"awaiting_human: no new answers (verdicts open: Q-004) (escalated to a person: Q-004)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-web-llm-runs"}
 {"at":"2026-12-11T19:38:30Z","by":"harness","reason":"the cause is gone: openspec:add-web-llm-runs is awaiting_human","type":"plan.resumed"}
+{"at":"2026-12-11T19:38:33Z","attempt":1,"cost_usd":5.648726,"runs":4,"type":"plan.charged","unit":"openspec:add-web-llm-runs"}
+{"at":"2026-12-11T19:38:33Z","run":"r-20261211T1938Z-c633","type":"unit.dispatched","unit":"openspec:add-web-llm-runs"}
