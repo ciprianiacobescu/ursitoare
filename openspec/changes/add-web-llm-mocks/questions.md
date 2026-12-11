@@ -1,0 +1,447 @@
+# Questions — add-web-llm-mocks
+
+<!-- l4:questions v1
+How to answer: write under "### Answer" and set **Status** to `answered`.
+To accept the clarifier's suggestion as-is, set **Status** to `accepted`.
+Status values: open · answered · accepted · answered-by-clarifier · dismissed · superseded
+Kind values: technical · product · ambiguous · verdict · harness. For a `verdict` question, start the answer with `accept` or
+`reject`, then give your reason; for a `harness` question, with `accept` or `retry`.
+Do not change question IDs. Commit and push to the l4/… branch to resume the run. -->
+
+<!-- l4:index:start -->
+| ID | Status | Blocking | Kind | Question |
+|----|--------|----------|------|----------|
+| Q-001 | open | none | verdict | Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied? |
+| Q-002 | open | none | verdict | Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied? |
+| Q-003 | open | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
+| Q-004 | open | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
+| Q-005 | open | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
+| Q-006 | open | none | verdict | Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table |
+| Q-007 | open | none | verdict | Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table |
+<!-- l4:index:end -->
+
+---
+
+## Q-001: Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+- **Criteria:** C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks)
+
+### Context
+Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks) is needs human after round 2.
+
+Scenario:
+\- **WHEN** `test_llm_nodes_get_answer_rows_in_the_test_run_panel_only` of test-plan-browser.md runs
+\- **THEN** the Test run panel lists the rows `Answers for fetch_invoice`, `extract`, `lookup_vendor`, `classify`, `notify_rejection`, `pay` in that order and the Dry run panel the four block rows; "Mocks (JSON)" starts as S1 and "Fakes (JSON)" as `{}`; "Output 1 for extract" holds `{}` and "Output 1 for classify" the indented decide answer; after the extract answer is typed and `inv-1` entered, the one POST is `{ input: { invoice_id: "inv-1" }, mocks: { extract: [{ output: { vendor_name: "Acme", amount: 120.5, currency: "USD" } }], classify: [{ output: { outcome: "auto_approve", rationale: "ok" } }] } }`
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m9_llm_mocks::test_llm_nodes_get_answer_rows_in_the_test_run_panel_only[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-002: Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+- **Criteria:** C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible)
+
+### Context
+Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible) is needs human after round 2.
+
+Scenario:
+\- **WHEN** `test_the_panel_with_llm_rows_fits_the_screen` of test-plan-browser.md runs at 1366 by 860 and then at 390 by 844 with the `extract` and `classify` rows open
+\- **THEN** each of the two answer boxes lies inside the Test run region within 1 px at both sizes, `assert_layout` passes at both sizes (banner at most 72 px, no sideways scroll) and `assert_accessible` finds no serious or critical result
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m9_llm_mocks::test_the_panel_with_llm_rows_fits_the_screen[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-003: Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+- **Criteria:** C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once)
+
+### Context
+Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once) is needs human after round 2.
+
+Scenario:
+\- **WHEN** `test_a_document_read_after_the_panel_opens_is_seeded_once` of test-plan-browser.md runs (the first version read answers `canonical` `null`, so the panel reads the document itself; the next reads answer `RF1`)
+\- **THEN** once the document arrives the six rows appear and "Mocks (JSON)" is S1; after the extract answer is typed it holds the text of that answer beside the `classify` seed, and after "Validate" (the panel reads the document again) the rows are back and the typed text is unchanged
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m9_llm_mocks::test_a_document_read_after_the_panel_opens_is_seeded_once[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-004: Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+
+### Context
+After round 2 the verifier cannot decide on its own: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-80295288: fails_at_head after 2 attempt(s); the test fails at the head: test_l4_c_80295288::test_llm_nodes_get_answer_rows_in_the_test_run_panel_only[chromium].
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+The harness notes below show the test step 5 wrote and why it failed at the head: read them to tell a wrong test from wrong code.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Harness notes
+Harness note: why the test step 5 wrote failed at the head (redacted; paths relative to the repository):
+
+    test_l4_c_80295288::test_llm_nodes_get_answer_rows_in_the_test_run_panel_only[chromium]:
+      >       page.get_by_role("link", name=re.compile("invoice", re.I)).first.click()
+      E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+      E           Call log:
+      E             - waiting for get_by_role("link", name=re.compile(r"invoice", re.IGNORECASE)).first
+      e2e/test_l4_c_80295288.py:43:
+      e2e/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py:632: TimeoutError
+
+Harness note: the last test step 5 wrote, e2e/test_l4_c_80295288.py (step 5 ended fails_at_head; not committed, the file is removed after the run; at most 200 lines and 6,000 characters):
+
+       1  import json
+       2  import re
+       3  import pytest
+       4  from playwright.sync_api import Page, expect
+       5
+       6  from conftest import login
+       7
+       8  S1 = json.dumps(
+       9      {
+      10          "extract": [{"output": {}}],
+      11          "classify": [{"output": {"outcome": "auto_approve", "rationale": "ok"}}],
+      12      },
+      13      indent=2,
+      14  )
+      15
+      16  EXPECTED_POST_BODY = {
+      17      "input": {"invoice_id": "inv-1"},
+      18      "mocks": {
+      19          "extract": [{"output": {"vendor_name": "Acme", "amount": 120.5, "currency": "USD"}}],
+      20          "classify": [{"output": {"outcome": "auto_approve", "rationale": "ok"}}],
+      21      },
+      22  }
+      23
+      24  DECIDE_ANSWER = json.dumps(
+      25      {"outcome": "auto_approve", "rationale": "ok"},
+      26      indent=2,
+      27  )
+      28
+      29  EXTRACT_ANSWER = json.dumps(
+      30      {"vendor_name": "Acme", "amount": 120.5, "currency": "USD"},
+      31  )
+      32
+      33
+      34  @pytest.mark.l4("C-80295288")
+      35  def test_llm_nodes_get_answer_rows_in_the_test_run_panel_only(
+      36      page: Page, base_url: str, users: dict, fresh_state: None
+      37  ):
+      38      user = users["alice"]
+      39      login(page, user)
+      40
+      41      page.goto(f"{base_url}/flows")
+      42      page.get_by_role("link", name=re.compile("invoice", re.I)).first.click()
+      43      page.get_by_role("link", name=re.compile(r"1\.0\.0")).first.click()
+      44      page.get_by_role("link", name=re.compile("test run", re.I)).first.click()
+      45
+      46      test_run_panel = page.get_by_role("region", name=re.compile("test run", re.I))
+      47      rows = test_run_panel.get_by_role("row")
+      48      expect(rows.nth(0)).to_contain_text("Answers for fetch_invoice")
+      49      expect(rows.nth(1)).to_contain_text("extract")
+      50      expect(rows.nth(2)).to_contain_text("lookup_vendor")
+      51      expect(rows.nth(3)).to_contain_text("classify")
+      52      expect(rows.nth(4)).to_contain_text("notify_rejection")
+      53      expect(rows.nth(5)).to_contain_text("pay")
+      54
+      55      dry_run_panel = page.get_by_role("region", name=re.compile("dry run", re.I))
+      56      dry_rows = dry_run_panel.get_by_role("row")
+      57      expect(dry_rows.nth(0)).to_contain_text("fetch_invoice")
+      58      expect(dry_rows.nth(1)).to_contain_text("lookup_vendor")
+      59      expect(dry_rows.nth(2)).to_contain_text("notify_rejection")
+      60      expect(dry_rows.nth(3)).to_contain_text("pay")
+      61
+      62      expect(page.get_by_label("Mocks (JSON)")).to_have_value(S1)
+      63      expect(page.get_by_label("Fakes (JSON)")).to_have_value("{}")
+      64
+      65      expect(page.get_by_label("Output 1 for extract")).to_have_value("{}")
+      66      expect(page.get_by_label("Output 1 for classify")).to_have_value(DECIDE_ANSWER)
+      67
+      68      page.get_by_label("Output 1 for extract").fill(EXTRACT_ANSWER)
+      69      page.get_by_label("Input").fill(json.dumps({"invoice_id": "inv-1"}))
+      70
+      71      with page.expect_request(
+      72          lambda req: req.method == "POST" and "/runs" in req.url
+      73      ) as request_info:
+      74          page.get_by_role("button", name=re.compile("start", re.I)).click()
+      75
+      76      request = request_info.value
+      77      assert request.post_data_json() == EXPECTED_POST_BODY
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-005: Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+
+### Context
+After round 2 the verifier cannot decide on its own: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-05503a05: fails_at_head after 2 attempt(s); the test fails at the head: test_l4_c_05503a05::test_refusals_of_llm_answers_are_noted_on_their_rows[chromium].
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+The harness notes below show the test step 5 wrote and why it failed at the head: read them to tell a wrong test from wrong code.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Harness notes
+Harness note: why the test step 5 wrote failed at the head (redacted; paths relative to the repository):
+
+    test_l4_c_05503a05::test_refusals_of_llm_answers_are_noted_on_their_rows[chromium]:
+      >       page.get_by_role("button", name="Start test run", exact=True).click()
+      E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+      E           Call log:
+      E             - waiting for get_by_role("button", name="Start test run", exact=True)
+      e2e/test_l4_c_05503a05.py:19:
+      e2e/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py:632: TimeoutError
+
+Harness note: the last test step 5 wrote, e2e/test_l4_c_05503a05.py (step 5 ended fails_at_head; not committed, the file is removed after the run; at most 200 lines and 6,000 characters):
+
+       1  import pytest
+       2  from playwright.sync_api import Page, expect
+       3
+       4  from conftest import login
+       5
+       6
+       7  @pytest.mark.l4("C-05503a05")
+       8  def test_refusals_of_llm_answers_are_noted_on_their_rows(
+       9      page: Page, base_url: str, users: dict
+      10  ) -> None:
+      11      base = base_url.rstrip("/")
+      12      user = users.get("alice") or next(iter(users.values()))
+      13      login(page, user, base + "/sign-in")
+      14      expect(page.get_by_role("banner")).to_contain_text(user["displayName"])
+      15
+      16      page.goto(base + "/flows/rf-1-core/versions/1.0.0/test-run")
+      17
+      18      page.get_by_role("button", name="Start test run", exact=True).click()
+      19
+      20      missing = (
+      21          "A node has no mock. Add a list of mocks for every node. "
+      22          "Missing: fetch_invoice, lookup_vendor, notify_rejection, pay."
+      23      )
+      24      expect(page.get_by_text(missing)).to_be_visible()
+      25      expect(page.get_by_text("Add an answer for this node.")).to_have_count(4)
+      26
+      27      for node_id in ("fetch_invoice", "lookup_vendor", "notify_rejection", "pay"):
+      28          page.get_by_role("textbox").near(
+      29              page.get_by_text(node_id, exact=True)
+      30          ).fill("{}")
+      31
+      32      page.get_by_role("button", name="Start test run", exact=True).click()
+      33
+      34      no_fit = "The answer does not fit the node's output (schema / required)."
+      35      expect(page.get_by_text(no_fit)).to_be_visible()
+      36      expect(page.get_by_text("Add an answer for this node.")).to_have_count(0)
+      37
+      38      page.get_by_role("textbox").near(
+      39          page.get_by_text("extract", exact=True)
+      40      ).fill('{"vendor_name":"Acme","amount":120.5,"currency":"USD"}')
+      41
+      42      page.get_by_role("button", name="Start test run", exact=True).click()
+      43      expect(page.get_by_text("Started test run run_1.")).to_be_visible()
+      44      expect(page.get_by_text("Add an answer for this node.")).to_have_count(0)
+      45      expect(page.get_by_text(no_fit)).not_to_be_visible()
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-006: Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+
+### Context
+After round 2 the verifier cannot decide on its own: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-18241dca: fails_at_head after 2 attempt(s); the test fails at the head: test_l4_c_18241dca::test_the_panel_with_llm_rows_fits_the_screen[chromium].
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+The harness notes below show the test step 5 wrote and why it failed at the head: read them to tell a wrong test from wrong code.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Harness notes
+Harness note: why the test step 5 wrote failed at the head (redacted; paths relative to the repository):
+
+    test_l4_c_18241dca::test_the_panel_with_llm_rows_fits_the_screen[chromium]:
+      >       page.get_by_role("button", name="Test run", exact=True).click()
+      E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+      E           Call log:
+      E             - waiting for get_by_role("button", name="Test run", exact=True)
+      e2e/test_l4_c_18241dca.py:53:
+      e2e/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py:632: TimeoutError
+
+Harness note: the last test step 5 wrote, e2e/test_l4_c_18241dca.py (step 5 ended fails_at_head; not committed, the file is removed after the run; at most 200 lines and 6,000 characters):
+
+       1  import os
+       2  import re
+       3
+       4  import pytest
+       5  from playwright.sync_api import Page, expect
+       6
+       7  from conftest import assert_accessible
+       8
+       9  VIEWPORTS = [(1366, 860), (390, 844)]
+      10  BANNER_MAX_HEIGHT = 72
+      11
+      12
+      13  def _answer_box_within_region(region_box, box):
+      14      return (
+      15          box["x"] >= region_box["x"] - 1
+      16          and box["y"] >= region_box["y"] - 1
+      17          and box["x"] + box["width"] <= region_box["x"] + region_box["width"] + 1
+      18          and box["y"] + box["height"] <= region_box["y"] + region_box["height"] + 1
+      19      )
+      20
+      21
+      22  def assert_layout(page: Page) -> None:
+      23      banner = page.get_by_role("banner")
+      24      expect(banner).to_be_visible()
+      25      banner_box = banner.bounding_box()
+      26      assert banner_box is not None and banner_box["height"] <= BANNER_MAX_HEIGHT
+      27      sideways = page.evaluate(
+      28          "() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1"
+      29      )
+      30      assert not sideways
+      31
+      32
+      33  @pytest.mark.l4("C-18241dca")
+      34  def test_the_panel_with_llm_rows_fits_the_screen(
+      35      page: Page, base_url: str, fresh_state: None, users: dict
+      36  ) -> None:
+      37      user = next(iter(users.values()))
+      38      page.goto(base_url + "/sign-in")
+      39      expect(page.get_by_role("button", name="Sign in", exact=True)).to_be_visible()
+      40      page.get_by_role("button", name="Sign in", exact=True).click()
+      41      page.get_by_label("Username or email").fill(user["username"])
+      42      page.get_by_label("Password", exact=True).fill(user["password"])
+      43      with page.expect_response(
+      44          lambda response: response.request.method == "GET"
+      45          and response.status == 200
+      46          and "/api/v1/me" in response.url
+      47      ):
+      48          page.get_by_role("button", name="Sign In", exact=True).click()
+      49      expect(page.get_by_role("banner")).to_contain_text(user["displayName"])
+      50
+      51      page.goto(base_url + "/runs")
+      52      page.get_by_role("button", name="Test run", exact=True).click()
+      53      page.get_by_role("region", name="extract").scroll_into_view_if_needed()
+      54      page.get_by_role("region", name="classify").scroll_into_view_if_needed()
+      55
+      56      for width, height in VIEWPORTS:
+      57          page.set_viewport_size({"width": width, "height": height})
+      58          page.wait_for_load_state("networkidle")
+      59
+      60          region = page.get_by_role("region", name=re.compile("test run", re.I))
+      61          expect(region).to_be_visible()
+      62          region_box = region.bounding_box()
+      63          assert region_box is not None
+      64
+      65          answer_boxes = region.locator("textarea")
+      66          expect(answer_boxes).to_have_count(2)
+      67          for answer_box in answer_boxes.all():
+      68              box = answer_box.bounding_box()
+      69              assert box is not None
+      70              assert _answer_box_within_region(region_box, box)
+      71
+      72          assert_layout(page)
+      73          assert_accessible(page)
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-007: Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+
+### Context
+After round 2 the verifier cannot decide on its own: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-4bbb1b4a: not_testable after 1 attempt(s); The test-plan-browser.md scenario and the panel's public UI (the route to open the test-run panel and the selectors/labels for the rows, the Mocks (JSON) field and the Validate button) are not provided, so the browser interaction cannot be automated against the public interface from this prompt a....
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
