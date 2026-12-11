@@ -6,13 +6,22 @@ import { parseTestInputs } from "./test-run.ts";
 export interface MockNode {
   nodeId: string;
   uses: string;
+  kind?: "block" | "llm.extract" | "llm.generate" | "llm.decide";
+}
+
+type LlmKind = "llm.extract" | "llm.generate" | "llm.decide";
+
+const LLM_KINDS: readonly LlmKind[] = ["llm.extract", "llm.generate", "llm.decide"];
+
+function isLlmKind(kind: unknown): kind is LlmKind {
+  return LLM_KINDS.includes(kind as LlmKind);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export function mockableNodes(canonical: unknown): MockNode[] {
+export function mockableNodes(canonical: unknown, opts?: { llm?: boolean }): MockNode[] {
   if (!isRecord(canonical) || !isRecord(canonical["nodes"])) return [];
   const nodes = canonical["nodes"];
   const layout = layoutFlow(canonical);
@@ -20,11 +29,17 @@ export function mockableNodes(canonical: unknown): MockNode[] {
     layout.status === "ok"
       ? layout.layout.nodes.map((n) => n.id)
       : Object.keys(nodes).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const withLlm = opts?.llm === true;
   const out: MockNode[] = [];
   for (const id of order) {
     const node = nodes[id];
-    if (!isRecord(node) || node["kind"] !== "block") continue;
-    out.push({ nodeId: id, uses: typeof node["uses"] === "string" ? node["uses"] : "" });
+    if (!isRecord(node)) continue;
+    const kind = node["kind"];
+    if (kind === "block") {
+      out.push({ nodeId: id, uses: typeof node["uses"] === "string" ? node["uses"] : "" });
+    } else if (withLlm && isLlmKind(kind)) {
+      out.push({ nodeId: id, uses: "", kind });
+    }
   }
   return out;
 }

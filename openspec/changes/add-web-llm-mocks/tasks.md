@@ -2,7 +2,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. No `src/`, API or
 
 ## 1. The option
 
-- [ ] 1.1 Write `web/src/runs/mock-rows-llm.test.ts` with the tests "LLM nodes are listed only on request and in the order of the blocks" (`C-7ee42a00`, rows L1 to L7) and "LLM answers write and read the same text as block answers" (`C-9d92e3e9`, rows Y1 to Y8, built on `mockableNodes(RF1, { llm: true })`) first, `RF1`, `D`, `ODD` and `UNR` as constants in the file from `test-plan.md` § Fixtures and T5; then give `mockableNodes` in `web/src/runs/mock-rows.ts` its second parameter and `MockNode` its member `kind` (design 2; every other name of the file stays as it is). Run the file, then `pnpm run test web/src/runs/mock-rows.test.ts` and `web/src/runs/mock-rows-sync.test.ts` (frozen)
+- [x] 1.1 Write `web/src/runs/mock-rows-llm.test.ts` with the tests "LLM nodes are listed only on request and in the order of the blocks" (`C-7ee42a00`, rows L1 to L7) and "LLM answers write and read the same text as block answers" (`C-9d92e3e9`, rows Y1 to Y8, built on `mockableNodes(RF1, { llm: true })`) first, `RF1`, `D`, `ODD` and `UNR` as constants in the file from `test-plan.md` § Fixtures and T5; then give `mockableNodes` in `web/src/runs/mock-rows.ts` its second parameter and `MockNode` its member `kind` (design 2; every other name of the file stays as it is). Run the file, then `pnpm run test web/src/runs/mock-rows.test.ts` and `web/src/runs/mock-rows-sync.test.ts` (frozen)
 
 ## 2. The starting answers
 
