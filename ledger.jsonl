@@ -450,3 +450,4 @@
 {"at":"2026-12-11T20:01:17Z","attempt":1,"cost_usd":5.648726,"runs":4,"type":"plan.charged","unit":"openspec:add-web-llm-runs"}
 {"at":"2026-12-11T20:03:41Z","branch":"l4/archive/openspec/add-web-llm-runs","head":"40801cb21d3b9258281268f739e421f4058ca412","type":"unit.branch_deleted","unit":"openspec:add-web-llm-runs"}
 {"at":"2026-12-11T20:03:43Z","batch":"m9-llm","profile":"none","revision":"40801cb21d3b9258281268f739e421f4058ca412","type":"batch.accepted"}
+{"at":"2026-12-11T20:05:23Z","revision":"40801cb21d3b9258281268f739e421f4058ca412","type":"plan.completed"}
