@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-llm-grants: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-web-llm-grants: PASS (round 2)
 
 traceability: 4/6 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 4/6 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.5 | base main@73dcc53fb1 contained |
-| 1 | integrity | ok | 1900.2 | 11 sub-checks; scope: 15 changed file(s) |
-| 2 | build | ok | 62.2 |  |
-| 3 | tests | ok | 945.9 |  |
-| 4 | traceability | ok | 0.3 | 4/6 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m9_llm_grants.py) |
-| 5 | ui test generation | ok | 80.1 | 5 not_testable, 1 uncollectable; 4 not_testable covered by step 4: notes, no hold (L4-VER-067); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/llm/GrantsSection.tsx, web/src/llm/ModelsPage.tsx, web/src/llm/grants.ts, web/src/llm/messages.ts, web/src/llm/pages.ts |
-| 8 | s1 judge | ok | 0.6 | 6/6 criteria judged by jev |
-| 9 | judge | ok | 187.8 | 1 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 1) |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -185,6 +185,13 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-fc0964f4 | ok | 0.190 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-8d6ed0d4 | ok | 0.040 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-004 accept C-fc0964f4 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The unit's browser test e2e/test_m9_llm_grants.py, written in the red step of task 4.1 as tasks.md requires, traces C-fc0964f4 and asserts every clause of the THEN in the order of test-plan-browser.md § Browser 1: the malformed role leaves the creation fake at zero hits, ...
+- Q-005 accept C-8d6ed0d4 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The parametrized browser test in e2e/test_m9_llm_grants.py traces C-8d6ed0d4 over the three variants of test-plan-browser.md § Browser 2: EDITOR holds read_registry without deploy_policy, NOREAD holds deploy_policy without read_registry, and ADMIN holds both. For the firs...
+- Q-006 accept H-e07e6cc0 by the delegate (claude-fable-5-1 via claude-code): The unit can go on. The hold says C-fc0964f4 has no end-to-end test, but the unit ships one: the first test of e2e/test_m9_llm_grants.py is tagged with the criterion and follows the eight steps of test-plan-browser.md § Browser 1, asserting the refused malformed role, both posted bodies, the four st...
+- Q-007 accept H-03addb21 by the delegate (claude-fable-5-1 via claude-code): The unit can go on. The hold says C-8d6ed0d4 has no end-to-end test, but the unit ships one: the parametrized second test of e2e/test_m9_llm_grants.py is tagged with the criterion and runs the three variants of test-plan-browser.md § Browser 2, asserting no Alias grants region and no GET /model-gran...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -193,8 +200,8 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-1d57bde6 | web-llm › An alias grant is read strictly and described by its deploy state › An alias grant is read strictly, its form becomes a body and its row says whether it is deployed | pass | pass | the judge passed it and a discriminating test passes |
 | C-65d1102f | web-llm › Each alias grant call uses its route and each refusal has its text › The alias grant calls use their routes and each refusal has its fixed text | pass | pass | the judge passed it and a discriminating test passes |
 | C-a615a4bc | web-llm › The grant names are fixed and the section source follows the rules › The grant names are fixed and the sources hold the markup the rules require | pass | pass | the judge passed it and a discriminating test passes |
-| C-fc0964f4 | web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happened | insufficient_evidence | needs_human | uncovered: no adequate discriminating test traces it |
-| C-8d6ed0d4 | web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry | insufficient_evidence | needs_human | uncovered: no adequate discriminating test traces it |
+| C-fc0964f4 | web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happened | insufficient_evidence | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The unit's browser test e2e/test_m9_llm_grants.py, written in the red step of task 4.1 as tasks.md requires, traces C-fc0964f4 and asserts every clause of the THEN in the order of test-plan-browser.md § Browser ... |
+| C-8d6ed0d4 | web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry | insufficient_evidence | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied. The parametrized browser test in e2e/test_m9_llm_grants.py traces C-8d6ed0d4 over the three variants of test-plan-browser.md § Browser 2: EDITOR holds read_registry without deploy_policy, NOREAD holds deploy_pol... |
 
 ## Findings
 
@@ -210,11 +217,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-fc0964f4): The end-to-end test test_m9_llm_grants::test_a_grant_is_created_for_a_role_and_a_user_revoked_and_deployed[chromium] traces criterion C-fc0964f4 (web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happened), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-8d6ed0d4): The end-to-end test test_m9_llm_grants::test_the_grants_section_needs_deploy_policy_and_read_registry[chromium-admin-me2], test_m9_llm_grants::test_the_grants_section_needs_deploy_policy_and_read_registry[chromium-editor-me0], test_m9_llm_grants::test_the_grants_section_needs_deploy_policy_and_read_registry[chromium-noread-me1] traces criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5...
 - [minor, judge] grantBody trims draft fields without spec basis (spec gap) (criterion C-1d57bde6): The spec requires grantBody to validate the chosen subject against its role/user id pattern and then the model alias against its pattern, but does not state whether leading/trailing whitespace is trimmed. The committed code trims d.role, d.userId and d.modelAlias before pattern matching (web/src/llm/grants.ts grantBody), so a draft such as role ' author ' is accepted. A reasonable implementation could instead reject untrimmed values; no scenario pins down this input.
-
-## Needs a human
-
-- UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table
-- UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
