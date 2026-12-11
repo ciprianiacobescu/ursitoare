@@ -10,7 +10,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. Each task writes 
 
 ## 3. Reasons
 
-- [ ] 3.1 Add to `web/src/runs/llm-calls.test.ts` "A platform denial shows its reason as a sentence" (`C-1746e48c`, rows D1 to D4 of § Reason rows); then add `decisionReasonText` and the `Reason` row to `web/src/runs/decisions.ts` (design 9). Import `decisionReasonText` from `./decisions.ts`. Run `pnpm run test web/src/runs/llm-calls.test.ts` then `web/src/runs/decisions.test.ts` (frozen: R1 to R7 hold)
+- [x] 3.1 Add to `web/src/runs/llm-calls.test.ts` "A platform denial shows its reason as a sentence" (`C-1746e48c`, rows D1 to D4 of § Reason rows); then add `decisionReasonText` and the `Reason` row to `web/src/runs/decisions.ts` (design 9). Import `decisionReasonText` from `./decisions.ts`. Run `pnpm run test web/src/runs/llm-calls.test.ts` then `web/src/runs/decisions.test.ts` (frozen: R1 to R7 hold)
 
 ## 4. Sections and rows
 

@@ -37,6 +37,17 @@ const MAX_PAGES = 5;
 const NO_NODE = "(unknown)";
 const DENY_REASON = "No grant or policy allows this call.";
 const UNREADABLE = "Policy decisions could not be read.";
+const REASON_SENTENCES = new Map<string, string>([
+  [
+    "platform-forbid-extracted-pay",
+    "A payment built from model-extracted data needs an approval on the path, and none is.",
+  ],
+  ["platform-forbid-untrusted-egress", "Untrusted data cannot reach a write, send or pay step."],
+  [
+    "platform-forbid-trifecta-unreviewed",
+    "A flow that reads untrusted and private data and can send or pay must be reviewed before it runs.",
+  ],
+]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -155,6 +166,14 @@ export function decisionRows(
       { term: "Resource", value: decision.resource },
       { term: "Reasons", value: reasons },
     ];
+    const reasonSentences: string[] = [];
+    for (const id of decision.reasons) {
+      const sentence = decisionReasonText(id);
+      if (sentence !== null) reasonSentences.push(sentence);
+    }
+    if (reasonSentences.length > 0) {
+      details.push({ term: "Reason", value: reasonSentences.join("\n") });
+    }
     if (decision.permit !== null) {
       details.push({ term: "Service", value: decision.permit.serviceId });
       details.push({ term: "Token lifetime", value: `${decision.permit.ttlSeconds} s` });
@@ -233,6 +252,6 @@ export async function loadDecisions(
   return { decisions, truncated: true };
 }
 
-export function decisionReasonText(_id: string): string | null {
-  throw new Error("not implemented");
+export function decisionReasonText(id: string): string | null {
+  return REASON_SENTENCES.get(id) ?? null;
 }
