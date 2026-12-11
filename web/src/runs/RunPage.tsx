@@ -9,6 +9,7 @@ import { PageHeader } from "../kit/layout/PageHeader.tsx";
 import { Section } from "../kit/layout/Section.tsx";
 import { useDisplayNames } from "../people/use-names.ts";
 import { Badge } from "../ui/badge.tsx";
+import { Button } from "../ui/button.tsx";
 import { formatAgo } from "../ui/format.ts";
 import { Tooltip } from "../ui/tooltip.tsx";
 import { registerCodeRenderer } from "./code-renderer.ts";
@@ -16,6 +17,8 @@ import { decisionsView, decisionsWanted, loadDecisions } from "./decisions.ts";
 import type { DecisionLoad } from "./decisions.ts";
 import { runPageView } from "./failures.ts";
 import { hookRows, hookTraceNote } from "./hook-rows.ts";
+import { llmCallsSection, llmCallsWanted, loadLlmCalls } from "./llm-calls.ts";
+import type { LlmCallsLoad } from "./llm-calls.ts";
 import { runTitle } from "./pages.ts";
 import { followRun } from "./polling.ts";
 import type { RunSnapshot } from "./polling.ts";
@@ -52,6 +55,8 @@ export function RunPage(): ReactNode {
   const [loads, setLoads] = useState<Map<string, PayloadLoad>>(() => new Map());
   const [decisionLoad, setDecisionLoad] = useState<DecisionLoad | undefined>(undefined);
   const [decisionTry, setDecisionTry] = useState(0);
+  const [llmCallsLoad, setLlmCallsLoad] = useState<LlmCallsLoad | undefined>(undefined);
+  const [llmCallsTry, setLlmCallsTry] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -69,6 +74,8 @@ export function RunPage(): ReactNode {
     setLoads(new Map());
     setDecisionLoad(undefined);
     setDecisionTry(0);
+    setLlmCallsLoad(undefined);
+    setLlmCallsTry(0);
     setNowMs(Date.now());
   }, [runId]);
 
@@ -160,6 +167,28 @@ export function RunPage(): ReactNode {
       ? null
       : (snapshot.steps.find((step) => step.seq === selectedSeq) ?? null);
 
+  const callsWanted = llmCallsWanted(steps);
+  const callsKey = `${snapshot?.run.state ?? "queued"}:${String(steps.length)}`;
+  useEffect(() => {
+    if (!callsWanted) return undefined;
+    const controller = new AbortController();
+    setLlmCallsLoad({ phase: "loading" });
+    void loadLlmCalls(browserSession.api, runId).then(
+      (result) => {
+        if (!controller.signal.aborted) setLlmCallsLoad({ phase: "ready", calls: result });
+      },
+      (failure: unknown) => {
+        if (!controller.signal.aborted) setLlmCallsLoad({ phase: "error", error: failure });
+      },
+    );
+    return () => {
+      controller.abort();
+    };
+  }, [runId, callsWanted, callsKey, llmCallsTry]);
+
+  const llmCalls = llmCallsSection(steps, llmCallsLoad);
+  const loadedCalls = llmCallsLoad?.phase === "ready" ? llmCallsLoad.calls : undefined;
+
   useEffect(() => {
     if (selectedStep === null) return;
     const refs = [selectedStep.inputRef, selectedStep.outputRef].filter(
@@ -196,7 +225,9 @@ export function RunPage(): ReactNode {
     snapshot === null ? [] : stepRowViews(snapshot.steps, snapshot.run.state, loads, nowMs);
 
   const detailRows =
-    selectedStep === null ? [] : stepDetailRows(selectedStep, snapshot?.run.state ?? "queued");
+    selectedStep === null
+      ? []
+      : stepDetailRows(selectedStep, snapshot?.run.state ?? "queued", loadedCalls);
   const rows = selectedStep === null ? [] : hookRows(selectedStep);
   const note = selectedStep === null ? null : hookTraceNote(selectedStep);
   const runError = snapshot === null ? null : runErrorText(snapshot.run.error);
@@ -365,7 +396,7 @@ export function RunPage(): ReactNode {
                     <ul className="runs-hook-list" aria-label="Policy decisions">
                       {decisions.rows.map((row, index) => (
                         <li key={`${row.nodeId}-${String(index)}`}>
-                          {row.text}
+                          <span className="[overflow-wrap:anywhere]">{row.text}</span>
                           <dl className="runs-hook-details">
                             {row.details.map((detail) => (
                               <div className="runs-detail-row" key={detail.term}>
@@ -379,6 +410,47 @@ export function RunPage(): ReactNode {
                     </ul>
                     {decisions.note === null ? null : <p>{decisions.note}</p>}
                   </>
+                ) : null}
+              </Section>
+            )}
+            {llmCalls.kind === "hidden" ? null : (
+              <Section title="LLM calls">
+                {llmCalls.kind === "loading" ? <LoadingState label="Loading LLM calls" /> : null}
+                {llmCalls.kind === "error" ? (
+                  <>
+                    <p>{llmCalls.message}</p>
+                    <Button
+                      onClick={() => {
+                        setLlmCallsLoad({ phase: "loading" });
+                        setLlmCallsTry((count) => count + 1);
+                      }}
+                    >
+                      Try again
+                    </Button>
+                  </>
+                ) : null}
+                {llmCalls.kind === "empty" ? <p>{llmCalls.text}</p> : null}
+                {llmCalls.kind === "rows" ? (
+                  <ul className="runs-hook-list" aria-label="LLM calls">
+                    {llmCalls.rows.map((row, index) => (
+                      <li key={`${row.text}-${String(index)}`}>
+                        <span className="[overflow-wrap:anywhere]">{row.text}</span>
+                        {row.badges.map((badge) => (
+                          <Badge key={badge.text} tone={badge.tone}>
+                            {badge.text}
+                          </Badge>
+                        ))}
+                        <dl className="runs-details">
+                          {row.details.map((detail) => (
+                            <div className="runs-detail-row" key={detail.term}>
+                              <dt>{detail.term}</dt>
+                              <dd>{detail.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
               </Section>
             )}

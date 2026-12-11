@@ -35,7 +35,7 @@ test("C-d630941c: registering the code renderer makes a code step render", () =>
     beforeRenderer = stepRendererFor("code");
     beforeTexts = timelineItems([CODE], "completed").map((item) => item.text);
   });
-  assert.deepEqual(beforeKinds, ["block", "switch", "wait", "end"]);
+  assert.deepEqual(beforeKinds, ["block", "switch", "wait", "end", "llm.extract", "llm.generate", "llm.decide"]);
   assert.equal(beforeRenderer?.kind, "*");
   assert.deepEqual(beforeTexts, ["code (unknown kind) · completed"]);
 
@@ -61,7 +61,16 @@ test("C-d630941c: registering the code renderer makes a code step render", () =>
     }));
     label = CODE_STEP_RENDERER.label({ ...CODE, outcome: "ok" });
   });
-  assert.deepEqual(afterKinds, ["block", "switch", "wait", "end", "code"]);
+  assert.deepEqual(afterKinds, [
+    "block",
+    "switch",
+    "wait",
+    "end",
+    "llm.extract",
+    "llm.generate",
+    "llm.decide",
+    "code",
+  ]);
   assert.equal(afterRenderer, CODE_STEP_RENDERER);
   assert.deepEqual(afterTexts, ["code · completed"]);
   assert.deepEqual(details.slice(-2), [

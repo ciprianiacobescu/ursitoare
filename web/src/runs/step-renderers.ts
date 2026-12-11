@@ -1,9 +1,14 @@
+import { llmRenderers } from "./llm-calls.ts";
 import type { StepView } from "./types.ts";
+
+export interface StepRendererExtra {
+  readonly calls?: readonly unknown[];
+}
 
 export interface StepRenderer {
   kind: string;
   label(step: StepView): string;
-  details(step: StepView): readonly { term: string; value: string }[];
+  details(step: StepView, extra?: StepRendererExtra): readonly { term: string; value: string }[];
 }
 
 export class StepRendererError extends Error {
@@ -44,6 +49,7 @@ const BUILT_INS: readonly StepRenderer[] = [
     details: (step) => [{ term: "Wait", value: step.outcome === "skipped" ? "skipped" : "waited" }],
   },
   { kind: "end", label: withOutcome, details: () => [] },
+  ...llmRenderers,
 ];
 
 const DEFAULT_RENDERER: StepRenderer = {
