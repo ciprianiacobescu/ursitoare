@@ -2,7 +2,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. Each task writes 
 
 ## 1. Views, reading and texts
 
-- [ ] 1.1 Write `web/src/runs/llm-calls.test.ts` first: "Parsing, reading pages and refusing a bad item" (`C-c5681a4b`, the nine inputs and rows L1 to L6) and "Texts, badges and the calls of a step" (`C-7f7c6fa2`, the rows of § Texts), with `CALL` and `CALLS` as constants from `test-plan.md` § Fixtures; then implement `parseLlmCall`, `loadLlmCalls`, `callsOfStep`, `costText`, `tokensText`, `callsText`, `snapshotText` and `taintBadges` in `web/src/runs/llm-calls.ts` (design 2 to 4). Run `pnpm run test web/src/runs/llm-calls.test.ts`
+- [x] 1.1 Write `web/src/runs/llm-calls.test.ts` first: "Parsing, reading pages and refusing a bad item" (`C-c5681a4b`, the nine inputs and rows L1 to L6) and "Texts, badges and the calls of a step" (`C-7f7c6fa2`, the rows of § Texts), with `CALL` and `CALLS` as constants from `test-plan.md` § Fixtures; then implement `parseLlmCall`, `loadLlmCalls`, `callsOfStep`, `costText`, `tokensText`, `callsText`, `snapshotText` and `taintBadges` in `web/src/runs/llm-calls.ts` (design 2 to 4). Run `pnpm run test web/src/runs/llm-calls.test.ts`
 
 ## 2. Renderers and details
 
