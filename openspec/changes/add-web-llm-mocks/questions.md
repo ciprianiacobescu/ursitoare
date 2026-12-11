@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied? |
 | Q-002 | answered | none | verdict | Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied? |
-| Q-003 | open | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
 | Q-004 | open | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
 | Q-005 | open | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table |
@@ -90,7 +90,8 @@ accept The criterion is satisfied as it stands. The unit's browser test test_the
 
 ## Q-003: Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -117,6 +118,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied as it stands. The unit's browser test test_a_document_read_after_the_panel_opens_is_seeded_once in e2e/test_m9_llm_mocks.py serves canonical null on the first read and RF1 afterwards, then asserts the six rows appear with Mocks (JSON) equal to S1, that typing the extract answer puts that answer beside the classify seed, and that after Validate the rows are back and the typed text is unchanged. The code matches: when the nodes arrive after none, TestRunPanel seeds the text through seedMockText, which returns any text that is not exactly {} unchanged, and on a later arrival with nodes already present it keeps the text and rebuilds the rows from it.
 ---
 
 ## Q-004: Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table
