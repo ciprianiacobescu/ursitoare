@@ -6,7 +6,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 2. Calls and messages
 
-- [ ] 2.1 Write `web/src/llm/grant-calls.test.ts` ("The alias grant calls use their routes and each refusal has its fixed text" (`C-65d1102f`), rows L1 to L3 and E1 to E3; it calls `registerLlmMessages()` twice first) first, then implement `loadAliasGrants`, `createAliasGrant` and `revokeAliasGrant` and add the branches of E1 and E2 to `llmErrorMessage` in `web/src/llm/messages.ts` without changing an existing branch; run `pnpm run test web/src/llm/grant-calls.test.ts`
+- [x] 2.1 Write `web/src/llm/grant-calls.test.ts` ("The alias grant calls use their routes and each refusal has its fixed text" (`C-65d1102f`), rows L1 to L3 and E1 to E3; it calls `registerLlmMessages()` twice first) first, then implement `loadAliasGrants`, `createAliasGrant` and `revokeAliasGrant` and add the branches of E1 and E2 to `llmErrorMessage` in `web/src/llm/messages.ts` without changing an existing branch; run `pnpm run test web/src/llm/grant-calls.test.ts`
 
 ## 3. The names
 

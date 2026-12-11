@@ -1,7 +1,7 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
 import type { Api } from "../admin/shared.ts";
-import { isRecord, member, str } from "./common.ts";
+import { checkKey, invalid, isRecord, loadAll, member, str } from "./common.ts";
 
 const ID_PATTERN = /^alias_grant_[a-z0-9-]{1,48}$/;
 const ROLE_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
@@ -125,20 +125,35 @@ export function grantRows(
 }
 
 export async function loadAliasGrants(
-  _api: Api<"get">,
-  _signal?: AbortSignal,
+  api: Api<"get">,
+  signal?: AbortSignal,
 ): Promise<readonly AliasGrantView[]> {
-  throw new Error("not implemented");
+  return loadAll(api, "/model-grants", parseAliasGrant, "alias grant list", signal);
+}
+
+function checkGrantId(id: string): void {
+  if (!ID_PATTERN.test(id)) throw new RangeError("The alias grant id is not valid.");
 }
 
 export async function createAliasGrant(
-  _api: Api<"post">,
-  _body: unknown,
-  _key: string,
+  api: Api<"post">,
+  body: unknown,
+  key: string,
 ): Promise<AliasGrantView> {
-  throw new Error("not implemented");
+  checkKey(key);
+  if (!isRecord(body)) throw new RangeError("The alias grant body is not valid.");
+  const answer: unknown = await api.post("/model-grants", body, {
+    headers: { "Idempotency-Key": key },
+  });
+  const view = parseAliasGrant(answer);
+  if (view === null) throw invalid("alias grant");
+  return view;
 }
 
-export async function revokeAliasGrant(_api: Api<"post">, _id: string): Promise<AliasGrantView> {
-  throw new Error("not implemented");
+export async function revokeAliasGrant(api: Api<"post">, id: string): Promise<AliasGrantView> {
+  checkGrantId(id);
+  const answer: unknown = await api.post(`/model-grants/${id}/revoke`, {});
+  const view = parseAliasGrant(answer);
+  if (view === null || view.id !== id) throw invalid("alias grant");
+  return view;
 }

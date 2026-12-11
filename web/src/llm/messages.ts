@@ -108,6 +108,7 @@ const OPERATION_REFUSED_REASONS: Readonly<Record<string, string>> = {
   ipv6: "An IPv6 address is not supported. Use a host name.",
   no_key_needed: "This provider needs no key.",
   provider_disabled: "That provider is disabled.",
+  limit: "This tenant already has 256 active alias grants. Revoke one first.",
   nothing_pending:
     "Nothing is waiting for confirmation on this flow any more. The list shows the current state.",
 };
@@ -151,6 +152,8 @@ export function llmErrorMessage(error: unknown): string {
         (Object.hasOwn(details, "llmProviderId") || Object.hasOwn(details, "providerId"))
       ) {
         message = "That provider does not exist.";
+      } else if (details !== null && Object.hasOwn(details, "id")) {
+        message = "That grant does not exist.";
       }
     } else if (error.code === "OPERATION_REFUSED" && details !== null) {
       const reason = details["reason"];
