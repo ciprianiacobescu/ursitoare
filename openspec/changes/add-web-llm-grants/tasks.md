@@ -10,7 +10,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 3. The names
 
-- [ ] 3.1 Write `web/src/llm/grant-names.test.ts` ("The grant names are fixed and the sources hold the markup the rules require" (`C-a615a4bc`), rows N1 and N2) first, then add the keys of N1 to `LLM_NAMES`; run `pnpm run test web/src/llm/grant-names.test.ts`
+- [x] 3.1 Write `web/src/llm/grant-names.test.ts` ("The grant names are fixed and the sources hold the markup the rules require" (`C-a615a4bc`), rows N1 and N2) first, then add the keys of N1 to `LLM_NAMES`; run `pnpm run test web/src/llm/grant-names.test.ts`
 
 ## 4. The section
 
