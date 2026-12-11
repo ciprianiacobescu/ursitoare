@@ -408,3 +408,4 @@
 {"at":"2026-12-11T06:40:13Z","run":"r-20261211T0640Z-4dba","type":"unit.dispatched","unit":"openspec:add-web-llm-grants"}
 {"at":"2026-12-11T06:50:57Z","head":"7d8ad848f4b7eb4cc3b4cfc1bb02f1719d53e155","pr":273,"target_before":"73dcc53fb17e0db373ca5f683852da9690659ae0","type":"unit.merge_requested","unit":"openspec:add-web-llm-grants"}
 {"at":"2026-12-11T06:51:03Z","ci":"not_run","head":"7d8ad848f4b7eb4cc3b4cfc1bb02f1719d53e155","merge_commit":"3a82fc8215dfc3f867d13b2e3defdb5f58dbd834","method":"squash","pr":273,"raced":false,"type":"unit.merged","unit":"openspec:add-web-llm-grants"}
+{"at":"2026-12-11T06:51:09Z","branch":"l4/openspec/add-web-llm-grants","head":"7d8ad848f4b7eb4cc3b4cfc1bb02f1719d53e155","type":"unit.branch_deleted","unit":"openspec:add-web-llm-grants"}
