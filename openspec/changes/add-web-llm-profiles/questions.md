@@ -18,7 +18,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-005 | answered | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
 | Q-006 | answered | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
 | Q-007 | answered | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
-| Q-008 | open | none | verdict | Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table |
+| Q-008 | answered | none | verdict | Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-6356c003: UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -227,7 +227,8 @@ accept The finding is waived because its premise is wrong. ProfilesPage does not
 
 ## Q-008: Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -246,6 +247,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived: criterion C-9ee3f7b3 has an end-to-end test in the unit's own browser file. The test test_an_admin_of_an_empty_tenant_creates_a_profile_and_binds_its_first_alias in e2e/test_m9_llm_profiles.py is tagged with the criterion id and follows § Browser 1 of the unit's test-plan-browser.md step by step: it mocks me, models, flows, profiles, the version post and the alias put, asserts that the malformed name and the temperature of 3 leave the version post at zero hits, asserts the profile post body {"modelAlias": "haiku-fast"}, the version post body with params temperature 0.2 and a non-empty Idempotency-Key header, the move put body {"version": 1}, the status text "Bound default@production to version 1 (first binding). It takes effect at once.", and ends with both(), which runs the layout and accessibility checks at 1366x860 and 390x844 and writes a non-empty screenshot at each size. The code gives those behaviours: profileMoveText returns the first-binding sentence when from is null, ProfilePanel shows it as the panel's status, and ProfilesPage runs newProfileCheck and versionBody before any call. The verifier's generator could not see the plan and the mocks, which is a limit of the generator, not a gap in the unit.
 ---
 
 ## Q-009: Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table
