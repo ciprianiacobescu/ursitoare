@@ -30,7 +30,7 @@ def _mock_me(page: Page, capabilities: list[str]) -> None:
 
 
 @pytest.mark.l4("C-3f0f69a0")
-def test_models_follows_capabilities(page: Page, users, fresh_state) -> None:
+def test_models_follows_capabilities(page: Page, users, fresh_state, e2e_profile: str) -> None:
     user = next(iter(users.values()))
     login(page, user)
 
@@ -49,7 +49,12 @@ def test_models_follows_capabilities(page: Page, users, fresh_state) -> None:
     page.goto(BASE + "/admin/models")
     expect(models_link).to_be_visible()
     expect(page.get_by_role("heading", name="Models").first).to_be_visible()
-    expect(providers.get_by_role("table", name="Provider list", exact=True)).to_be_visible()
+    if e2e_profile == "stack":
+        # The stack seeds no provider: the list is the empty state, not a table.
+        empty = providers.get_by_role("group", name="Provider list", exact=True)
+        expect(empty.get_by_role("heading", name="No providers", exact=True)).to_be_visible()
+    else:
+        expect(providers.get_by_role("table", name="Provider list", exact=True)).to_be_visible()
     expect(providers.get_by_role("textbox")).to_have_count(0)
     expect(providers.get_by_role("combobox")).to_have_count(0)
 
