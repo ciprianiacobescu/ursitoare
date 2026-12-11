@@ -10,7 +10,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 3. Confirmations
 
-- [ ] 3.1 Write `web/src/llm/confirmations.test.ts` ("A confirmation is read strictly, sent with its head version and described in its dialog" (`C-f1d56654`), rows C1 to C4) first, then implement `parseConfirmation`, `confirmBody`, `confirmRows` and `confirmDialogText`; run `pnpm run test web/src/llm/confirmations.test.ts`
+- [x] 3.1 Write `web/src/llm/confirmations.test.ts` ("A confirmation is read strictly, sent with its head version and described in its dialog" (`C-f1d56654`), rows C1 to C4) first, then implement `parseConfirmation`, `confirmBody`, `confirmRows` and `confirmDialogText`; run `pnpm run test web/src/llm/confirmations.test.ts`
 
 ## 4. Calls and messages
 
