@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
 | Q-004 | answered | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
 | Q-005 | answered | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
-| Q-006 | open | none | verdict | Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table |
+| Q-006 | answered | none | verdict | Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table |
 | Q-007 | answered | none | verdict | Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -325,7 +325,8 @@ accept The hold may be waived. The test the verifier generated failed at the hea
 
 ## Q-006: Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -432,6 +433,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_18241dca.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The test the verifier generated failed at the head because of a wrong test, not wrong code: after signing in it went to /runs, which is the Runs list page (a table of runs with links to each run), and waited for a button named Test run that no page has. The Test run panel is an editor panel registered on the flow page at /flows/:flowId, rendered as a section labelled by its heading, so it is a region named Test run on that page, never a button. The unit has its own end-to-end test for this criterion, test_the_panel_with_llm_rows_fits_the_screen in e2e/test_m9_llm_mocks.py, which opens /flows/rf-1-core, opens the extract and classify rows, and at 1366 by 860 and then at 390 by 844 asserts that each answer box lies inside the Test run region within 1 px, that assert_layout passes with a 72 px banner cap and that assert_accessible passes. The LLM rows render through the unchanged MockRows component with the openIds and notes props, the same markup the block rows already use.
 ---
 
 ## Q-007: Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table
