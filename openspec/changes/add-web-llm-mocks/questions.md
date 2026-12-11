@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | none | verdict | Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied? |
 | Q-003 | answered | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
 | Q-004 | answered | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
-| Q-005 | open | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
+| Q-005 | answered | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table |
 | Q-007 | open | none | verdict | Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -240,7 +240,8 @@ accept The hold may be waived. The test the verifier generated failed at the hea
 
 ## Q-005: Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -319,6 +320,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_05503a05.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The test the verifier generated failed at the head because it opened /flows/rf-1-core/versions/1.0.0/test-run, a route the application does not have (the flow page is /flows/:flowId), so the Start test run button it waited for was never rendered; this is a wrong test, not wrong code. The unit has its own end-to-end test for this criterion, test_refusals_of_llm_answers_are_noted_on_their_rows in e2e/test_m9_llm_mocks.py, which asserts the four open block rows with the note, the two closed LLM rows, the missing-mock field error, the no-fit note on the open extract row, the started status and the third POST with six lists. The code matches: the panel sets the notes and the rewritten field error in its catch, opens the noted rows, and MockRows shows each note in its row; the missing and invalid texts are the new node wording and are also pinned by the Node test mock-missing-text.test.ts.
 ---
 
 ## Q-006: Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table
