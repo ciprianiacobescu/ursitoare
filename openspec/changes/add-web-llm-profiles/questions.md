@@ -17,7 +17,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-004 | answered | none | verdict | Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the |
 | Q-005 | answered | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
 | Q-006 | answered | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
-| Q-007 | open | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
+| Q-007 | answered | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
 | Q-008 | open | none | verdict | Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-6356c003: UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table |
@@ -201,7 +201,8 @@ accept The finding is waived. Its conclusion that the page does not enforce the 
 
 ## Q-007: Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -221,6 +222,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The finding is waived because its premise is wrong. ProfilesPage does not need to render the not-allowed alert or hide its own heading: the feature file registers admin-profiles with capability edit_profile, and FeaturePage in web/src/app/App.tsx returns the kit ErrorPanel with a 403 FORBIDDEN error instead of the feature element when the session lacks that capability. ErrorPanel is a section with role alert carrying the kit text "You are not allowed to do this. ...", and since ProfilesPage is never mounted, its PageHeader and New profile form are absent. The merged Models page uses the same mechanism: ModelsPage also renders its PageHeader unconditionally and the frozen test_m9_llm_models.py no-capability variant passes through the shell gate. The generated test is not in the tree, so its failure cannot be attributed to this premise.
 ---
 
 ## Q-008: Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table
