@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
 | Q-003 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin of an empty tenant creates a profile and binds its first alias in the browser" |
 | Q-004 | answered | none | verdict | Criterion C-fc0964f4 (web-llm › An admin creates and revokes alias grants and sees which wait for a deploy › A grant is created for a role and a user, revoked, and its row says whether the deploy happ |
-| Q-005 | open | none | verdict | Criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry): accept as satisfied? |
+| Q-005 | answered | none | verdict | Criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry): accept as satisfied? |
 | Q-006 | open | none | verdict | Hold H-e07e6cc0: UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table |
 | Q-007 | open | none | verdict | Hold H-03addb21: UI criterion C-8d6ed0d4 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -130,7 +130,8 @@ accept The criterion is satisfied. The unit's browser test e2e/test_m9_llm_grant
 
 ## Q-005: Criterion C-8d6ed0d4 (web-llm › The grants section follows the caller's capabilities › The grants section needs deploy_policy and read_registry): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -157,6 +158,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The parametrized browser test in e2e/test_m9_llm_grants.py traces C-8d6ed0d4 over the three variants of test-plan-browser.md § Browser 2: EDITOR holds read_registry without deploy_policy, NOREAD holds deploy_policy without read_registry, and ADMIN holds both. For the first two it asserts that the link Open profiles is visible, that the region Alias grants has count 0 and that the model-grants fake received no request; for ADMIN it asserts that the region and the form Create grant are visible, that the empty title No alias grants shows and that exactly one request was sent, then runs the layout, accessibility and screenshot checks. The production code gives that: canManageGrants is true only with both capabilities, GrantsSection skips its load effect and renders nothing when it is false, and ModelsPage renders it between the aliases and the Open profiles link. The judge discounted the test only because it has no red record, which a red step cannot produce for e2e/ here, and the generated replacement failed to collect for reasons of its own fixtures, not of the code.
 ---
 
 ## Q-006: Hold H-e07e6cc0: UI criterion C-fc0964f4 has no end-to-end test; see the generated UI tests table
