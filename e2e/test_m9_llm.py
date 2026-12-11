@@ -113,6 +113,7 @@ COST = re.compile(r"^\d+\.\d{6} USD$")
 REASON = "A payment built from model-extracted data needs an approval on the path, and none is."
 WARNING = "W_LETHAL_TRIFECTA"
 PAY_DENIAL = "INTERPRETER_TOOL_DENIED"
+TOOLS = {"invoices": ["invoices.get@1"], "erp": ["erp.lookup_vendor@1", "erp.create_payment@1"]}
 STEPS = ["fetch_invoice", "extract", "lookup_vendor", "normalize", "classify", "pay"]
 
 
@@ -125,7 +126,7 @@ def form(page: Page, name: str):
 
 
 def detail(page: Page, name: str, term: str):
-    return page.locator(f"dt:has-text('{term}') + dd")
+    return region(page, name).locator(f"dt:has-text('{term}') + dd")
 
 
 def ensure_models(page: Page, e2e_profile: str, key: str) -> None:
@@ -213,9 +214,15 @@ def ensure_models(page: Page, e2e_profile: str, key: str) -> None:
     assert key not in page.content()
 
 
-def approve_servers(page: Page, e2e_profile: str) -> None:
+def approve_servers(page: Page, e2e_profile: str) -> dict[str, str]:
+    """Approve both servers and return the ref each tool is bound to, keyed by the ref of `RF1_CORE`.
+
+    The seeded catalogue holds the three refs as blocks without a server, so an approval publishes the next major.
+    """
+    refs: dict[str, str] = {}
     page.get_by_role("link", name="Tool servers", exact=True).click()
     table = page.get_by_role("table", name="Tool servers", exact=True)
+    expect(table.get_by_role("row").nth(1)).to_be_visible()
     for name in ("invoices", "erp"):
         row = table.get_by_role("row").filter(has_text=name)
         if row.count() == 0:
@@ -233,42 +240,57 @@ def approve_servers(page: Page, e2e_profile: str) -> None:
         dialog = page.get_by_role("dialog").filter(has_text="Approve surface")
         dialog.get_by_role("button", name="Approve surface", exact=True).click()
         expect(page.get_by_role("status").filter(has_text="Surface approved.")).to_be_visible()
+        tools = page.get_by_role("table", name="Tools", exact=True)
+        for ref in TOOLS[name]:
+            pattern = re.compile(re.escape(ref.removesuffix("@1")) + r"@\d+")
+            expect(tools).to_contain_text(pattern)
+            refs[ref] = pattern.search(tools.inner_text()).group(0)
         page.get_by_role("link", name="Tool servers", exact=True).click()
+    return refs
 
 
-def create_flow(alice: Page) -> None:
+def create_flow(alice: Page, refs: dict[str, str]) -> None:
+    text = RF1_CORE
+    for ref, bound in refs.items():
+        assert text.count(f"uses: {ref}\n") == 1, ref
+        text = text.replace(f"uses: {ref}\n", f"uses: {bound}\n")
     alice.get_by_role("link", name="Flows", exact=True).click()
     alice.get_by_label("Flow name", exact=True).fill("rf-1-core")
     alice.get_by_label("Owner team", exact=True).fill("finance")
     alice.get_by_role("button", name="Create flow", exact=True).click()
     expect(alice).to_have_title("Flow rf-1-core · Ursitoare")
-    alice.get_by_role("textbox", name="Flow text", exact=True).fill(RF1_CORE)
+    alice.get_by_role("textbox", name="Flow text", exact=True).fill(text)
     alice.get_by_role("button", name="Save version", exact=True).click()
     alice.get_by_role("button", name="Validate", exact=True).click()
     diagnostics = region(alice, "Diagnostics")
     expect(diagnostics).to_contain_text("Valid.")
-    expect(diagnostics.get_by_text(WARNING, exact=False)).to_have_count(1)
+    issues = diagnostics.get_by_role("list", name="Issues", exact=True).get_by_role("listitem")
+    expect(issues).to_have_count(1)
+    expect(issues).to_contain_text(WARNING)
     assert_accessible(alice)
 
 
-def grant_tools(page: Page) -> None:
+def grant_tools(page: Page, refs: dict[str, str]) -> None:
     page.get_by_role("link", name="Grants", exact=True).click()
     expect(page.get_by_text("Grant changes take effect when you deploy the policy.")).to_be_visible()
+    grants = page.get_by_role("table", name="Grants", exact=True)
     for tool in ("invoices.get@1", "erp.lookup_vendor@1"):
         page.get_by_label("Role or user", exact=True).fill("author")
-        page.get_by_label("Tool", exact=True).select_option(label=tool)
+        page.get_by_label("Tool", exact=True).select_option(label=refs[tool])
         page.get_by_role("button", name="Create grant", exact=True).click()
         expect(page.get_by_role("status").filter(has_text="Grant created.")).to_be_visible()
+        expect(
+            grants.get_by_role("row").filter(has_text=f"role author · {refs[tool]} · any step")
+        ).to_be_visible()
     page.get_by_label("Role or user", exact=True).fill("author")
-    page.get_by_label("Tool", exact=True).select_option(label="erp.create_payment@1")
+    page.get_by_label("Tool", exact=True).select_option(label=refs["erp.create_payment@1"])
     page.get_by_role("radio", name="One step", exact=True).check()
     page.get_by_label("Flow", exact=True).fill("rf-1-core")
     page.get_by_label("Step", exact=True).fill("pay")
     page.get_by_role("button", name="Create grant", exact=True).click()
-    grants = page.get_by_role("table", name="Grants", exact=True)
     expect(
         grants.get_by_role("row").filter(
-            has_text="role author · erp.create_payment@1 · rf-1-core / pay"
+            has_text=f"role author · {refs['erp.create_payment@1']} · rf-1-core / pay"
         )
     ).to_be_visible()
     assert_accessible(page)
@@ -341,9 +363,9 @@ def assert_run(alice: Page, amount: str) -> None:
     expect(items.filter(has_text="fetch_invoice · allow")).to_have_count(1)
 
     calls = alice.get_by_role("region", name="LLM calls", exact=True)
-    expect(calls.locator('[data-slot="badge"][data-tone="warning"]')).to_have_text("extracted")
-    expect(calls.get_by_role("listitem")).to_have_count(1)
-    expect(calls.locator("dt:has-text('Snapshot') + dd")).to_have_text(SNAPSHOT)
+    expect(calls.locator('[data-slot="badge"][data-tone="warning"]')).to_have_text(["extracted", "extracted"])
+    expect(calls.get_by_role("listitem")).to_have_count(2)
+    expect(calls.locator("dt:has-text('Snapshot') + dd")).to_have_text([SNAPSHOT, SNAPSHOT])
     assert_layout(alice, 72)
     assert_accessible(alice)
 
@@ -356,10 +378,12 @@ def screenshots(alice: Page, invoice: str, directory: Path) -> None:
         assert_layout(alice, 72)
         assert_accessible(alice)
         assert alice.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-        for name, locator in (("run", alice), ("calls", calls)):
-            target = directory / f"{name}-{invoice}-{suffix}.png"
-            locator.screenshot(path=str(target), full_page=True)
-            assert target.stat().st_size > 0
+        run_png = directory / f"run-{invoice}-{suffix}.png"
+        alice.screenshot(path=str(run_png), full_page=True)
+        calls_png = directory / f"calls-{invoice}-{suffix}.png"
+        calls.screenshot(path=str(calls_png))
+        assert run_png.stat().st_size > 0
+        assert calls_png.stat().st_size > 0
     alice.set_viewport_size({"width": 1366, "height": 860})
 
 
@@ -380,7 +404,7 @@ def test_a_clean_and_an_injected_invoice_are_refused_at_pay(
 
     login(page, users["carol"])
     ensure_models(page, e2e_profile, key)
-    approve_servers(page, e2e_profile)
+    refs = approve_servers(page, e2e_profile)
     assert_layout(page, 72)
     assert_accessible(page)
 
@@ -389,8 +413,8 @@ def test_a_clean_and_an_injected_invoice_are_refused_at_pay(
         alice = context.new_page()
         alice.set_viewport_size({"width": 1366, "height": 860})
         login(alice, users["alice"])
-        create_flow(alice)
-        grant_tools(page)
+        create_flow(alice, refs)
+        grant_tools(page, refs)
         deploy(page)
 
         pay_output = {"payment_id": "P-M9-1", "status": "created"}

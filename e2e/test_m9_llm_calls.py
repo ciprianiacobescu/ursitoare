@@ -197,7 +197,7 @@ def test_a_run_of_blocks_never_asks_for_calls(page: Page) -> None:
 
     expect(page.get_by_role("list", name="Steps", exact=True).get_by_role("button")).to_have_text(["pay"])
     expect(page.get_by_role("region", name="LLM calls", exact=True)).to_have_count(0)
-    assert hits["runs/run_1/llm-calls"] == []
+    assert hits.get("runs/run_1/llm-calls", []) == []
     assert_layout(page, 72)
     assert_accessible(page)
     assert csp == []
