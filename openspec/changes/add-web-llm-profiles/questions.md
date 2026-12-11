@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 | ambiguous | Scenarios "An admin of an empty tenant creates a profile and binds its first alias in the browser" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
 | Q-003 | answered | none | verdict | Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as |
 | Q-004 | answered | none | verdict | Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the |
-| Q-005 | open | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
+| Q-005 | answered | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
 | Q-006 | open | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
 | Q-007 | open | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
 | Q-008 | open | none | verdict | Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table |
@@ -142,7 +142,8 @@ accept The criterion is satisfied. The browser test test_a_confirmation_sends_th
 
 ## Q-005: Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -169,6 +170,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied. The without-edit_profile variant is enforced by the application shell, not by ProfilesPage: the feature file registers admin-profiles with capability edit_profile, and FeaturePage in web/src/app/App.tsx renders the kit ErrorPanel with a 403 FORBIDDEN error instead of the feature element when the session lacks that capability. ErrorPanel is a section with role alert whose message is the kit's FORBIDDEN text starting "You are not allowed to do this.", so the heading and the New profile form, which live inside the unrendered ProfilesPage, are absent. The merged, frozen Models page test relies on exactly the same gate for its no-capability variant. Without edit_flow, profilesAccess sets confirm false and PendingSection returns null for the confirm cell, so the row shows and the button does not. The full caller sees the table, both forms (gated by canEdit) and the button. The three-variant browser test asserts each of these.
 ---
 
 ## Q-006: Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test
