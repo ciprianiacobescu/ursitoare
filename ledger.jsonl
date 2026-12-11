@@ -395,3 +395,4 @@
 {"at":"2026-12-11T03:16:00Z","run":"r-20261211T0315Z-4be5","type":"unit.dispatched","unit":"openspec:add-web-llm-profiles"}
 {"at":"2026-12-11T03:26:47Z","head":"402558cd01071d208c25fec673c22317832677e4","pr":271,"target_before":"0e40c1a95d6f23854ad405efbb8eecff9c477e60","type":"unit.merge_requested","unit":"openspec:add-web-llm-profiles"}
 {"at":"2026-12-11T03:26:53Z","ci":"not_run","head":"402558cd01071d208c25fec673c22317832677e4","merge_commit":"02077cba33ae602e488229b836ab79d56ee4baa8","method":"squash","pr":271,"raced":false,"type":"unit.merged","unit":"openspec:add-web-llm-profiles"}
+{"at":"2026-12-11T03:26:58Z","branch":"l4/openspec/add-web-llm-profiles","head":"402558cd01071d208c25fec673c22317832677e4","type":"unit.branch_deleted","unit":"openspec:add-web-llm-profiles"}
