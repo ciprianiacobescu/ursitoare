@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | none | verdict | Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied? |
+| Q-001 | answered | none | verdict | Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied? |
 | Q-002 | open | none | verdict | Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied? |
 | Q-003 | open | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
 | Q-004 | open | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
@@ -24,7 +24,8 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -51,6 +52,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied as it stands. The unit's own browser test test_llm_nodes_get_answer_rows_in_the_test_run_panel_only in e2e/test_m9_llm_mocks.py asserts every part of the scenario: the six Test run rows in order, the four Dry run rows, Mocks (JSON) starting as S1 and Fakes (JSON) as {}, the extract and classify output values, and the single POST body with the typed extract answer beside the classify seed. The code it exercises does what the scenario says: TestRunPanel builds its rows with the llm option and seeds the text, DryRunPanel builds block rows only and starts its text at {}, and the Node tests in mock-rows-llm.test.ts pin the six-node order for RF1 and the S1 seed. The verifier's generated test failed only because it navigated through links that the application does not have.
 ---
 
 ## Q-002: Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied?
