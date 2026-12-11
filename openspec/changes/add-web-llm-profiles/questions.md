@@ -19,7 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-006 | answered | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
 | Q-007 | answered | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
 | Q-008 | answered | none | verdict | Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table |
-| Q-009 | open | none | verdict | Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table |
+| Q-009 | answered | none | verdict | Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-6356c003: UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -252,7 +252,8 @@ accept The hold can be waived: criterion C-9ee3f7b3 has an end-to-end test in th
 
 ## Q-009: Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -271,6 +272,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived: criterion C-8e23f0e0 has an end-to-end test in the unit's own browser file. The test test_a_confirmation_sends_the_shown_head_and_a_moved_head_is_reported in e2e/test_m9_llm_profiles.py is tagged with the criterion id and runs § Browser 2 of the unit's test-plan-browser.md with mocked answers and nobody signed in: the alias move lists "rf-1-core: guards_consequential, needs confirmation", the confirmation sentence appears exactly once and the link "Review rf-1-core" has the expected href; cancelling the dialog leaves the confirmation post at zero hits; the first confirmation posts to 2, is answered 409 IN_USE head_moved, shows one alert with the moved-head text while the row reads Version 3 and the list is read a second time; the second posts to 3, is answered 403 and the alert shows "Decision id: dec_1"; the third posts to 3 and the section's status reads "Confirmed default@production for rf-1-core: it now uses version 3.". The code gives those behaviours: confirmBody sends the headVersion the row showed, PendingSection reads the list again only on 409 head_moved and 422 nothing_pending, and llmErrorMessage holds the moved-head text. The seed user and scripted answers the generator missed are the mocks of the plan, which the test defines.
 ---
 
 ## Q-010: Hold H-6356c003: UI criterion C-6b891688 has no end-to-end test; see the generated UI tests table
