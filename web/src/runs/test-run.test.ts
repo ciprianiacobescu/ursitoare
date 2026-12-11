@@ -7,7 +7,7 @@ import type { ApiClient, RequestOptions } from "../api/client.ts";
 import type { CapabilityState, Me } from "../kit/capabilities.ts";
 import type { FormErrors } from "../kit/data/form-errors.ts";
 import type { VersionRow, VersionState } from "../flows/versions.ts";
-import { registerRunMessages } from "./messages.ts";
+import { registerRunMessages, RUN_MESSAGES } from "./messages.ts";
 import {
   parseTestInputs,
   startTestRun,
@@ -30,10 +30,9 @@ const UNAVAILABLE_TEXT = "Your permissions could not be loaded. Reload the page.
 const DENIED_TEXT = "Only authors can start a test run.";
 const NO_VERSION_TEXT = "Save and validate a version to test-run it.";
 
-const MISSING =
-  "A block node has no mock. Add a list of mocks for every block node.";
+const MISSING = "A node has no mock. Add a list of mocks for every node.";
 const INVALID =
-  "A mock does not fit its node. Check the mocks against the block's output.";
+  "A mock does not fit its node. Check the mocks against the node's output.";
 const RUNS_UNAVAILABLE = "Runs are unavailable right now. Try again in a moment.";
 const FALLBACK =
   "Something went wrong. Try again, and tell an administrator if it keeps happening.";
@@ -417,7 +416,7 @@ test("C-c7363684: testRunFormErrors explains refusals of the engine", () => {
   );
   assert.deepEqual(
     emptyNode,
-    { mocks: `${INVALID} First problem: mocks (schema /status enum).` },
+    { mocks: `${RUN_MESSAGES.TEST_MOCK_INVALID} First problem: mocks (schema /status enum).` },
     "a problem without a node names the mocks",
   );
 

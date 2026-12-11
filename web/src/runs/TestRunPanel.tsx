@@ -13,13 +13,39 @@ import { inputFormModelFor, inputSyncStart, inputSyncStep, inputSyncView } from 
 import type { InputSyncEvent } from "./input-form.ts";
 import { InputForm } from "./InputForm.tsx";
 import { MockRows } from "./MockRows.tsx";
-import { mockableNodes, rowSyncStart, rowSyncStep, rowSyncView } from "./mock-rows.ts";
+import {
+  mockableNodes,
+  mockNotes,
+  rowSyncStart,
+  rowSyncStep,
+  rowSyncView,
+  seedMockText,
+} from "./mock-rows.ts";
 import type { RowSyncEvent } from "./mock-rows.ts";
 import { useRunDocument } from "./use-run-document.ts";
 import { runLinkName, runPath } from "./pages.ts";
 import { parseTestInputs, startTestRun, testPanelView, testRunFormErrors } from "./test-run.ts";
 
 const FORM_FIELDS = ["input", "mocks"] as const;
+
+const MOCK_TEXT_REWRITES: ReadonlyArray<readonly [string, string]> = [
+  [
+    "A block node has no mock. Add a list of mocks for every block node.",
+    "A node has no mock. Add a list of mocks for every node.",
+  ],
+  [
+    "A mock does not fit its node. Check the mocks against the block's output.",
+    "A mock does not fit its node. Check the mocks against the node's output.",
+  ],
+];
+
+function llmMockErrors(errors: FormErrors): FormErrors {
+  const mocks = errors["mocks"];
+  if (mocks === undefined) return errors;
+  let text = mocks;
+  for (const [from, to] of MOCK_TEXT_REWRITES) text = text.replace(from, to);
+  return { ...errors, mocks: text };
+}
 
 export function TestRunPanel({ context }: { context: EditorPanelContext }): ReactNode {
   const session = useSession();
@@ -32,11 +58,12 @@ export function TestRunPanel({ context }: { context: EditorPanelContext }): Reac
     () => inputFormModelFor(phase === "ready" ? { phase, canonical } : { phase }),
     [phase, canonical],
   );
-  const nodes = useMemo(() => mockableNodes(canonical), [canonical]);
+  const nodes = useMemo(() => mockableNodes(canonical, { llm: true }), [canonical]);
   const [inputSync, setInputSync] = useState(() => inputSyncStart(model, "{}"));
-  const [rowSync, setRowSync] = useState(() => rowSyncStart(nodes, "{}"));
+  const [rowSync, setRowSync] = useState(() => rowSyncStart(nodes, seedMockText(canonical, "{}")));
   const [syncBasis, setSyncBasis] = useState({ model, nodes });
   const [submitErrors, setSubmitErrors] = useState<FormErrors>({});
+  const [notes, setNotes] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [startedRunId, setStartedRunId] = useState<string | null>(null);
   const busyRef = useRef(false);
@@ -44,7 +71,9 @@ export function TestRunPanel({ context }: { context: EditorPanelContext }): Reac
   if (syncBasis.model !== model || syncBasis.nodes !== nodes) {
     setSyncBasis({ model, nodes });
     setInputSync(inputSyncStart(model, inputSync.text));
-    setRowSync(rowSyncStart(nodes, rowSync.text));
+    const text =
+      syncBasis.nodes.length === 0 ? seedMockText(canonical, rowSync.text) : rowSync.text;
+    setRowSync(rowSyncStart(nodes, text));
   }
   const inputView = inputSyncView(model, inputSync);
   const rowView = rowSyncView(nodes, rowSync);
@@ -60,6 +89,7 @@ export function TestRunPanel({ context }: { context: EditorPanelContext }): Reac
     ...(formModel === null ? [] : formModel.fields.fields.map((field) => field.name)),
     ...FORM_FIELDS,
   ];
+  const openIds = nodes.map((node) => node.nodeId).filter((id) => id in notes);
 
   const editInput = (event: InputSyncEvent): void => {
     setSubmitErrors({});
@@ -95,6 +125,7 @@ export function TestRunPanel({ context }: { context: EditorPanelContext }): Reac
     busyRef.current = true;
     setBusy(true);
     setSubmitErrors({});
+    setNotes({});
     void (async () => {
       try {
         const run = await startTestRun(
@@ -109,7 +140,8 @@ export function TestRunPanel({ context }: { context: EditorPanelContext }): Reac
         );
         setStartedRunId(run.id);
       } catch (error) {
-        setSubmitErrors(testRunFormErrors(error));
+        setSubmitErrors(llmMockErrors(testRunFormErrors(error)));
+        setNotes(mockNotes(error));
       } finally {
         busyRef.current = false;
         setBusy(false);
@@ -166,6 +198,8 @@ export function TestRunPanel({ context }: { context: EditorPanelContext }): Reac
             nodes={nodes}
             rows={rowSync.rows}
             answerErrors={rowView.answerErrors}
+            openIds={openIds}
+            notes={notes}
             onAnswer={(nodeId, index, value) => editRows({ type: "answer", nodeId, index, value })}
             onAdd={(nodeId) => editRows({ type: "add", nodeId })}
             onRemove={(nodeId, index) => editRows({ type: "remove", nodeId, index })}

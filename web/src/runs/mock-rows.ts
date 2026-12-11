@@ -6,13 +6,22 @@ import { parseTestInputs } from "./test-run.ts";
 export interface MockNode {
   nodeId: string;
   uses: string;
+  kind?: "block" | "llm.extract" | "llm.generate" | "llm.decide";
+}
+
+type LlmKind = "llm.extract" | "llm.generate" | "llm.decide";
+
+const LLM_KINDS: readonly LlmKind[] = ["llm.extract", "llm.generate", "llm.decide"];
+
+function isLlmKind(kind: unknown): kind is LlmKind {
+  return LLM_KINDS.includes(kind as LlmKind);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export function mockableNodes(canonical: unknown): MockNode[] {
+export function mockableNodes(canonical: unknown, opts?: { llm?: boolean }): MockNode[] {
   if (!isRecord(canonical) || !isRecord(canonical["nodes"])) return [];
   const nodes = canonical["nodes"];
   const layout = layoutFlow(canonical);
@@ -20,11 +29,17 @@ export function mockableNodes(canonical: unknown): MockNode[] {
     layout.status === "ok"
       ? layout.layout.nodes.map((n) => n.id)
       : Object.keys(nodes).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const withLlm = opts?.llm === true;
   const out: MockNode[] = [];
   for (const id of order) {
     const node = nodes[id];
-    if (!isRecord(node) || node["kind"] !== "block") continue;
-    out.push({ nodeId: id, uses: typeof node["uses"] === "string" ? node["uses"] : "" });
+    if (!isRecord(node)) continue;
+    const kind = node["kind"];
+    if (kind === "block") {
+      out.push({ nodeId: id, uses: typeof node["uses"] === "string" ? node["uses"] : "" });
+    } else if (withLlm && isLlmKind(kind)) {
+      out.push({ nodeId: id, uses: "", kind });
+    }
   }
   return out;
 }
@@ -191,10 +206,66 @@ export function rowSyncView(nodes: readonly MockNode[], sync: RowSync): RowSyncV
   };
 }
 
-export function seedMockText(_canonical: unknown, _text: string): string {
-  throw new Error("not implemented");
+export function seedMockText(canonical: unknown, text: string): string {
+  if (text !== "{}") return text;
+  const nodes = mockableNodes(canonical, { llm: true });
+  const source: Record<string, unknown> =
+    isRecord(canonical) && isRecord(canonical["nodes"]) ? canonical["nodes"] : {};
+  const entries = new Map<string, unknown[]>();
+  for (const node of nodes) {
+    if (!isLlmKind(node.kind)) continue;
+    if (node.kind === "llm.decide") {
+      const raw = source[node.nodeId];
+      const outcomes = isRecord(raw) ? raw["outcomes"] : undefined;
+      const first =
+        Array.isArray(outcomes) && typeof outcomes[0] === "string" ? outcomes[0] : "";
+      entries.set(node.nodeId, [{ output: { outcome: first, rationale: "ok" } }]);
+    } else {
+      entries.set(node.nodeId, [{ output: {} }]);
+    }
+  }
+  if (entries.size === 0) return text;
+  return JSON.stringify(Object.fromEntries(entries), null, 2);
 }
 
-export function mockNotes(_error: unknown): Record<string, string> {
-  throw new Error("not implemented");
+const MISSING_NOTE = "Add an answer for this node.";
+const NO_FIT_NOTE = "The answer does not fit the node's output";
+
+function isApiRequestError(error: unknown): error is { code: string; details: unknown } {
+  return isRecord(error) && typeof error["code"] === "string";
+}
+
+function noteForProblem(problem: Record<string, unknown>): string | null {
+  const reason = typeof problem["reason"] === "string" ? problem["reason"] : "";
+  if (reason === "missing") return MISSING_NOTE;
+  const detail = typeof problem["detail"] === "string" ? problem["detail"] : "";
+  const parts = [reason, detail].filter((part) => part !== "");
+  return parts.length === 0 ? `${NO_FIT_NOTE}.` : `${NO_FIT_NOTE} (${parts.join(" ")}).`;
+}
+
+export function mockNotes(error: unknown): Record<string, string> {
+  if (!isApiRequestError(error) || !isRecord(error.details)) return {};
+  const details = error.details;
+  const notes = new Map<string, string>();
+  if (error.code === "TEST_MOCK_MISSING") {
+    const nodes = details["nodes"];
+    if (!Array.isArray(nodes)) return {};
+    for (const nodeId of nodes) {
+      if (typeof nodeId !== "string" || nodeId === "") continue;
+      notes.set(nodeId, MISSING_NOTE);
+    }
+  } else if (error.code === "TEST_MOCK_INVALID") {
+    const problems = details["problems"];
+    if (!Array.isArray(problems)) return {};
+    for (const problem of problems) {
+      if (!isRecord(problem)) continue;
+      const nodeId = problem["nodeId"];
+      if (typeof nodeId !== "string" || nodeId === "" || notes.has(nodeId)) continue;
+      const note = noteForProblem(problem);
+      if (note !== null) notes.set(nodeId, note);
+    }
+  } else {
+    return {};
+  }
+  return Object.fromEntries(notes);
 }

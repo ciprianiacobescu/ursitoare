@@ -1,0 +1,240 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web",
+      "web/src/runs/mock-rows.ts",
+      "web/src/runs/TestRunPanel.tsx",
+      "web/src/runs/messages.ts",
+      "web/src/runs/mock-rows-llm.test.ts",
+      "web/src/runs/llm-mock-panels.test.ts",
+      "e2e/test_m9_llm_mocks.py",
+      "src/api/error-codes.ts",
+      "web/src/runs/test-run.test.ts",
+      "test/journeys/m4-runs.test.ts",
+      "test/journeys/m5-code-hooks.test.ts",
+      "web/src",
+      "openspec/specs",
+      "web/src/runs/mock-missing-text.test.ts",
+      "web/src/runs/mock-rows.test.ts",
+      "web/src/ui/rules-tree.test.ts",
+      "e2e/test_m6b_run_inputs.py",
+      "e2e/test_m6b_workspace.py",
+      "e2e",
+      "test/support/e2e-stack",
+      "src/api/test-run-routes.ts:213-228",
+      "src",
+      "node:assert/strict",
+      "web/src/runs/mock-rows-sync.test.ts",
+      "web/src/runs/input-sources.test.ts",
+      "web/src/runs/pages.test.ts",
+      "**/llm.*",
+      "**/MockRows.tsx",
+      "**/DryRunPanel.tsx",
+      "**/conftest.py",
+      "**/messages.ts",
+      "**/[]",
+      "**/pages.test.ts",
+      "e2e/test_m8_tool_trust*.py",
+      "**/[",
+      "module api",
+      "module e2e",
+      "module llm",
+      "module node:assert",
+      "module openspec",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m9_llm_mocks.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks-fix-1/.l4/fix.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks-fix-1/.openspec.yaml",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks-fix-1/proposal.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks-fix-1/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks/.l4/evidence/round-1/evidence.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks/.l4/evidence/round-1/verdict.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks/.l4/evidence/round-1/verification.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks/.l4/ledger/r-20261211T0700Z-243f.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks/.l4/ledger/r-20261211T1206Z-ea81.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-mocks/verification.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/journeys/m4-runs.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/journeys/m5-code-hooks.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/TestRunPanel.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/llm-mock-panels.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/runs/messages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/mock-missing-text.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/runs/mock-rows-llm.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/runs/mock-rows.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/test-run.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/test-run.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: web/src/runs/TestRunPanel.tsx, web/src/runs/messages.ts, web/src/runs/mock-rows.ts, web/src/runs/test-run.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "web/src/runs/TestRunPanel.tsx",
+      "web/src/runs/messages.ts",
+      "web/src/runs/mock-rows.ts",
+      "web/src/runs/test-run.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4353,
+      "passed": 4353,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 10,
+      "new_passed": 10,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

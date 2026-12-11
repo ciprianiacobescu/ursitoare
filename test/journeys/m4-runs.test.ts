@@ -47,7 +47,7 @@ const MOCKS = {
   pay: [{ output: { payment_id: "P-1", status: "created" } }],
 };
 const PAY_INPUT = { vendor_id: "V-1", amount: 12.5, currency: "EUR", reference: "demo" };
-const MISSING = "A block node has no mock. Add a list of mocks for every block node.";
+const MISSING = "A node has no mock. Add a list of mocks for every node.";
 
 let stack: E2eStack | undefined;
 
