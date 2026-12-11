@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-9ee3f7b3 (web-llm › A UI-only admin creates the first profile and binds its first alias › An admin of an empty tenant creates a profile and binds its first alias in the browser): accept as |
 | Q-004 | answered | none | verdict | Criterion C-8e23f0e0 (web-llm › An owner confirms with the head version shown, and a moved head is reported with the new state › A confirmation sends the shown head, a moved head is reported with the |
 | Q-005 | answered | none | verdict | Criterion C-6b891688 (web-llm › The Profiles page follows the caller's capabilities › The Profiles page needs edit_profile and the confirm button needs edit_flow): accept as satisfied? |
-| Q-006 | open | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
+| Q-006 | answered | none | verdict | Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test |
 | Q-007 | open | none | verdict | Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile |
 | Q-008 | open | none | verdict | Hold H-f34a512b: UI criterion C-9ee3f7b3 has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-357c56ed: UI criterion C-8e23f0e0 has no end-to-end test; see the generated UI tests table |
@@ -175,7 +175,8 @@ accept The criterion is satisfied. The without-edit_profile variant is enforced 
 
 ## Q-006: Finding F-4ed16a7b: Profiles capability gating criterion not satisfied per verifier test
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -195,6 +196,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The finding is waived. Its conclusion that the page does not enforce the capability gating is contradicted by the code: the Profiles feature is registered with capability edit_profile, and FeaturePage in web/src/app/App.tsx renders the kit ErrorPanel (role alert, FORBIDDEN text "You are not allowed to do this. ...") instead of the feature element when the session lacks it, so the heading and form never mount. The confirm button is rendered only when profilesAccess gives confirm from edit_flow, and the forms only when editProfiles holds. This is the same shell gate the merged, frozen Models page test already relies on for its no-capability variant. The verifier's generated test is not in the tree and its failure output is not given; it also failed at base, and no deterministic check confirms the finding, while the unit's own three-variant browser test asserts each variant of the scenario.
 ---
 
 ## Q-007: Finding F-838abe42: Profiles page omits the not-allowed alert and still renders the heading without edit_profile
