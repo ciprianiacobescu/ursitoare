@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-llm-runs: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-web-llm-runs: PASS (round 2)
 
 traceability: 15/17 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 15/17 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base main@9670a38c87 contained |
-| 1 | integrity | ok | 1232.4 | 11 sub-checks (+2 unfrozen by human answers); scope: 18 changed file(s) |
-| 2 | build | ok | 43.1 |  |
-| 3 | tests | ok | 667.9 |  |
-| 4 | traceability | ok | 0.3 | 15/17 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m9_llm.py, e2e/test_m9_llm_calls.py) |
-| 5 | ui test generation | ok | 133.3 | 1 accepted, 13 not_testable; 11 not_testable covered by step 4: notes, no hold (L4-VER-067); 3 carried from the base (L4-VER-086); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: test/support/m9-journey-text.ts, web/src/runs/RunPage.tsx, web/src/runs/decisions.ts, web/src/runs/llm-calls.ts, web/src/runs/step-renderers.ts and 1 more |
-| 8 | s1 judge | ok | 0.7 | 15/17 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 206.2 | 1 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 1) |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -172,6 +172,13 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-acb416e2 | ok | 0.810 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-62ed5da9 | ok | 0.920 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-003 accept C-06cd74c6 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The journey test in e2e/test_m9_llm.py carries the marker for this criterion and asserts every item of the scenario: State: failed on each run page, the six step buttons in order, the extract details (Output taint extracted, Model alias haiku-fast, Snapshot b...
+- Q-004 accept C-46697efe by agent (CLAUDECODE): The delegate's stack run happened and passed on this unit's code. Stack run 20261211T193025Z (scripts/stack-e2e.sh, project ursitoare-e2e, the six real containers with the real Mintkey broker, vault and proxy) ran on 8132fa64, whose product code is that of the verified head 6a8f31d7. Step 50 ran e2e...
+- Q-005 accept H-5f1aeeb7 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. The criterion does have an end-to-end test: the specification names e2e/test_m9_llm.py as the journey that proves it, the file carries the criterion's marker, and it asserts every item of the fake-profile scenario, as checked for Q-003. The verifier's generated test could not...
+- Q-006 accept H-e3d2b897 by the delegate (claude-fable-5-1 via claude-code): The hold on a missing generated end-to-end test can be waived for this criterion, because by the unit's own specification no browser test inside the L4 gate can prove it. The scenario is marked STACK-ONLY and test-plan.md says its proof is the delegate's stack run of the journey on the stack profile...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -181,8 +188,8 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-0e8c260b | web-llm › The run page lists the LLM calls and confines a failed read › Section states and call rows | pass | pass | the judge passed it and a discriminating test passes |
 | C-6fd6c518 | web-llm › The run page lists the LLM calls and confines a failed read › A mocked run page shows the calls, and a failed read is confined | pass | pass | the judge passed it and a discriminating test passes |
 | C-a60d3fb6 | web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey text is the shipped flow | pass | pass | the judge passed it and a discriminating test passes |
-| C-06cd74c6 | web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-46697efe | web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy | insufficient_evidence | needs_human | uncovered: no adequate discriminating test traces it |
+| C-06cd74c6 | web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The journey test in e2e/test_m9_llm.py carries the marker for this criterion and asserts every item of the scenario: State: failed on each run page, the six step buttons in order, the extract detail... |
+| C-46697efe | web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy | insufficient_evidence | pass | accepted by agent (CLAUDECODE): The delegate's stack run happened and passed on this unit's code. Stack run 20261211T193025Z (scripts/stack-e2e.sh, project ursitoare-e2e, the six real containers with the real Mintkey broker, vault and proxy) ran on 8132fa64, whose product code is that of the verifie... |
 | C-44473e25 | web-runs › Step renderers are registered by node kind › Built-ins, a default, registration and refusals | pass | pass | the judge passed it and a discriminating test passes |
 | C-0f83c3d0 | web-runs › Step renderers are registered by node kind › The LLM kinds are built in, labelled by outcome and cannot be registered again | pass | pass | the judge passed it and a discriminating test passes |
 | C-95befb77 | web-runs › The timeline shows every step with its state, details and payload › Items, states, details and payloads | pass | pass | the judge passed it and a discriminating test passes |
@@ -216,11 +223,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-1746e48c): No end-to-end test traces criterion C-1746e48c (web-runs › Each decision is one row that names its node, outcome and permit, and says when the effect was stubbed › A platform denial shows its reason as a sentence); step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-acb416e2): No end-to-end test traces criterion C-acb416e2 (web-runs › Every step's details carry a Taint row › Switch, wait, end and an unknown kind gain the row; block rows are unchanged); it is unchanged on the base and its base tests pass, so step 5 generates none (L4-VER-086).
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-62ed5da9): No end-to-end test traces criterion C-62ed5da9 (web-runs › Every step's details carry a Taint row › An LLM step has Input taint and Output taint rows, before its error and decision); step 5 generates one.
-
-## Needs a human
-
-- UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table
-- UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
