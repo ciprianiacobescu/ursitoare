@@ -228,6 +228,44 @@ export function seedMockText(canonical: unknown, text: string): string {
   return JSON.stringify(Object.fromEntries(entries), null, 2);
 }
 
-export function mockNotes(_error: unknown): Record<string, string> {
-  throw new Error("not implemented");
+const MISSING_NOTE = "Add an answer for this node.";
+const NO_FIT_NOTE = "The answer does not fit the node's output";
+
+function isApiRequestError(error: unknown): error is { code: string; details: unknown } {
+  return isRecord(error) && typeof error["code"] === "string";
+}
+
+function noteForProblem(problem: Record<string, unknown>): string | null {
+  const reason = typeof problem["reason"] === "string" ? problem["reason"] : "";
+  if (reason === "missing") return MISSING_NOTE;
+  const detail = typeof problem["detail"] === "string" ? problem["detail"] : "";
+  const parts = [reason, detail].filter((part) => part !== "");
+  return parts.length === 0 ? `${NO_FIT_NOTE}.` : `${NO_FIT_NOTE} (${parts.join(" ")}).`;
+}
+
+export function mockNotes(error: unknown): Record<string, string> {
+  if (!isApiRequestError(error) || !isRecord(error.details)) return {};
+  const details = error.details;
+  const notes = new Map<string, string>();
+  if (error.code === "TEST_MOCK_MISSING") {
+    const nodes = details["nodes"];
+    if (!Array.isArray(nodes)) return {};
+    for (const nodeId of nodes) {
+      if (typeof nodeId !== "string" || nodeId === "") continue;
+      notes.set(nodeId, MISSING_NOTE);
+    }
+  } else if (error.code === "TEST_MOCK_INVALID") {
+    const problems = details["problems"];
+    if (!Array.isArray(problems)) return {};
+    for (const problem of problems) {
+      if (!isRecord(problem)) continue;
+      const nodeId = problem["nodeId"];
+      if (typeof nodeId !== "string" || nodeId === "" || notes.has(nodeId)) continue;
+      const note = noteForProblem(problem);
+      if (note !== null) notes.set(nodeId, note);
+    }
+  } else {
+    return {};
+  }
+  return Object.fromEntries(notes);
 }

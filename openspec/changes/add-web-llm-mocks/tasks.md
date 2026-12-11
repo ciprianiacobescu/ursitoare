@@ -10,7 +10,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. No `src/`, API or
 
 ## 3. The refusal notes
 
-- [ ] 3.1 Add to `web/src/runs/mock-rows-llm.test.ts` first "A refusal of the engine is noted on the rows it names" (`C-6d1d5895`, rows N1 to N5, `ApiRequestError` from `../api/client.ts`); then implement `mockNotes` in `web/src/runs/mock-rows.ts` (design 4). Run the file
+- [x] 3.1 Add to `web/src/runs/mock-rows-llm.test.ts` first "A refusal of the engine is noted on the rows it names" (`C-6d1d5895`, rows N1 to N5, `ApiRequestError` from `../api/client.ts`); then implement `mockNotes` in `web/src/runs/mock-rows.ts` (design 4). Run the file
 
 ## 4. The panel
 
