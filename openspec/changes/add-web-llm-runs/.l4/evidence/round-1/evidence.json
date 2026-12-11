@@ -1,0 +1,227 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web/src/runs/RunPage.tsx",
+      "web",
+      "src",
+      "web/src/runs/llm-calls.ts",
+      "web/src/runs/runs.css:127-147",
+      "e2e/test_m9_llm.py",
+      "e2e/conftest.py",
+      "src/grants/store.ts:265-271",
+      "e2e/test_m6_grants.py",
+      "src/api/dry-run-routes.ts",
+      "scripts/stack-e2e.d",
+      "web/src/runs/step-renderers.test.ts",
+      "web/src/runs/code-renderer.test.ts",
+      "openspec/specs/web-runs/spec.md",
+      "web/src/runs/timeline.test.ts",
+      "e2e/test_m4_runs.py",
+      "web/src",
+      "test/support/catalogue/blocks.v0.json",
+      "test/support/m9-journey-text.ts",
+      "web/src/runs/step-renderers.ts",
+      "web/src/admin/shared.ts",
+      "test/support",
+      "e2e",
+      "web/src/runs/llm-calls.test.ts",
+      "web/src/runs/timeline.ts",
+      "web/src/runs/decisions.ts",
+      "web/src/runs/decisions.test.ts",
+      "web/src/runs/llm-run-page.test.ts",
+      "test/support/m9-journey-text.test.ts",
+      "test/support/catalogue/flows/rf-1-core.yaml",
+      "e2e/test_m9_llm_calls.py",
+      "web/src/runs/dry-run-sources.test.ts",
+      "web/src/runs/ui-foundation-sources.test.ts",
+      "**/timeline.ts",
+      "**/decisions.ts",
+      "**/RunPage.tsx",
+      "**/types.ts",
+      "**/^[A-Za-z0-9_-]{1,128}$",
+      "**/llm.*",
+      "**/conftest.py",
+      "**/decisions.test.ts",
+      "**/pages.test.ts",
+      "**/types.test.ts",
+      "**/test_m6_*.py",
+      "**/[]",
+      "**/[",
+      "**/timeline.test.ts",
+      "module api",
+      "module e2e",
+      "module grants",
+      "module llm",
+      "module openspec",
+      "module scripts",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m9_llm.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "e2e/test_m9_llm_calls.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-runs/.l4/ledger/r-20261211T1404Z-ff16.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-runs/.l4/ledger/r-20261211T1658Z-c41c.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-runs/.l4/ledger/r-20261211T1757Z-3362.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-runs/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-llm-runs/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/m9-journey-text.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/m9-journey-text.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/RunPage.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/code-renderer.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/decisions.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/llm-calls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/runs/llm-calls.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/llm-run-page.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/runs/step-renderers.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/step-renderers.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/timeline.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: test/support/m9-journey-text.ts, web/src/runs/RunPage.tsx, web/src/runs/decisions.ts, web/src/runs/llm-calls.ts, web/src/runs/step-renderers.ts and 1 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "test/support/m9-journey-text.ts",
+      "web/src/runs/RunPage.tsx",
+      "web/src/runs/decisions.ts",
+      "web/src/runs/llm-calls.ts",
+      "web/src/runs/step-renderers.ts",
+      "web/src/runs/timeline.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4366,
+      "passed": 4366,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 13,
+      "new_passed": 13,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

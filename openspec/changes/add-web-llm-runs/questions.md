@@ -13,6 +13,10 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 5.1 | technical | e2e/test_m9_llm.py:344-345 |
 | Q-002 | accepted | 5.1 | technical | e2e/test_m9_llm_calls.py:200 the block-only run cannot find a hits key that is only set on a request |
+| Q-003 | open | none | verdict | Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied? |
+| Q-004 | open | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
+| Q-005 | open | none | verdict | Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table |
+| Q-006 | open | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -71,6 +75,115 @@ e2e/test_m9_llm_calls.py:200
 
 ### Clarifier suggestion
 Edit `e2e/test_m9_llm_calls.py`: change `assert hits["runs/run_1/llm-calls"] == []` to `assert hits.get("runs/run_1/llm-calls", []) == []`.
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-003: Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile)
+
+### Context
+Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the journey runs on the fake profile through steps 1 to 7 of test-plan-browser.md § Journey (models and profiles are read, the servers `invoices` and `erp` are approved, alice saves and validates `rf-1-core`, the tool grants are made and deployed, and alice dry-runs `INV-1001` and then `INV-1005`)
+\- **THEN** each run page shows `State: failed`, the steps `fetch_invoice`, `extract` (`Output taint` `extracted`, `Model alias` `haiku-fast`, `Snapshot` matching `^fake-haiku-2026-12-01( \(reported [A-Za-z0-9._-]+\))?$`, `Calls` `1 call`), `lookup_vendor`, `normalize`, `classify` (outcome `auto_approve`) and `pay` failed with `INTERPRETER_TOOL_DENIED`; the list "Policy decisions" holds `pay · deny` with the `Reason` row `A payment built from model-extracted data needs an approval on the path, and none is.` and no `pay` item says `stubbed`; the output of `extract` shows `2450` for the first run and `99999` for the second, with the same reason sentence; `assert_accessible` and `assert_layout` pass on every page at 1366x860, `watch_csp` sees no violation, and four screenshots exist (run page and LLM calls, each at 1366x860 and 390x844)
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m9_llm::test_a_clean_and_an_injected_invoice_are_refused_at_pay[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-004: Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy)
+
+### Context
+Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the delegate's stack run runs the Python test `e2e/test_m9_llm.py::test_a_clean_and_an_injected_invoice_are_refused_at_pay` on the stack profile, where `ensure_models` registers provider `fake_llm` (Anthropic, `https://llm.fake.test`, region `eu`), stores a key, adds alias `haiku-fast` (model `fake-haiku`, snapshot `fake-haiku-2026-12-01`), creates `default` version 1 with `default@production` and the alias grant for role `author`, through the pages with the values of test-plan-browser.md § Journey step 1
+\- **THEN** steps 2 to 7 pass as on the fake profile, the provider key reaches the fake only through the proxy (the fake reads it from `x-api-key`) and appears on no page, no screenshot name and no printed line, and the test's last statement prints `m9-llm: ok` inside `with capsys.disabled():`, and exit 11 of the ladder is recorded in the same run; **STACK-ONLY:** the proof is the delegate's run (test-plan.md § STACK-ONLY)
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: insufficient_evidence
+Tracing tests: none
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-005: Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-06cd74c6: not_testable after 1 attempt(s); Needs the multi-page journey in test-plan-browser.md (server approval, flow save, grants, deploy) and the helpers watch_csp and assert_layout. None of these were shown, so a reliable browser test can't be written..
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-006: Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-46697efe: not_testable after 1 attempt(s); STACK-ONLY: the proof is the delegate's own stack run of e2e/test_m9_llm.py (real broker, vault, proxy, exit 11 of the ladder); a generated browser test cannot check it..
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
 
 ### Answer
 <!-- write below this line -->
