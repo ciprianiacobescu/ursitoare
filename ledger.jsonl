@@ -428,3 +428,6 @@
 {"at":"2026-12-11T13:51:00Z","head":"f4937b776f1dca4f7976a3a8ffe51ae2e9770597","pr":275,"target_before":"efbc124fe158ec2bf4e5ffa0dd52551121c93e70","type":"unit.merge_requested","unit":"openspec:add-web-llm-mocks"}
 {"at":"2026-12-11T13:51:05Z","ci":"not_run","head":"f4937b776f1dca4f7976a3a8ffe51ae2e9770597","merge_commit":"0f651845264e86bf03269c3b0998d3906654c2b4","method":"squash","pr":275,"raced":false,"type":"unit.merged","unit":"openspec:add-web-llm-mocks"}
 {"at":"2026-12-11T13:51:10Z","branch":"l4/openspec/add-web-llm-mocks","head":"f4937b776f1dca4f7976a3a8ffe51ae2e9770597","type":"unit.branch_deleted","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T14:02:48Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"0f651845264e86bf03269c3b0998d3906654c2b4","status":"pass","type":"unit.postcheck","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T14:02:48Z","revision":"0f651845264e86bf03269c3b0998d3906654c2b4","type":"unit.integrated","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T14:02:48Z","attempt":1,"cost_usd":5.852753,"runs":5,"type":"plan.charged","unit":"openspec:add-web-llm-mocks"}

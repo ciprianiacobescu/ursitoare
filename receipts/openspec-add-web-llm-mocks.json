@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-11T14:02:48Z",
+  "integrated_revision": "0f651845264e86bf03269c3b0998d3906654c2b4",
+  "merge_commit": "0f651845264e86bf03269c3b0998d3906654c2b4",
+  "plan_digest": "e75a448b6a7c1592",
+  "plan_id": "m9",
+  "postcheck": "pass",
+  "pr": 275,
+  "receipt_id": "m9/openspec:add-web-llm-mocks/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "f4937b776f1dca4f7976a3a8ffe51ae2e9770597",
+  "spec_digest": "0db43ba46c5d12b4",
+  "target": "main",
+  "unit_id": "openspec:add-web-llm-mocks"
+}
