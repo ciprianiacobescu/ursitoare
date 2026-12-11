@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-llm-mocks: NEEDS_HUMAN (round 2)
+# Verification: openspec:add-web-llm-mocks: PASS (round 3)
 
 traceability: 12/15 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 12/15 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.6 | base main@efbc124fe1 contained |
-| 1 | integrity | ok | 825.6 | 11 sub-checks; scope: 22 changed file(s) |
-| 2 | build | ok | 43.4 |  |
-| 3 | tests | ok | 685.4 |  |
-| 4 | traceability | ok | 0.3 | 12/15 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 2) |
+| 1 | integrity | reused | 0.0 | reused (round 2) |
+| 2 | build | reused | 0.0 | reused (round 2) |
+| 3 | tests | reused | 0.0 | reused (round 2) |
+| 4 | traceability | reused | 0.0 | reused (round 2) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m9_llm_mocks.py) |
-| 5 | ui test generation | ok | 1314.8 | 3 fails_at_head, 6 not_testable; 5 not_testable covered by step 4: notes, no hold (L4-VER-067); 1 carried from the base (L4-VER-086); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/runs/TestRunPanel.tsx, web/src/runs/messages.ts, web/src/runs/mock-rows.ts, web/src/runs/test-run.ts |
-| 8 | s1 judge | ok | 0.8 | 13/15 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 347.3 | 1 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 2) |
+| 6 | quality | reused | 0.0 | reused (round 2) |
+| 8 | s1 judge | reused | 0.0 | reused (round 2) |
+| 9 | judge | reused | 0.0 | reused (round 2) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -390,6 +390,16 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-18241dca | ok | 0.100 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-4bbb1b4a | ok | 0.140 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-001 accept C-80295288 by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The unit's own browser test test_llm_nodes_get_answer_rows_in_the_test_run_panel_only in e2e/test_m9_llm_mocks.py asserts every part of the scenario: the six Test run rows in order, the four Dry run rows, Mocks (JSON) starting as S1 and Fakes (JSON) as {}, th...
+- Q-002 accept C-18241dca by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The unit's browser test test_the_panel_with_llm_rows_fits_the_screen in e2e/test_m9_llm_mocks.py opens the extract and classify rows and asserts, at 1366 by 860 and at 390 by 844, that each answer box lies inside the Test run region within 1 px, that assert_l...
+- Q-003 accept C-4bbb1b4a by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The unit's browser test test_a_document_read_after_the_panel_opens_is_seeded_once in e2e/test_m9_llm_mocks.py serves canonical null on the first read and RF1 afterwards, then asserts the six rows appear with Mocks (JSON) equal to S1, that typing the extract a...
+- Q-004 accept H-85c09dee by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The test the verifier generated failed at the head because it navigated wrongly, not because the code is wrong: it went to the flows list and waited for a link named invoice, then for links named 1.0.0 and test run, but the flows list links by flow id to /flows/<flowId>, the ...
+- Q-005 accept H-5df0df60 by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The test the verifier generated failed at the head because it opened /flows/rf-1-core/versions/1.0.0/test-run, a route the application does not have (the flow page is /flows/:flowId), so the Start test run button it waited for was never rendered; this is a wrong test, not wro...
+- Q-006 accept H-3ed2ba31 by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The test the verifier generated failed at the head because of a wrong test, not wrong code: after signing in it went to /runs, which is the Runs list page (a table of runs with links to each run), and waited for a button named Test run that no page has. The Test run panel is ...
+- Q-007 accept H-efc46f3d by the delegate (claude-fable-5-1 via claude-code): The hold may be waived. The verifier's generator stopped because it did not have the route and the names of the controls, not because the behaviour is untestable or wrong. The unit has its own end-to-end test for this criterion, test_a_document_read_after_the_panel_opens_is_seeded_once in e2e/test_m...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -405,10 +415,10 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-6bc1b603 | web-runs › The panels show the form and the rows in a browser › Answer rows write the mocks and the fakes | pass | pass | the judge passed it and a discriminating test passes |
 | C-eba3df1e | web-runs › The panels show the form and the rows in a browser › Validate reads the document, and an unsupported schema shows only the JSON | pass | pass | the judge passed it and a discriminating test passes |
 | C-41245171 | web-runs › The panels show the form and the rows in a browser › The panels fit the screen and the journeys fill the JSON as before | pass | pass | the judge passed it and a discriminating test passes |
-| C-80295288 | web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-80295288 | web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The unit's own browser test test_llm_nodes_get_answer_rows_in_the_test_run_panel_only in e2e/test_m9_llm_mocks.py asserts every part of the scenario: the six Test run rows in order, the four Dry run... |
 | C-05503a05 | web-runs › The panels show the form and the rows in a browser › Refusals of LLM answers are noted on their rows and the run starts when they fit | pass | pass | the judge passed it and a discriminating test passes |
-| C-18241dca | web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-4bbb1b4a | web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-18241dca | web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The unit's browser test test_the_panel_with_llm_rows_fits_the_screen in e2e/test_m9_llm_mocks.py opens the extract and classify rows and asserts, at 1366 by 860 and at 390 by 844, that each answer b... |
+| C-4bbb1b4a | web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion is satisfied as it stands. The unit's browser test test_a_document_read_after_the_panel_opens_is_seeded_once in e2e/test_m9_llm_mocks.py serves canonical null on the first read and RF1 afterwards, then asserts the six rows ap... |
 
 ## Findings
 
@@ -427,13 +437,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-18241dca): The end-to-end test test_m9_llm_mocks::test_the_panel_with_llm_rows_fits_the_screen[chromium] traces criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-4bbb1b4a): The end-to-end test test_m9_llm_mocks::test_a_document_read_after_the_panel_opens_is_seeded_once[chromium] traces criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once), but it was never proved to fail without the change (no red, audit or generated record), so it is not evidence; step 5 generates one.
 - [minor, judge] task 5.1: TEST_MOCK_INVALID wording not updated in messages.ts (criterion C-05503a05): design 8 and task 5.1 require both TEST_MOCK_MISSING and TEST_MOCK_INVALID in web/src/runs/messages.ts to change to node wording ("...the node's output."), but the diff only changes TEST_MOCK_MISSING; TEST_MOCK_INVALID still reads "A mock does not fit its node. Check the mocks against the block's output.". No criterion's observable output fails because web/src/runs/test-run.ts invalidMocks uses INVALID_NODE_TEXT for the with-node case and the frozen test self-references RUN_MESSAGES.TEST_MOCK_INVALID.
-
-## Needs a human
-
-- UI criterion C-80295288 has no end-to-end test; see the generated UI tests table
-- UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table
-- UI criterion C-18241dca has no end-to-end test; see the generated UI tests table
-- UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
