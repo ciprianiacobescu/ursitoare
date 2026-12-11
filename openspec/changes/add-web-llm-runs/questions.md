@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | accepted | 5.1 | technical | e2e/test_m9_llm_calls.py:200 the block-only run cannot find a hits key that is only set on a request |
 | Q-003 | answered | none | verdict | Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
-| Q-005 | open | none | verdict | Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table |
+| Q-005 | answered | none | verdict | Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -148,7 +148,8 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ## Q-005: Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -167,6 +168,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. The criterion does have an end-to-end test: the specification names e2e/test_m9_llm.py as the journey that proves it, the file carries the criterion's marker, and it asserts every item of the fake-profile scenario, as checked for Q-003. The verifier's generated test could not be written because it lacked the multi-page journey context, but a second generated test would only duplicate the shipped journey, which ran and passed in this round's browser gate. The unit's tasks say browser criteria are written in a red step, stay out of criteria_ids and are checked by the verifier, which is what happened.
 ---
 
 ## Q-006: Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
