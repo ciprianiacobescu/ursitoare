@@ -2,7 +2,7 @@ Values: `test-plan.md` and `test-plan-calls.md`; steps: `test-plan-browser.md`. 
 
 ## 1. The table, the access rule and the grants
 
-- [ ] 1.1 Write `web/src/llm/grant-pages.test.ts` ("The grants table and the access rule are fixed" (`C-79672971`), rows Q1 and Q2) and `web/src/llm/grants.test.ts` ("An alias grant is read strictly, its form becomes a body and its row says whether it is deployed" (`C-1d57bde6`), rows G1 to G6) first, then in `web/src/llm/pages.ts` add the entry `grants` to `LLM_TABLES` and implement `canManageGrants`, and implement the parser, `grantBody`, the state, count and row functions of `web/src/llm/grants.ts` (the three call functions stay stubs); U70's `pages.test.ts` stays green and unedited; run `pnpm run test web/src/llm/grant-pages.test.ts` and `pnpm run test web/src/llm/grants.test.ts`
+- [x] 1.1 Write `web/src/llm/grant-pages.test.ts` ("The grants table and the access rule are fixed" (`C-79672971`), rows Q1 and Q2) and `web/src/llm/grants.test.ts` ("An alias grant is read strictly, its form becomes a body and its row says whether it is deployed" (`C-1d57bde6`), rows G1 to G6) first, then in `web/src/llm/pages.ts` add the entry `grants` to `LLM_TABLES` and implement `canManageGrants`, and implement the parser, `grantBody`, the state, count and row functions of `web/src/llm/grants.ts` (the three call functions stay stubs); U70's `pages.test.ts` stays green and unedited; run `pnpm run test web/src/llm/grant-pages.test.ts` and `pnpm run test web/src/llm/grants.test.ts`
 
 ## 2. Calls and messages
 
