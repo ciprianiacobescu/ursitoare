@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-06cd74c6 (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the fake profile): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
 | Q-005 | answered | none | verdict | Hold H-5f1aeeb7: UI criterion C-06cd74c6 has no end-to-end test; see the generated UI tests table |
-| Q-006 | open | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
+| Q-006 | answered | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -173,7 +173,8 @@ accept The hold can be waived. The criterion does have an end-to-end test: the s
 
 ## Q-006: Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -192,3 +193,4 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept The hold on a missing generated end-to-end test can be waived for this criterion, because by the unit's own specification no browser test inside the L4 gate can prove it. The scenario is marked STACK-ONLY and test-plan.md says its proof is the delegate's stack run of the journey on the stack profile against the real broker, vault and proxy, and docs/testing.md says the stack profile runs once per milestone outside L4. A generated test in the fake-profile gate would therefore prove nothing about this criterion, and the verifier's not_testable result is the expected outcome. Waiving this hold does not settle the criterion itself: whether the stack run happened and passed is escalated separately in Q-004 for a person to confirm.
