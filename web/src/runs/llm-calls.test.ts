@@ -5,6 +5,8 @@ import { test } from "node:test";
 import { ApiRequestError } from "../api/client.ts";
 import type { Api } from "../admin/shared.ts";
 import { registerCodeRenderer } from "./code-renderer.ts";
+import { decisionReasonText, decisionRows } from "./decisions.ts";
+import type { DecisionViewWeb } from "./decisions.ts";
 import {
   callsOfStep,
   callsText,
@@ -21,7 +23,7 @@ import { registerStepRenderer, stepRendererFor, stepRenderers, StepRendererError
 import type { StepRenderer } from "./step-renderers.ts";
 import { stepDetailRows, timelineItems } from "./timeline.ts";
 import type { DetailRow } from "./timeline.ts";
-import type { RunState, StepView } from "./types.ts";
+import type { RunState, RunView, StepView } from "./types.ts";
 
 const BASE: LlmCallView = {
   callId: "run_1:extract:0:0:1:0",
@@ -513,4 +515,101 @@ test("C-62ed5da9: an LLM step has Input taint and Output taint rows, before its 
       pair("Decision", "dec_1"),
     ]);
   }
+});
+
+test("C-1746e48c: a platform denial shows its reason as a sentence", () => {
+  assert.equal(typeof decisionReasonText, "function");
+  assert.equal(typeof decisionRows, "function");
+
+  const pay = "A payment built from model-extracted data needs an approval on the path, and none is.";
+  const egress = "Untrusted data cannot reach a write, send or pay step.";
+  const trifecta =
+    "A flow that reads untrusted and private data and can send or pay must be reviewed before it runs.";
+
+  let texts: (string | null)[] = [];
+  assert.doesNotThrow(() => {
+    texts = [
+      decisionReasonText("platform-forbid-extracted-pay"),
+      decisionReasonText("platform-forbid-untrusted-egress"),
+      decisionReasonText("platform-forbid-trifecta-unreviewed"),
+      decisionReasonText("grant-1"),
+      decisionReasonText("__proto__"),
+    ];
+  });
+  assert.deepEqual(texts, [pay, egress, trifecta, null, null]);
+
+  const run: RunView = {
+    id: "run_1",
+    flowId: "rf-1-core",
+    flowHash: "sha256:" + "a".repeat(64),
+    mode: "stub",
+    trigger: "test",
+    state: "failed",
+    ownerTeam: "finance",
+    principal: { userId: "u_alice", kind: "human" },
+    terminalNode: "pay",
+    error: null,
+    inputRef: null,
+    outputRef: null,
+    createdAt: "2026-12-01T10:00:00.000000Z",
+    startedAt: "2026-12-01T10:00:01.000000Z",
+    endedAt: "2026-12-01T10:00:02.000000Z",
+  };
+  const steps: StepView[] = [step(0, "pay", "block")];
+  const DEC = (reasons: string[]): DecisionViewWeb => ({
+    decisionId: "dec_1",
+    nodeId: "pay",
+    resource: 'Block::"t1/rf-1-core/pay"',
+    decision: "deny",
+    reasons,
+    permit: null,
+  });
+  const base = [
+    pair("Decision id", "dec_1"),
+    pair("Resource", 'Block::"t1/rf-1-core/pay"'),
+  ];
+
+  let rows: ReturnType<typeof decisionRows>[] = [];
+  assert.doesNotThrow(() => {
+    rows = [
+      decisionRows(run, steps, [DEC(["platform-forbid-extracted-pay"])]),
+      decisionRows(run, steps, [DEC(["platform-forbid-untrusted-egress", "grant-1"])]),
+      decisionRows(run, steps, [DEC(["grant-1"])]),
+      decisionRows(run, steps, [
+        DEC(["platform-forbid-untrusted-egress", "platform-forbid-trifecta-unreviewed"]),
+      ]),
+    ];
+  });
+
+  assert.equal(rows[0]?.[0]?.text, "pay · deny");
+  assert.equal(rows[0]?.[0]?.nodeId, "pay");
+  assert.deepEqual(rows[0]?.[0]?.details, [
+    ...base,
+    pair("Reasons", "platform-forbid-extracted-pay"),
+    pair("Reason", pay),
+  ]);
+  assert.deepEqual(rows[1]?.[0]?.details, [
+    ...base,
+    pair("Reasons", "platform-forbid-untrusted-egress, grant-1"),
+    pair("Reason", egress),
+  ]);
+  assert.deepEqual(rows[2]?.[0]?.details, [...base, pair("Reasons", "grant-1")]);
+  assert.deepEqual(rows[3]?.[0]?.details, [
+    ...base,
+    pair("Reasons", "platform-forbid-untrusted-egress, platform-forbid-trifecta-unreviewed"),
+    pair("Reason", `${egress}\n${trifecta}`),
+  ]);
+
+  let legacy: ReturnType<typeof decisionRows>[] = [];
+  assert.doesNotThrow(() => {
+    legacy = [
+      decisionRows(run, steps, [DEC([])]),
+      decisionRows(run, steps, [DEC(["g-pay", "g-hook"])]),
+    ];
+  });
+  assert.deepEqual(legacy[0]?.[0]?.details, [
+    ...base,
+    pair("Reasons", "No grant or policy allows this call."),
+  ]);
+  assert.deepEqual(legacy[1]?.[0]?.details, [...base, pair("Reasons", "g-pay, g-hook")]);
 });
