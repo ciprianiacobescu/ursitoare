@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 5.1 | technical | e2e/test_m9_llm.py:344-345 |
-| Q-002 | open | 5.1 | technical | e2e/test_m9_llm_calls.py:200 the block-only run cannot find a hits key that is only set on a request |
+| Q-002 | accepted | 5.1 | technical | e2e/test_m9_llm_calls.py:200 the block-only run cannot find a hits key that is only set on a request |
 <!-- l4:index:end -->
 
 ---
@@ -44,7 +44,8 @@ Edit `e2e/test_m9_llm.py`: at line 344 change `.to_have_text("extracted")` to `.
 
 ## Q-002: e2e/test_m9_llm_calls.py:200 the block-only run cannot find a hits key that is only set on a request
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-11T17:53Z by deepseek-free, run r-20261211T1658Z-c41c, task 5.1
