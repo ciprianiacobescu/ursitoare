@@ -31,7 +31,7 @@ function kinds(): string[] {
 }
 
 const LLM: StepRenderer = {
-  kind: "llm.extract",
+  kind: "agent",
   label: (s) => s.kind,
   details: () => [],
 };
@@ -43,7 +43,7 @@ test("C-44473e25: the list starts with the four built-ins and lookups return the
   });
   assert.deepEqual(
     list.map((r) => r.kind),
-    ["block", "switch", "wait", "end"],
+    ["block", "switch", "wait", "end", "llm.extract", "llm.generate", "llm.decide"],
   );
   for (const r of list) {
     let found: StepRenderer | undefined;
@@ -65,7 +65,7 @@ test("C-44473e25: an unknown kind and __proto__ give one default renderer", () =
   assert.equal(a?.kind, "*");
   assert.equal(a?.label(step(0, "x", "mystery")), "mystery (unknown kind)");
   assert.deepEqual(a?.details(step(0, "x", "mystery")), []);
-  assert.deepEqual(kinds(), ["block", "switch", "wait", "end"]);
+  assert.deepEqual(kinds(), ["block", "switch", "wait", "end", "llm.extract", "llm.generate", "llm.decide"]);
 });
 
 test("C-44473e25: a repeat and seven bad renderers are refused and the list is unchanged", () => {
@@ -79,8 +79,8 @@ test("C-44473e25: a repeat and seven bad renderers are refused and the list is u
     "block",
   ];
   assert.doesNotThrow(() => registerStepRenderer(LLM));
-  assert.equal(stepRendererFor("llm.extract"), LLM);
-  assert.deepEqual(kinds(), ["block", "switch", "wait", "end", "llm.extract"]);
+  assert.equal(stepRendererFor("agent"), LLM);
+  assert.deepEqual(kinds(), ["block", "switch", "wait", "end", "llm.extract", "llm.generate", "llm.decide", "agent"]);
 
   for (const r of [LLM, { ...LLM, kind: "block" }]) {
     assert.throws(
@@ -94,5 +94,5 @@ test("C-44473e25: a repeat and seven bad renderers are refused and the list is u
       (e: unknown) => e instanceof StepRendererError && e.code === "STEP_RENDERER_INVALID",
     );
   }
-  assert.deepEqual(kinds(), ["block", "switch", "wait", "end", "llm.extract"]);
+  assert.deepEqual(kinds(), ["block", "switch", "wait", "end", "llm.extract", "llm.generate", "llm.decide", "agent"]);
 });

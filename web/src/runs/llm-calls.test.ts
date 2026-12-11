@@ -4,10 +4,12 @@ import { test } from "node:test";
 
 import { ApiRequestError } from "../api/client.ts";
 import type { Api } from "../admin/shared.ts";
+import { registerCodeRenderer } from "./code-renderer.ts";
 import {
   callsOfStep,
   callsText,
   costText,
+  llmRenderers,
   loadLlmCalls,
   parseLlmCall,
   snapshotText,
@@ -15,6 +17,11 @@ import {
   tokensText,
 } from "./llm-calls.ts";
 import type { LlmCallView, TaintBadge } from "./llm-calls.ts";
+import { registerStepRenderer, stepRendererFor, stepRenderers, StepRendererError } from "./step-renderers.ts";
+import type { StepRenderer } from "./step-renderers.ts";
+import { stepDetailRows, timelineItems } from "./timeline.ts";
+import type { DetailRow } from "./timeline.ts";
+import type { RunState, StepView } from "./types.ts";
 
 const BASE: LlmCallView = {
   callId: "run_1:extract:0:0:1:0",
@@ -63,6 +70,47 @@ function CALLS(n: number): LlmCallView[] {
     CALL({ callId: `run_1:c${index}:0:0:1:0`, nodeId: `c${index}` }),
   );
 }
+
+function step(seq: number, nodeId: string, kind: string, over: Partial<StepView> = {}): StepView {
+  return {
+    seq,
+    nodeId,
+    kind,
+    effectSeq: 0,
+    attempt: 1,
+    state: "completed",
+    outcome: null,
+    error: null,
+    inputRef: null,
+    outputRef: null,
+    idemKey: null,
+    policyDecisionId: null,
+    taint: [],
+    startedAt: "2026-11-02T10:00:01.000000Z",
+    endedAt: "2026-11-02T10:00:01.500000Z",
+    ...over,
+  };
+}
+
+function pair(term: string, value: string): { term: string; value: string } {
+  return { term, value };
+}
+
+function basePairs(s: StepView): { term: string; value: string }[] {
+  return [
+    pair("Node", s.nodeId),
+    pair("Kind", s.kind),
+    pair("State", s.state),
+    pair("Outcome", s.outcome ?? "none"),
+    pair("Started", s.startedAt),
+    pair("Ended", s.endedAt ?? "not ended"),
+  ];
+}
+
+type DetailRowsWithCalls = (s: StepView, runState: RunState, calls?: readonly LlmCallView[]) => DetailRow[];
+const detailRowsWithCalls = stepDetailRows as DetailRowsWithCalls;
+const pairs = (rows: readonly DetailRow[]): { term: string; value: string }[] =>
+  rows.map((row) => pair(row.term, row.value));
 
 interface RecordedGet {
   path: string;
@@ -275,4 +323,194 @@ test("C-7f7c6fa2: texts, badges and the calls of a step", () => {
     ["d", "c", "a"],
   );
   assert.deepEqual(input, before);
+});
+
+test("C-0f83c3d0: the LLM kinds are built in, labelled by outcome and cannot be registered again", () => {
+  const KINDS = ["llm.extract", "llm.generate", "llm.decide"] as const;
+  let listed: readonly StepRenderer[] = [];
+  let found: (StepRenderer | undefined)[] = [];
+  let builtIns: readonly StepRenderer[] = [];
+  let labels: string[] = [];
+  assert.doesNotThrow(() => {
+    listed = llmRenderers;
+    found = KINDS.map((kind) => stepRendererFor(kind));
+    builtIns = stepRenderers.list();
+    labels = [
+      ...KINDS.map((kind, index) => found[index]?.label(step(1, "x", kind, { outcome: null })) ?? ""),
+      found[2]?.label(step(1, "x", "llm.decide", { outcome: "auto_approve" })) ?? "",
+    ];
+  });
+  assert.ok(Array.isArray(llmRenderers));
+  assert.deepEqual(listed.map((renderer) => renderer.kind), [...KINDS]);
+  for (const [index, kind] of KINDS.entries()) {
+    assert.equal(found[index], listed[index]);
+    assert.equal(found[index], builtIns[4 + index]);
+    assert.equal(found[index]?.kind, kind);
+  }
+  assert.deepEqual(labels, ["llm.extract", "llm.generate", "llm.decide", "llm.decide: auto_approve"]);
+
+  const before = stepRenderers.list();
+  for (const kind of ["llm.decide", "llm.generate"]) {
+    const candidate: StepRenderer = { kind, label: (s) => s.kind, details: () => [] };
+    assert.throws(
+      () => registerStepRenderer(candidate),
+      (error: unknown) => error instanceof StepRendererError && error.code === "STEP_RENDERER_DUPLICATE",
+    );
+  }
+  assert.deepEqual(stepRenderers.list(), before);
+});
+
+test("C-6ccdbb20: LLM steps show their taint, model, snapshot, calls, tokens and cost", () => {
+  const extract = step(1, "extract", "llm.extract", { taint: ["untrusted"] });
+  const classify = step(3, "classify", "llm.decide", { outcome: "auto_approve", taint: [] });
+  const classifyCall = CALL({
+    nodeId: "classify",
+    snapshotReported: "fake-haiku-2026-12-01b",
+    inputTokens: 11,
+    outputTokens: 18,
+    costMicros: null,
+    currency: null,
+    reissueCount: 1,
+  });
+  const united = CALL({ taint: ["extracted", "untrusted"] });
+
+  let results: { term: string; value: string }[][] = [];
+  let items: { seq: number; nodeId: string; text: string }[] = [];
+  let unchanged: { term: string; value: string }[][] = [];
+  assert.doesNotThrow(() => {
+    results = [
+      pairs(detailRowsWithCalls(extract, "completed", [CALL()])),
+      pairs(detailRowsWithCalls(classify, "completed", [classifyCall])),
+      pairs(detailRowsWithCalls(extract, "completed", [])),
+      pairs(detailRowsWithCalls(extract, "completed")),
+      pairs(
+        detailRowsWithCalls(
+          step(1, "extract", "llm.extract", { taint: ["untrusted"] }),
+          "completed",
+          [united],
+        ),
+      ),
+    ];
+    items = timelineItems([classify], "completed");
+    registerCodeRenderer();
+    unchanged = [
+      pairs(stepDetailRows(step(0, "lookup", "block"), "completed")),
+      pairs(stepDetailRows(step(1, "route", "switch", { outcome: "active" }), "completed")),
+      pairs(stepDetailRows(step(2, "nap", "wait", { outcome: "skipped" }), "completed")),
+      pairs(stepDetailRows(step(3, "done", "end"), "completed")),
+      pairs(stepDetailRows(step(4, "normalize", "code"), "completed")),
+    ];
+  });
+
+  const first = [
+    pair("Input taint", "untrusted"),
+    pair("Output taint", "extracted"),
+    pair("Model alias", "haiku-fast"),
+    pair("Snapshot", "fake-haiku-2026-12-01"),
+    pair("Calls", "1 call"),
+    pair("Tokens", "in 120, out 45"),
+    pair("Cost", "0.000303 USD"),
+  ];
+  const second = [
+    pair("Input taint", "none"),
+    pair("Output taint", "extracted"),
+    pair("Model alias", "haiku-fast"),
+    pair("Snapshot", "fake-haiku-2026-12-01 (reported fake-haiku-2026-12-01b)"),
+    pair("Calls", "1 call (re-issued)"),
+    pair("Tokens", "in 11, out 18"),
+    pair("Cost", "cost unknown"),
+  ];
+  const unknown = [
+    pair("Input taint", "untrusted"),
+    pair("Output taint", "unknown"),
+    pair("Model alias", "unknown"),
+    pair("Snapshot", "unknown"),
+    pair("Calls", "no calls"),
+    pair("Tokens", "tokens unknown"),
+    pair("Cost", "cost unknown"),
+  ];
+  const unitedRows = [
+    pair("Input taint", "untrusted"),
+    pair("Output taint", "untrusted, extracted"),
+    ...first.slice(2),
+  ];
+  assert.deepEqual(results[0], [...basePairs(extract), ...first]);
+  assert.deepEqual(results[1], [...basePairs(classify), ...second]);
+  assert.deepEqual(results[2], [...basePairs(extract), ...unknown]);
+  assert.deepEqual(results[3], [...basePairs(extract), ...unknown]);
+  assert.deepEqual(results[4], [...basePairs(extract), ...unitedRows]);
+  for (const rows of results) {
+    assert.equal(rows.some((row) => row.term === "Taint"), false);
+  }
+  assert.deepEqual(results[1]?.filter((row) => row.term === "Outcome"), [pair("Outcome", "auto_approve")]);
+  assert.deepEqual(items, [{ seq: 3, nodeId: "classify", text: "llm.decide: auto_approve · completed" }]);
+  assert.deepEqual(unchanged, [
+    [
+      ...basePairs(step(0, "lookup", "block")),
+      pair("Effect sequence", "0"),
+      pair("Attempt", "1"),
+      pair("Idempotency key", "none"),
+      pair("Taint", "none"),
+    ],
+    [...basePairs(step(1, "route", "switch", { outcome: "active" })), pair("Branch", "active"), pair("Taint", "none")],
+    [...basePairs(step(2, "nap", "wait", { outcome: "skipped" })), pair("Wait", "skipped"), pair("Taint", "none")],
+    [...basePairs(step(3, "done", "end")), pair("Taint", "none")],
+    [...basePairs(step(4, "normalize", "code")), pair("Attempt", "1"), pair("Taint", "none")],
+  ]);
+});
+
+test("C-370919e2: the code renderer is appended after the three LLM built-ins", () => {
+  let kinds: string[] = [];
+  let texts: string[] = [];
+  assert.doesNotThrow(() => {
+    registerCodeRenderer();
+    registerCodeRenderer();
+    kinds = stepRenderers.list().map((renderer) => renderer.kind);
+    texts = timelineItems([step(1, "extract", "llm.extract"), step(2, "normalize", "code")], "completed").map(
+      (item) => item.text,
+    );
+  });
+  assert.deepEqual(kinds, [
+    "block",
+    "switch",
+    "wait",
+    "end",
+    "llm.extract",
+    "llm.generate",
+    "llm.decide",
+    "code",
+  ]);
+  assert.deepEqual(texts, ["llm.extract · completed", "code · completed"]);
+});
+
+test("C-62ed5da9: an LLM step has Input taint and Output taint rows, before its error and decision", () => {
+  for (const kind of ["llm.extract", "llm.generate", "llm.decide"] as const) {
+    const failed = step(1, "x", kind, {
+      state: "failed",
+      taint: ["untrusted"],
+      error: { code: "E_X", message: "failed", node: "x" },
+      policyDecisionId: "dec_1",
+    });
+    let rows: { term: string; value: string }[] = [];
+    assert.doesNotThrow(() => {
+      rows = pairs(detailRowsWithCalls(failed, "failed", [CALL({ taint: ["extracted"] })]));
+    });
+    assert.deepEqual(
+      rows.filter((row) => row.term === "Input taint"),
+      [pair("Input taint", "untrusted")],
+    );
+    assert.deepEqual(
+      rows.filter((row) => row.term === "Output taint"),
+      [pair("Output taint", "extracted")],
+    );
+    assert.equal(rows.some((row) => row.term === "Taint"), false);
+    const indexOf = (term: string): number => rows.findIndex((row) => row.term === term);
+    assert.ok(indexOf("Input taint") < indexOf("Output taint"));
+    assert.ok(indexOf("Output taint") < indexOf("Model alias"));
+    assert.deepEqual(rows.slice(-3), [
+      pair("Cost", "0.000303 USD"),
+      pair("Error", "E_X: failed"),
+      pair("Decision", "dec_1"),
+    ]);
+  }
 });
