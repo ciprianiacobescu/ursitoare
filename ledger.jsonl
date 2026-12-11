@@ -420,3 +420,4 @@
 {"at":"2026-12-11T13:28:00Z","attempt":1,"cost_usd":3.1254,"runs":3,"type":"plan.charged","unit":"openspec:add-web-llm-mocks"}
 {"at":"2026-12-11T13:28:00Z","run":"r-20261211T1327Z-e7f9","type":"unit.dispatched","unit":"openspec:add-web-llm-mocks"}
 {"at":"2026-12-11T13:31:41Z","detail":"awaiting_human: no new answers (verdicts open: Q-006)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T13:35:50Z","by":"harness","reason":"the cause is gone: openspec:add-web-llm-mocks is awaiting_human","type":"plan.resumed"}
