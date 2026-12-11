@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin of an empty tenant registers a provider and stores its key in the browser" con |
-| Q-002 | open | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
+| Q-002 | answered | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin adds an alias, and its row shows the provider's region read-only" conflict |
 | Q-003 | open | 1.1, 2.1, 3.1, 4.1 | ambiguous | Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin of an empty tenant creates a profile and binds its first alias in the browser" |
 <!-- l4:index:end -->
 
@@ -44,7 +44,8 @@ Both behaviours are wanted; neither scenario is wrong and neither is deleted. Th
 
 ## Q-002: Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin adds an alias, and its row shows the provider's region read-only" conflict
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1, 2.1, 3.1, 4.1
 - **Kind:** ambiguous
 - **Asked:** intake lint (L4-ODD-004)
@@ -62,6 +63,7 @@ Which behaviour is wanted? Answer below and set Status to answered. If one scena
 
 ### Answer
 <!-- write below this line -->
+Both behaviours are wanted; neither scenario is wrong and neither is deleted. The two WHEN clauses collide only in their text: each unit's spec refers to the test-plan-browser.md of its own change folder, and the two documents' § Browser 1 describe different journeys on the same Models page. The base spec's scenario "An admin adds an alias, and its row shows the provider's region read-only" comes from add-web-llm-models (U70d): § Browser 1 of the archived plan openspec/changes/archive/2026-12-10-add-web-llm-models/test-plan-browser.md is "an admin adds an alias" (the alias post with no region, the row showing region us, "Open profiles" still present), it is already covered by U70d's merged, frozen browser test tagged C-23b5ca6e in e2e/test_m9_llm_aliases.py, and it stays as it is; no code of this unit may change it. This unit's scenario is § Browser 1 of openspec/changes/add-web-llm-grants/test-plan-browser.md, "grants for a role and a user, a revocation and the deploy state" (C-fc0964f4): start with ADMIN on /admin/models, the refused Bad Role, the role grant post, the user grant post, the fresh load after a deploy with Active, deployed, the revocation posting {} with Revoked, still in force until the next deploy, the second fresh load with Revoked and Active, deployed and Waiting for deploy: 0. One page satisfies both: the merged ModelsPage.tsx renders AliasesSection and then the link "Open profiles", design decision 1 inserts GrantsSection after the model aliases and before "Open profiles", and this unit's requirement "The grants section follows the caller's capabilities" says a caller without deploy_policy sees the Models page of add-web-llm-admin and add-web-llm-models unchanged and sends no grants request, so U70d's browser test, whose FULL caller holds no deploy_policy, is untouched. To remove the textual collision, reword only this unit's WHEN at openspec/changes/add-web-llm-grants/specs/web-llm/spec.md line 39 to name its own plan, in the same wording Q-001 gave, for example: WHEN the steps of this unit's test-plan-browser.md (add-web-llm-grants) § Browser 1 "grants for a role and a user, a revocation and the deploy state" run on /admin/models at 1366x860 and 390x844 (answers mocked, nobody signed in). Leave the THEN unchanged, change nothing in the base spec openspec/specs/web-llm/spec.md and no existing test file, and keep the new browser file of tasks.md 4.1 as this unit's only browser test file.
 ---
 
 ## Q-003: Scenarios "A grant is created for a role and a user, revoked, and its row says whether the deploy happened" and "An admin of an empty tenant creates a profile and binds its first alias in the browser"
