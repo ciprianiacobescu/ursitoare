@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | none | verdict | Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied? |
 | Q-002 | answered | none | verdict | Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied? |
 | Q-003 | answered | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
-| Q-004 | open | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
+| Q-004 | answered | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
 | Q-005 | open | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table |
 | Q-007 | open | none | verdict | Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table |
@@ -123,7 +123,8 @@ accept The criterion is satisfied as it stands. The unit's browser test test_a_d
 
 ## Q-004: Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -234,6 +235,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_80295288.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The test the verifier generated failed at the head because it navigated wrongly, not because the code is wrong: it went to the flows list and waited for a link named invoice, then for links named 1.0.0 and test run, but the flows list links by flow id to /flows/<flowId>, the only flow page route is /flows/:flowId, and the Test run panel is a region of that page, not a link. The unit has its own end-to-end test for this criterion, test_llm_nodes_get_answer_rows_in_the_test_run_panel_only in e2e/test_m9_llm_mocks.py, which opens /flows/rf-1-core directly, finds the Test run region and asserts the rows, the seed, the output values and the posted body of the scenario.
 ---
 
 ## Q-005: Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table
