@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-80295288 (web-runs › The panels show the form and the rows in a browser › The Test run panel shows LLM answer rows, their starting answers and the posted mocks): accept as satisfied? |
-| Q-002 | open | none | verdict | Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied? |
+| Q-002 | answered | none | verdict | Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied? |
 | Q-003 | open | none | verdict | Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied? |
 | Q-004 | open | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
 | Q-005 | open | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
@@ -57,7 +57,8 @@ accept The criterion is satisfied as it stands. The unit's own browser test test
 
 ## Q-002: Criterion C-18241dca (web-runs › The panels show the form and the rows in a browser › The panel with LLM rows fits the screen and is accessible): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -84,6 +85,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion is satisfied as it stands. The unit's browser test test_the_panel_with_llm_rows_fits_the_screen in e2e/test_m9_llm_mocks.py opens the extract and classify rows and asserts, at 1366 by 860 and at 390 by 844, that each answer box lies inside the Test run region within 1 px, that assert_layout passes with a 72 px banner cap and that assert_accessible passes. The LLM rows render through the unchanged MockRows component with exactly the markup the block rows use, and that markup is already pinned at 390 px with rows open by the frozen m6b run-inputs test (no sideways scroll, accessible), while the banner height at 390 px is pinned by the m8 widths test on the same shell. Nothing this unit adds is rendered in this scenario except the text of the answers.
 ---
 
 ## Q-003: Criterion C-4bbb1b4a (web-runs › The panels show the form and the rows in a browser › A document read after the panel opens is seeded once): accept as satisfied?
