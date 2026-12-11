@@ -5,7 +5,7 @@ import type { StringMap } from "../kit/contrast.ts";
 export const RUN_MESSAGES: StringMap = {
   RUNS_UNAVAILABLE: "Runs are unavailable right now. Try again in a moment.",
   TEST_MOCK_MISSING: "A node has no mock. Add a list of mocks for every node.",
-  TEST_MOCK_INVALID: "A mock does not fit its node. Check the mocks against the node's output.",
+  TEST_MOCK_INVALID: "A mock does not fit its node. Check the mocks against the block's output.",
 };
 
 export function registerRunMessages(): void {

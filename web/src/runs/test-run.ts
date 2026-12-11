@@ -29,6 +29,8 @@ const NO_VERSION_TEXT = "Save and validate a version to test-run it.";
 const EMPTY_OBJECT_TEXT = "Enter a JSON object.";
 const NOT_JSON_TEXT = "This is not valid JSON.";
 const NOT_OBJECT_TEXT = "Enter a JSON object, for example {}.";
+const INVALID_NODE_TEXT =
+  "A mock does not fit its node. Check the mocks against the node's output.";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -150,7 +152,8 @@ function invalidMocks(details: unknown): FormErrors {
   const reason = typeof first["reason"] === "string" ? first["reason"] : "";
   const detail = typeof first["detail"] === "string" ? first["detail"] : "";
   const node = nodeId.length === 0 ? "mocks" : nodeId;
-  return { mocks: `${text} First problem: ${node} (${reason} ${detail}).` };
+  const message = nodeId.length === 0 ? text : INVALID_NODE_TEXT;
+  return { mocks: `${message} First problem: ${node} (${reason} ${detail}).` };
 }
 
 function refusedTest(details: Record<string, unknown>): FormErrors | null {
