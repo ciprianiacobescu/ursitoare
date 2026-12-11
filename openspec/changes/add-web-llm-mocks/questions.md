@@ -17,7 +17,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-004 | answered | none | verdict | Hold H-85c09dee: UI criterion C-80295288 has no end-to-end test; see the generated UI tests table |
 | Q-005 | answered | none | verdict | Hold H-5df0df60: UI criterion C-05503a05 has no end-to-end test; see the generated UI tests table |
 | Q-006 | open | none | verdict | Hold H-3ed2ba31: UI criterion C-18241dca has no end-to-end test; see the generated UI tests table |
-| Q-007 | open | none | verdict | Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table |
+| Q-007 | answered | none | verdict | Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -436,7 +436,8 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_18241dca.py (step 5 ende
 
 ## Q-007: Hold H-efc46f3d: UI criterion C-4bbb1b4a has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -455,3 +456,4 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept The hold may be waived. The verifier's generator stopped because it did not have the route and the names of the controls, not because the behaviour is untestable or wrong. The unit has its own end-to-end test for this criterion, test_a_document_read_after_the_panel_opens_is_seeded_once in e2e/test_m9_llm_mocks.py, which answers canonical null on the first read and RF1 afterwards, then asserts the six rows appear with Mocks (JSON) equal to the seed S1, that typing the extract answer puts that answer beside the classify seed, and that after Validate the rows are back and the typed text is unchanged. The code matches: when the nodes arrive after none, TestRunPanel seeds the text through seedMockText, which returns any text other than exactly {} unchanged, and a later arrival with nodes already present keeps the text and rebuilds the rows from it.
