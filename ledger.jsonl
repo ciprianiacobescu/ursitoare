@@ -415,3 +415,5 @@
 {"at":"2026-12-11T07:00:32Z","branch":"l4/archive/openspec/add-web-llm-grants","head":"efbc124fe158ec2bf4e5ffa0dd52551121c93e70","type":"unit.branch_deleted","unit":"openspec:add-web-llm-grants"}
 {"at":"2026-12-11T07:00:34Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-web-llm-mocks"}
 {"at":"2026-12-11T07:00:34Z","run":"r-20261211T0700Z-243f","type":"unit.dispatched","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T12:06:46Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T12:06:46Z","run":"r-20261211T1206Z-ea81","type":"unit.dispatched","unit":"openspec:add-web-llm-mocks"}
