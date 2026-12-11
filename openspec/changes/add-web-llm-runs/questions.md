@@ -117,6 +117,7 @@ accept The criterion is satisfied as it stands. The journey test in e2e/test_m9_
 ## Q-004: Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The criterion is STACK-ONLY: its proof is a run of the journey on the stack profile against the real broker, vault and proxy with exit 11 of the ladder recorded, performed outside L4 (docs/testing.md says once per milestone, outside L4). Nothing in the repository records such a run, its m9-llm: ok line, or the ladder result, and I cannot run anything, so I cannot check whether it happened or passed. The judge also noted no stack-profile run was confirmed. A person who ran or can run the stack profile must decide this.
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
