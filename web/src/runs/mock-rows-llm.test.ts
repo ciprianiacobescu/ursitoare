@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { ApiRequestError } from "../api/client.ts";
 import {
+  mockNotes,
   mockRowsFromText,
   mockTextFromRows,
   mockableNodes,
@@ -20,6 +22,7 @@ assert.equal(typeof rowSyncStart, "function");
 assert.equal(typeof rowSyncStep, "function");
 assert.equal(typeof rowSyncView, "function");
 assert.equal(typeof seedMockText, "function");
+assert.equal(typeof mockNotes, "function");
 
 const NOT_SET = Symbol("not set");
 
@@ -349,4 +352,70 @@ test("C-94b40ff0 A starting answer is seeded once into an untouched text", () =>
     formError: null,
     blocked: false,
   });
+});
+
+test("C-6d1d5895 A refusal of the engine is noted on the rows it names", () => {
+  const refusal = (code: string, details: unknown): ApiRequestError =>
+    new ApiRequestError(422, code, "m", { details });
+  const notes = (error: unknown): Record<string, string> => call(() => mockNotes(error));
+  const missing = "Add an answer for this node.";
+  const noFit = "The answer does not fit the node's output";
+
+  assert.deepEqual(notes(refusal("TEST_MOCK_MISSING", { nodes: ["classify", "extract"] })), {
+    classify: missing,
+    extract: missing,
+  });
+
+  assert.deepEqual(
+    notes(
+      refusal("TEST_MOCK_INVALID", {
+        problems: [
+          { nodeId: "classify", index: 0, reason: "schema", detail: "/outcome enum" },
+          { nodeId: "classify", index: 1, reason: "shape", detail: "output is not JSON" },
+          { nodeId: "extract", index: null, reason: "missing" },
+        ],
+      }),
+    ),
+    { classify: `${noFit} (schema /outcome enum).`, extract: missing },
+  );
+
+  const oddDetails: unknown[] = [
+    undefined,
+    null,
+    {},
+    { problems: "x" },
+    { problems: [5, { nodeId: 5 }, { nodeId: "" }, { reason: "schema" }] },
+    { nodes: "x" },
+  ];
+  for (const code of ["TEST_MOCK_MISSING", "TEST_MOCK_INVALID"]) {
+    for (const details of oddDetails) {
+      assert.deepEqual(notes(refusal(code, details)), {});
+    }
+  }
+
+  assert.deepEqual(
+    notes(
+      refusal("TEST_MOCK_INVALID", {
+        problems: [
+          { nodeId: "p", reason: "", detail: "" },
+          { nodeId: "q", reason: "schema" },
+        ],
+      }),
+    ),
+    { p: `${noFit}.`, q: `${noFit} (schema).` },
+  );
+
+  assert.deepEqual(notes(refusal("OPERATION_REFUSED", { nodes: ["x"] })), {});
+  assert.deepEqual(notes(new Error("x")), {});
+  assert.deepEqual(notes(null), {});
+
+  const proto = notes(
+    refusal("TEST_MOCK_INVALID", {
+      problems: [{ nodeId: "__proto__", reason: "schema", detail: "/ required" }],
+    }),
+  );
+  assert.deepEqual(Object.keys(proto), ["__proto__"]);
+  assert.equal(Object.hasOwn(proto, "__proto__"), true);
+  assert.equal(Object.getPrototypeOf(proto), Object.prototype);
+  assert.equal(proto["__proto__"], `${noFit} (schema / required).`);
 });
