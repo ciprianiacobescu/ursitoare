@@ -442,3 +442,4 @@
 {"at":"2026-12-11T19:38:30Z","by":"harness","reason":"the cause is gone: openspec:add-web-llm-runs is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-11T19:38:33Z","attempt":1,"cost_usd":5.648726,"runs":4,"type":"plan.charged","unit":"openspec:add-web-llm-runs"}
 {"at":"2026-12-11T19:38:33Z","run":"r-20261211T1938Z-c633","type":"unit.dispatched","unit":"openspec:add-web-llm-runs"}
+{"at":"2026-12-11T19:49:29Z","head":"068e548d510b3a99e17987ebceb5af9cc19e9590","pr":277,"target_before":"9670a38c87cebe934aed5c45dfdba1329c96993c","type":"unit.merge_requested","unit":"openspec:add-web-llm-runs"}
