@@ -423,3 +423,5 @@
 {"at":"2026-12-11T13:35:50Z","by":"harness","reason":"the cause is gone: openspec:add-web-llm-mocks is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-11T13:35:52Z","attempt":1,"cost_usd":4.50529,"runs":4,"type":"plan.charged","unit":"openspec:add-web-llm-mocks"}
 {"at":"2026-12-11T13:35:52Z","run":"r-20261211T1335Z-37cf","type":"unit.dispatched","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T13:40:10Z","attempt":1,"cost_usd":5.852753,"runs":5,"type":"plan.charged","unit":"openspec:add-web-llm-mocks"}
+{"at":"2026-12-11T13:40:10Z","run":"r-20261211T1340Z-4d02","type":"unit.dispatched","unit":"openspec:add-web-llm-mocks"}
