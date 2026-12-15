@@ -39,6 +39,7 @@ export const ERROR_CODES: Readonly<Record<string, { readonly status: number; rea
       status: 503,
       message: "The egress broker or vault is unavailable",
     },
+    CONTEXT_SOURCE_RETIRED: { status: 409, message: "The context source is retired" },
   } as const;
 
 export function isRegisteredCode(code: string): boolean {

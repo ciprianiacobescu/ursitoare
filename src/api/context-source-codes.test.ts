@@ -38,7 +38,7 @@ test("C-d41222e5 the context source code is registered and its routes list regis
       });
     }, "registerContextSourceRoutes");
     const routes = listDefinedRoutes(server);
-    assert.equal(routes.length, 5, "the five context-source routes are defined");
+    assert.equal(routes.length, 6, "the health route and the five context-source routes are defined");
     assert.deepEqual(unregisteredRouteErrors(routes), [], "every declared code is registered");
   } finally {
     await server.close();

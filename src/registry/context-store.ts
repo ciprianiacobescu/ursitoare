@@ -494,20 +494,65 @@ export async function retireContextSourceTx(
   return { detail, changed: true };
 }
 
-export function listContextSources(
-  _tx: TenantTx,
-  _ctx: TenantContext,
-  _page: { limit: number; after?: string | undefined },
-): Promise<ContextSourceView[]> {
-  throw new Error("not implemented");
+interface ViewRow {
+  source_id: string;
+  uri: string;
+  title: string;
+  owner_team: string;
+  data_class: "public" | "private";
+  current_version: number;
+  retired: boolean;
+  created_by: string;
+  created_at: Date;
+  updated_at: Date;
 }
 
-export function getContextSource(
-  _tx: TenantTx,
-  _ctx: TenantContext,
-  _sourceId: string,
+function viewOf(row: ViewRow): ContextSourceView {
+  return {
+    id: row.source_id,
+    uri: row.uri,
+    title: row.title,
+    ownerTeam: row.owner_team,
+    dataClass: row.data_class,
+    tier: "approved",
+    state: row.retired ? "retired" : "active",
+    currentVersion: row.current_version,
+    createdBy: row.created_by,
+    createdAt: formatAt(row.created_at),
+    updatedAt: formatAt(row.updated_at),
+  };
+}
+
+export async function listContextSources(
+  tx: TenantTx,
+  ctx: TenantContext,
+  page: { limit: number; after?: string | undefined },
+): Promise<ContextSourceView[]> {
+  const after = page.after ?? null;
+  const result = await tx.query<ViewRow>(
+    `SELECT s.source_id, s.uri, s.title, s.owner_team, s.data_class, s.created_by,
+            s.created_at, v.version AS current_version, v.retired, v.created_at AS updated_at
+     FROM ursitoare.context_source s
+     JOIN LATERAL (
+       SELECT version, retired, created_at FROM ursitoare.context_source_version
+       WHERE tenant_id = s.tenant_id AND source_id = s.source_id
+       ORDER BY version DESC LIMIT 1
+     ) v ON true
+     WHERE s.tenant_id = $1
+       AND ($2::text IS NULL OR s.uri COLLATE "C" > $2)
+     ORDER BY s.uri COLLATE "C"
+     LIMIT $3`,
+    [ctx.tenantId, after, page.limit],
+  );
+  return result.rows.map(viewOf);
+}
+
+export async function getContextSource(
+  tx: TenantTx,
+  ctx: TenantContext,
+  sourceId: string,
 ): Promise<ContextSourceDetail | null> {
-  throw new Error("not implemented");
+  return loadDetail(tx, ctx, sourceId);
 }
 
 interface HeadRow {

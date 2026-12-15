@@ -25,6 +25,8 @@ export type { McpToolApiDeps } from "./mcp-tool-routes.ts";
 export { registerMcpToolRoutes } from "./mcp-tool-routes.ts";
 export type { CredentialApiDeps } from "./credential-routes.ts";
 export { registerCredentialRoutes } from "./credential-routes.ts";
+export type { ContextSourceApiDeps } from "./context-source-routes.ts";
+export { registerContextSourceRoutes } from "./context-source-routes.ts";
 export type { ModelGrantApiDeps } from "./model-grant-routes.ts";
 export { registerModelGrantRoutes } from "./model-grant-routes.ts";
 export type { LlmProviderApiDeps } from "./llm-provider-routes.ts";
