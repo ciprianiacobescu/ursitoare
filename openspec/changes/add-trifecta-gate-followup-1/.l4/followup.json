@@ -1,0 +1,17 @@
+{
+  "schema": "l4/followup@1",
+  "parent": "openspec:add-trifecta-gate",
+  "items": [
+    {
+      "id": "FB-001",
+      "sha256": "2c3cd9d333e102895fb15aef912260a2c4b90713f451eb022eb45ac0022c19d8"
+    }
+  ],
+  "chores": [
+    "F-c6ecfd7d"
+  ],
+  "test_chores": [
+    "F-c6ecfd7d"
+  ],
+  "refactors": []
+}
