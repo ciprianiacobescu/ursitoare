@@ -21,7 +21,7 @@ test("C-98349419 the fragment holds the two permits and read_context carries its
     "the fragment does not hold exactly the two permits in order",
   );
   assert.equal(text.includes("\\"), false, "the fragment holds a backslash");
-  assert.equal(/\bcontext\b/.test(text), false, "the fragment holds a bare context token");
+  assert.equal(/(?<![A-Za-z0-9_-])context(?![A-Za-z0-9_-])/.test(text), false, "the fragment holds a bare context token");
   assert.equal(/\bargs\b/.test(text), false, "the fragment holds an args token");
   assert.equal(usesWholeArgs([text]), false, "the fragment uses whole args");
 

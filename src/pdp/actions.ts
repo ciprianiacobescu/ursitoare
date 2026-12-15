@@ -3,6 +3,7 @@ import type {
   ApproveTaskContext,
   InvokeLlmContext,
   InvokeToolContext,
+  ReadContextContext,
   StartRunContext,
 } from "./contexts.ts";
 
@@ -41,6 +42,7 @@ export interface ContextsWithFields {
   approve_task: ApproveTaskContext;
   invoke_llm: InvokeLlmContext;
   invoke_tool: InvokeToolContext;
+  read_context: ReadContextContext;
   start_run: StartRunContext;
 }
 
@@ -109,7 +111,12 @@ export const ACTIONS: { readonly [A in ActionName]: ActionSpec<ActionContext<A>>
   manage_triggers: defineAction("manage_triggers", ["Tenant"], "{}", true),
   manage_users_roles: defineAction("manage_users_roles", ["Tenant"], "{}", true),
   read_audit: defineAction("read_audit", ["Tenant"], "{}", true),
-  read_context: defineAction("read_context", ["Tenant"], "{}", true),
+  read_context: defineAction(
+    "read_context",
+    ["Tenant"],
+    "{ source?: String, tier?: String, digest?: String }",
+    true,
+  ),
   read_flow: defineAction("read_flow", ["Tenant", "Flow"], "{}", true),
   read_registry: defineAction("read_registry", ["Tenant"], "{}", true),
   read_run: defineAction("read_run", ["Tenant", "Run"], "{}", true),
