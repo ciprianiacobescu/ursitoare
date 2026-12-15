@@ -106,6 +106,22 @@ export function checkL2(doc: unknown, catalogue: Catalogue, s: Sink): void {
     }
   };
 
+  const contextSources = (id: string, node: Record<string, unknown>): void => {
+    if (!Array.isArray(node.context)) return;
+    node.context.forEach((entry: unknown, index) => {
+      if (!isObj(entry) || typeof entry.source !== "string") return;
+      if (catalogue.contextSource?.(entry.source) === undefined) {
+        s.err(
+          "L2",
+          "L2_UNKNOWN_CONTEXT_SOURCE",
+          id,
+          nodePath(id, `/context/${index}/source`),
+          `context source "${entry.source}" is not registered or is retired`,
+        );
+      }
+    });
+  };
+
   const role = (id: string, node: Record<string, unknown>): void => {
     const name = node.assignee_role;
     if (typeof name !== "string" || catalogue.role(name) === undefined) {
@@ -139,9 +155,11 @@ export function checkL2(doc: unknown, catalogue: Catalogue, s: Sink): void {
       case "llm.extract":
       case "llm.generate":
         profile(id, node);
+        contextSources(id, node);
         break;
       case "llm.decide": {
         profile(id, node);
+        contextSources(id, node);
         const outcomes = stringList(node.outcomes);
         const cases = isObj(node.cases) ? Object.keys(node.cases) : [];
         for (const outcome of outcomes) {
@@ -168,6 +186,7 @@ export function checkL2(doc: unknown, catalogue: Catalogue, s: Sink): void {
       }
       case "agent": {
         profile(id, node);
+        contextSources(id, node);
         stringList(node.tools).forEach((tool, index) => block(id, nodePath(id, `/tools/${index}`), tool));
         break;
       }

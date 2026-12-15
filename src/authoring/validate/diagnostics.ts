@@ -295,6 +295,13 @@ const ENTRIES: readonly Entry[] = [
     fix: "Name one of the outcomes in abstain_outcome, or remove the field.",
   },
   {
+    code: "L2_UNKNOWN_CONTEXT_SOURCE",
+    layer: "L2",
+    severity: "error",
+    summary: "A context source is not registered or is retired.",
+    fix: "Name a source an admin has registered and not retired, or ask an admin to register it.",
+  },
+  {
     code: "L3_REF_UNKNOWN_NODE",
     layer: "L3",
     severity: "error",
