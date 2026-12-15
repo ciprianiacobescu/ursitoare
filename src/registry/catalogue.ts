@@ -75,3 +75,9 @@ export async function loadRegistryCatalogue(
   }));
   return registryCatalogue(blocks, roles, extras);
 }
+
+export function composeCatalogueExtensions(
+  ..._extensions: readonly CatalogueExtension[]
+): CatalogueExtension {
+  throw new Error("not implemented");
+}

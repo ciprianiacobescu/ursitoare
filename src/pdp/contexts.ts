@@ -66,3 +66,9 @@ export interface InvokeToolContext {
 export interface StartRunContext {
   trigger_type?: string;
 }
+
+export interface ReadContextContext {
+  source?: string;
+  tier?: string;
+  digest?: string;
+}

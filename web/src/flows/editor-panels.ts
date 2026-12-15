@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 import type { ValidationView } from "./diagnostics.ts";
-import type { VersionRow } from "./versions.ts";
+import type { VersionDetailRow, VersionRow } from "./versions.ts";
 
 export interface EditorPanelContext {
   flowId: string;
@@ -19,6 +19,8 @@ export interface EditorPanel {
   render: (context: EditorPanelContext) => ReactNode;
   placement?: "side" | "below";
 }
+
+export type SavedVersion = Omit<VersionDetailRow, "text">;
 
 export interface EditorPanelRegistry {
   register(panel: EditorPanel): void;

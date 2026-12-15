@@ -8,6 +8,7 @@ export type { BlockVersion, ImportReport } from "./block-store.ts";
 export { importCatalogue, getBlockVersion, listBlockVersions } from "./block-store.ts";
 export type { RegistryCatalogue, CatalogueExtras, CatalogueExtension } from "./catalogue.ts";
 export { registryCatalogue, loadRegistryCatalogue } from "./catalogue.ts";
+export type { AuthorOutcome, AuthorState, AuthorEnd } from "./author-store.ts";
 export type { FlowErrorCode, FlowTextDetails } from "./flows/errors.ts";
 export { FlowError } from "./flows/errors.ts";
 export type {

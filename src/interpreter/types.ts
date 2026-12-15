@@ -221,3 +221,33 @@ export interface LlmPort {
   call(call: LlmCall): Promise<LlmOutcome>;
   text(tenant: TenantContext, outcome: LlmOutcome): Promise<string>;
 }
+
+export interface ContextEntry {
+  source: string;
+  tier?: string;
+  scope?: { tenant?: string; role?: string; step?: string };
+  budget?: { max_tokens?: number; max_age?: string };
+}
+
+export interface ContextRequest {
+  tenant: TenantContext;
+  runId: string;
+  flowId: string;
+  nodeId: string;
+  principal: RunPrincipal;
+  entries: readonly ContextEntry[];
+  totalTokens: number | null;
+}
+
+export interface ContextProvenance {
+  uri: string;
+  version: number;
+  digest: string;
+  estimate: number;
+  status: "included" | "absent";
+}
+
+export interface ContextPort {
+  assemble(req: ContextRequest): Promise<ContextProvenance[]>;
+  render(tenant: TenantContext, provenance: readonly ContextProvenance[]): Promise<string>;
+}

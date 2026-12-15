@@ -132,3 +132,9 @@ export function effectiveProfileRef(node: { profile?: unknown; model_profile?: u
 
   return { field: "profile", text: DEFAULT_PROFILE_KEY, key: DEFAULT_PROFILE_KEY };
 }
+
+export interface ContextSourceDef {
+  uri: string;
+  tier: "approved";
+  dataClass: "public" | "private";
+}

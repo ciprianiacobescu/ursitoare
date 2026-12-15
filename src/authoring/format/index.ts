@@ -42,6 +42,7 @@ export type {
   FlowSignature,
   Catalogue,
   ProfileRef,
+  ContextSourceDef,
 } from "./catalogue.ts";
 export {
   emptyCatalogue,
