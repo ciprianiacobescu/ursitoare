@@ -13,6 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 2.1 | technical | src/registry/context-store.db.test.ts:434 expects retired version 3 to have version: 2 |
 | Q-002 | accepted | 4.1 | technical | src/registry/context-policy.test.ts:24 the bare-context regex matches the required policy ids |
+| Q-003 | open | 5.1 | technical | src/api/context-source-codes.test.ts:41 asserts listDefinedRoutes length 5, but buildServer defines GET /health plus the five context-source routes (6 total) |
 <!-- l4:index:end -->
 
 ---
@@ -59,6 +60,30 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/registry/context-policy.test.ts`: replace `assert.equal(/\bcontext\b/.test(text), false, "the fragment holds a bare context token");` on line 24 with `assert.equal(/(?<![A-Za-z0-9_-])context(?![A-Za-z0-9_-])/.test(text), false, "the fragment holds a bare context token");`
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-003: src/api/context-source-codes.test.ts:41 asserts listDefinedRoutes length 5, but buildServer defines GET /health plus the five context-source routes (6 total)
+
+- **Status:** open
+- **Blocking tasks:** 5.1
+- **Kind:** technical
+- **Asked:** 2026-12-15T16:34Z by deepseek-free, run r-20261215T1545Z-4e72, task 5.1
+
+### Context
+After registerContextSourceRoutes mounts the five operations from design decision 5, the test calls listDefinedRoutes(server) on a server built by buildServer and asserts length === 5. buildServer unconditionally defines GET /health on a public listener (see src/api/route.test.ts:75 where a bare server holds /health before any added route), so listDefinedRoutes returns 6 entries. The design and the db tests require all five context-source operations, so the assertion cannot hold together with /health.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/api/context-source-codes.test.ts`, `src/api/route.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-context-sources`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/api/context-source-codes.test.ts`: change line 41 from `assert.equal(routes.length, 5, "the five context-source routes are defined");` to `assert.equal(routes.length, 6, "the health route and the five context-source routes are defined");`
+2. Edit `src/api/context-source-codes.test.ts`: replace lines 40-41 with `const routes = listDefinedRoutes(server); const contextRoutes = routes.filter((route) => route.url.startsWith("/api/v1/context-sources")); assert.equal(contextRoutes.length, 5, "the five context-source routes are defined");`
+
+### Clarifier suggestion
+Edit `src/api/context-source-codes.test.ts`: change line 41 from `assert.equal(routes.length, 5, "the five context-source routes are defined");` to `assert.equal(routes.length, 6, "the health route and the five context-source routes are defined");`
 
 ### Answer
 <!-- write below this line -->
