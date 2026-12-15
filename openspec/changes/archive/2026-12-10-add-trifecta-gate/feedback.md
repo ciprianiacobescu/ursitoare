@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | tests | src/runtimes/invoke/request.ts:74 | Pin that an approval by a tenant user with no role does not lift the extracted-pay forbid |
+| FB-001 | taken | tests | src/runtimes/invoke/request.ts:74 | Pin that an approval by a tenant user with no role does not lift the extracted-pay forbid |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: Pin that an approval by a tenant user with no role does not lift the extracted-pay forbid
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** tests
 - **Where:** `src/runtimes/invoke/request.ts:74-98`
 - **Lesson:** no
@@ -63,3 +63,4 @@ Add tests only (no production change):
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-trifecta-gate-followup-1
