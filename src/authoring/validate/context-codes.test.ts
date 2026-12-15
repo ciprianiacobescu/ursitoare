@@ -8,6 +8,7 @@ import { caseCatalogue, flowCases } from "../../../test/support/flow-cases/index
 import { FLOW_ERROR_CODES, FLOW_RESERVED_CODES, FLOW_WARNING_CODES } from "./codes.ts";
 import { DIAGNOSTICS, renderDiagnosticsDoc } from "./diagnostics.ts";
 import { validateFlowText } from "./index.ts";
+import { MAX_NODE_ID_LENGTH, VALIDATOR_VERSION } from "./version.ts";
 
 const CODE = "L2_UNKNOWN_CONTEXT_SOURCE";
 const SUMMARY = "A context source is not registered or is retired.";
@@ -68,4 +69,10 @@ test("C-73b013e5 the diagnostics hold the context source entry and its section",
   assert.ok(at >= 0, "the document has the heading");
   assert.deepEqual(lines.slice(at + 1, at + 8), ["", "L2 error", "", SUMMARY, "", `Fix: ${FIX}`, ""]);
   assert.equal(lines.indexOf("### L2_DECIDE_ABSTAIN_UNKNOWN") < at, true);
+});
+
+test("C-02627857 Z4 the validator is version 4, the node id bound is 128 and the codes are 49", () => {
+  assert.equal(VALIDATOR_VERSION, 4);
+  assert.equal(MAX_NODE_ID_LENGTH, 128);
+  assert.equal(FLOW_ERROR_CODES.length, 49);
 });

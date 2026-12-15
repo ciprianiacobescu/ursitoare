@@ -7,11 +7,11 @@ import type { VersionState } from "./flows.ts";
 
 test("C-565b53f2 The staleness table", () => {
   const rows: Array<[VersionState, number | null, boolean]> = [
-    ["draft", 2, false],
-    ["validated", 2, true],
-    ["validated", 3, false],
-    ["tested", 2, true],
-    ["published", 3, false],
+    ["draft", 3, false],
+    ["validated", 3, true],
+    ["validated", 4, false],
+    ["tested", 3, true],
+    ["published", 4, false],
     ["deprecated", null, true],
   ];
   for (const [state, version, expected] of rows) {
