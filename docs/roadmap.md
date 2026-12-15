@@ -35,7 +35,7 @@ architecture v0.1-r5 (§13 Phase-1 plan and exit tests 1–23). Owner decisions:
 | M7 | An admin adds an HTTP/OpenAPI, MCP or code-block tool, approves its surface and stores its credential; a flow calls it (F9) | U53–U56, U47b, U35c, U27b, U54b, U56b, U56c | `test_m7_tools.py` | — |
 | M8 | `docker compose up` runs the six-container hobbyist stack; every journey so far passes against real Keycloak and Mintkey | U56d, U56e, U57, U59a, U58b, U58, U60, U59, U61, U61d, U61b, U61c | all so far | **first stack run**: journeys, contract suites against the real services, exit tests 10 (runtime), 12, 19; the delegate's stack runs at U59, U61, U61d, U61b and U61c |
 | M9 | The RF-1 core flow runs with LLM extract and decide nodes, every call journaled and costed; a `pay` whose amount an LLM extracted is refused when no approval is on the path, with the reason shown | U62–U70 (29 units incl. splits), batch `m9-llm` | `test_m9_llm.py` | stack run; exit 11 at the concurrency the broker allows |
-| M10 | An author describes a flow and the LLM author drafts it with a capped repair loop; approved-fact context reaches LLM nodes | U71–U73 | `test_m10_assist.py` | stack run |
+| M10 | An author describes a flow and the LLM author drafts it with a capped repair loop; approved-fact context reaches LLM nodes | U71–U73 (9 units incl. splits), batch `m10-assist` | `test_m10_assist.py` | stack run |
 | M11 | A reviewed flow is published with `run_as`, started by a signed webhook, paused on an approval decided in the inbox, and then pays; a hobbyist completes first-run setup (F1, F8) | U74–U81 | `test_m11_publish.py`, `test_m11_solo.py`, `test_m11_first_run.py` | stack run (solo profile, the hobbyist default) |
 | M12 | Pinned subflows, bounded `foreach` with one effect per item, and delegation to n8n; the full RF-1 runs; the integrated recovery suite passes | U82–U87 | `test_m12_composition.py` | stack run |
 | M13 | `agent` nodes run a bounded loop under grants and taint; published flows are MCP tools for authorised MCP callers | U88–U90 | `test_m13_agents_mcp.py` | stack run; MCP client onboarding |
@@ -329,9 +329,24 @@ Batch `m9-llm` (acceptance profile `none`): the rows are in plan order and the e
 
 | U | Change id | Cap | Module | Scope | Depends on | Exit | Seed | Status |
 |---|---|---|---|---|---|---|---|---|
-| U71 | `add-context-sources` | `context-sources` | `registry`, `runtimes` | Approved-fact context sources (`register_context_source`, `read_context`, `/api/v1/context-sources`), assembly for LLM nodes within budget, scopes that never reference model output | U26, U40, U68 | — | — | planned |
-| U72 | `add-llm-author` | `authoring-llm` | `assist` | The LLM author drafts YAML for the requesting human (an `act` chain), validator, policy lint and capabilities reported, a repair loop capped at 5 rounds, never activates; `author_flow` | U25, U27, U63, U66, U69 | 17 (part) | — | planned |
-| U73 | `add-web-authoring-assist` | `web-authoring` | `web` | "Describe a flow" with repair rounds, context-source administration; journey `test_m10_assist.py`. **Closing** | U28, U29, U71, U72 | — | — | planned |
+| U71 | `add-context-sources` | `context-sources` (ADDED ×10); `api-conventions` (MODIFIED ×1) | `registry`, `pdp`, `api` | Approved-fact context sources: a tenant admin registers a named text through `/api/v1/context-sources`, every change is a new immutable version with its digest, members list names only, and a tenant policy can forbid one source for a role; migration `0710_context_source.sql` | U11b, U13, U14, U26, U63c, U64b, U69b | — | — | planned |
+| U71v | `add-context-validation` | `flow-validation` (ADDED ×1, MODIFIED ×5); `flow-registry` (MODIFIED ×2); `interpreter` (MODIFIED ×3); `taint` (ADDED ×1, MODIFIED ×1); `flow-format` (ADDED ×1); `registry-blocks` (ADDED ×2) | `authoring`, `registry` | The validator asks the registry about a flow's `context` entries: a source must be registered and unretired (`L2_UNKNOWN_CONTEXT_SOURCE`), the entry shape and a plain-text scope are closed in L1, a private source or one the registry does not answer is a `reads_private` site, and `VALIDATOR_VERSION` moves to 4 so earlier validations are stale | U71, U23, U25, U26, U27b, U67e, U68, U68b | — | — | planned |
+| U71a | `add-context-assembly` | `context-sources` (ADDED ×9); `node-llm` (MODIFIED ×1) | `interpreter`, `runtimes` | Approved facts reach LLM nodes: a context port in the interpreter, implemented in `runtimes` and run in its own durable step `<nodeId>:context` that checks `read_context` per fact (a denial leaves the fact out), applies `max_age` and the token budgets (a breach fails the node and nothing is cut), stores provenance only and appends the `context.assembled` event; the text is rendered after the step from the immutable version rows | U71, U71v, U62, U67, U67e, U68, U68m, U68p | — | — | planned |
+| U72a | `add-policy-lint` | `policy-lint` (ADDED ×7) | `assist` | `lintFlow`, a pure report of what the requesting person's grants and model-alias permits do not cover (`LINT_NO_GRANT`, `LINT_LLM_DENIED`) and the function that names the nodes to resolve first; a separate report, never stored with a version | U22, U25 | — | — | planned |
+| U72 | `add-llm-author` | `authoring-llm` (ADDED ×5); `author-store` (ADDED ×3) | `assist`, `registry`, `config` | The LLM author's tables and store (migration `0720_llm_author.sql`), prompt, extraction of a draft from a reply, finding and outcome rules, capability report, the `author_flow` permit and the author's model alias (`URSITOARE_AUTHOR_MODEL_ALIAS`), with a cap of 5 rounds; no route and no model call | U71, U71v, U72a, U25, U27, U49, U49b | 17 (part) | — | planned |
+| U72b | `add-author-rounds` | `authoring-llm` (ADDED ×11); `author-store` (ADDED ×1) | `api` | The author's two routes, one model call per request through the LLM call path as the requesting person: each round saves its draft as a flow version that is never activated, validator and policy-lint findings go into the next round, a sixth round is refused (`rounds_exhausted`), and each call is journaled in `author_round` | U71, U71v, U71a, U72a, U72, U25, U27, U49, U49b, U62, U62b, U63, U63c, U64b, U66, U67, U67c, U67d, U67e, U68b, U68p, U69 | — | — | planned |
+| U73a | `add-web-context-sources` | `web-context` (ADDED ×11); `web-shell` (MODIFIED ×1) | `web` | The Context sources page in the Admin group: a tenant admin registers a fact, opens it to read its text, digest and token estimate, adds a version and retires it after a confirmation; the list shows names only | U71, U07, U15, U15b, U18b, U21, U28, U56, U70, U70b | — | — | planned |
+| U73s | `add-editor-panel-seam` | `web-flow-editor` (MODIFIED ×3) | `web` | Four optional members of the flow editor's panel seam (a gate by capability, loading server-saved text into the editor, an unsaved-edit flag and a Versions reload); no panel uses them yet, so no reader sees a change | U15, U16, U28, U28b, U52b | — | — | planned |
+| U73 | `add-web-authoring-assist` | `web-authoring` (ADDED ×7); `stack-overlay` (MODIFIED ×1); `test-fake-llm` (ADDED ×1, MODIFIED ×1); `test-fake-tools` (MODIFIED ×1) | `web` | The "Describe a flow" panel in the flow editor (round 1, then each next round while errors remain and fewer than five rounds have run, a Stop button, only server-saved text loaded into the editor), the fake-LLM stack rules and the author alias on both e2e profiles, and the journey `test_m10_assist.py`. **Closing** | U71, U71v, U71a, U72a, U72, U72b, U73a, U73s, U07, U28, U37, U62, U62b, U67d, U68b, U68p, U69, U70, U70b | — | — | planned |
+
+Batch `m10-assist` (acceptance profile `none`): the rows are in plan order and the evidence is the delegate's stack run, not a gate: the journey `test_m10_assist.py` at U73, which closes the batch. M10 delegate rulings: in the private run directory.
+
+M10 carry-forwards to hardening (not in this milestone):
+
+- the two-person rule for context facts;
+- unified cost views across `llm_call` and `author_round`;
+- per-source truncation, as a declared option;
+- context scopes with partition meaning (Phase 2).
 
 ### M11 Human tasks, review and publishing
 
@@ -341,7 +356,7 @@ Batch `m9-llm` (acceptance profile `none`): the rows are in plan order and the e
 | U74b | `add-approval-nodes` | `approval-nodes` | `tasks`, `runtimes` | `human.approval` and `human.form` bound to an open task; approval step records for `approvalsOnPath` and the approval half of U69's proof; `sod_excluded` for attended runs; explicit, audited solo self-approval; the exit-21 rule "pay above 1,000 needs an approval on the path" through the real invoke path | U42, U50, U69, U74 | 14 (attended), 21 | — | planned |
 | U75 | `add-web-task-inbox` | `web-tasks` | `web` | Inbox sorted by deadline, the open-task count in the header, forms from the JSON-Schema renderer, the signed link `/t/{token}` to a confirm page (never a one-click decision), who was notified and how | U15b, U37, U74 | — | — | planned |
 | U76 | `add-flow-review` | `flow-review` | `publish` | A review task on an exact hash sets `Flow.reviewed`; `solo` (explicit, audited self-review) and `team` (platform forbid); the review covers `run_as`, re-confirmations and the differ's flags | U27, U49, U65, U74b | 5 (part), 16 (part) | — | planned |
-| U77 | `add-flow-publish` | `flow-publish` | `publish`, `api` | Publish with a reviewed `run_as` (a user or a service account the publisher owns), `activate_flow` with the trifecta forbid and confirmed step grants, deprecate, drain; `POST /api/v1/runs` live for published versions (`start_run`, `Idempotency-Key`); a policy revocation reaches a parked run; publishing a version for unattended runs is refused when an `llm.decide` has no `abstain_outcome` (D55; the field lands in M9's U68) | U18, U36, U49, U69, U76 | 5, 16 | — | planned |
+| U77 | `add-flow-publish` | `flow-publish` | `publish`, `api` | Publish with a reviewed `run_as` (a user or a service account the publisher owns), `activate_flow` with the trifecta forbid and confirmed step grants, deprecate, drain; `POST /api/v1/runs` live for published versions (`start_run`, `Idempotency-Key`); a policy revocation reaches a parked run; publishing a version for unattended runs is refused when an `llm.decide` has no `abstain_outcome` (D55; the field lands in M9's U68); a version drafted by the LLM author (`requested_by` set) needs the explicit self-review even in `solo`, and activation re-validates the version, then computes `flow_capabilities` with the composed catalogue (profiles and context sources), the authority differ taking the same catalogue (M10 carry-forwards) | U18, U36, U49, U69, U76 | 5, 16 | — | planned |
 | U78 | `add-triggers` | `triggers` | `triggers` | Webhook triggers (HMAC derived from the engine key, signed timestamp within ±5 min, delivery dedupe, constant-time compare, body limit, payload `untrusted`; route kind `trigger`), schedules, runs as `run_as`; unattended `sod_excluded` (`run_as`, publisher, owner); `manage_triggers`; CLI `pause-triggers` | U20, U30, U77 | 14 (unattended) | — | planned |
 | U79 | `add-membership-sync` | `identity-rbac` | `identity` | The sync job for `run_as` and service-account owners; a disabled `run_as` stops its runs at the next check; the sync reads groups through a service account (realm role added in U58's realm by this unit) and fake-oidc gains a user-groups endpoint and user disabling (`test/support/fake-oidc/`) | U09, U17, U58, U77 | — | — | planned |
 | U80 | `add-web-publish` | `web-publish` | `web` | Review and publish screens (YAML, graph, capabilities, authority flags, `run_as` picker), the triggers page; journeys `test_m11_publish.py` (F1 on `rf-1-core-approval`: the clean invoice pays after bob's approval, the injected one is refused; the journey switches tenant A to `team` through U18's endpoint) and `test_m11_solo.py` (uses tenant B, solo) | U75–U79 | — | — | planned |
@@ -372,7 +387,7 @@ Batch `m9-llm` (acceptance profile `none`): the rows are in plan order and the e
 |---|---|---|---|---|---|---|---|---|
 | U91 | `add-flow-diff` | `flow-diff` | `api`, `authority` | `GET /api/v1/flows/{id}/versions/{a}/diff/{b}`: a structured diff with the differ's flags, hook routes as edges, mutating hooks on effect nodes | U27, U41, U65 | 16 (part) | — | planned |
 | U92 | `add-fork-rerun` | `run-debugging` | `runs`, `interpreter` | Fork preview (downstream effects, stub by default, never re-fire), fork with its `fork_preview` record, rerun; `debug_run`; a fork of a paid run pays nothing; fork with hooks (hook scenario F1 of the spike); a live fork only of a run of a published version, under its publish-time grants and `run_as`; forks of test, dry and eval runs always stub | U33, U34, U36, U42, U66 | 3, 7 | — | planned |
-| U93 | `add-eval-service` | `eval` | `eval` | Datasets, code graders, k-trial runs as the `eval` principal with effects stubbed, committed baselines, JUnit output, `/api/v1/eval/*`, the profile alias gate; the person-run script for exit 17 | U35, U67, U68 | 17 (harness) | `shared/harness` | planned |
+| U93 | `add-eval-service` | `eval` | `eval` | Datasets, code graders, k-trial runs as the `eval` principal with effects stubbed, committed baselines, JUnit output, `/api/v1/eval/*`, the profile alias gate; the person-run script for exit 17; the CI cassette run of the LLM author (M10 carry-forward) | U35, U67, U68 | 17 (harness) | `shared/harness` | planned |
 | U94 | `add-web-diff-fork` | `web-diff-fork` | `web` | The diff view with flagged grants and authority, fork preview and confirm | U29, U37, U91, U92 | — | — | planned |
 | U95 | `add-web-evals` | `web-evals` | `web` | Eval datasets, runs and results, the alias gate view; journey `test_m14_change.py`. **Closing** | U91–U94 | — | — | planned |
 
@@ -466,16 +481,16 @@ sub-directories are internal, and other modules import only its `index.ts`. `src
 | Module | May import | Egress | Owner units |
 |---|---|---|---|
 | `core` | — | — | U01 |
-| `config` | `core` | — | U01, U20, U32, U46, U58b, U59a, U60 |
+| `config` | `core` | — | U01, U20, U32, U46, U58b, U59a, U60, U72 |
 | `observability` | `core`, `config` | `otlp` | U01, U96 |
 | `db` | `core`, `config`, `observability` | — | U02, U97 |
 | `tenancy` | `core`, `db` | — | U03, U59a |
 | `audit` | `core`, `db`, `tenancy`, `observability` | — | U08, U19, U60 |
 | `identity` | `core`, `config`, `db`, `tenancy`, `audit`, `observability` | `oidc` | U10, U12, U17, U18, U58b, U79 |
-| `pdp` | `core`, `db`, `tenancy`, `observability` | — | U11, U11b, U19, U46, U49b, U50, U60, U69 |
-| `authoring` | `core` | — | U22, U23, U25, U27b, U40b, U41, U55 |
+| `pdp` | `core`, `db`, `tenancy`, `observability` | — | U11, U11b, U19, U46, U49b, U50, U60, U69, U71 |
+| `authoring` | `core` | — | U22, U23, U25, U27b, U40b, U41, U55, U71v |
 | `authority` | `core`, `authoring`, `grants` | — | U65, U91 |
-| `registry` | `core`, `db`, `tenancy`, `audit`, `authoring`, `pdp`, `identity` | — | U26, U27, U27b, U71 |
+| `registry` | `core`, `db`, `tenancy`, `audit`, `authoring`, `pdp`, `identity` | — | U26, U27, U27b, U71, U71v, U72 |
 | `grants` | `core`, `db`, `tenancy`, `audit`, `pdp`, `registry`, `authoring` | — | U49, U49b |
 | `durable` | `core`, `config`, `db`, `observability` | — | U30 |
 | `runs` | `core`, `db`, `tenancy`, `durable` | — | U31, U34, U36, U42b, U92 |
@@ -484,16 +499,16 @@ sub-directories are internal, and other modules import only its `index.ts`. `src
 | `tools` | `core`, `db`, `tenancy`, `audit`, `registry`, `gateway`, `pdp` | — | U47, U47b, U53, U54, U55 |
 | `credentials` | `core`, `db`, `tenancy`, `audit`, `gateway`, `tools` | — | U48, U55 |
 | `llm` | `core`, `db`, `tenancy`, `gateway`, `pdp`, `credentials`, `registry`, `tools`, `observability` | — | U63, U64, U66, U67 |
-| `interpreter` | `core`, `durable`, `runs`, `registry`, `authoring`, `pdp`, `observability`, `sandbox` | — | U27b, U33, U35, U39, U40, U42, U42b, U43, U47b, U50, U51, U92 |
-| `runtimes` | `core`, `interpreter`, `runs`, `registry`, `grants`, `pdp`, `gateway`, `sandbox`, `llm`, `tools`, `credentials`, `authoring`, `tasks`, `observability` | — | U47b, U50, U51, U55, U68, U69, U71, U74b, U82, U83, U84, U88 |
+| `interpreter` | `core`, `durable`, `runs`, `registry`, `authoring`, `pdp`, `observability`, `sandbox` | — | U27b, U33, U35, U39, U40, U42, U42b, U43, U47b, U50, U51, U71a, U92 |
+| `runtimes` | `core`, `interpreter`, `runs`, `registry`, `grants`, `pdp`, `gateway`, `sandbox`, `llm`, `tools`, `credentials`, `authoring`, `tasks`, `observability` | — | U47b, U50, U51, U55, U68, U69, U71a, U74b, U82, U83, U84, U88 |
 | `tasks` | `core`, `db`, `tenancy`, `audit`, `durable`, `runs`, `pdp` | — | U74, U74b |
 | `publish` | `core`, `db`, `tenancy`, `audit`, `registry`, `grants`, `authority`, `tasks`, `pdp`, `runs`, `durable`, `identity` | — | U76, U77 |
 | `triggers` | `core`, `db`, `tenancy`, `audit`, `durable`, `runs`, `registry`, `pdp`, `publish` | — | U78 |
-| `assist` | `core`, `authoring`, `llm`, `registry`, `pdp`, `observability` | — | U72 |
+| `assist` | `core`, `authoring`, `llm`, `registry`, `pdp`, `observability` | — | U72a, U72 |
 | `eval` | `core`, `db`, `tenancy`, `durable`, `interpreter`, `runs`, `registry` | — | U93 |
 | `mcp` | `core`, `identity`, `pdp`, `registry`, `runs`, `interpreter`, `publish` | — | U89 |
 | `templates` | `authoring` | — | U81 |
-| `api` | every module except `sandbox`, `runtimes` and `cli` | — | U01, U07, U13, U14, U17, U18, U19, U27b, U35, U36, U42b, U47, U48, U49, U49b, U51, U53, U54, U55, U60, U67, U77, U84, U91 |
+| `api` | every module except `sandbox`, `runtimes` and `cli` | — | U01, U07, U13, U14, U17, U18, U19, U27b, U35, U36, U42b, U47, U48, U49, U49b, U51, U53, U54, U55, U60, U67, U71, U72b, U77, U84, U91 |
 | `cli` | every module `api` may import, plus `sandbox` and `db` owner access | — | U20, U25, U35, U35c, U57, U59a, U97 |
 
 ## Deferred to Phase 2 (architecture §13)

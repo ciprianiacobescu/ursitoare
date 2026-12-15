@@ -1,0 +1,84 @@
+{
+  "schema": "l4/delivery-plan@1",
+  "plan_id": "m10",
+  "target": "main",
+  "merge": "auto",
+  "limits": {
+    "max_cost_usd": 150,
+    "max_unit_attempts": 3,
+    "max_runs": 90
+  },
+  "external_dependencies": [],
+  "exclude": [],
+  "batches": [
+    {
+      "id": "m10-assist",
+      "acceptance_profile": "none",
+      "depends_on": [],
+      "units": [
+        {
+          "id": "openspec:add-context-sources",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-context-validation",
+          "depends_on": [
+            "openspec:add-context-sources"
+          ]
+        },
+        {
+          "id": "openspec:add-context-assembly",
+          "depends_on": [
+            "openspec:add-context-sources",
+            "openspec:add-context-validation"
+          ]
+        },
+        {
+          "id": "openspec:add-policy-lint",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-llm-author",
+          "depends_on": [
+            "openspec:add-context-sources",
+            "openspec:add-context-validation",
+            "openspec:add-policy-lint"
+          ]
+        },
+        {
+          "id": "openspec:add-author-rounds",
+          "depends_on": [
+            "openspec:add-llm-author",
+            "openspec:add-policy-lint",
+            "openspec:add-context-sources",
+            "openspec:add-context-validation",
+            "openspec:add-context-assembly"
+          ]
+        },
+        {
+          "id": "openspec:add-web-context-sources",
+          "depends_on": [
+            "openspec:add-context-sources"
+          ]
+        },
+        {
+          "id": "openspec:add-editor-panel-seam",
+          "depends_on": []
+        },
+        {
+          "id": "openspec:add-web-authoring-assist",
+          "depends_on": [
+            "openspec:add-editor-panel-seam",
+            "openspec:add-author-rounds",
+            "openspec:add-llm-author",
+            "openspec:add-policy-lint",
+            "openspec:add-context-sources",
+            "openspec:add-context-validation",
+            "openspec:add-context-assembly",
+            "openspec:add-web-context-sources"
+          ]
+        }
+      ]
+    }
+  ]
+}
