@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | taken | tests | src/runtimes/invoke/request.ts:74 | Pin that an approval by a tenant user with no role does not lift the extracted-pay forbid |
+| FB-001 | addressed | tests | src/runtimes/invoke/request.ts:74 | Pin that an approval by a tenant user with no role does not lift the extracted-pay forbid |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: Pin that an approval by a tenant user with no role does not lift the extracted-pay forbid
 
-- **Status:** taken
+- **Status:** addressed
 - **Kind:** tests
 - **Where:** `src/runtimes/invoke/request.ts:74-98`
 - **Lesson:** no
@@ -63,4 +63,4 @@ Add tests only (no production change):
 
 ### Outcome
 <!-- written by the harness -->
-Taken into add-trifecta-gate-followup-1
+Addressed in round 1 at eb972e257a: src/runtimes/invoke/trifecta-approval-no-role.db.test.ts: the integration test 'an extracted pay ignores an approval by a known tenant user who holds no role' asserts deny with exactly one row (decision deny, reasons [platform-forbid-extracted-pay], details { reason: 'policy', decisionId }), plus...
