@@ -337,8 +337,8 @@ test("C-88707743 Static results equal the shared rule over the corpus", () => {
     documents.push({ name, flow: loadTestFlow(name) });
   }
 
-  assert.equal(documents.length, 158, "document count");
-  assert.deepEqual(parsedByGroup, { invalid: 113, valid: 29, warnings: 13 }, "parsed cases per group");
+  assert.equal(documents.length, 159, "document count");
+  assert.deepEqual(parsedByGroup, { invalid: 114, valid: 29, warnings: 13 }, "parsed cases per group");
   assert.deepEqual(
     [...unparsed].sort(),
     ["invalid/l1-parse-custom-tag", "invalid/l1-parse-duplicate-key", "invalid/l1-parse-invalid-yaml"],
@@ -376,7 +376,7 @@ test("C-88707743 Static results equal the shared rule over the corpus", () => {
     }
   }
 
-  assert.equal(nodeCount, 633, "node count");
+  assert.equal(nodeCount, 635, "node count");
 });
 
 test("C-88707743 Static results equal the shared rule over the corpus with the abstain case", () => {
