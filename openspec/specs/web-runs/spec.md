@@ -391,3 +391,10 @@ The behaviour pinned by the scenarios below SHALL hold.
 #### Scenario: Run page scrolls sideways when a step's input or output has a long line
 - **WHEN** the Step details of a run show an Input or Output whose JSON holds a line longer than the column, such as a long string value
 - **THEN** the text wraps inside the Step details column and the page does not scroll sideways at 1280 px and at 375 px wide (the document's scrollWidth equals its clientWidth)
+
+### Requirement: The invalid-mock text is the node text in the catalogue, with no second copy or page rewrite — feedback FB-001
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: The invalid-mock text is the node text in the catalogue, with no second copy or page rewrite
+- **WHEN** the engine refuses a test run with 422 TEST_MOCK_INVALID and the first problem has an empty node id (nodeId "", reason "schema", detail "/status enum")
+- **THEN** testRunFormErrors returns { mocks: "A mock does not fit its node. Check the mocks against the node's output. First problem: mocks (schema /status enum)." }, RUN_MESSAGES.TEST_MOCK_INVALID is "A mock does not fit its node. Check the mocks against the node's output.", and TestRunPanel shows testRun...
