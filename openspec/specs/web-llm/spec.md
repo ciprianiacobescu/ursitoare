@@ -258,3 +258,10 @@ The section "Alias grants" SHALL render, and its list be read, only when `canMan
 #### Scenario: The journey runs on the stack profile against the real broker, vault and proxy
 - **WHEN** the delegate's stack run runs the Python test `e2e/test_m9_llm.py::test_a_clean_and_an_injected_invoice_are_refused_at_pay` on the stack profile, where `ensure_models` registers provider `fake_llm` (Anthropic, `https://llm.fake.test`, region `eu`), stores a key, adds alias `haiku-fast` (model `fake-haiku`, snapshot `fake-haiku-2026-12-01`), creates `default` version 1 with `default@production` and the alias grant for role `author`, through the pages with the values of test-plan-browser.md § Journey step 1
 - **THEN** steps 2 to 7 pass as on the fake profile, the provider key reaches the fake only through the proxy (the fake reads it from `x-api-key`) and appears on no page, no screenshot name and no printed line, and the test's last statement prints `m9-llm: ok` inside `with capsys.disabled():`, and exit 11 of the ladder is recorded in the same run; **STACK-ONLY:** the proof is the delegate's run (test-plan.md § STACK-ONLY)
+
+### Requirement: registerProvider refuses a body without a valid provider id before any call — feedback FB-001
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: registerProvider refuses a body without a valid provider id before any call
+- **WHEN** registerProvider is called with a record body whose id is missing, is not a string, or does not match the provider id pattern (for example { id: "Bad" }, {}, { id: 7 })
+- **THEN** it rejects with RangeError "The provider id is not valid." and the api's post is called 0 times
