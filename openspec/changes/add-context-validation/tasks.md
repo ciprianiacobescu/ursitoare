@@ -14,7 +14,7 @@ Each test opens with `assert.equal(typeof <function under test>, "function")` pe
 
 ## 4. Private context reads
 
-- [ ] 4.1 Write `src/authoring/taint/context-private.test.ts` first (scenarios `C-fef85bb8` rows P1 to P9 and P3b and `C-cf602d4e` rows P10, P11), then give `addContext` in `src/authoring/taint/capabilities.ts` the catalogue and the private-site rule (design decision 3). Run `pnpm run test src/authoring/taint/context-private.test.ts` and `pnpm run test src/authoring/taint` (held: `capabilities.test.ts`, `sources.test.ts`).
+- [x] 4.1 Write `src/authoring/taint/context-private.test.ts` first (scenarios `C-fef85bb8` rows P1 to P9 and P3b and `C-cf602d4e` rows P10, P11), then give `addContext` in `src/authoring/taint/capabilities.ts` the catalogue and the private-site rule (design decision 3). Run `pnpm run test src/authoring/taint/context-private.test.ts` and `pnpm run test src/authoring/taint` (held: `capabilities.test.ts`, `sources.test.ts`).
 
 ## 5. Validator version 4 and the stale scenarios
 

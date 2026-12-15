@@ -92,13 +92,23 @@ function sortSites(map: Map<string, CapabilitySite>): CapabilitySite[] {
   });
 }
 
-function addContext(sites: SiteCollector, id: string, node: Record<string, unknown>): void {
+function addContext(
+  sites: SiteCollector,
+  catalogue: Catalogue,
+  id: string,
+  node: Record<string, unknown>,
+): void {
   const context = node.context;
   if (!Array.isArray(context)) return;
   context.forEach((entry, index) => {
+    const at = `/nodes/${escapePointer(id)}/context/${index}`;
+    const source = asString(isRecord(entry) ? entry.source : undefined);
     const tier = isRecord(entry) ? entry.tier : undefined;
-    if (tier === "approved") return;
-    sites.untrusted(`/nodes/${escapePointer(id)}/context/${index}`, asString(isRecord(entry) ? entry.source : undefined));
+    if (tier !== "approved") sites.untrusted(at, source);
+    if (typeof catalogue.contextSource === "function") {
+      const def = catalogue.contextSource(source);
+      if (def === undefined || def.dataClass === "private") sites.privateSite(at, source);
+    }
   });
 }
 
@@ -207,7 +217,7 @@ function addNodeSites(
           }
         });
       }
-      addContext(sites, id, node);
+      addContext(sites, catalogue, id, node);
       break;
     }
     case "delegate": {
@@ -229,7 +239,7 @@ function addNodeSites(
     case "llm.extract":
     case "llm.generate":
     case "llm.decide":
-      addContext(sites, id, node);
+      addContext(sites, catalogue, id, node);
       break;
     default:
       break;
