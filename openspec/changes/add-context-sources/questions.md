@@ -12,6 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 2.1 | technical | src/registry/context-store.db.test.ts:434 expects retired version 3 to have version: 2 |
+| Q-002 | open | 4.1 | technical | src/registry/context-policy.test.ts:24 the bare-context regex matches the required policy ids |
 <!-- l4:index:end -->
 
 ---
@@ -34,6 +35,29 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/registry/context-store.db.test.ts`: replace `assert.deepEqual(version3, { ...version2, retired: true });` on line 434 with `assert.deepEqual(version3, { ...version2, version: 3, retired: true });`
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-002: src/registry/context-policy.test.ts:24 the bare-context regex matches the required policy ids
+
+- **Status:** open
+- **Blocking tasks:** 4.1
+- **Kind:** technical
+- **Asked:** 2026-12-15T15:41Z by deepseek-free, run r-20261215T1426Z-7e9f, task 4.1
+
+### Context
+Line 24 asserts `assert.equal(/\bcontext\b/.test(text), false, ...)`, but lines 18-22 require the fragment to hold the permits whose ids are `registry-context-read-members` and `registry-context-register-admin` (and src/pdp/read-context.test.ts requires the allow reason `registry-context-read-members`). In JS `\b` is a boundary between a word char and a non-word char, and `-` is a non-word char, so `\bcontext\b` matches the `context` inside both hyphenated ids. Any context.cedar that satisfies the spec and the id assertion therefore fails line 24. The spec's 'no bare context token' means no Cedar `context` variable, which the fragment does not use. The test is frozen, so I need it unfrozen to proceed.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/pdp/read-context.test.ts`, `src/registry/context-policy.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-context-sources`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/registry/context-policy.test.ts`: replace `assert.equal(/\bcontext\b/.test(text), false, "the fragment holds a bare context token");` on line 24 with `assert.equal(/(?<![A-Za-z0-9_-])context(?![A-Za-z0-9_-])/.test(text), false, "the fragment holds a bare context token");`
+
+### Clarifier suggestion
+Edit `src/registry/context-policy.test.ts`: replace `assert.equal(/\bcontext\b/.test(text), false, "the fragment holds a bare context token");` on line 24 with `assert.equal(/(?<![A-Za-z0-9_-])context(?![A-Za-z0-9_-])/.test(text), false, "the fragment holds a bare context token");`
 
 ### Answer
 <!-- write below this line -->
