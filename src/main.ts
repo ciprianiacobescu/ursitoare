@@ -22,6 +22,7 @@ import {
   registerAuditRoutes,
   registerBlockRoutes,
   registerCodeBlockRoutes,
+  registerContextSourceRoutes,
   createPrincipalLoader,
   registerCredentialRoutes,
   registerConfirmationRoutes,
@@ -325,6 +326,12 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       engineKey: config.engineKey,
     });
     registerBlockRoutes(server, { pool: pep.pool, engineKey: config.engineKey });
+    registerContextSourceRoutes(server, {
+      pool: pep.pool,
+      clock: pep.clock,
+      ids: systemIds,
+      engineKey: config.engineKey,
+    });
     registerToolServerRoutes(server, { pool: pep.pool, clock: pep.clock, engineKey: config.engineKey });
     registerCodeBlockRoutes(server, { pool: pep.pool, clock: pep.clock, engineKey: config.engineKey });
     registerOpenApiToolRoutes(server, { pool: pep.pool, clock: pep.clock, engineKey: config.engineKey });
