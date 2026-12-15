@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | web/src/runs/messages.ts:5 | The invalid-mock text is the node text in the catalogue, with no second copy or page rewrite |
+| FB-001 | addressed | behaviour | web/src/runs/messages.ts:5 | The invalid-mock text is the node text in the catalogue, with no second copy or page rewrite |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: The invalid-mock text is the node text in the catalogue, with no second copy or page rewrite
 
-- **Status:** submitted
+- **Status:** addressed
 - **Kind:** behaviour
 - **Where:** `web/src/runs/messages.ts:5-9`
 - **Where:** `web/src/runs/test-run.ts:32-33`
@@ -99,3 +99,4 @@ What the page shows does not change. Existing tests that read this text, and tha
 
 ### Outcome
 <!-- written by the harness -->
+Addressed in round 1 at 2bf79f8ee1: web/src/runs/messages.ts:8 sets TEST_MOCK_INVALID to the node text; web/src/runs/test-run.ts deletes INVALID_NODE_TEXT (lines 32-33) and invalidMocks (line ~153) uses the catalogue text for both named and empty node ids; web/src/runs/TestRunPanel.tsx deletes MOCK_TEXT_REWRITES and llmMockErrors (...
