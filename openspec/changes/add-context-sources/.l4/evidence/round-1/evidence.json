@@ -1,0 +1,342 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "docs",
+      "</approved_facts>",
+      "src/registry/block-store.ts",
+      "test/arch/modules.ts",
+      "src/registry/policy/context.cedar",
+      "src/pdp/actions.ts",
+      "src/api/context-source-routes.ts",
+      "src/api/block-routes.ts",
+      "src/main.ts",
+      "src/registry/index.ts",
+      "src/api/index.ts",
+      "src/pdp/index.ts",
+      "test/support",
+      "web/src",
+      "test/support/stack/reset-template.test.ts",
+      "src/api/error-codes.test.ts",
+      "src/main.conventions.test.ts",
+      "src/api/people-openapi.test.ts",
+      "src/pdp/actions.test.ts",
+      "src/registry/policy.test.ts",
+      "src/grants/policy-narrow.test.ts",
+      "src/api/me.test.ts",
+      "src/main.policy.test.ts",
+      "src/api/coverage.test.ts",
+      "test/arch",
+      "docs/api/openapi.json",
+      "src/registry/context-schema.db.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/db/migrations/0710_context_source.sql",
+      "src/registry/context-store.db.test.ts",
+      "src/registry/context-store.ts",
+      "src/registry/context-limits.db.test.ts",
+      "src/registry/context-readers.db.test.ts",
+      "src/api/context-assembly-audit.db.test.ts",
+      "src/pdp/read-context.test.ts",
+      "src/registry/context-policy.test.ts",
+      "src/api/context-source-routes.db.test.ts",
+      "src/api/context-source-codes.test.ts",
+      "src/main.context-sources.test.ts",
+      "**/[]",
+      "^resource://[A-Za-z0-9._~/-]{1,200}$",
+      "**/^[a-z][a-z0-9_-]{0,63}$",
+      "**/IDEMPOTENCY_*",
+      "**/index.ts",
+      "**/capabilities.test.ts",
+      "**/platform.test.ts",
+      "src/main.*.test.ts",
+      "**/[",
+      "**/*.test.ts",
+      "module <",
+      "module api",
+      "module db",
+      "module docs",
+      "module grants",
+      "module main",
+      "module main.context-sources.test",
+      "module main.conventions.test",
+      "module main.policy.test",
+      "module pdp",
+      "module registry",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/api/openapi.json",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-sources/.l4/ledger/r-20261215T1337Z-14be.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-sources/.l4/ledger/r-20261215T1426Z-7e9f.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-sources/.l4/ledger/r-20261215T1545Z-4e72.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-sources/.l4/ledger/r-20261215T1637Z-cdf6.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-sources/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-sources/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/context-assembly-audit.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/context-source-codes.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/context-source-routes.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/context-source-routes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/error-codes.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/error-codes.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "module `api` is named in the spec"
+      },
+      {
+        "path": "src/api/index.ts",
+        "module": "api",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/people-openapi.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/db/migrations/0710_context_source.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.context-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.conventions.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/actions.ts",
+        "module": "pdp",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/index.ts",
+        "module": "pdp",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/pdp/read-context.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/context-limits.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/context-policy.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/context-readers.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/context-schema.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/context-store.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/context-store.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/index.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/policy/context.cedar",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/api/context-source-routes.ts, src/api/error-codes.ts, src/api/index.ts, src/main.ts, src/pdp/actions.ts and 3 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/api/context-source-routes.ts",
+      "src/api/error-codes.ts",
+      "src/api/index.ts",
+      "src/main.ts",
+      "src/pdp/actions.ts",
+      "src/pdp/index.ts",
+      "src/registry/context-store.ts",
+      "src/registry/index.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4401,
+      "passed": 4401,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 28,
+      "new_passed": 28,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
