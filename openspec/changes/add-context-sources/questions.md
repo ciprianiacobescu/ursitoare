@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 2.1 | technical | src/registry/context-store.db.test.ts:434 expects retired version 3 to have version: 2 |
-| Q-002 | open | 4.1 | technical | src/registry/context-policy.test.ts:24 the bare-context regex matches the required policy ids |
+| Q-002 | accepted | 4.1 | technical | src/registry/context-policy.test.ts:24 the bare-context regex matches the required policy ids |
 <!-- l4:index:end -->
 
 ---
@@ -43,7 +43,8 @@ Edit `src/registry/context-store.db.test.ts`: replace `assert.deepEqual(version3
 
 ## Q-002: src/registry/context-policy.test.ts:24 the bare-context regex matches the required policy ids
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 4.1
 - **Kind:** technical
 - **Asked:** 2026-12-15T15:41Z by deepseek-free, run r-20261215T1426Z-7e9f, task 4.1
