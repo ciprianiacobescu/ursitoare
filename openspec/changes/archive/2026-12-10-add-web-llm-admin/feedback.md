@@ -10,14 +10,14 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | web/src/llm/providers.ts:263 | registerProvider refuses a body without a valid provider id before any call |
+| FB-001 | addressed | behaviour | web/src/llm/providers.ts:263 | registerProvider refuses a body without a valid provider id before any call |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: registerProvider refuses a body without a valid provider id before any call
 
-- **Status:** submitted
+- **Status:** addressed
 - **Kind:** behaviour
 - **Where:** `web/src/llm/providers.ts:263-282`
 - **Lesson:** no
@@ -60,3 +60,4 @@ Do: in `registerProvider`, before the post, read `body.id`; when it is missing, 
 
 ### Outcome
 <!-- written by the harness -->
+Addressed in round 1 at 43cbcde900: web/src/llm/providers.ts:270-272

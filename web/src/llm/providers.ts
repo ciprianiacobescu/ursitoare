@@ -267,6 +267,9 @@ export async function registerProvider(
 ): Promise<ProviderView> {
   checkKey(key);
   if (!isRecord(body)) throw new RangeError("The provider body is not valid.");
+  const providerId = member(body, "id");
+  if (typeof providerId !== "string") throw new RangeError("The provider id is not valid.");
+  checkProviderId(providerId);
   const answer: unknown = await api.post("/llm-providers", body, {
     headers: { "Idempotency-Key": key },
   });
