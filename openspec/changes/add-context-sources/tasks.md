@@ -11,7 +11,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. The readers and the assembly record
 
-- [ ] 3.1 Write `src/registry/context-readers.db.test.ts` (scenario `C-eab487a3`, rows T15a and T15b; scenario `C-a495869a`, rows T18a and T18b) and `src/api/context-assembly-audit.db.test.ts` (scenario `C-a495869a`, row T18c) first, then implement `headsOfContextSources`, `readContextFacts`, `readContextVersions` and `recordContextAssembly` in `src/registry/context-store.ts` (design decision 3) and add the export lines of every name of that file to `src/registry/index.ts` (type-only for the interfaces and `ContextSourceErrorCode`). Run `pnpm run test src/registry/context-readers.db.test.ts` and `pnpm run test src/api/context-assembly-audit.db.test.ts`.
+- [x] 3.1 Write `src/registry/context-readers.db.test.ts` (scenario `C-eab487a3`, rows T15a and T15b; scenario `C-a495869a`, rows T18a and T18b) and `src/api/context-assembly-audit.db.test.ts` (scenario `C-a495869a`, row T18c) first, then implement `headsOfContextSources`, `readContextFacts`, `readContextVersions` and `recordContextAssembly` in `src/registry/context-store.ts` (design decision 3) and add the export lines of every name of that file to `src/registry/index.ts` (type-only for the interfaces and `ContextSourceErrorCode`). Run `pnpm run test src/registry/context-readers.db.test.ts` and `pnpm run test src/api/context-assembly-audit.db.test.ts`.
 
 ## 4. The permits
 

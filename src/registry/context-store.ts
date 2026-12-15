@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
 
-import { appendAudit, formatAt } from "../audit/index.ts";
+import { appendAudit, appendAuditCommitted, formatAt } from "../audit/index.ts";
 import { systemClock, systemIds } from "../core/index.ts";
 import type { Clock, IdSource } from "../core/index.ts";
+import { withTenantTx } from "../tenancy/index.ts";
 import type { TenantContext, TenantPool, TenantTx } from "../tenancy/index.ts";
 
 export type ContextSourceErrorCode =
@@ -509,35 +510,147 @@ export function getContextSource(
   throw new Error("not implemented");
 }
 
-export function headsOfContextSources(_tx: TenantTx, _ctx: TenantContext): Promise<ContextHead[]> {
-  throw new Error("not implemented");
+interface HeadRow {
+  uri: string;
+  data_class: "public" | "private";
+  retired: boolean;
 }
 
-export function readContextFacts(
-  _pool: TenantPool,
-  _ctx: TenantContext,
-  _uris: readonly string[],
+export async function headsOfContextSources(
+  tx: TenantTx,
+  ctx: TenantContext,
+): Promise<ContextHead[]> {
+  const result = await tx.query<HeadRow>(
+    `SELECT s.uri, s.data_class, v.retired
+     FROM ursitoare.context_source s
+     JOIN LATERAL (
+       SELECT retired FROM ursitoare.context_source_version
+       WHERE tenant_id = s.tenant_id AND source_id = s.source_id
+       ORDER BY version DESC LIMIT 1
+     ) v ON true
+     WHERE s.tenant_id = $1
+     ORDER BY s.uri COLLATE "C"`,
+    [ctx.tenantId],
+  );
+  return result.rows.map((row) => ({
+    uri: row.uri,
+    dataClass: row.data_class,
+    retired: row.retired,
+  }));
+}
+
+interface FactRow {
+  source_id: string;
+  uri: string;
+  version: number;
+  text: string;
+  digest: string;
+  tokens: number;
+  data_class: "public" | "private";
+  retired: boolean;
+  created_at: Date;
+}
+
+export async function readContextFacts(
+  pool: TenantPool,
+  ctx: TenantContext,
+  uris: readonly string[],
 ): Promise<Map<string, ContextFact>> {
-  throw new Error("not implemented");
+  if (uris.length === 0) return new Map();
+  return withTenantTx(pool, ctx, async (tx) => {
+    const result = await tx.query<FactRow>(
+      `SELECT s.source_id, s.uri, v.version, v.text, v.digest, v.tokens,
+              s.data_class, v.retired, v.created_at
+       FROM ursitoare.context_source s
+       JOIN LATERAL (
+         SELECT version, text, digest, tokens, retired, created_at
+         FROM ursitoare.context_source_version
+         WHERE tenant_id = s.tenant_id AND source_id = s.source_id
+         ORDER BY version DESC LIMIT 1
+       ) v ON true
+       WHERE s.tenant_id = $1 AND s.uri = ANY($2::text[])`,
+      [ctx.tenantId, [...uris]],
+    );
+    const facts = new Map<string, ContextFact>();
+    for (const row of result.rows) {
+      facts.set(row.uri, {
+        sourceId: row.source_id,
+        uri: row.uri,
+        version: row.version,
+        text: row.text,
+        digest: row.digest,
+        tokens: row.tokens,
+        dataClass: row.data_class,
+        retired: row.retired,
+        versionCreatedAt: formatAt(row.created_at),
+      });
+    }
+    return facts;
+  });
 }
 
-export function readContextVersions(
-  _pool: TenantPool,
-  _ctx: TenantContext,
-  _refs: readonly { uri: string; version: number }[],
+interface VersionFactRow {
+  uri: string;
+  version: number;
+  text: string;
+  digest: string;
+  tokens: number;
+}
+
+export async function readContextVersions(
+  pool: TenantPool,
+  ctx: TenantContext,
+  refs: readonly { uri: string; version: number }[],
 ): Promise<Map<string, ContextVersionFact>> {
-  throw new Error("not implemented");
+  if (refs.length === 0) return new Map();
+  return withTenantTx(pool, ctx, async (tx) => {
+    const result = await tx.query<VersionFactRow>(
+      `SELECT s.uri, v.version, v.text, v.digest, v.tokens
+       FROM unnest($2::text[], $3::int[]) AS ref(uri, version)
+       JOIN ursitoare.context_source s
+         ON s.tenant_id = $1 AND s.uri = ref.uri
+       JOIN ursitoare.context_source_version v
+         ON v.tenant_id = $1 AND v.source_id = s.source_id AND v.version = ref.version`,
+      [ctx.tenantId, refs.map((ref) => ref.uri), refs.map((ref) => ref.version)],
+    );
+    const versions = new Map<string, ContextVersionFact>();
+    for (const row of result.rows) {
+      versions.set(`${row.uri}@${row.version}`, {
+        uri: row.uri,
+        version: row.version,
+        text: row.text,
+        digest: row.digest,
+        tokens: row.tokens,
+      });
+    }
+    return versions;
+  });
 }
 
-export function recordContextAssembly(
-  _pool: TenantPool,
-  _ctx: TenantContext,
-  _input: {
+export async function recordContextAssembly(
+  pool: TenantPool,
+  ctx: TenantContext,
+  input: {
     runId: string;
     nodeId: string;
     actor: ContextActor;
     entries: readonly ContextAssemblyEntry[];
   },
 ): Promise<void> {
-  throw new Error("not implemented");
+  if (input.entries.length === 0) return;
+  await appendAuditCommitted(pool, ctx, {
+    eventType: "context.assembled",
+    actor: input.actor,
+    target: { kind: "run", id: input.runId },
+    payload: {
+      nodeId: input.nodeId,
+      entries: input.entries.map((entry) => ({
+        uri: entry.uri,
+        version: entry.version,
+        digest: entry.digest,
+        estimate: entry.estimate,
+        status: entry.status,
+      })),
+    },
+  });
 }
