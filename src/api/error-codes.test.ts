@@ -49,6 +49,10 @@ test("C-96e47324 The registry holds exactly the 16 codes of the API with status 
       status: 503,
       message: "The egress broker or vault is unavailable",
     },
+    CONTEXT_SOURCE_RETIRED: {
+      status: 409,
+      message: "The context source is retired",
+    },
   };
 
   assert.deepEqual(Object.keys(ERROR_CODES).sort(), Object.keys(EXPECTED_CODES).sort());

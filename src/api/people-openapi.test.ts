@@ -52,7 +52,7 @@ test("C-fb2cd0d1 the committed OpenAPI document describes both people routes", a
 
   const document = JSON.parse(served) as OperationDocument;
   const paths = document.paths;
-  assert.equal(Object.keys(paths).length, 73, "the document lists 73 paths");
+  assert.equal(Object.keys(paths).length, 77, "the document lists 77 paths");
 
   const people = operationOf(document, "/api/v1/people");
   assert.deepEqual(people["x-ursitoare-errors"], [
