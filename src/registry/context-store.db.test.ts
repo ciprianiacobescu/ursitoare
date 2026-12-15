@@ -431,7 +431,7 @@ test("C-5af0c1ef retiring appends a retired version and a second retire does not
     if (version2 === undefined || version3 === undefined) {
       assert.fail("the retired detail has versions 2 and 3");
     }
-    assert.deepEqual(version3, { ...version2, retired: true });
+    assert.deepEqual(version3, { ...version2, version: 3, retired: true });
     assert.equal(version3.digest, D2);
 
     const retiredEvents = await events(db, a, { eventType: "context.source_retired" });
