@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 2.1 | technical | src/registry/context-store.db.test.ts:434 expects retired version 3 to have version: 2 |
 | Q-002 | accepted | 4.1 | technical | src/registry/context-policy.test.ts:24 the bare-context regex matches the required policy ids |
-| Q-003 | open | 5.1 | technical | src/api/context-source-codes.test.ts:41 asserts listDefinedRoutes length 5, but buildServer defines GET /health plus the five context-source routes (6 total) |
+| Q-003 | accepted | 5.1 | technical | src/api/context-source-codes.test.ts:41 asserts listDefinedRoutes length 5, but buildServer defines GET /health plus the five context-source routes (6 total) |
 <!-- l4:index:end -->
 
 ---
@@ -68,7 +68,8 @@ Edit `src/registry/context-policy.test.ts`: replace `assert.equal(/\bcontext\b/.
 
 ## Q-003: src/api/context-source-codes.test.ts:41 asserts listDefinedRoutes length 5, but buildServer defines GET /health plus the five context-source routes (6 total)
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 5.1
 - **Kind:** technical
 - **Asked:** 2026-12-15T16:34Z by deepseek-free, run r-20261215T1545Z-4e72, task 5.1
