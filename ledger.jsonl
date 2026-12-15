@@ -13,3 +13,6 @@
 {"at":"2026-12-15T18:11:43Z","head":"6555fb08fbe3014e3de951ed9fd8e92ffde45911","pr":285,"target_before":"9d00e94af7b425c7ea3ab607da5aa56e3d843962","type":"unit.merge_requested","unit":"openspec:add-context-sources"}
 {"at":"2026-12-15T18:11:47Z","ci":"not_run","head":"6555fb08fbe3014e3de951ed9fd8e92ffde45911","merge_commit":"cb31d9c9a62a496bda86d714ed52453d80ac5846","method":"squash","pr":285,"raced":false,"type":"unit.merged","unit":"openspec:add-context-sources"}
 {"at":"2026-12-15T18:11:52Z","branch":"l4/openspec/add-context-sources","head":"6555fb08fbe3014e3de951ed9fd8e92ffde45911","type":"unit.branch_deleted","unit":"openspec:add-context-sources"}
+{"at":"2026-12-15T18:19:29Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"cb31d9c9a62a496bda86d714ed52453d80ac5846","status":"pass","type":"unit.postcheck","unit":"openspec:add-context-sources"}
+{"at":"2026-12-15T18:19:29Z","revision":"cb31d9c9a62a496bda86d714ed52453d80ac5846","type":"unit.integrated","unit":"openspec:add-context-sources"}
+{"at":"2026-12-15T18:19:29Z","attempt":1,"cost_usd":2.814585,"runs":4,"type":"plan.charged","unit":"openspec:add-context-sources"}
