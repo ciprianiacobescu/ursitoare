@@ -1,0 +1,13 @@
+{
+  "schema": "l4/followup@1",
+  "parent": "openspec:add-web-llm-admin",
+  "items": [
+    {
+      "id": "FB-001",
+      "sha256": "bcd21609acf0235a66f4ac3d5342e1f14709e8fd96110db304aeefd64c9779e5"
+    }
+  ],
+  "chores": [],
+  "test_chores": [],
+  "refactors": []
+}
