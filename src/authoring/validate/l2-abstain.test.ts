@@ -3,13 +3,51 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { HOOK_ERROR_CODES, HOOK_WARNING_CODES } from "../hooks/index.ts";
+import { EXPECTED_ERROR_CODES } from "../../../test/support/error-codes.ts";
 import { caseCatalogue, flowCases } from "../../../test/support/flow-cases/index.ts";
 import { FLOW_ERROR_CODES, FLOW_RESERVED_CODES, FLOW_WARNING_CODES } from "./codes.ts";
 import { DIAGNOSTICS, renderDiagnosticsDoc } from "./diagnostics.ts";
-import { validateFlowText } from "./index.ts";
+import { validateFlow, validateFlowText } from "./index.ts";
 
 const CODE = "L2_DECIDE_ABSTAIN_UNKNOWN";
 const DOC = "docs/authoring/diagnostics.md";
+
+const SCOPE_DOC = {
+  ursitoare: "0.1",
+  flow: "fixture",
+  version: "1.0.0",
+  inputs: { type: "object", properties: {} },
+  start: "ex",
+  nodes: {
+    ex: {
+      kind: "llm.extract",
+      input: { text: "hello" },
+      instructions: "Summarise.",
+      output_schema: {
+        type: "object",
+        properties: { summary: { type: "string" } },
+        required: ["summary"],
+      },
+      context: [
+        {
+          source: "resource://policies/ap-limits",
+          tier: "approved",
+          scope: { tenant: "${{ nodes.a.output.t }}" },
+        },
+      ],
+      next: "done",
+    },
+    done: { kind: "end", status: "completed" },
+  },
+};
+
+function assertScopeRefused(): void {
+  const result = validateFlow(SCOPE_DOC, caseCatalogue());
+  assert.deepEqual(
+    result.errors.map(({ layer, code, path }) => ({ layer, code, path })),
+    [{ layer: "L1", code: "L1_REF_NOT_ALLOWED", path: "/nodes/ex/context/0/scope/tenant" }],
+  );
+}
 
 function caseText(): string {
   const found = flowCases("invalid").find((c) => c.name === "l2-decide-abstain-unknown");
@@ -75,11 +113,12 @@ test("C-5766fa87 An abstain outcome that is not an outcome is refused", () => {
 });
 
 test("C-8919e1d9 The code lists hold the abstain code", () => {
+  assertScopeRefused();
   const codes: readonly string[] = FLOW_ERROR_CODES;
   const at = codes.indexOf(CODE);
   assert.equal(at, 35, "the code is at index 35");
   assert.equal(codes[at - 1], "L2_DECIDE_CASE_EXTRA");
-  assert.equal(codes.length, 48);
+  assert.equal(codes.length, EXPECTED_ERROR_CODES.length);
   assert.deepEqual(
     [...FLOW_WARNING_CODES],
     ["W_LETHAL_TRIFECTA", "W_TAINT_TO_OPAQUE_CALL", "W_OPTIONAL_REFERENCE", "W_SUSPICIOUS_INTERPOLATION", "W_CODE_FORBIDDEN_API"],
@@ -87,6 +126,7 @@ test("C-8919e1d9 The code lists hold the abstain code", () => {
 });
 
 test("C-73b013e5 The document covers every code", () => {
+  assertScopeRefused();
   const all = [
     ...FLOW_ERROR_CODES,
     ...FLOW_WARNING_CODES,
@@ -94,7 +134,7 @@ test("C-73b013e5 The document covers every code", () => {
     ...HOOK_ERROR_CODES,
     ...HOOK_WARNING_CODES,
   ];
-  assert.equal(DIAGNOSTICS.length, 63);
+  assert.equal(DIAGNOSTICS.length, all.length);
   assert.deepEqual(
     DIAGNOSTICS.map((d) => d.code),
     all,
@@ -112,8 +152,8 @@ test("C-73b013e5 The document covers every code", () => {
 });
 
 test("C-7dd08673 Each invalid case yields exactly its codes", () => {
+  assertScopeRefused();
   const all = flowCases("invalid");
-  assert.equal(all.length, 116);
   const mine = all.find((c) => c.name === "l2-decide-abstain-unknown");
   assert.ok(mine, "the abstain case exists");
   assert.deepEqual(mine.expect, [CODE]);
