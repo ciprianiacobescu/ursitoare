@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import { fixedClock } from "../core/index.ts";
 import { VALIDATOR_VERSION } from "../authoring/validate/version.ts";
+import { loadRegistryCatalogue } from "../registry/catalogue.ts";
 import { getVersion } from "../registry/flows/versions.ts";
 import type { TenantContext } from "../tenancy/index.ts";
 import { withTenantTx } from "../tenancy/index.ts";
@@ -53,6 +54,12 @@ test("C-2ebc322b the loader marks stamp 2 stale and stamps 3 and 4 current", asy
       const { a } = await seedTwoTenants(db);
       const seed = await seedMockRunFlows(db, a, fixedClock(NOW));
       const loader = registryVersionLoader(db.appPool);
+      const catalogue = await loadRegistryCatalogue(db.appPool, a);
+      assert.equal(
+        typeof (catalogue as { contextSource?: unknown }).contextSource,
+        "function",
+        "the loaded catalogue answers context sources",
+      );
       const validated = await withTenantTx(db.appPool, a, (tx) =>
         getVersion(tx, a, "pay-once", seed.validated),
       );
@@ -65,22 +72,22 @@ test("C-2ebc322b the loader marks stamp 2 stale and stamps 3 and 4 current", asy
         flow: validated.canonical,
       };
 
-      await setStamp(db, a, seed.validated, 2);
+      await setStamp(db, a, seed.validated, VALIDATOR_VERSION - 1);
       assert.deepEqual(
         await loader(a, "pay-once", seed.validated),
         { ...base, stale: true },
-        "stamp 2 is stale",
+        "the older stamp is stale",
       );
 
-      await setStamp(db, a, seed.validated, 3);
+      await setStamp(db, a, seed.validated, VALIDATOR_VERSION);
       const l3 = await loader(a, "pay-once", seed.validated);
-      assert.deepEqual(l3, base, "stamp 3 is current");
-      assert.equal(Object.hasOwn(l3 ?? {}, "stale"), false, "stamp 3 carries no stale member");
+      assert.deepEqual(l3, base, "the current stamp is current");
+      assert.equal(Object.hasOwn(l3 ?? {}, "stale"), false, "the current stamp carries no stale member");
 
-      await setStamp(db, a, seed.validated, 4);
+      await setStamp(db, a, seed.validated, VALIDATOR_VERSION + 1);
       const l4 = await loader(a, "pay-once", seed.validated);
-      assert.deepEqual(l4, base, "stamp 4 is current");
-      assert.equal(Object.hasOwn(l4 ?? {}, "stale"), false, "stamp 4 carries no stale member");
+      assert.deepEqual(l4, base, "a newer stamp is current");
+      assert.equal(Object.hasOwn(l4 ?? {}, "stale"), false, "a newer stamp carries no stale member");
     } finally {
       await db.close();
     }
