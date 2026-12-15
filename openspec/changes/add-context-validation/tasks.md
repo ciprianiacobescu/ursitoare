@@ -22,7 +22,7 @@ Each test opens with `assert.equal(typeof <function under test>, "function")` pe
 
 ## 6. Main
 
-- [ ] 6.1 Write `src/main.context-validation.test.ts` first (scenario `C-d261db15` row M1), then change `profileAwareCatalogue` in `src/main.ts` to compose `profileCatalogueExtension` and `contextCatalogueExtension` (design decision 5; imports from `./registry/index.ts` and `./llm/index.ts`). Run `pnpm run test src/main.context-validation.test.ts` and, held, `pnpm run test src/main.profiles.test.ts` and `pnpm run test src/main.flows.test.ts`.
+- [x] 6.1 Write `src/main.context-validation.test.ts` first (scenario `C-d261db15` row M1), then change `profileAwareCatalogue` in `src/main.ts` to compose `profileCatalogueExtension` and `contextCatalogueExtension` (design decision 5; imports from `./registry/index.ts` and `./llm/index.ts`). Run `pnpm run test src/main.context-validation.test.ts` and, held, `pnpm run test src/main.profiles.test.ts` and `pnpm run test src/main.flows.test.ts`.
 
 ## 7. The format document
 
