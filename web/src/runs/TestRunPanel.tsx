@@ -28,25 +28,6 @@ import { parseTestInputs, startTestRun, testPanelView, testRunFormErrors } from 
 
 const FORM_FIELDS = ["input", "mocks"] as const;
 
-const MOCK_TEXT_REWRITES: ReadonlyArray<readonly [string, string]> = [
-  [
-    "A block node has no mock. Add a list of mocks for every block node.",
-    "A node has no mock. Add a list of mocks for every node.",
-  ],
-  [
-    "A mock does not fit its node. Check the mocks against the block's output.",
-    "A mock does not fit its node. Check the mocks against the node's output.",
-  ],
-];
-
-function llmMockErrors(errors: FormErrors): FormErrors {
-  const mocks = errors["mocks"];
-  if (mocks === undefined) return errors;
-  let text = mocks;
-  for (const [from, to] of MOCK_TEXT_REWRITES) text = text.replace(from, to);
-  return { ...errors, mocks: text };
-}
-
 export function TestRunPanel({ context }: { context: EditorPanelContext }): ReactNode {
   const session = useSession();
   const view = testPanelView(session, context.version);
@@ -140,7 +121,7 @@ export function TestRunPanel({ context }: { context: EditorPanelContext }): Reac
         );
         setStartedRunId(run.id);
       } catch (error) {
-        setSubmitErrors(llmMockErrors(testRunFormErrors(error)));
+        setSubmitErrors(testRunFormErrors(error));
         setNotes(mockNotes(error));
       } finally {
         busyRef.current = false;
