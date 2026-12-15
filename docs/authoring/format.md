@@ -37,6 +37,8 @@ carry the v0.2 tuning fields `profile`, `skills`, `skill_mode`, `context` and
 `context_budget`. `skill_mode` is `bound` or `catalog`. `context_budget`
 declares a `total_tokens` budget.
 
+A `context` entry names one approved fact: `source` is the uri of a source an admin has registered and not retired, `tier` is `approved` or `unreviewed`, `scope` holds `tenant`, `role` and `step` as plain text (`run`, `actor`, `self` or a literal, never a reference) and narrows nothing while facts are tenant-wide, `budget` holds `max_tokens` (an integer of at least 1) and `max_age` (hours or days, such as `12h` or `30d`), and `on_unanswerable` is accepted and read by nothing. `context_budget` needs `total_tokens`, an integer of at least 1. A source that is not registered, or is retired, is `L2_UNKNOWN_CONTEXT_SOURCE`, whatever `tier` the entry declares.
+
 `budget` bounds one visit of an LLM node: `max_calls` is an integer from 1 to 10, and `max_cost_micros` is an integer from 0 in the micro-units of the alias price currency. `abstain_outcome` names one of the `outcomes` of an `llm.decide` node.
 
 An LLM node names its model with `profile: name@alias`, for example

@@ -26,4 +26,4 @@ Each test opens with `assert.equal(typeof <function under test>, "function")` pe
 
 ## 7. The format document
 
-- [ ] 7.1 Write `src/authoring/format/format-doc-context.test.ts` first (scenario `C-cdb006e4` row D1), then add the paragraph of design decision 8 to `docs/authoring/format.md`. Run `pnpm run test src/authoring/format/format-doc-context.test.ts` and, held, `pnpm run test src/authoring/format/doc-terms.test.ts` and `pnpm run test src/authoring/format/format-doc-bound.test.ts`.
+- [x] 7.1 Write `src/authoring/format/format-doc-context.test.ts` first (scenario `C-cdb006e4` row D1), then add the paragraph of design decision 8 to `docs/authoring/format.md`. Run `pnpm run test src/authoring/format/format-doc-context.test.ts` and, held, `pnpm run test src/authoring/format/doc-terms.test.ts` and `pnpm run test src/authoring/format/format-doc-bound.test.ts`.
