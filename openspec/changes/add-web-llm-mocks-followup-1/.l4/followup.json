@@ -1,0 +1,13 @@
+{
+  "schema": "l4/followup@1",
+  "parent": "openspec:add-web-llm-mocks",
+  "items": [
+    {
+      "id": "FB-001",
+      "sha256": "d69498d402200ec6154c7a4029063af35f00a2379df8d206fb53d1ae86f6b400"
+    }
+  ],
+  "chores": [],
+  "test_chores": [],
+  "refactors": []
+}
