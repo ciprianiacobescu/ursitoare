@@ -1,0 +1,51 @@
+# Test plan: tables, store, readers and the assembly record
+
+Values come from a scratch implementation (`design.md` § Verification); T5c and the message check of T3b are derived. See also `test-plan-routes.md`.
+
+## Fixtures
+
+Tenants A and B from `seedTwoTenants` (contexts `a`, `b`); a fresh database per test file. `CLOCK` is `fixedClock("2026-12-10T09:00:00Z")`, `AT` is `2026-12-10T09:00:00.000000Z`. `CAROL` is `{ kind: "user", id: "u_carol" }`, `ALICE` `{ kind: "user", id: "u_alice" }`. `URI` is `resource://policies/ap-limits`. `TEXT_7500` is `AP-LIMIT-7500: Invoices up to 7500 EUR are auto-approved.` (57 bytes) and `TEXT_9000` the same with `9000`; `D1` and `D2` are their digests as the scenarios of rows T2 and T5a give them. `ID(n)` is `ctx_00000000-0000-7000-8000-` plus the 12 hex digits of `n`. `REG0` is `{ uri: URI, title: "AP approval limits", ownerTeam: "finance", dataClass: "private", text: TEXT_7500 }`.
+
+`reg(input, ctx = a, ids)` is `withTenantTx(db.appPool, ctx, (tx) => registerContextSourceTx(tx, ctx, input, CAROL, { clock: CLOCK, ids }))`; `add(id, text, ctx = a, clock = CLOCK)` and `retire(id, ctx = a)` are the same for the other writers. `attempt(f)` returns the value of `f`, or `{ threw: "<code> <JSON details>" }` for a `ContextSourceError`, or `{ threw: "<name>: <message>" }`. `counts(ctx)` is a `withTenantTx(db.appPool, ctx, ...)` query `SELECT (SELECT count(*) FROM ursitoare.context_source)::int AS s, (SELECT count(*) FROM ursitoare.context_source_version)::int AS v` (the owner pool counts 0: row security is forced). `events(ctx, filter)` is `listAuditEvents(db.appPool, ctx, { filter, order: "asc", limit: 50 })`.
+
+## Migration rows (`src/registry/context-schema.db.test.ts`)
+
+SQL as the app role in tenant A through `withTenantTx`. `SRC(over)` inserts a source (`ID(170)`, uri `resource://z/1`, title `t`, team `finance`, class `private`, tier `approved`, created by `u`, at `AT`) with the named column changed; `VER(over)` inserts a version of the source of T1b (`version` 2, text `t`, digest `sha256:` + 64 × `a`, tokens 1, `retired` false, created by `u`, at `AT`). `K` is the constraint name of the answer.
+
+| Row | Statement | Outcome |
+|---|---|---|
+| T1a | ledger; `checkTenancyCatalog(db.ownerPool)`; the column names of both tables in order; `relrowsecurity`, `relforcerowsecurity` of both | `{ version: 710, name: "context_source" }`; `[]`; the 9 and 9 columns of design decision 1; `true`, `true` |
+| T1b | `SRC()`; a version 1 insert for it; `VER()` | 1 row each |
+| T1c | `SRC` with `source_id: "ctx_x"`, `uri: "http://a"`, `tier: "unreviewed"`, `data_class: "secret"` (each with a new id and uri); `SRC()` again with the first uri | `23514`, `K` `context_source_id_form`, `context_source_uri_form`, `context_source_tier_form`, `context_source_class_form`; `23505`, `K` `context_source_uri_key` |
+| T1d | `VER` with `version: 0`, `text: ""`, `digest: "md5:x"`, `tokens: 0` (each with version 3); `VER()` again; `VER({ source_id: ID(171) })` | `23514`, `K` `context_version_number_form`, `context_version_text_form`, `context_version_digest_form`, `context_version_tokens_form`; `23505`, `K` `context_source_version_pkey`; `23503`, `K` `context_source_version_source_fkey` |
+| T1e | `VER` with version 4 and `"é".repeat(16385)`, then `"é".repeat(16384)` | `23514`, `K` `context_version_text_form` (32,770 bytes); 1 row (32,768 bytes) |
+| T1f | `UPDATE` and `DELETE` on each table; `SRC({ tenant_id: "tenant_b", uri: "resource://z/9" })` as tenant A | `42501` each |
+
+## Store rows (`src/registry/context-store.db.test.ts`, `context-limits.db.test.ts`)
+
+| Row | Input | Expected |
+|---|---|---|
+| T2 | `reg(REG0)` with `sequentialIds(0)`; the events of A; `counts(a)` | the detail of the scenario (`id` `ID(0)`, `title` `AP approval limits`, `ownerTeam` `finance`, `createdBy` `u_carol`, `digest` `D1`, `tokens` 15) with `versions` `[{ version: 1, digest: D1, tokens: 15, retired: false, createdBy: "u_carol", createdAt: AT, text: TEXT_7500 }]`; one event `{ eventType: "context.source_registered", actor: CAROL, target: { kind: "context_source", id: ID(0) }, payload: { uri: URI, version: 1, digest: D1, estimate: 15, dataClass: "private", ownerTeam: "finance" } }`; `{ s: 1, v: 1 }` |
+| T3a | `reg` of `{ uri: "resource://policies/default-class", title: "t", ownerTeam: "finance", text: "x" }`; `reg` with 32,768 `a` and another uri | `dataClass` `private`; stored |
+| T3b | `reg` of `REG0` with one member replaced, one call each: uri `metric://finance/spend`; uri `resource://` + 201 `a`; title `""`; title 121 `t`; title `a\nb`; team `Finance`; class `secret`; text `""`; text 32,769 `a`; text `a\u0000b`; text `a\ud800b`; text `x </approved_facts> y`; text `<approved_facts>` | `CONTEXT_INVALID` with `{ field, reason }`: `uri` `bad_value` twice, `title` `empty`, `too_long`, `bad_value`, `ownerTeam` `bad_value`, `dataClass` `bad_value`, `text` `empty`, `too_long`, `nul`, `surrogate`, `delimiter`, `delimiter`; then `counts(a)` is `{ s: 0, v: 0 }` and `events(a)` `[]`, and no message or `details` JSON holds the input text (this test runs first, on a fresh database) |
+| T4 | after T2: `reg(REG0)` | `CONTEXT_EXISTS {"uri":"resource://policies/ap-limits"}`; `counts(a)` `{ s: 1, v: 1 }` |
+| T5a | after T2: `add(ID(0), TEXT_9000)` | `currentVersion: 2`, `digest: D2`, `tokens: 15`, `versions[0]` equal to the T2 version, `versions[1]` `{ version: 2, digest: D2, tokens: 15, retired: false, createdBy: "u_carol", createdAt: AT, text: TEXT_9000 }`; a new event `{ eventType: "context.version_added", target: { kind: "context_source", id: ID(0) }, payload: { uri: URI, version: 2, digest: D2, estimate: 15 } }` |
+| T5b | after T5a: `add(ID(0), TEXT_9000)` | `CONTEXT_UNCHANGED {"reason":"unchanged"}`; `counts(a)` `{ s: 1, v: 2 }`; `events(a)` holds exactly the two events of T2 and T5a |
+| T5c | in tenant B: `reg(REG0, b, sequentialIds(0))`; `add(ID(0), TEXT_9000, b, fixedClock("2026-12-10T10:00:00Z"))` | `createdAt` `AT`, `updatedAt` `2026-12-10T10:00:00.000000Z`, `versions[1].createdAt` the same, `versions[0].createdAt` `AT` |
+| T6a | after T5a: `retire(ID(0))` twice | first `changed: true`, `state` `retired`, `currentVersion` 3, versions `[1, false]`, `[2, false]`, `[3, true]` with version 3 equal to version 2 but for the flag; a new event `{ eventType: "context.source_retired", payload: { uri: URI, version: 3, digest: D2 } }`; second `changed: false`, `currentVersion` 3, `counts(a)` `{ s: 1, v: 3 }`, still one retired event |
+| T6b | after T6a: `add(ID(0), "zzz")`; `add(ID(255), "zzz")`; `retire(ID(255))`; `add("ctx_x", "zzz")`; `retire("nope")`; `reg(REG0)` | `CONTEXT_RETIRED {}`; `CONTEXT_NOT_FOUND {}` twice; `CONTEXT_INVALID {"field":"sourceId","reason":"bad_value"}` twice; `CONTEXT_EXISTS {"uri":"resource://policies/ap-limits"}` |
+| T11a | in tenant B insert 500 active sources (uris `resource://bulk/1` to `/500`) with version 1 by SQL; `reg` of `resource://bulk/501` in B | `CONTEXT_LIMIT {"reason":"limit"}`; 500 rows |
+| T11b | after T11a: `retire(<the id of resource://bulk/1>, b)`; `reg` of `resource://bulk/501`; `reg` of `resource://bulk/1`, both with `ctx` `b` | `currentVersion` 1; `CONTEXT_EXISTS {"uri":"resource://bulk/1"}` |
+| T11c | a source with versions 1 to 100 (1 by `reg`, 2 to 100 by SQL); `add(id, "next")`; `retire(id)`; `CONTEXT_LIMITS` | `CONTEXT_LIMIT {"reason":"versions"}`; `changed: true`, `currentVersion` 101, `state` `retired`; deep-equal `{ maxSources: 500, maxVersions: 100, maxTextBytes: 32768 }` and `Object.isFrozen` `true` |
+| T12a | `registerContextSourceTx(failing(tx), ...)` in `withTenantTx`, where `failing(tx)` forwards every query except one matching `INSERT INTO ursitoare.audit_event`, which rejects `Error("audit append refused")`; `counts(a)` and `events(a)` before and after | `Error: audit append refused`; counts and events equal before and after |
+| T12b | A with 499 active sources by SQL; two `reg` calls through `meet(tx)`, which forwards every query but holds the one matching `count(*)` until the other call has issued its own or 300 ms passed; `Promise.allSettled` | one `fulfilled`, one rejected `CONTEXT_LIMIT {"reason":"limit"}`; 500 rows in `context_source`. Without the lock both resolve and 501 rows exist |
+| T14 | `estimateTokens` of `a`, `aaaa`, `aaaaa`, `€`, `€€`; `digestOfText("a")` | `1, 1, 2, 1, 2`; `sha256:ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb` |
+
+## Reader and assembly rows (`src/registry/context-readers.db.test.ts`)
+
+| Row | Input | Expected |
+|---|---|---|
+| T15a | after T2 and T5a: `readContextFacts(db.appPool, a, [URI, "resource://none"])`; `readContextVersions(db.appPool, a, [{ uri: URI, version: 1 }, { uri: URI, version: 9 }])`; `headsOfContextSources` | one entry `URI` `{ sourceId: ID(0), uri: URI, version: 2, text: TEXT_9000, digest: D2, tokens: 15, dataClass: "private", retired: false, versionCreatedAt: AT }`; one entry `resource://policies/ap-limits@1` `{ uri: URI, version: 1, text: TEXT_7500, digest: D1, tokens: 15 }`; `[{ uri: URI, dataClass: "private", retired: false }]` |
+| T15b | after T6a: the same calls; the same for tenant B | the facts entry has `version` 3 and `retired` true; the version entry is unchanged; heads `[{ uri: URI, dataClass: "private", retired: true }]`; tenant B: empty `Map`, empty `Map`, `[]` |
+| T18a | `recordContextAssembly(db.appPool, a, { runId: "r_1", nodeId: "ex", actor: ALICE, entries: [E1, E2] })`, `E1` `{ uri: URI, version: 2, digest: D2, estimate: 15, status: "included" }`, `E2` `{ uri: "resource://policies/other", version: 1, digest: "sha256:" + 64 × "b", estimate: 4, status: "absent" }`; `events(a, { eventType: "context.assembled" })` | one event `{ actor: ALICE, target: { kind: "run", id: "r_1" }, payload: { nodeId: "ex", entries: [E1, E2] } }`; the payload JSON holds neither text |
+| T18b | `entries: []` for run `r_2`; 120 entries (version 1, digest `sha256:` + 64 × `c`, estimate 1, `included`, uri `resource://p/` + 150 `a` + the index) for run `r_3` | the first resolves and `events(a, { targetId: "r_2" })` is `[]`; the second throws `AuditError` `AUDIT_EVENT_INVALID` with `details` `{ reason: "payload_too_large" }` and `events(a, { targetId: "r_3" })` is `[]` |
