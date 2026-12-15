@@ -220,6 +220,13 @@ interface VersionRow {
   created_at: Date;
 }
 
+async function lockTenant(tx: TenantTx, ctx: TenantContext): Promise<void> {
+  await tx.query(
+    "SELECT pg_advisory_xact_lock(hashtextextended('ursitoare:context_source:' || $1::text, 0))",
+    [ctx.tenantId],
+  );
+}
+
 async function loadDetail(
   tx: TenantTx,
   ctx: TenantContext,
@@ -291,6 +298,7 @@ export async function registerContextSourceTx(
   const sourceId = ids.next("ctx");
   const digest = digestOfText(text);
   const tokens = estimateTokens(text);
+  await lockTenant(tx, ctx);
 
   const existing = await tx.query<{ source_id: string }>(
     `SELECT source_id FROM ursitoare.context_source WHERE tenant_id = $1 AND uri = $2`,
@@ -298,6 +306,24 @@ export async function registerContextSourceTx(
   );
   if (existing.rows[0] !== undefined) {
     throw new ContextSourceError("CONTEXT_EXISTS", "context source already exists", { uri });
+  }
+
+  const activeResult = await tx.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM (
+       SELECT DISTINCT ON (s.source_id) v.retired
+       FROM ursitoare.context_source s
+       JOIN ursitoare.context_source_version v
+         ON v.tenant_id = s.tenant_id AND v.source_id = s.source_id
+       WHERE s.tenant_id = $1
+       ORDER BY s.source_id, v.version DESC
+     ) heads WHERE heads.retired = false`,
+    [ctx.tenantId],
+  );
+  const active = activeResult.rows[0]?.n ?? 0;
+  if (active >= CONTEXT_LIMITS.maxSources) {
+    throw new ContextSourceError("CONTEXT_LIMIT", "context source limit reached", {
+      reason: "limit",
+    });
   }
 
   await tx.query(
@@ -341,6 +367,7 @@ export async function addContextVersionTx(
   const text = requireText(input.text);
   const clock = opts?.clock ?? systemClock;
   const now = clock.now();
+  await lockTenant(tx, ctx);
 
   const sourceResult = await tx.query<{ uri: string }>(
     `SELECT uri FROM ursitoare.context_source WHERE tenant_id = $1 AND source_id = $2`,
@@ -361,6 +388,11 @@ export async function addContextVersionTx(
   }
   if (head.retired) {
     throw new ContextSourceError("CONTEXT_RETIRED", "context source is retired");
+  }
+  if (head.version >= CONTEXT_LIMITS.maxVersions) {
+    throw new ContextSourceError("CONTEXT_LIMIT", "context source version limit reached", {
+      reason: "versions",
+    });
   }
   const digest = digestOfText(text);
   if (digest === head.digest) {
@@ -404,6 +436,7 @@ export async function retireContextSourceTx(
   const sourceId = requireSourceId(input.sourceId);
   const clock = opts?.clock ?? systemClock;
   const now = clock.now();
+  await lockTenant(tx, ctx);
 
   const sourceResult = await tx.query<{ uri: string }>(
     `SELECT uri FROM ursitoare.context_source WHERE tenant_id = $1 AND source_id = $2`,

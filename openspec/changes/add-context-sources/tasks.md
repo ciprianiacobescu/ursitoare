@@ -7,7 +7,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 ## 2. The writers
 
 - [x] 2.1 Write `src/registry/context-store.db.test.ts` first (scenarios `C-4ce9a2a4`, `C-c6115c61`, `C-0515bef5`, `C-5af0c1ef` and `C-bd0f0bd6`, rows T2 to T6b and T14), then implement `estimateTokens`, `digestOfText`, `registerContextSourceTx`, `addContextVersionTx` and `retireContextSourceTx` in `src/registry/context-store.ts` (design decisions 2 and 3; no limit and no lock yet). Run `pnpm run test src/registry/context-store.db.test.ts`.
-- [ ] 2.2 Write `src/registry/context-limits.db.test.ts` first (scenarios `C-aceafb3c` and `C-d855fdde`, rows T11a to T11c, T12a and T12b), then add the 500-source and 100-version limits and the per-tenant advisory lock to the three writers (design decision 2). Run `pnpm run test src/registry/context-limits.db.test.ts` and `pnpm run test src/registry/context-store.db.test.ts`.
+- [x] 2.2 Write `src/registry/context-limits.db.test.ts` first (scenarios `C-aceafb3c` and `C-d855fdde`, rows T11a to T11c, T12a and T12b), then add the 500-source and 100-version limits and the per-tenant advisory lock to the three writers (design decision 2). Run `pnpm run test src/registry/context-limits.db.test.ts` and `pnpm run test src/registry/context-store.db.test.ts`.
 
 ## 3. The readers and the assembly record
 
