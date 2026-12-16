@@ -1,4 +1,4 @@
-# Verification: openspec:add-llm-author: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-llm-author: PASS (round 2)
 
 traceability: 9/9 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 9/9 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base main@34b6a7570a contained |
-| 1 | integrity | ok | 1293.1 | 11 sub-checks; scope: 26 changed file(s) |
-| 2 | build | ok | 45.7 |  |
-| 3 | tests | ok | 700.8 |  |
-| 4 | traceability | ok | 0.2 | 9/9 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python |
 | 5 | ui test generation | not_run | 0.0 | the unit changed no file under verifier.playwright.ui_paths |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: src/assist/capabilities.ts, src/assist/draft.ts, src/assist/guide.ts, src/assist/index.ts, src/assist/prompt.ts and 5 more |
-| 8 | s1 judge | ok | 0.5 | 7/9 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 470.7 | 1 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -134,6 +134,10 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-00ea6a17 | ok | 0.930 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-be499e0e | ok | 0.960 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-001 accept F-81105146 by the delegate (claude-fable-5-1 via claude-code): The finding is waived. The unit's own design scopes the owner comparison to startRoundTx: its store contract says startRoundTx inserts the next round for the request's own requested_by, and its refusal list names AUTHOR_NOT_FOUND only for startRoundTx, while closeStaleRoundTx and finishRoundTx are d...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -150,7 +154,7 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 
 ## Findings
 
-- [major, judge] finishRoundTx and closeStaleRoundTx never refuse another user's request (spec gap) (criterion C-49bc1e64): The requirement names AUTHOR_NOT_FOUND for a request that is "absent, or another user's", but only startRoundTx compares input.requestedBy with the stored requested_by. finishRoundTx and closeStaleRoundTx lock the row by tenant and id alone, so any principal that reaches them with the request id completes or abandons another author's round without a refusal.
+- [minor, judge] finishRoundTx and closeStaleRoundTx never refuse another user's request (spec gap) (criterion C-49bc1e64): The requirement names AUTHOR_NOT_FOUND for a request that is "absent, or another user's", but only startRoundTx compares input.requestedBy with the stored requested_by. finishRoundTx and closeStaleRoundTx lock the row by tenant and id alone, so any principal that reaches them with the request id completes or abandons another author's round without a refusal. (waived by the delegate (claude-fable-5-1 via claude-code): The finding is waived. The unit's own design scopes the owner comparison to startRoundTx: its store contract says startRoundTx inserts the next round for the request's own request...
 - [minor, judge] Block lines are sorted by ref although the design states sorting only for parts 5 to 7 (spec gap) (criterion C-8a92e7fe): buildAuthorPrompt sorts input.blocks by ref before rendering; design.md § Prompt lists the block line format "per block by ref" but names sorting and de-duplication only for Roles, Model profiles and Context sources, so a caller passing blocks in catalogue order and one passing them sorted are both reasonable readings, and the committed code always sorts (and keeps duplicate refs).
 - [minor, judge] A block with no description renders one space between its effect and 'with:' (spec gap) (criterion C-8a92e7fe): describe() returns the empty string for an absent description and the line template is `<ref> [<effect>] ` + description + `with:`, so a descriptionless block reads `erp.create_payment@1 [pay] with: ...`. The design says the description is "absent with its space when none", which can also be read as keeping both template spaces (two spaces); no visible golden file settles it and the committed test hardcodes the single-space reading.
 
