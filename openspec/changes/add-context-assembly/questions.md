@@ -19,6 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 ## Q-001: src/runtimes/context/crash.test.ts:260 test C-280f29fc depends on state moved by the first test
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The defect is real: both tests share one cluster started at module level (crash.test.ts:109) and the same tenant; test 1 adds version 2 of URI_LIMITS (lines 220-228) and nothing resets the database, while readContextFacts (context-store.ts:614) returns the newest version, so test 2's re-run of the step after the kill would render version 2, contradicting its line 307 assertion and spec row A16 ("the heads unmoved", same system as A15). Run alone, test 2 has no facts and the child never reaches after:ex:context. But the clarifier suggestion cannot be accepted as written: distinct uris (ap-limits2) contradict CTX_TWO, whose entries are fixed to URI_LIMITS and URI_REGION (rig.ts:84-85) and design decision 9, and dropping addContextVersionTx from test 1 contradicts spec row A15, which requires version 2 while dead and no AP-LIMIT-9000 in the system text. The correct fix (register facts once before both tests and run the A16 test before the A15 one, or give A16 a dedicated cluster) is a cha … [cut at 1000 of 1084 characters]
 - **Blocking tasks:** 6.1
 - **Kind:** technical
 - **Asked:** 2026-12-16T03:29Z by claude-sonnet, run r-20261216T0057Z-c4de, task 6.1
