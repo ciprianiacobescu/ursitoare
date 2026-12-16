@@ -23,3 +23,4 @@
 {"at":"2026-12-15T23:52:11Z","run":"r-20261215T2352Z-708a","type":"unit.dispatched","unit":"openspec:add-context-validation"}
 {"at":"2026-12-16T00:45:48Z","head":"e2f6ba3470386c7ca5f5defa1571c89bad6f3b26","pr":287,"target_before":"cd3656f49eefd9824c7341a4676ebe13de915d07","type":"unit.merge_requested","unit":"openspec:add-context-validation"}
 {"at":"2026-12-16T00:45:53Z","ci":"not_run","head":"e2f6ba3470386c7ca5f5defa1571c89bad6f3b26","merge_commit":"6de0f2dbd42580a887e0759066d6ec09a1bcf9c7","method":"squash","pr":287,"raced":false,"type":"unit.merged","unit":"openspec:add-context-validation"}
+{"at":"2026-12-16T00:45:58Z","branch":"l4/openspec/add-context-validation","head":"e2f6ba3470386c7ca5f5defa1571c89bad6f3b26","type":"unit.branch_deleted","unit":"openspec:add-context-validation"}
