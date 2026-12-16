@@ -43,3 +43,4 @@
 {"at":"2026-12-16T12:28:18Z","branch":"l4/archive/openspec/add-context-assembly","head":"b82f1c979428271c18afc2f744ee65f8819534d4","type":"unit.branch_deleted","unit":"openspec:add-context-assembly"}
 {"at":"2026-12-16T12:28:20Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-policy-lint"}
 {"at":"2026-12-16T12:28:20Z","run":"r-20261216T1228Z-5673","type":"unit.dispatched","unit":"openspec:add-policy-lint"}
+{"at":"2026-12-16T14:07:25Z","head":"7f869c9c02bc5fe830afc8afc7c11f0c2b401719","pr":291,"target_before":"b82f1c979428271c18afc2f744ee65f8819534d4","type":"unit.merge_requested","unit":"openspec:add-policy-lint"}
