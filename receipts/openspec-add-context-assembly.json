@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-16T12:25:58Z",
+  "integrated_revision": "88ca1a3c0bfdc0ef647d513ef0b9a5c12658b65c",
+  "merge_commit": "88ca1a3c0bfdc0ef647d513ef0b9a5c12658b65c",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 289,
+  "receipt_id": "m10/openspec:add-context-assembly/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "bbc02bfd9443db0d17aafdac52ea4c2ee94ec2dd",
+  "spec_digest": "f1acabee8cba157e",
+  "target": "main",
+  "unit_id": "openspec:add-context-assembly"
+}
