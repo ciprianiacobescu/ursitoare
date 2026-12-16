@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-16T00:55:23Z",
+  "integrated_revision": "6de0f2dbd42580a887e0759066d6ec09a1bcf9c7",
+  "merge_commit": "6de0f2dbd42580a887e0759066d6ec09a1bcf9c7",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 287,
+  "receipt_id": "m10/openspec:add-context-validation/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "e2f6ba3470386c7ca5f5defa1571c89bad6f3b26",
+  "spec_digest": "763a79c274aaf654",
+  "target": "main",
+  "unit_id": "openspec:add-context-validation"
+}
