@@ -16,4 +16,5 @@ export { createCodeRunner } from "./invoke/code.ts";
 export type { LlmPortDeps } from "./llm/port.ts";
 export { createLlmPort } from "./llm/port.ts";
 export type { ContextPortDeps } from "./context/assemble.ts";
+export { createContextPort } from "./context/assemble.ts";
 export { createPinsFor } from "./llm/pins.ts";

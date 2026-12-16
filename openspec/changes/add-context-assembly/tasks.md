@@ -6,7 +6,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 2. The port: facts, decisions, event
 
-- [ ] 2.1 Write `src/runtimes/context/assemble.db.test.ts` first (five tests: `C-3aab6856` row A2, `C-a0413048` row A4, `C-0aa0cbfb` row A5, `C-3336389c` row A6, `C-05db87b6` rows A7 and A8) over the scaffolded rig; then fill `startContextRig` and the constants and flows of `test/support/context-assembly/rig.ts` (`test-plan.md` § Fixtures), and in `src/runtimes/context/assemble.ts` `readContextRequest` and `createContextPort` (`assemble` steps 1 to 4 and 8 and `render`; design decisions 2 to 4), and add the value export line of `createContextPort` to `src/runtimes/index.ts`. Run `pnpm run test src/runtimes/context/assemble.db.test.ts`, then `pnpm run test src/runtimes/context/render.test.ts`.
+- [x] 2.1 Write `src/runtimes/context/assemble.db.test.ts` first (five tests: `C-3aab6856` row A2, `C-a0413048` row A4, `C-0aa0cbfb` row A5, `C-3336389c` row A6, `C-05db87b6` rows A7 and A8) over the scaffolded rig; then fill `startContextRig` and the constants and flows of `test/support/context-assembly/rig.ts` (`test-plan.md` § Fixtures), and in `src/runtimes/context/assemble.ts` `readContextRequest` and `createContextPort` (`assemble` steps 1 to 4 and 8 and `render`; design decisions 2 to 4), and add the value export line of `createContextPort` to `src/runtimes/index.ts`. Run `pnpm run test src/runtimes/context/assemble.db.test.ts`, then `pnpm run test src/runtimes/context/render.test.ts`.
 
 ## 3. Age and budgets
 
