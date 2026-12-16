@@ -18,7 +18,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 5. Wiring and the run
 
-- [ ] 5.1 Write `src/interpreter/context-run.test.ts` (`C-5ce05261`, row A13), `src/main.context.test.ts` (`C-5ce05261`, row A14) and `src/runtimes/context/stub-run.db.test.ts` (`C-b50a6dec`, one test: row A17, then row A18) first; then make the named edit of the `NodeServices` literal in `src/interpreter/visit.ts` and of the interpreter-deps block in `src/main.ts` (design decision 7). Run the three files, then as held checks `pnpm run test src/main.runs.test.ts`, `pnpm run test src/main.dryruns.test.ts`, `pnpm run test src/main.mockruns.test.ts`, `pnpm run test src/interpreter/execute.test.ts`, `pnpm run test src/interpreter/execute-failures.test.ts` and `pnpm run test test/arch`.
+- [x] 5.1 Write `src/interpreter/context-run.test.ts` (`C-5ce05261`, row A13), `src/main.context.test.ts` (`C-5ce05261`, row A14) and `src/runtimes/context/stub-run.db.test.ts` (`C-b50a6dec`, one test: row A17, then row A18) first; then make the named edit of the `NodeServices` literal in `src/interpreter/visit.ts` and of the interpreter-deps block in `src/main.ts` (design decision 7). Run the three files, then as held checks `pnpm run test src/main.runs.test.ts`, `pnpm run test src/main.dryruns.test.ts`, `pnpm run test src/main.mockruns.test.ts`, `pnpm run test src/interpreter/execute.test.ts`, `pnpm run test src/interpreter/execute-failures.test.ts` and `pnpm run test test/arch`.
 
 ## 6. The crash proof
 

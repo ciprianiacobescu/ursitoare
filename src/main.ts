@@ -77,6 +77,7 @@ import { createPolicyRuntime } from "./grants/index.ts";
 import type { PolicyRuntime } from "./grants/index.ts";
 import {
   createCodeRunner,
+  createContextPort,
   createInvokePath,
   createLlmPort,
   createPinsFor,
@@ -517,6 +518,16 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
         effects: createEffectIntents(database.appPool),
         clock: systemClock,
         ids: systemIds,
+        ...(runtime === null
+          ? {}
+          : {
+              context: createContextPort({
+                pool: database.appPool,
+                policy: runtime.engine,
+                principals: createPrincipalLoader(database.appPool),
+                clock: systemClock,
+              }),
+            }),
       };
       if (pinsFor !== undefined) {
         base.pinsFor = pinsFor;
