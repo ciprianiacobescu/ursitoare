@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | none | verdict | Finding F-81105146: finishRoundTx and closeStaleRoundTx never refuse another user's request |
+| Q-001 | answered | none | verdict | Finding F-81105146: finishRoundTx and closeStaleRoundTx never refuse another user's request |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: Finding F-81105146: finishRoundTx and closeStaleRoundTx never refuse another user's request
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -40,3 +41,4 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The finding is waived. The unit's own design scopes the owner comparison to startRoundTx: its store contract says startRoundTx inserts the next round for the request's own requested_by, and its refusal list names AUTHOR_NOT_FOUND only for startRoundTx, while closeStaleRoundTx and finishRoundTx are described as the replay path and the finish of a running round. The given interface, which add-author-rounds takes, passes closeStaleRoundTx only a request id and a round number, so that function has no caller identity to compare and a store-level refusal there would change the frozen contract. finishRoundTx receives the actor for the audit event only. The consuming routes run every check as the human (author_flow, then edit_flow) and answer another user's request id with 404 through the order of startRoundTx, which is where the committed code compares requestedBy. The spec's parenthesis "absent, or another user's" describes the code's causes in general and no scenario of this unit pins a finish or stale close by another user, so the committed behaviour matches the design as written.
