@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-feb24a8f unasserted: alice's author call and her `invokeLlmRequest` for node `extract` (`llm.extract`) are checked |
-| Q-002 | open | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs |
+| Q-002 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs |
 <!-- l4:index:end -->
 
 ---
@@ -42,7 +42,8 @@ The clause is asserted, not left unasserted: the rig needs no policy engine for 
 
 ## Q-002: Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1
 - **Kind:** ambiguous
 - **Asked:** 2026-12-16T16:34Z by claude-sonnet, run r-20261216T1619Z-ad42, task 1.1
@@ -59,3 +60,4 @@ The step was not kept. Answer with what the clause means for this task: the valu
 
 ### Answer
 <!-- write below this line -->
+The clause names a behaviour of the code, and its deep-equality half stays unasserted in the test of task 1.1; the judge checks it against the code. The behaviour is design decision 6: the lint inputs in src/api/author-lint.ts fill invokable by giving policy.check, for every llm node that resolves to an alias, the request returned by invokeLlmRequest imported from src/llm/index.ts, never a hand-built PolicyRequest. The inputs are ctx the tenant context, principal the human's own PrincipalEntity, flow the target flow's id and ownerTeam, nodeId the node's id (a for node a), nodeKind the node's kind (llm.extract), providerId, region and modelAlias from the pinned profile that resolveProfile returned for the node's effective profile ref, modelProfile the effective profile ref's key, taint an empty array and egress null; the returned object is passed to policy.check unchanged. Because invokeLlmRequest omits the egress member when it is null and the run's call path in prepareCall builds its request with the same function, the lint's request for a and invokeLlmRequest called with those same inputs are deep-equal, and they differ from the run's own request only in egress. The test cannot observe the request itself: the engine's check records no decision row, the AuthorRig interface exposes no engine or request hook, and a red test may import only names of the unit's Interfaces, which do not include a builder in author-lint.ts. So the test asserts the observable consequence of the clause, as it already does: under the deployed forbid on invoke_llm where context.region equals eu, lint holds LINT_LLM_DENIED at /nodes/a and /nodes/b with the message of the scenario and the round is errors, which holds only when the lint's request carries the pin's region in its context as a run's request does. No production change beyond decision 6 follows, and the red step records the deep-equality as unasserted with this reason.
