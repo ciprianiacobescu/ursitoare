@@ -61,3 +61,5 @@
 {"at":"2026-12-16T16:17:21Z","revision":"7e8ec6cb19c67b642a124eac62876724bbbe7e67","type":"unit.integrated","unit":"openspec:add-llm-author"}
 {"at":"2026-12-16T16:17:21Z","attempt":1,"cost_usd":4.549457,"runs":2,"type":"plan.charged","unit":"openspec:add-llm-author"}
 {"at":"2026-12-16T16:19:20Z","branch":"l4/archive/openspec/add-llm-author","head":"1e3efe058ea524f15f343e2c376a591881c0910d","type":"unit.branch_deleted","unit":"openspec:add-llm-author"}
+{"at":"2026-12-16T16:19:22Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-author-rounds"}
+{"at":"2026-12-16T16:19:22Z","run":"r-20261216T1619Z-ad42","type":"unit.dispatched","unit":"openspec:add-author-rounds"}
