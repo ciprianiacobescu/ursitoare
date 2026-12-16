@@ -1,7 +1,13 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import type { Env } from "./config.ts";
+import { ConfigError } from "./errors.ts";
 
-export function loadAuthorConfig(_env: Env): { modelAlias: string } | undefined {
-  throw new Error("not implemented");
+const NAME = "URSITOARE_AUTHOR_MODEL_ALIAS";
+
+export function loadAuthorConfig(env: Env): { modelAlias: string } | undefined {
+  const value = env[NAME];
+  if (value === undefined || value.length === 0) return undefined;
+  if (!/^[a-z][a-z0-9_-]{0,63}$/.test(value)) {
+    throw new ConfigError("CONFIG_INVALID", NAME, "must match ^[a-z][a-z0-9_-]{0,63}$");
+  }
+  return { modelAlias: value };
 }

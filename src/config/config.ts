@@ -11,6 +11,7 @@ import type { EgressConfig } from "./egress.ts";
 import { loadEgressConfig } from "./egress.ts";
 import type { AuditSinkConfig } from "./audit-sink.ts";
 import { loadAuditSinkConfig } from "./audit-sink.ts";
+import { loadAuthorConfig } from "./author.ts";
 
 export type Role = "all" | "api" | "worker" | "sandbox";
 
@@ -35,6 +36,7 @@ export interface AppConfig {
   readonly egress?: EgressConfig;
   readonly auditSink?: AuditSinkConfig;
   readonly internalPort?: number;
+  readonly author?: { readonly modelAlias: string };
 }
 
 const ROLES: readonly Role[] = ["all", "api", "worker", "sandbox"];
@@ -234,6 +236,7 @@ export function loadConfig(env: Env, readSecret: SecretReader = defaultReadSecre
   const egress = loadEgressConfig(env, readSecret);
   const auditSink = loadAuditSinkConfig(env, { database });
   const internalPort = parseInternalPort(env, port);
+  const author = loadAuthorConfig(env);
   const config: AppConfig = {
     role,
     host,
@@ -248,5 +251,6 @@ export function loadConfig(env: Env, readSecret: SecretReader = defaultReadSecre
   };
   const withOidc = oidc === undefined ? config : { ...config, oidc };
   const withEgress = egress === undefined ? withOidc : { ...withOidc, egress };
-  return auditSink === undefined ? withEgress : { ...withEgress, auditSink };
+  const withAudit = auditSink === undefined ? withEgress : { ...withEgress, auditSink };
+  return author === undefined ? withAudit : { ...withAudit, author };
 }
