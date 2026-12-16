@@ -27,6 +27,28 @@ function failure(node: string | null, details: Record<string, string>): Interpre
   return new InterpreterError("INTERPRETER_LLM_FAILED", "context assembly failed", node, details);
 }
 
+const CONTEXT_URI_PATTERN = /^resource:\/\/[A-Za-z0-9._~/-]{1,200}$/;
+const MAX_AGE_PATTERN = /^[1-9][0-9]{0,4}[hd]$/;
+
+function validShape(entries: readonly ContextEntry[], totalTokens: number | null): boolean {
+  if (totalTokens !== null && (!Number.isInteger(totalTokens) || totalTokens < 1)) {
+    return false;
+  }
+  for (const entry of entries) {
+    if (!CONTEXT_URI_PATTERN.test(entry.source)) return false;
+    const budget = entry.budget;
+    if (budget === undefined) continue;
+    if (budget.max_age !== undefined && parseMaxAge(budget.max_age) === null) return false;
+    if (
+      budget.max_tokens !== undefined &&
+      (!Number.isInteger(budget.max_tokens) || budget.max_tokens < 1)
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
 function distinctEntries(entries: readonly ContextEntry[]): ContextEntry[] {
   const seen = new Set<string>();
   const distinct: ContextEntry[] = [];
@@ -47,6 +69,9 @@ export function createContextPort(deps: ContextPortDeps): ContextPort {
   return {
     async assemble(req: ContextRequest): Promise<ContextProvenance[]> {
       const entries = distinctEntries(req.entries);
+      if (!validShape(entries, req.totalTokens)) {
+        throw failure(req.nodeId, { reason: "context_invalid" });
+      }
       if (entries.length === 0) return [];
 
       let principal: PrincipalEntity | null;
@@ -82,6 +107,7 @@ export function createContextPort(deps: ContextPortDeps): ContextPort {
         heads.set(entry.source, fact);
       }
 
+      const nowMs = deps.clock.now().getTime();
       const provenance: ContextProvenance[] = [];
       for (const entry of entries) {
         const fact = heads.get(entry.source) as ContextFact;
@@ -120,15 +146,49 @@ export function createContextPort(deps: ContextPortDeps): ContextPort {
           throw failure(req.nodeId, { reason: "context_unavailable", cause: "policy_error" });
         }
 
-        const status: ContextProvenance["status"] =
-          decision.decision === "deny" ? "absent" : "included";
+        if (decision.decision === "deny") {
+          provenance.push({
+            uri: entry.source,
+            version: fact.version,
+            digest: fact.digest,
+            estimate: fact.tokens,
+            status: "absent",
+          });
+          continue;
+        }
+
+        const maxAgeText = entry.budget?.max_age;
+        if (maxAgeText !== undefined) {
+          const maxAge = parseMaxAge(maxAgeText);
+          if (maxAge !== null && nowMs - Date.parse(fact.versionCreatedAt) > maxAge) {
+            throw failure(req.nodeId, {
+              reason: "context_stale",
+              source: entry.source,
+            });
+          }
+        }
+        const maxTokens = entry.budget?.max_tokens;
+        if (maxTokens !== undefined && fact.tokens > maxTokens) {
+          throw failure(req.nodeId, {
+            reason: "context_fact_over_budget",
+            source: entry.source,
+          });
+        }
+
         provenance.push({
           uri: entry.source,
           version: fact.version,
           digest: fact.digest,
           estimate: fact.tokens,
-          status,
+          status: "included",
         });
+      }
+
+      const includedTokens = provenance
+        .filter((entry) => entry.status === "included")
+        .reduce((total, entry) => total + entry.estimate, 0);
+      if (req.totalTokens !== null && includedTokens > req.totalTokens) {
+        throw failure(req.nodeId, { reason: "context_over_budget" });
       }
 
       try {
@@ -192,8 +252,11 @@ export function renderContextBlock(
   return `<approved_facts>\n${CONTEXT_BLOCK_NOTE}\n${rendered}\n</approved_facts>`;
 }
 
-export function parseMaxAge(_text: string): number | null {
-  throw new Error("not implemented");
+export function parseMaxAge(text: string): number | null {
+  if (!MAX_AGE_PATTERN.test(text)) return null;
+  const amount = Number(text.slice(0, -1));
+  const unit = text.slice(-1);
+  return amount * (unit === "h" ? 3_600_000 : 86_400_000);
 }
 
 export function readContextRequest(input: {

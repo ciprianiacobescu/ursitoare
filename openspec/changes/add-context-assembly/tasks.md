@@ -10,7 +10,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 3. Age and budgets
 
-- [ ] 3.1 Write `src/runtimes/context/assemble-budgets.db.test.ts` first (two tests: `C-3dd7f2ec` row A9, `C-0856e974` rows A10 and A11); then add `parseMaxAge` and steps 0 and 5 to 7 of `assemble` (design decision 2). Run `pnpm run test src/runtimes/context/assemble-budgets.db.test.ts`, then `pnpm run test src/runtimes/context/assemble.db.test.ts`.
+- [x] 3.1 Write `src/runtimes/context/assemble-budgets.db.test.ts` first (two tests: `C-3dd7f2ec` row A9, `C-0856e974` rows A10 and A11); then add `parseMaxAge` and steps 0 and 5 to 7 of `assemble` (design decision 2). Run `pnpm run test src/runtimes/context/assemble-budgets.db.test.ts`, then `pnpm run test src/runtimes/context/assemble.db.test.ts`.
 
 ## 4. The runtime hook
 
