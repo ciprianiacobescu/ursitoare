@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-feb24a8f unasserted: alice's author call and her `invokeLlmRequest` for node `extract` (`llm.extract`) are checked |
+| Q-001 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-feb24a8f unasserted: alice's author call and her `invokeLlmRequest` for node `extract` (`llm.extract`) are checked |
 | Q-002 | open | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs |
 <!-- l4:index:end -->
 
@@ -19,7 +19,8 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Task 1.1 (red) left a clause of C-feb24a8f unasserted: alice's author call and her `invokeLlmRequest` for node `extract` (`llm.extract`) are checked
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1
 - **Kind:** ambiguous
 - **Asked:** 2026-12-16T16:34Z by claude-sonnet, run r-20261216T1619Z-ad42, task 1.1
@@ -36,6 +37,7 @@ The step was not kept. Answer with what the clause means for this task: the valu
 
 ### Answer
 <!-- write below this line -->
+The clause is asserted, not left unasserted: the rig needs no policy engine for it, because a test can build its own policy runtime over the rig's database and ask it the llm node's decision. Row R7 of the unit's test plan says exactly that: the author call and policy.check(invokeLlmRequest(...)) for node extract, then revoke and rig.deploy(), expected allow, allow, then deny, deny. The test calls createPolicyRuntime from src/grants/policy-runtime.ts with pool rig.db.appPool, srcDir defaultSrcDir(), a clock, sequentialIds, a silent logger and extraSources aliasGrantSources(); that runtime reads the tenant's current deployed policy set from the policy_set table (readCurrentSet), so it sees what the rig deployed. Because the runtime caches the tenant entry, the test calls rt.reload(rig.a.tenantId) after each rig.deploy() (or builds a fresh runtime) before checking again. The request is invokeLlmRequest({ ctx: rig.a, principal: alice's PrincipalEntity ({ tenantId, userId: rig.users.alice, kind: "human", roles: ["author"], teams: ["finance"] }), flow: { id: "ap-limit-check", ownerTeam: "finance" }, nodeId: "extract", nodeKind: "llm.extract", providerId: "claude", region: "eu", modelAlias: "haiku-fast", modelProfile: null, taint: [], egress: null }), the same shape the alias-grant policy test in src/llm and the model-grant routes test in src/api already use. With the default grant deployed, the test asserts that the author call's invoke_llm decision row and this check both say allow with reasons equal to the alias grant's id (read from the alias grant table or from the author call's decision row); after the grant is revoked and rig.deploy() runs again, a new author post's decision and the reloaded check both say deny with reasons []. No production change follows from this clause: the behaviour it pins is that the author call's invoke_llm check goes through the call path's policy check, so the same deployed alias grant decides it and an llm node alike.
 ---
 
 ## Q-002: Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs
