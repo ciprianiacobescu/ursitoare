@@ -56,3 +56,4 @@
 {"at":"2026-12-16T15:58:35Z","run":"r-20261216T1558Z-fa8b","type":"unit.dispatched","unit":"openspec:add-llm-author"}
 {"at":"2026-12-16T16:09:22Z","head":"d183063294c3e3cafe6b115ba508d0a4c5c60a93","pr":293,"target_before":"34b6a7570a3cfd7e7993b70d6d15617bbe6a1b86","type":"unit.merge_requested","unit":"openspec:add-llm-author"}
 {"at":"2026-12-16T16:09:27Z","ci":"not_run","head":"d183063294c3e3cafe6b115ba508d0a4c5c60a93","merge_commit":"7e8ec6cb19c67b642a124eac62876724bbbe7e67","method":"squash","pr":293,"raced":false,"type":"unit.merged","unit":"openspec:add-llm-author"}
+{"at":"2026-12-16T16:09:33Z","branch":"l4/openspec/add-llm-author","head":"d183063294c3e3cafe6b115ba508d0a4c5c60a93","type":"unit.branch_deleted","unit":"openspec:add-llm-author"}
