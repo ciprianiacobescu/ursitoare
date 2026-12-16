@@ -13,6 +13,9 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-feb24a8f unasserted: alice's author call and her `invokeLlmRequest` for node `extract` (`llm.extract`) are checked |
 | Q-002 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs |
+| Q-003 | open | 1.1 | technical | src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged |
+| Q-004 | open | 1.1 | technical | src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]` |
+| Q-005 | open | 1.1 | technical | src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call |
 <!-- l4:index:end -->
 
 ---
@@ -61,3 +64,73 @@ The step was not kept. Answer with what the clause means for this task: the valu
 ### Answer
 <!-- write below this line -->
 The clause names a behaviour of the code, and its deep-equality half stays unasserted in the test of task 1.1; the judge checks it against the code. The behaviour is design decision 6: the lint inputs in src/api/author-lint.ts fill invokable by giving policy.check, for every llm node that resolves to an alias, the request returned by invokeLlmRequest imported from src/llm/index.ts, never a hand-built PolicyRequest. The inputs are ctx the tenant context, principal the human's own PrincipalEntity, flow the target flow's id and ownerTeam, nodeId the node's id (a for node a), nodeKind the node's kind (llm.extract), providerId, region and modelAlias from the pinned profile that resolveProfile returned for the node's effective profile ref, modelProfile the effective profile ref's key, taint an empty array and egress null; the returned object is passed to policy.check unchanged. Because invokeLlmRequest omits the egress member when it is null and the run's call path in prepareCall builds its request with the same function, the lint's request for a and invokeLlmRequest called with those same inputs are deep-equal, and they differ from the run's own request only in egress. The test cannot observe the request itself: the engine's check records no decision row, the AuthorRig interface exposes no engine or request hook, and a red test may import only names of the unit's Interfaces, which do not include a builder in author-lint.ts. So the test asserts the observable consequence of the clause, as it already does: under the deployed forbid on invoke_llm where context.region equals eu, lint holds LINT_LLM_DENIED at /nodes/a and /nodes/b with the message of the scenario and the round is errors, which holds only when the lint's request carries the pin's region in its context as a run's request does. No production change beyond decision 6 follows, and the red step records the deep-equality as unasserted with this reason.
+
+---
+
+## Q-003: src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged
+
+- **Status:** open
+- **Blocking tasks:** 1.1
+- **Kind:** technical
+- **Asked:** 2026-12-16T17:32Z by claude-sonnet, run r-20261216T1640Z-8187, task 1.1
+
+### Context
+Test C-14c35e57 sends a reply equal to the human version (HUMAN). Round 1 has no validator error and no lint finding, so it is `clean`, the request is `converged`, and `draft.state` is `validated` (line 380 passes). Line 394 then posts `next(rig, "alice", r1.requestId, "k2")` and expects 201. The spec says a post to a `converged` request is 422 `request_ended` (R4, test C-37050fe0, which passes). The two tests contradict each other.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/api/author-routes.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-author-rounds`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/api/author-routes.db.test.ts`: line 394, replace `view(await next(rig, "alice", r1.requestId, "k2"))` with `view(await first(rig, "alice", D1, "k2"))`, so the published-version case runs on a new request
+2. Edit `src/api/author-routes.db.test.ts`: make the first reply an erroring draft so round 1 stays open, then keep the `next` call
+
+### Clarifier suggestion
+Edit `src/api/author-routes.db.test.ts`: line 394, replace `view(await next(rig, "alice", r1.requestId, "k2"))` with `view(await first(rig, "alice", D1, "k2"))`, so the published-version case runs on a new request
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-004: src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]`
+
+- **Status:** open
+- **Blocking tasks:** 1.1
+- **Kind:** technical
+- **Asked:** 2026-12-16T17:32Z by claude-sonnet, run r-20261216T1640Z-8187, task 1.1
+
+### Context
+Test C-feb24a8f deploys `forbid (principal, action == Action::"invoke_llm", resource);` and then asserts `["deny", []]` for the author call's decision row and for the node check. Cedar's `diagnostics.reason` lists the forbid policy that denied (`src/pdp/check.ts:49`). A tenant policy also needs an `@id` (`src/pdp/load.ts:164`), so the actual reasons are `["rig-policy-1"]`. Reasons `[]` only occur when no permit matches and no forbid fires, as in R7's revoke-and-redeploy. The test never revokes the alias grant.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/api/author-routes.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-author-rounds`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/api/author-routes.db.test.ts`: lines 484-485, assert only the decision, `assert.equal((await authorDecision())[0], "deny")` and `assert.equal((await nodeCheck())[0], "deny")`
+2. Edit `src/api/author-routes.db.test.ts`: assert the forbid's id in both reasons, `["deny", ["rig-policy-1"]]`
+
+### Clarifier suggestion
+Edit `src/api/author-routes.db.test.ts`: lines 484-485, assert only the decision, `assert.equal((await authorDecision())[0], "deny")` and `assert.equal((await nodeCheck())[0], "deny")`
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-005: src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call
+
+- **Status:** open
+- **Blocking tasks:** 1.1
+- **Kind:** technical
+- **Asked:** 2026-12-16T17:32Z by claude-sonnet, run r-20261216T1640Z-8187, task 1.1
+
+### Context
+Test C-eeff9479 deploys `forbid (principal, action == Action::"invoke_llm", resource) when { context.region == "eu" };` and expects round 1 to run the model call and report `LINT_LLM_DENIED` at /nodes/a and /nodes/b. The author alias `haiku-fast` and the nodes' profile `default@production` resolve to the same provider, and that provider is in region eu. The author call is an `invoke_llm` check through `prepareCall` and carries the same `region`, so the forbid denies the call itself. The round ends `denied` with no draft and no lint, and the test sees `[]`. Nothing in the spec makes the author call's region differ from the nodes'.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/api/author-routes.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-author-rounds`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/api/author-routes.db.test.ts`: line 659, narrow the forbid to node requests: `when { context.region == "eu" && context.args has "model_profile" }`. The author call has `modelProfile` null, so it carries no `model_profile` and is allowed
+2. Edit `src/api/author-routes.db.test.ts`: the rig registers the provider in a second region for the author alias, which is only possible if the author alias is not `haiku-fast`
+
+### Clarifier suggestion
+Edit `src/api/author-routes.db.test.ts`: line 659, narrow the forbid to node requests: `when { context.region == "eu" && context.args has "model_profile" }`. The author call has `modelProfile` null, so it carries no `model_profile` and is allowed
+
+### Answer
+<!-- write below this line -->
