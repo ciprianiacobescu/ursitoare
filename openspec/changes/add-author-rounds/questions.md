@@ -94,6 +94,7 @@ Edit `src/api/author-routes.db.test.ts`: line 394, replace `view(await next(rig,
 ## Q-004: src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]`
 
 - **Status:** open
+- **Escalated by:** the delegate: delegate answer limit of task 1.1 reached (3)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-12-16T17:32Z by claude-sonnet, run r-20261216T1640Z-8187, task 1.1
