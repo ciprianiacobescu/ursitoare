@@ -9,6 +9,7 @@ export type { EgressConfig } from "./egress.ts";
 export { loadEgressConfig } from "./egress.ts";
 export type { AuditSinkConfig } from "./audit-sink.ts";
 export { loadAuditSinkConfig } from "./audit-sink.ts";
+export { loadAuthorConfig } from "./author.ts";
 export type { SecretReader } from "./secret.ts";
 export { Secret, readSecretValue } from "./secret.ts";
 export { loadAdminDatabase } from "./admin.ts";

@@ -1,0 +1,284 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "<request>\\n<description>\\n</request>",
+      "\\n<current_flow>\\n<base>\\n</current_flow>",
+      "src/assist/policy/author.cedar",
+      "src/registry/policy",
+      "src/assist/guide.ts",
+      "docs/authoring/format.md",
+      "src/assist",
+      "test/support/stack/reset-template.test.ts",
+      "src/pdp/platform.test.ts",
+      "src/pdp/actions.test.ts",
+      "test/deploy/docs-operations.test.ts",
+      "src/api/me.test.ts",
+      "test/arch",
+      "web",
+      "test/arch/modules.ts",
+      "docs/operations.md",
+      "src/registry/index.ts",
+      "src/assist/index.ts",
+      "src/assist/prompt.test.ts",
+      "src/assist/draft.test.ts",
+      "src/assist/capabilities.test.ts",
+      "src/assist/guide.test.ts",
+      "src/assist/constants.ts",
+      "src/registry/author-store.db.test.ts",
+      "test/support/stack/reset-main.test.ts",
+      "test/support/stack/reset-recovery.test.ts",
+      "src/db/migrations/0720_llm_author.sql",
+      "src/registry/author-store.ts",
+      "src/assist/policy.test.ts",
+      "src/config/author.test.ts",
+      "test/deploy/docs-author-alias.test.ts",
+      "src/config/author.ts",
+      "src/config/index.ts",
+      "**/*",
+      "**/AppConfig.author?",
+      "**/index.ts",
+      "**/[\"assist-author-flow-author\"]",
+      "**/[]",
+      "**/[",
+      "**/prompt.ts",
+      "**/draft.ts",
+      "**/capabilities.ts",
+      "module <request>\\n<description>\\n<",
+      "module \\n<current_flow>\\n<base>\\n<",
+      "module api",
+      "module assist",
+      "module config",
+      "module db",
+      "module docs",
+      "module pdp",
+      "module registry",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/operations.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-author/.l4/ledger/r-20261216T1417Z-fa95.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-llm-author/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/assist/capabilities.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/capabilities.ts",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/assist/draft.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/draft.ts",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/assist/guide.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/guide.ts",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/assist/index.ts",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/assist/policy.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/policy/author.cedar",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/assist/prompt.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/prompt.ts",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/config/author.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/config/author.ts",
+        "module": "config",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/config/config.ts",
+        "module": "config",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/config/index.ts",
+        "module": "config",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/db/migrations/0720_llm_author.sql",
+        "module": "db",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/author-store.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/author-store.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/index.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/deploy/docs-author-alias.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/reset-main.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-recovery.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/stack/reset-template.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/assist/capabilities.ts, src/assist/draft.ts, src/assist/guide.ts, src/assist/index.ts, src/assist/prompt.ts and 5 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/assist/capabilities.ts",
+      "src/assist/draft.ts",
+      "src/assist/guide.ts",
+      "src/assist/index.ts",
+      "src/assist/prompt.ts",
+      "src/config/author.ts",
+      "src/config/config.ts",
+      "src/config/index.ts",
+      "src/registry/author-store.ts",
+      "src/registry/index.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": false,
+    "summary": {
+      "total": 4488,
+      "passed": 4487,
+      "failed": 1,
+      "errored": 0,
+      "skipped": 0,
+      "new": 28,
+      "new_passed": 28,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

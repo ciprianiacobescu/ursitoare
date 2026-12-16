@@ -175,7 +175,7 @@ test("C-654b40e1 prepareTemplate create repeat behind and refusals", async (t) =
   );
   const files = await readMigrationFiles(DEFAULT_MIGRATIONS_DIR);
   const N = files.length;
-  assert.equal(N, 30, "the default migrations directory holds 30 files");
+  assert.equal(N, 31, "the default migrations directory holds 31 files");
 
   const cluster = await startCluster();
   t.after(async () => {

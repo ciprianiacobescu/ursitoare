@@ -33,6 +33,8 @@ docker compose -f deploy/compose.yaml up -d --build --wait
 
 The owner job re-applies the schema and the role passwords on every start; existing data is preserved. A second `up` reports each step as `present`, `0 applied`, `unchanged` or `exists`.
 
+To name the model alias the LLM author uses, set `URSITOARE_AUTHOR_MODEL_ALIAS` (lowercase letters, digits, `_` and `-`, at most 64 characters); when it is unset the alias is `author`.
+
 ## Change a live realm
 
 Keycloak imports the realm file only when realm `ursitoare` does not exist. To change a live realm, edit it through the Keycloak admin console, not the import file. The owner job re-applies role passwords.
