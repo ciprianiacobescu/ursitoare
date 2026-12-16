@@ -22,4 +22,4 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 6. The crash proof
 
-- [ ] 6.1 Write `src/runtimes/context/crash.test.ts` first (two tests: `C-0b195e80` row A15, `C-280f29fc` row A16); then fill `start` in `test/support/crash/context-scenario.ts` (design decision 9); no production code is new. Run `pnpm run test src/runtimes/context/crash.test.ts`, then `pnpm run test src/runtimes` and `pnpm run test src/interpreter`.
+- [x] 6.1 Write `src/runtimes/context/crash.test.ts` first (two tests: `C-0b195e80` row A15, `C-280f29fc` row A16); then fill `start` in `test/support/crash/context-scenario.ts` (design decision 9); no production code is new. Run `pnpm run test src/runtimes/context/crash.test.ts`, then `pnpm run test src/runtimes` and `pnpm run test src/interpreter`.

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import { after, test } from "node:test";
+import { after, before, test } from "node:test";
 
 import type pg from "pg";
 
@@ -108,6 +108,20 @@ function versionsOf(event: AuditEventRecord | undefined): number[] {
 
 const started = await startCrashCluster(await discoverParts());
 
+let limitsSourceId = "";
+
+before(async () => {
+  const ownerPool = createPool(started.cluster.ownerUrl, { max: 1 });
+  const appPool = createPool(started.cluster.appEndpoint, { max: 2 });
+  try {
+    const tenant = await readTenant(ownerPool);
+    limitsSourceId = await registerFacts(appPool, tenant);
+  } finally {
+    await ownerPool.end().catch(() => undefined);
+    await appPool.end().catch(() => undefined);
+  }
+});
+
 after(async () => {
   await started.close();
 });
@@ -181,82 +195,6 @@ async function registerFacts(appPool: pg.Pool, tenant: TenantContext): Promise<s
   return limits.id;
 }
 
-test("C-0b195e80 killed after the context step the recorded versions are rendered", async () => {
-  const cluster = started.cluster;
-  const ownerPool = createPool(cluster.ownerUrl, { max: 1 });
-  const appPool = createPool(cluster.appEndpoint, { max: 2 });
-  let proc: EngineProcess | undefined;
-  let services: Services | undefined;
-  try {
-    const tenant = await readTenant(ownerPool);
-    services = await startServices(tenant);
-    const { fake, egress } = services;
-    const limitsId = await registerFacts(appPool, tenant);
-    const runId = "r_ctx_c1";
-
-    proc = await spawnEngine({
-      cluster,
-      scenario: SCENARIO,
-      faultPoints: ["before:ex:llm:1"],
-      args: {
-        brokerUrl: egress.brokerUrl,
-        proxyUrl: egress.proxyUrl,
-        brokerToken: egress.brokerServiceToken,
-        tenantId: tenant.tenantId,
-        reviewProfile: tenant.reviewProfile,
-        runId,
-      },
-    }).then(
-      (engine) => engine,
-      (error: unknown) => assert.fail(`the context scenario starts: ${String(error)}`),
-    );
-    const engine = proc;
-
-    await waitFor(() => engine.deaths === 1, "the before:ex:llm:1 child dies exactly once");
-    assert.equal(fake.calls().length, 0, "the provider saw no call at the death");
-    assert.equal(await readContextRows(ownerPool, tenant, runId), 2);
-    assert.equal((await assembledEvents(appPool, tenant, runId)).length, 1);
-
-    await withTenantTx(appPool, tenant, (tx) =>
-      addContextVersionTx(
-        tx,
-        tenant,
-        { sourceId: limitsId, text: "AP-LIMIT-9000: Invoices up to 9000 EUR are auto-approved." },
-        CAROL,
-        { clock: systemClock },
-      ),
-    );
-
-    await engine.restart();
-    const run = await waitForRun(
-      createRunStore(appPool),
-      tenant,
-      runId,
-      ["completed", "failed"],
-      DEADLINE_MS,
-    );
-    assert.equal(run.state, "completed", `the restarted run completed: ${JSON.stringify(run.error)}`);
-    const calls = fake.calls();
-    assert.equal(calls.length, 1);
-    const system = calls[0]?.system ?? "";
-    assert.ok(system.includes("[resource://policies/ap-limits@1]\nAP-LIMIT-7500"));
-    assert.ok(system.includes("[resource://policies/ap-region@1]\nAP-REGION-EU"));
-    assert.ok(!system.includes("AP-LIMIT-9000"));
-    assert.equal(await readContextRows(ownerPool, tenant, runId), 2);
-    const events = await assembledEvents(appPool, tenant, runId);
-    assert.equal(events.length, 1);
-    assert.deepEqual(versionsOf(events[0]), [1, 1]);
-  } finally {
-    if (proc !== undefined) {
-      await proc.stop().catch(() => undefined);
-    }
-    await services?.egress.close().catch(() => undefined);
-    await services?.fake.close().catch(() => undefined);
-    await ownerPool.end().catch(() => undefined);
-    await appPool.end().catch(() => undefined);
-  }
-});
-
 test("C-280f29fc killed inside the context step it runs again with at-least-once records", async () => {
   const cluster = started.cluster;
   const ownerPool = createPool(cluster.ownerUrl, { max: 1 });
@@ -310,6 +248,82 @@ test("C-280f29fc killed inside the context step it runs again with at-least-once
     const events = await assembledEvents(appPool, tenant, runId);
     assert.equal(events.length, 2);
     assert.deepEqual(events[1]?.payload, events[0]?.payload);
+  } finally {
+    if (proc !== undefined) {
+      await proc.stop().catch(() => undefined);
+    }
+    await services?.egress.close().catch(() => undefined);
+    await services?.fake.close().catch(() => undefined);
+    await ownerPool.end().catch(() => undefined);
+    await appPool.end().catch(() => undefined);
+  }
+});
+
+// A15 must stay last because it moves the head of URI_LIMITS.
+test("C-0b195e80 killed after the context step the recorded versions are rendered", async () => {
+  const cluster = started.cluster;
+  const ownerPool = createPool(cluster.ownerUrl, { max: 1 });
+  const appPool = createPool(cluster.appEndpoint, { max: 2 });
+  let proc: EngineProcess | undefined;
+  let services: Services | undefined;
+  try {
+    const tenant = await readTenant(ownerPool);
+    services = await startServices(tenant);
+    const { fake, egress } = services;
+    const runId = "r_ctx_c1";
+
+    proc = await spawnEngine({
+      cluster,
+      scenario: SCENARIO,
+      faultPoints: ["before:ex:llm:1"],
+      args: {
+        brokerUrl: egress.brokerUrl,
+        proxyUrl: egress.proxyUrl,
+        brokerToken: egress.brokerServiceToken,
+        tenantId: tenant.tenantId,
+        reviewProfile: tenant.reviewProfile,
+        runId,
+      },
+    }).then(
+      (engine) => engine,
+      (error: unknown) => assert.fail(`the context scenario starts: ${String(error)}`),
+    );
+    const engine = proc;
+
+    await waitFor(() => engine.deaths === 1, "the before:ex:llm:1 child dies exactly once");
+    assert.equal(fake.calls().length, 0, "the provider saw no call at the death");
+    assert.equal(await readContextRows(ownerPool, tenant, runId), 2);
+    assert.equal((await assembledEvents(appPool, tenant, runId)).length, 1);
+
+    await withTenantTx(appPool, tenant, (tx) =>
+      addContextVersionTx(
+        tx,
+        tenant,
+        { sourceId: limitsSourceId, text: "AP-LIMIT-9000: Invoices up to 9000 EUR are auto-approved." },
+        CAROL,
+        { clock: systemClock },
+      ),
+    );
+
+    await engine.restart();
+    const run = await waitForRun(
+      createRunStore(appPool),
+      tenant,
+      runId,
+      ["completed", "failed"],
+      DEADLINE_MS,
+    );
+    assert.equal(run.state, "completed", `the restarted run completed: ${JSON.stringify(run.error)}`);
+    const calls = fake.calls();
+    assert.equal(calls.length, 1);
+    const system = calls[0]?.system ?? "";
+    assert.ok(system.includes("[resource://policies/ap-limits@1]\nAP-LIMIT-7500"));
+    assert.ok(system.includes("[resource://policies/ap-region@1]\nAP-REGION-EU"));
+    assert.ok(!system.includes("AP-LIMIT-9000"));
+    assert.equal(await readContextRows(ownerPool, tenant, runId), 2);
+    const events = await assembledEvents(appPool, tenant, runId);
+    assert.equal(events.length, 1);
+    assert.deepEqual(versionsOf(events[0]), [1, 1]);
   } finally {
     if (proc !== undefined) {
       await proc.stop().catch(() => undefined);
