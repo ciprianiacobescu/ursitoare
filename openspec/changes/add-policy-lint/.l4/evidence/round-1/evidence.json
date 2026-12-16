@@ -1,0 +1,128 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "src/authoring/validate/types.ts",
+      "web/src/flows/diagnostics.ts",
+      "docs/authoring/diagnostics.md",
+      "src/assist/lint.ts",
+      "src/assist/index.ts",
+      "src/assist",
+      "test/arch/modules.ts",
+      "test/arch",
+      "src/authoring/validate/whole.test.ts",
+      "src/authoring/validate/diagnostics.test.ts",
+      "src/authoring/validate/node-id-bound.test.ts",
+      "test/arch/modules.test.ts",
+      "test/arch/imports.test.ts",
+      "test/arch/error-codes.test.ts",
+      "src",
+      "test",
+      "docs",
+      "web",
+      "src/authoring/index.ts",
+      "test/support/catalogue/flows.ts",
+      "src/assist/lint-targets.test.ts",
+      "src/assist/lint.test.ts",
+      "src/assist/index.test.ts",
+      "**/^[a-z][a-z0-9_]{0,127}$",
+      "**/lint.ts",
+      "**/llm.*",
+      "**/imports.test.ts",
+      "**/hygiene.test.ts",
+      "**/[",
+      "**/*.test.ts",
+      "**/index.ts",
+      "module assist",
+      "module authoring",
+      "module docs",
+      "module llm",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-policy-lint/.l4/ledger/r-20261216T1228Z-5673.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-policy-lint/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/assist/index.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/index.ts",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/assist/lint-targets.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/lint.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/assist/lint.ts",
+        "module": "assist",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/assist/index.ts, src/assist/lint.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/assist/index.ts",
+      "src/assist/lint.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4460,
+      "passed": 4460,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 10,
+      "new_passed": 10,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
