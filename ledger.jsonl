@@ -30,3 +30,4 @@
 {"at":"2026-12-16T00:57:59Z","branch":"l4/archive/openspec/add-context-validation","head":"3e51aeae89539ecb53150eab36aaa2017e8c4e21","type":"unit.branch_deleted","unit":"openspec:add-context-validation"}
 {"at":"2026-12-16T00:58:01Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-context-assembly"}
 {"at":"2026-12-16T00:58:01Z","run":"r-20261216T0057Z-c4de","type":"unit.dispatched","unit":"openspec:add-context-assembly"}
+{"at":"2026-12-16T03:33:20Z","detail":"awaiting_human: no new answers (open: Q-001) (escalated to a person: Q-001)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-context-assembly"}
