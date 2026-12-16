@@ -34,3 +34,4 @@
 {"at":"2026-12-16T11:21:07Z","by":"harness","reason":"the cause is gone: openspec:add-context-assembly is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-16T11:21:09Z","attempt":1,"cost_usd":2.475005,"runs":2,"type":"plan.charged","unit":"openspec:add-context-assembly"}
 {"at":"2026-12-16T11:21:09Z","run":"r-20261216T1121Z-6722","type":"unit.dispatched","unit":"openspec:add-context-assembly"}
+{"at":"2026-12-16T12:13:33Z","head":"bbc02bfd9443db0d17aafdac52ea4c2ee94ec2dd","pr":289,"target_before":"3e51aeae89539ecb53150eab36aaa2017e8c4e21","type":"unit.merge_requested","unit":"openspec:add-context-assembly"}
