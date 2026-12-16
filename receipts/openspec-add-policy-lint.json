@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-16T14:15:18Z",
+  "integrated_revision": "eff54241b43e1a976897649184bc27085ef366cb",
+  "merge_commit": "eff54241b43e1a976897649184bc27085ef366cb",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 291,
+  "receipt_id": "m10/openspec:add-policy-lint/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "7f869c9c02bc5fe830afc8afc7c11f0c2b401719",
+  "spec_digest": "3b7f154e52b72ef7",
+  "target": "main",
+  "unit_id": "openspec:add-policy-lint"
+}
