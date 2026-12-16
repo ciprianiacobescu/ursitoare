@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-feb24a8f unasserted: alice's author call and her `invokeLlmRequest` for node `extract` (`llm.extract`) are checked |
 | Q-002 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs |
-| Q-003 | open | 1.1 | technical | src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged |
+| Q-003 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged |
 | Q-004 | open | 1.1 | technical | src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]` |
 | Q-005 | open | 1.1 | technical | src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call |
 <!-- l4:index:end -->
@@ -69,7 +69,8 @@ The clause names a behaviour of the code, and its deep-equality half stays unass
 
 ## Q-003: src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-12-16T17:32Z by claude-sonnet, run r-20261216T1640Z-8187, task 1.1
