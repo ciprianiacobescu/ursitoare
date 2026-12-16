@@ -35,8 +35,49 @@ export interface LintTargets {
   llms: { node: string; field: "profile" | "model_profile" | null }[];
 }
 
-export function lintTargets(_flow: Flow): LintTargets {
-  throw new Error("not implemented");
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function profileField(
+  node: Record<string, unknown>,
+): "profile" | "model_profile" | null {
+  if (typeof node.profile === "string") return "profile";
+  if (typeof node.model_profile === "string") return "model_profile";
+  return null;
+}
+
+function byNodeId(a: { node: string }, b: { node: string }): number {
+  return a.node < b.node ? -1 : a.node > b.node ? 1 : 0;
+}
+
+export function lintTargets(flow: Flow): LintTargets {
+  const blocks: { node: string; uses: string }[] = [];
+  const llms: { node: string; field: "profile" | "model_profile" | null }[] = [];
+
+  const doc: unknown = flow;
+  if (!isRecord(doc)) return { blocks, llms };
+  const nodes: unknown = doc.nodes;
+  if (!isRecord(nodes)) return { blocks, llms };
+
+  for (const [id, raw] of Object.entries(nodes)) {
+    if (!isRecord(raw)) continue;
+    const kind = raw.kind;
+    if (kind === "block") {
+      if (typeof raw.uses === "string") blocks.push({ node: id, uses: raw.uses });
+    } else if (
+      kind === "llm.extract" ||
+      kind === "llm.generate" ||
+      kind === "llm.decide"
+    ) {
+      llms.push({ node: id, field: profileField(raw) });
+    }
+  }
+
+  blocks.sort(byNodeId);
+  llms.sort(byNodeId);
+
+  return { blocks, llms };
 }
 
 export function lintFlow(_flow: Flow, _input: LintInput): LintFinding[] {

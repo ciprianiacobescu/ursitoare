@@ -2,7 +2,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 1. The targets
 
-- [ ] 1.1 Write `src/assist/lint-targets.test.ts` first (one test, "C-a51a7792 Targets name the blocks and the model nodes in node-id order", rows T1 to T6; it imports `lintTargets` from `./lint.ts` and `loadTestFlow` from `test/support/catalogue/flows.ts`), then implement `lintTargets` in `src/assist/lint.ts` (design decisions 4 and 8: block and `llm.*` nodes, the profile field, the skipped values, code-unit order). Run `pnpm run test src/assist/lint-targets.test.ts`.
+- [x] 1.1 Write `src/assist/lint-targets.test.ts` first (one test, "C-a51a7792 Targets name the blocks and the model nodes in node-id order", rows T1 to T6; it imports `lintTargets` from `./lint.ts` and `loadTestFlow` from `test/support/catalogue/flows.ts`), then implement `lintTargets` in `src/assist/lint.ts` (design decisions 4 and 8: block and `llm.*` nodes, the profile field, the skipped values, code-unit order). Run `pnpm run test src/assist/lint-targets.test.ts`.
 
 ## 2. The lint
 
