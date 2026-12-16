@@ -31,3 +31,4 @@
 {"at":"2026-12-16T00:58:01Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-context-assembly"}
 {"at":"2026-12-16T00:58:01Z","run":"r-20261216T0057Z-c4de","type":"unit.dispatched","unit":"openspec:add-context-assembly"}
 {"at":"2026-12-16T03:33:20Z","detail":"awaiting_human: no new answers (open: Q-001) (escalated to a person: Q-001)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-context-assembly"}
+{"at":"2026-12-16T11:21:07Z","by":"harness","reason":"the cause is gone: openspec:add-context-assembly is awaiting_human","type":"plan.resumed"}
