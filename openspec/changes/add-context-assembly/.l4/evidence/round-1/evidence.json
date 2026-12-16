@@ -1,0 +1,261 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "docs",
+      "src/interpreter/visit.ts",
+      "src/main.ts",
+      "src/main.ts:294-306",
+      "src/interpreter/index.ts",
+      "src/runtimes/index.ts",
+      "src/runtimes/context",
+      "test/arch/modules.ts:51-66",
+      "test/support/context-assembly/rig.ts",
+      "test/support/crash/context-scenario.ts",
+      "src/interpreter/runtimes/llm-context.test.ts",
+      "src/interpreter/runtimes/llm.test.ts",
+      "src/interpreter/llm-run.test.ts",
+      "src/interpreter/llm-hooks.test.ts",
+      "src/interpreter/llm-mock-run.test.ts",
+      "src/interpreter/execute.test.ts",
+      "src/main.runs.test.ts",
+      "src/main.dryruns.test.ts",
+      "src/main.mockruns.test.ts",
+      "src/main.codeblocks.test.ts",
+      "src/main.openapi-tools.test.ts",
+      "test/arch",
+      "src/main.llmruns.test.ts",
+      "src/main.llmport.test.ts",
+      "test/support",
+      "src/runtimes/context/render.test.ts",
+      "src/runtimes/context/assemble.ts",
+      "src/runtimes/context/assemble.db.test.ts",
+      "src/runtimes/context/assemble-budgets.db.test.ts",
+      "src/interpreter/runtimes/context.test.ts",
+      "src/interpreter/types.ts",
+      "src/interpreter/runtimes/context.ts",
+      "src/interpreter/runtimes/llm.ts",
+      "src/interpreter/context-run.test.ts",
+      "src/main.context.test.ts",
+      "src/runtimes/context/stub-run.db.test.ts",
+      "src/runtimes/context/crash.test.ts",
+      "^resource://[A-Za-z0-9._~/-]{1,200}$",
+      "**/[]",
+      "**/child.ts",
+      "**/index.ts",
+      "**/visit.ts",
+      "**/[",
+      "**/context?",
+      "module interpreter",
+      "module llm",
+      "module main",
+      "module main.codeblocks.test",
+      "module main.context.test",
+      "module main.dryruns.test",
+      "module main.llmport.test",
+      "module main.llmruns.test",
+      "module main.mockruns.test",
+      "module main.openapi-tools.test",
+      "module main.runs.test",
+      "module registry",
+      "module runtimes",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-context-assembly/.l4/ledger/r-20261216T0057Z-c4de.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-assembly/.l4/ledger/r-20261216T1121Z-6722.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-assembly/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-assembly/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/interpreter/context-run.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/runtimes/context.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/runtimes/context.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/runtimes/llm-context.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/interpreter/runtimes/llm.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/types.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/interpreter/visit.ts",
+        "module": "interpreter",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.context.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/context/assemble-budgets.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/context/assemble.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/context/assemble.ts",
+        "module": "runtimes",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/runtimes/context/crash.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/context/render.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/context/stub-run.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/runtimes/index.ts",
+        "module": "runtimes",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/context-assembly/rig.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/crash/context-scenario.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/interpreter/runtimes/context.ts, src/interpreter/runtimes/llm.ts, src/interpreter/types.ts, src/interpreter/visit.ts, src/main.ts and 4 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/interpreter/runtimes/context.ts",
+      "src/interpreter/runtimes/llm.ts",
+      "src/interpreter/types.ts",
+      "src/interpreter/visit.ts",
+      "src/main.ts",
+      "src/runtimes/context/assemble.ts",
+      "src/runtimes/index.ts",
+      "test/support/context-assembly/rig.ts",
+      "test/support/crash/context-scenario.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4450,
+      "passed": 4450,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 17,
+      "new_passed": 17,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
