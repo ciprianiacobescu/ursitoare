@@ -19,14 +19,14 @@ const EXPECTED_WARNING_CODES: readonly string[] = [
 const EXPECTED_RESERVED_CODES: readonly string[] = ["INTERNAL_ERROR"];
 
 test("C-8919e1d9 The code lists are exact", () => {
-  assert.equal(FLOW_ERROR_CODES.length, 48, "there are 48 error codes");
-  assert.equal(new Set(FLOW_ERROR_CODES).size, 48, "error codes are distinct");
+  assert.equal(FLOW_ERROR_CODES.length, 49, "there are 49 error codes");
+  assert.equal(new Set(FLOW_ERROR_CODES).size, 49, "error codes are distinct");
 
   const firstGroup = FLOW_ERROR_CODES.slice(0, 19);
-  const secondGroup = FLOW_ERROR_CODES.slice(19, 36);
-  const thirdGroup = FLOW_ERROR_CODES.slice(36);
+  const secondGroup = FLOW_ERROR_CODES.slice(19, 37);
+  const thirdGroup = FLOW_ERROR_CODES.slice(37);
   assert.equal(firstGroup.length, 19);
-  assert.equal(secondGroup.length, 17);
+  assert.equal(secondGroup.length, 18);
   assert.equal(thirdGroup.length, 12);
   assert.ok(
     firstGroup.every((code) => code.startsWith("L1_")),
@@ -34,7 +34,7 @@ test("C-8919e1d9 The code lists are exact", () => {
   );
   assert.ok(
     secondGroup.every((code) => code.startsWith("L2_")),
-    "the next 17 codes are L2 codes",
+    "the next 18 codes are L2 codes",
   );
   assert.ok(
     thirdGroup.every((code) => code.startsWith("L3_")),

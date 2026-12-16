@@ -49,7 +49,23 @@ function guarded(layer: Layer, sink: Sink, run: () => void): void {
   }
 }
 
-export function validateFlow(doc: unknown, catalogue: Catalogue): ValidationResult {
+// One validation asks the registry once per source: L2 and the L3 capabilities share the answer.
+function memoContextSource(catalogue: Catalogue): Catalogue {
+  const lookup = catalogue.contextSource;
+  if (typeof lookup !== "function") return catalogue;
+  const answers = new Map<string, ReturnType<typeof lookup>>();
+  const memo = Object.create(catalogue) as Catalogue;
+  memo.contextSource = (uri: string) => {
+    if (answers.has(uri)) return answers.get(uri);
+    const answer = lookup.call(catalogue, uri);
+    answers.set(uri, answer);
+    return answer;
+  };
+  return memo;
+}
+
+export function validateFlow(doc: unknown, rawCatalogue: Catalogue): ValidationResult {
+  const catalogue = memoContextSource(rawCatalogue);
   const sink = new Sink();
   const layers: Layer[] = ["L1"];
   guarded("L1", sink, () => checkL1(doc, sink));

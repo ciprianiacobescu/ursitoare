@@ -292,6 +292,14 @@ The abstain outcome is not one of the outcomes.
 
 Fix: Name one of the outcomes in abstain_outcome, or remove the field.
 
+### L2_UNKNOWN_CONTEXT_SOURCE
+
+L2 error
+
+A context source is not registered or is retired.
+
+Fix: Name a source an admin has registered and not retired, or ask an admin to register it.
+
 ### L3_REF_UNKNOWN_NODE
 
 L3 error

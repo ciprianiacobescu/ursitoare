@@ -127,10 +127,16 @@ test("C-b8043656 a tested version stamped 2 is still refused and a passing valid
   await assert.doesNotReject(async () => {
     const h = await createHarness();
     try {
+      const catalogue = await loadRegistryCatalogue(h.db.appPool, h.a);
+      assert.equal(
+        typeof (catalogue as { contextSource?: unknown }).contextSource,
+        "function",
+        "the loaded catalogue answers context sources",
+      );
       await withTenantTx(h.db.ownerPool, h.a, async (tx) => {
         await tx.query(
           "UPDATE ursitoare.flow_version SET validator_version = $2 WHERE content_hash = $1",
-          [h.v, 2],
+          [h.v, VALIDATOR_VERSION - 1],
         );
       });
 
@@ -139,8 +145,8 @@ test("C-b8043656 a tested version stamped 2 is still refused and a passing valid
 
       assert.deepEqual(
         await validate(h, emptyCatalogue),
-        { state: "tested", validationOk: false, stamp: 2 },
-        "H1 keeps the failed version tested and stamped 2",
+        { state: "tested", validationOk: false, stamp: VALIDATOR_VERSION - 1 },
+        "H1 keeps the failed version tested at the older stamp",
       );
       const h1 = await load(h);
       assert.ok(h1 !== null, "H1 loads the version");
@@ -153,8 +159,8 @@ test("C-b8043656 a tested version stamped 2 is still refused and a passing valid
 
       assert.deepEqual(
         await validate(h, payOnceCatalogue()),
-        { state: "tested", validationOk: true, stamp: 3 },
-        "H3 stamps the passing validation with 3",
+        { state: "tested", validationOk: true, stamp: VALIDATOR_VERSION },
+        "H3 stamps the passing validation with the current validator",
       );
       const h3 = await load(h);
       assert.ok(h3 !== null, "H3 loads the version");

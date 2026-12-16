@@ -252,6 +252,25 @@ export function checkL1(doc: unknown, s: Sink): void {
         );
       }
     }
+    if (Array.isArray(n.context)) {
+      n.context.forEach((entry, i) => {
+        if (!isObj(entry)) return;
+        const scope = entry.scope;
+        if (!isObj(scope)) return;
+        for (const key of ["tenant", "role", "step"]) {
+          const value = scope[key];
+          if (typeof value === "string" && value.includes("${{")) {
+            s.err(
+              "L1",
+              "L1_REF_NOT_ALLOWED",
+              id,
+              nodePath(id, `/context/${i}/scope/${key}`),
+              `"scope" is plain text; a context scope takes run, actor, self or a literal, never a reference`,
+            );
+          }
+        }
+      });
+    }
     if (typeof n.source === "string") {
       if (/\$\{\{\s*(inputs|nodes|item)\b/.test(n.source)) {
         s.err(

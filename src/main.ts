@@ -86,7 +86,11 @@ import { createToolDirectory, httpCallAdapter, mcpCallAdapter } from "./tools/in
 import type { LogDestination, Logger } from "./observability/index.ts";
 import { createLogger, noopTracer } from "./observability/index.ts";
 import { defaultSrcDir } from "./pdp/index.ts";
-import { loadRegistryCatalogue } from "./registry/index.ts";
+import {
+  composeCatalogueExtensions,
+  contextCatalogueExtension,
+  loadRegistryCatalogue,
+} from "./registry/index.ts";
 import { createEffectIntents, createRunStore } from "./runs/index.ts";
 import { createWorkerSandbox, poolSize } from "./sandbox/index.ts";
 import type { WorkerSandbox } from "./sandbox/index.ts";
@@ -134,7 +138,8 @@ function fatalMessage(error: unknown): string {
 }
 
 function profileAwareCatalogue(pool: TenantPool): (ctx: TenantContext) => Promise<Catalogue> {
-  return (ctx) => loadRegistryCatalogue(pool, ctx, profileCatalogueExtension);
+  const extension = composeCatalogueExtensions(profileCatalogueExtension, contextCatalogueExtension);
+  return (ctx) => loadRegistryCatalogue(pool, ctx, extension);
 }
 
 async function closePool(sandbox: WorkerSandbox | null, logger: Logger): Promise<void> {

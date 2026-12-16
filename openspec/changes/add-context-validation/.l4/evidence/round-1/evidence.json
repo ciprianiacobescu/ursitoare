@@ -1,0 +1,436 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "registry/catalogue.ts",
+      "registry/context-catalogue.ts",
+      "src/grants/store.ts",
+      "src/api/grant-routes.ts",
+      "docs/authoring/diagnostics.md",
+      "docs/authoring/format.md",
+      "src/authoring/validate/l2-abstain.test.ts",
+      "src/authoring/validate/node-id-bound.test.ts",
+      "src/api/test-run-loader-stale.test.ts",
+      "src/api/stale-round-trip.test.ts",
+      "src/api/stale-failing-validation.test.ts",
+      "src/authoring/validate/codes.test.ts",
+      "src/authoring/validate/diagnostics.test.ts",
+      "src/authoring/validate/whole.test.ts",
+      "src/authoring/taint/runtime.test.ts",
+      "src/registry/flows/validator-version.test.ts",
+      "src/registry/flows/validator-stamp.test.ts",
+      "src/registry/catalogue.test.ts",
+      "src/main.flows.test.ts",
+      "src/main.profiles.test.ts",
+      "src/interpreter/start-stale.test.ts",
+      "src/grants",
+      "test/arch",
+      "src/authoring",
+      "src/registry",
+      "src/main.flows",
+      "src/registry/index.ts",
+      "src/main.ts",
+      "src/authoring/validate/context-l1.test.ts",
+      "src/authoring/validate/schema.ts",
+      "src/authoring/validate/l1.ts",
+      "src/registry/context-catalogue.db.test.ts",
+      "src/authoring/format/catalogue.ts",
+      "src/registry/catalogue.ts",
+      "src/registry/context-catalogue.ts",
+      "src/authoring/validate/context-l2.test.ts",
+      "src/authoring/validate/context-codes.test.ts",
+      "src/authoring/taint/context-corpus.test.ts",
+      "src/authoring/validate/l2.ts",
+      "src/authoring/validate/codes.ts",
+      "test/support/error-codes.ts",
+      "src/authoring/validate/diagnostics.ts",
+      "test/support/flow-cases/invalid/l2-unknown-context-source.yaml",
+      "src/authoring/taint/context-private.test.ts",
+      "src/authoring/taint/capabilities.ts",
+      "src/registry/flows/stale-v4.db.test.ts",
+      "src/api/stale-loader-v4.test.ts",
+      "src/api/stale-routes-v4.test.ts",
+      "src/api/stale-hole-v4.test.ts",
+      "src/authoring/validate/version.ts",
+      "src/main.context-validation.test.ts",
+      "registry/index.ts",
+      "llm/index.ts",
+      "src/authoring/format/format-doc-context.test.ts",
+      "**/schema.ts",
+      "**/l1.ts",
+      "**/l2.ts",
+      "**/catalogue.contextSource?",
+      "**/capabilities.ts",
+      "**/version.ts",
+      "**/sources.test.ts",
+      "**/capabilities.test.ts",
+      "**/hooks.test.ts",
+      "src/api/stale-*",
+      "**/Catalogue.contextSource?",
+      "**/CatalogueExtras.contextSources?",
+      "**/[",
+      "**/index.ts",
+      "**/*.test.ts",
+      "module api",
+      "module authoring",
+      "module docs",
+      "module grants",
+      "module interpreter",
+      "module llm",
+      "module main",
+      "module main.context-validation.test",
+      "module main.flows.test",
+      "module main.profiles.test",
+      "module registry",
+      "module test"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "docs/authoring/diagnostics.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "docs/authoring/format.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-validation/.l4/ledger/r-20261215T1821Z-bf33.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-context-validation/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "src/api/stale-failing-validation.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/stale-hole-v4.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/stale-loader-v4.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/stale-round-trip.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/api/stale-routes-v4.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/api/test-run-loader-stale.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/format/catalogue.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/format/format-doc-context.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/taint/capabilities.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/taint/context-corpus.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/taint/context-private.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/taint/runtime.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/codes.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/codes.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/context-codes.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/validate/context-l1.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/validate/context-l2.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/authoring/validate/diagnostics.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/diagnostics.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/l1.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/l2-abstain.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/l2.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/node-id-bound.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/schema.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/validate.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/version.ts",
+        "module": "authoring",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/authoring/validate/whole.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/main.context-validation.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/main.ts",
+        "module": "main",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/catalogue.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/context-catalogue.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/context-catalogue.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/context-private.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/flows/stale-v4.db.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "src/registry/flows/validator-stamp.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/flows/validator-version.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "src/registry/index.ts",
+        "module": "registry",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/error-codes.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/flow-cases/invalid/l2-unknown-context-source.yaml",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: src/authoring/format/catalogue.ts, src/authoring/taint/capabilities.ts, src/authoring/validate/codes.ts, src/authoring/validate/diagnostics.ts, src/authoring/validate/l1.ts and 9 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "src/authoring/format/catalogue.ts",
+      "src/authoring/taint/capabilities.ts",
+      "src/authoring/validate/codes.ts",
+      "src/authoring/validate/diagnostics.ts",
+      "src/authoring/validate/l1.ts",
+      "src/authoring/validate/l2.ts",
+      "src/authoring/validate/schema.ts",
+      "src/authoring/validate/validate.ts",
+      "src/authoring/validate/version.ts",
+      "src/main.ts",
+      "src/registry/catalogue.ts",
+      "src/registry/context-catalogue.ts",
+      "src/registry/index.ts",
+      "test/support/error-codes.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4433,
+      "passed": 4433,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 32,
+      "new_passed": 32,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

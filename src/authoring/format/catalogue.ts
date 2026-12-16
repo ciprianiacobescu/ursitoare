@@ -39,6 +39,8 @@ export interface Catalogue {
   flow(ref: string, major: number): FlowSignature | undefined;
   /** The workflows a delegate target offers, `undefined` when the target does not exist. */
   delegateWorkflows?(target: string): readonly string[] | undefined;
+  /** A registered context source, `undefined` when the uri is not registered or is retired. */
+  contextSource?(uri: string): ContextSourceDef | undefined;
 }
 
 export const emptyCatalogue: Catalogue = Object.freeze({

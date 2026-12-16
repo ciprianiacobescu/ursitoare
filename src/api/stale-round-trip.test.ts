@@ -185,9 +185,16 @@ test("C-d9e1c4a3 a stamp of 2 is refused by both routes until the author validat
     const testBody = { input: PAY_ONCE_INPUT, mocks: MOCKS };
     const dryBody = { input: PAY_ONCE_INPUT, fakes: FK };
 
-    await setStamp(h, 2);
-    assertRefused(await post(h, "test", testBody), "stamp 2 test");
-    assertRefused(await post(h, "dry-run", dryBody), "stamp 2 dry-run");
+    const catalogue = await loadRegistryCatalogue(h.db.appPool, h.a);
+    assert.equal(
+      typeof (catalogue as { contextSource?: unknown }).contextSource,
+      "function",
+      "the loaded catalogue answers context sources",
+    );
+
+    await setStamp(h, VALIDATOR_VERSION - 1);
+    assertRefused(await post(h, "test", testBody), "older stamp test");
+    assertRefused(await post(h, "dry-run", dryBody), "older stamp dry-run");
     assert.equal(await runCount(h), 0, "the refused routes store no run");
 
     const r4 = await post(h, "validate", undefined);
@@ -195,7 +202,7 @@ test("C-d9e1c4a3 a stamp of 2 is refused by both routes until the author validat
     const version = (r4.json() as { version: { state: string; validationOk: boolean } }).version;
     assert.equal(version.state, "validated", "state after validate");
     assert.equal(version.validationOk, true, "validationOk after validate");
-    assert.equal(await stampOf(h), 3, "validate stamps 3");
+    assert.equal(await stampOf(h), VALIDATOR_VERSION, "validate stamps the current validator");
 
     const r5 = await post(h, "test", testBody);
     assert.equal(r5.statusCode, 202, "the test route runs again");

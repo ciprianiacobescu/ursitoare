@@ -1,0 +1,33 @@
+# expect: L2_UNKNOWN_CONTEXT_SOURCE
+# note: the context source is not registered
+ursitoare: "0.1"
+flow: fixture
+version: 1.0.0
+inputs:
+  type: object
+  properties:
+    note:
+      type: string
+  required:
+    - note
+start: extract
+nodes:
+  extract:
+    kind: llm.extract
+    input:
+      text: ${{ inputs.note }}
+    instructions: Summarise the text.
+    output_schema:
+      type: object
+      properties:
+        summary:
+          type: string
+      required:
+        - summary
+    context:
+      - source: resource://policies/none
+        tier: approved
+    next: done
+  done:
+    kind: end
+    status: completed

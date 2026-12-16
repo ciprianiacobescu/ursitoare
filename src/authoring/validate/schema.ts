@@ -18,12 +18,49 @@ const COMMON: Schema = {
   post: objectArray,
 };
 
+const CONTEXT_SCOPE: Schema = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    tenant: { type: "string" },
+    role: { type: "string" },
+    step: { type: "string" },
+  },
+};
+
+const CONTEXT_BUDGET: Schema = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    max_tokens: { type: "integer", minimum: 1 },
+    max_age: { type: "string", pattern: "^[1-9][0-9]{0,4}[hd]$" },
+  },
+};
+
+const CONTEXT_ENTRY: Schema = {
+  type: "object",
+  required: ["source"],
+  additionalProperties: false,
+  properties: {
+    source: ref("nonEmptyString"),
+    tier: { enum: ["approved", "unreviewed"] },
+    scope: CONTEXT_SCOPE,
+    budget: CONTEXT_BUDGET,
+    on_unanswerable: { type: "string" },
+  },
+};
+
 const TUNING: Schema = {
   profile: ref("nonEmptyString"),
   skills: uniqueStrings,
   skill_mode: { enum: ["bound", "catalog"] },
-  context: objectArray,
-  context_budget: { type: "object" },
+  context: { type: "array", items: CONTEXT_ENTRY },
+  context_budget: {
+    type: "object",
+    required: ["total_tokens"],
+    additionalProperties: false,
+    properties: { total_tokens: { type: "integer", minimum: 1 } },
+  },
   budget: {
     type: "object",
     additionalProperties: false,

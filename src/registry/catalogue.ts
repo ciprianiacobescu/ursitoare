@@ -1,6 +1,7 @@
 import type {
   BlockDef,
   Catalogue,
+  ContextSourceDef,
   DelegateTargetDef,
   FlowSignature,
   ModelProfileDef,
@@ -19,6 +20,7 @@ export interface RegistryCatalogue extends Catalogue {
 
 export interface CatalogueExtras {
   readonly profileRefs: readonly string[];
+  readonly contextSources?: readonly ContextSourceDef[];
 }
 
 export type CatalogueExtension = (tx: TenantTx, ctx: TenantContext) => Promise<CatalogueExtras>;
@@ -33,6 +35,10 @@ export function registryCatalogue(
   );
   const roleSet = new Set<string>(roles);
   const profileRefs = new Set<string>(extras?.profileRefs ?? []);
+  const contextDefs = new Map<string, ContextSourceDef>();
+  for (const def of extras?.contextSources ?? []) {
+    if (!contextDefs.has(def.uri)) contextDefs.set(def.uri, def);
+  }
   return {
     block(ref: string): BlockDef | undefined {
       if (typeof ref !== "string") return undefined;
@@ -53,6 +59,11 @@ export function registryCatalogue(
     },
     flow(): FlowSignature | undefined {
       return undefined;
+    },
+    contextSource(uri: string): ContextSourceDef | undefined {
+      if (typeof uri !== "string") return undefined;
+      const def = contextDefs.get(uri);
+      return def === undefined ? undefined : structuredClone(def);
     },
     blockRefs(): string[] {
       return [...defs.keys()];
@@ -77,7 +88,24 @@ export async function loadRegistryCatalogue(
 }
 
 export function composeCatalogueExtensions(
-  ..._extensions: readonly CatalogueExtension[]
+  ...extensions: readonly CatalogueExtension[]
 ): CatalogueExtension {
-  throw new Error("not implemented");
+  return async (tx, ctx) => {
+    const profileRefs: string[] = [];
+    const seen = new Set<string>();
+    const contextSources: ContextSourceDef[] = [];
+    for (const extension of extensions) {
+      const extras = await extension(tx, ctx);
+      for (const ref of extras.profileRefs) {
+        if (!seen.has(ref)) {
+          seen.add(ref);
+          profileRefs.push(ref);
+        }
+      }
+      if (extras.contextSources !== undefined) {
+        contextSources.push(...extras.contextSources);
+      }
+    }
+    return { profileRefs, contextSources };
+  };
 }
