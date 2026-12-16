@@ -118,6 +118,7 @@ Edit `src/api/author-routes.db.test.ts`: lines 484-485, assert only the decision
 ## Q-005: src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call
 
 - **Status:** open
+- **Escalated by:** the delegate: delegate answer limit of task 1.1 reached (3)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
 - **Asked:** 2026-12-16T17:32Z by claude-sonnet, run r-20261216T1640Z-8187, task 1.1
