@@ -347,6 +347,7 @@ async function visitAttempt(
     ...(deps.sandbox === undefined ? {} : { sandbox: deps.sandbox }),
     ...(pipeline === null ? {} : { hooks: pipeline.hooks }),
     ...(request.llm === undefined ? {} : { llm: request.llm }),
+    ...(deps.context === undefined ? {} : { context: deps.context }),
     pin: pinReader(run),
     ownerTeam: run.ownerTeam,
     inputTaint: () => pipeline?.state.taint ?? rowTaint,

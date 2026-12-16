@@ -4,6 +4,7 @@ import { payloadDigest } from "../../runs/index.ts";
 import type { StepLlm } from "../../runs/index.ts";
 import { InterpreterError } from "../errors.ts";
 import { checkSchema } from "../schema.ts";
+import { contextBlockOf } from "./context.ts";
 import type {
   LlmCall,
   LlmMessage,
@@ -25,9 +26,12 @@ type LlmKind = "llm.extract" | "llm.generate" | "llm.decide";
 
 const GENERATE_SUFFIX = "Reply with one JSON object that matches the output schema and nothing else.";
 
-function suffixOf(node: FlowNode): string {
+function suffixOf(node: FlowNode, withFacts: boolean): string {
   if (node.kind === "llm.extract") {
-    return `Use only the text in the user message. ${GENERATE_SUFFIX}`;
+    const only = withFacts
+      ? "Use only the text in the user message and the approved facts above."
+      : "Use only the text in the user message.";
+    return `${only} ${GENERATE_SUFFIX}`;
   }
   if (node.kind === "llm.decide") {
     return `Choose exactly one outcome from: ${node.outcomes.join(", ")}. Reply with one JSON object {"outcome": <one of them>, "rationale": <one short sentence>} and nothing else.`;
@@ -116,12 +120,17 @@ async function runLlm(
 
   const schema = llmOutputSchema(node) as JsonSchema;
   const input = services.resolve(node.input);
+  const contextBlock = await contextBlockOf(node, ctx, services);
   const retries = pin === null ? 0 : Math.min(pin.schemaRetries, LLM_LIMITS.maxRetries);
   const maxCalls = node.budget?.max_calls;
   const maxCost = node.budget?.max_cost_micros;
 
   const messages: LlmMessage[] = [{ role: "user", content: stableStringify(input) }];
-  const system = `${node.instructions}\n\n${suffixOf(node)}`;
+  const suffix = suffixOf(node, contextBlock !== "");
+  const system =
+    contextBlock === ""
+      ? `${node.instructions}\n\n${suffix}`
+      : `${node.instructions}\n\n${contextBlock}\n\n${suffix}`;
   const maxTokens = pin?.params.max_tokens ?? LLM_LIMITS.defaultMaxTokens;
   const temperature = pin?.params.temperature;
 

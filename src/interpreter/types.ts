@@ -107,6 +107,7 @@ export interface NodeServices {
   llm?: LlmPort;
   pin?(ref: string): LlmPin | undefined;
   ownerTeam?: string;
+  context?: ContextPort;
 }
 
 export interface NodeRuntime {
@@ -145,6 +146,7 @@ export interface InterpreterDeps {
   ids: IdSource;
   sandbox?: WorkerSandbox;
   hookObserver?: (nodeId: string, entry: HookTraceEntry) => void;
+  context?: ContextPort;
 }
 
 export interface StartRunRequest {
