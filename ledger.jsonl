@@ -40,3 +40,4 @@
 {"at":"2026-12-16T12:25:58Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"88ca1a3c0bfdc0ef647d513ef0b9a5c12658b65c","status":"pass","type":"unit.postcheck","unit":"openspec:add-context-assembly"}
 {"at":"2026-12-16T12:25:58Z","revision":"88ca1a3c0bfdc0ef647d513ef0b9a5c12658b65c","type":"unit.integrated","unit":"openspec:add-context-assembly"}
 {"at":"2026-12-16T12:25:58Z","attempt":1,"cost_usd":2.475005,"runs":2,"type":"plan.charged","unit":"openspec:add-context-assembly"}
+{"at":"2026-12-16T12:28:18Z","branch":"l4/archive/openspec/add-context-assembly","head":"b82f1c979428271c18afc2f744ee65f8819534d4","type":"unit.branch_deleted","unit":"openspec:add-context-assembly"}
