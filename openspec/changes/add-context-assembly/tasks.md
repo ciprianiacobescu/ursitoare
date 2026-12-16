@@ -2,7 +2,7 @@ Every test opens with `assert.equal(typeof <function under test>, "function")` p
 
 ## 1. Rendering
 
-- [ ] 1.1 Write `src/runtimes/context/render.test.ts` first (`C-c0b9dd41`, row A1); then fill `CONTEXT_BLOCK_NOTE` and `renderContextBlock` in the scaffolded `src/runtimes/context/assemble.ts` (design decision 4). Run `pnpm run test src/runtimes/context/render.test.ts`.
+- [x] 1.1 Write `src/runtimes/context/render.test.ts` first (`C-c0b9dd41`, row A1); then fill `CONTEXT_BLOCK_NOTE` and `renderContextBlock` in the scaffolded `src/runtimes/context/assemble.ts` (design decision 4). Run `pnpm run test src/runtimes/context/render.test.ts`.
 
 ## 2. The port: facts, decisions, event
 
