@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-16T16:17:21Z",
+  "integrated_revision": "7e8ec6cb19c67b642a124eac62876724bbbe7e67",
+  "merge_commit": "7e8ec6cb19c67b642a124eac62876724bbbe7e67",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 293,
+  "receipt_id": "m10/openspec:add-llm-author/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "d183063294c3e3cafe6b115ba508d0a4c5c60a93",
+  "spec_digest": "93ff1c2124473c62",
+  "target": "main",
+  "unit_id": "openspec:add-llm-author"
+}
