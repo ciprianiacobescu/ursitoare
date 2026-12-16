@@ -1,6 +1,7 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
 import type { Flow } from "../authoring/index.ts";
+import { escapePointer } from "../authoring/index.ts";
 
 export type LintCode = "LINT_NO_GRANT" | "LINT_LLM_DENIED";
 
@@ -80,6 +81,54 @@ export function lintTargets(flow: Flow): LintTargets {
   return { blocks, llms };
 }
 
-export function lintFlow(_flow: Flow, _input: LintInput): LintFinding[] {
-  throw new Error("not implemented");
+export function lintFlow(flow: Flow, input: LintInput): LintFinding[] {
+  const targets = lintTargets(flow);
+  const findings: LintFinding[] = [];
+
+  for (const { node, uses } of targets.blocks) {
+    const covered = input.grants.some(
+      (grant) =>
+        grant.tool === uses &&
+        ((grant.subject.kind === "role" &&
+          input.roles.includes(grant.subject.role)) ||
+          (grant.subject.kind === "user" &&
+            grant.subject.userId === input.userId)),
+    );
+    if (!covered) {
+      findings.push({
+        code: "LINT_NO_GRANT",
+        node,
+        path: `/nodes/${escapePointer(node)}/uses`,
+        message: `block "${uses}" has no grant for your roles or your user; ask an administrator for a grant`,
+      });
+    }
+  }
+
+  for (const { node, field } of targets.llms) {
+    const alias = input.aliases.get(node);
+    if (typeof alias === "string" && !input.invokable.has(alias)) {
+      const suffix =
+        field === "profile"
+          ? "/profile"
+          : field === "model_profile"
+            ? "/model_profile"
+            : "";
+      findings.push({
+        code: "LINT_LLM_DENIED",
+        node,
+        path: `/nodes/${escapePointer(node)}${suffix}`,
+        message: `model alias "${alias}" is not granted to you; the node could not call a model`,
+      });
+    }
+  }
+
+  findings.sort((a, b) => {
+    if (a.path < b.path) return -1;
+    if (a.path > b.path) return 1;
+    if (a.code < b.code) return -1;
+    if (a.code > b.code) return 1;
+    return 0;
+  });
+
+  return findings;
 }
