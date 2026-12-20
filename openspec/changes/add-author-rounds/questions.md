@@ -14,7 +14,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-001 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-feb24a8f unasserted: alice's author call and her `invokeLlmRequest` for node `extract` (`llm.extract`) are checked |
 | Q-002 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs |
 | Q-003 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged |
-| Q-004 | open | 1.1 | technical | src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]` |
+| Q-004 | answered | 1.1 | technical | src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]` |
 | Q-005 | open | 1.1 | technical | src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call |
 <!-- l4:index:end -->
 
@@ -93,7 +93,7 @@ Edit `src/api/author-routes.db.test.ts`: line 394, replace `view(await next(rig,
 
 ## Q-004: src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]`
 
-- **Status:** open
+- **Status:** answered
 - **Escalated by:** the delegate: delegate answer limit of task 1.1 reached (3)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
@@ -113,6 +113,11 @@ Edit `src/api/author-routes.db.test.ts`: lines 484-485, assert only the decision
 
 ### Answer
 <!-- write below this line -->
+Edit `src/api/author-routes.db.test.ts` (this answer unfreezes it). Spec C-feb24a8f and test-plan row R7 revoke the alias grant and redeploy; the test deploys a forbid instead, and a forbid is named in the reasons. Follow the row, and keep both `["deny", []]` assertions:
+1. Replace the `rig.deploy(...)` line that deploys the forbid with a revoke of the default grant: take its id from the allow (`const grantId = (allowed[1] as string[])[0]`, the one reason), then `await withTenantTx(rig.db.appPool, rig.a, (tx) => revokeAliasGrantTx(tx, rig.a, grantId, { kind: "user", id: rig.users.carol }, { clock: systemClock }))`. Import `revokeAliasGrantTx` from `../llm/alias-grants.ts` (the module the test already imports `aliasGrantSources` from) and `systemClock` from `../core/index.ts`.
+2. Then `await rig.deploy()` (no text) and `await rt.reload(rig.a.tenantId)`, as now.
+3. Keep the second post and both `assert.deepEqual(..., ["deny", []])` unchanged: with the grant revoked and redeployed no permit matches and no forbid fires, so the reasons are empty, as in src/llm/alias-grants-policy.db.test.ts P4.
+Do not reduce the assertions to the decision alone, and do not assert a forbid id: the row is a revoke.
 ---
 
 ## Q-005: src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call
