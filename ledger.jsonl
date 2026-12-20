@@ -66,3 +66,4 @@
 {"at":"2026-12-16T16:40:38Z","attempt":1,"cost_usd":4.343415,"runs":2,"type":"plan.charged","unit":"openspec:add-author-rounds"}
 {"at":"2026-12-16T16:40:38Z","run":"r-20261216T1640Z-8187","type":"unit.dispatched","unit":"openspec:add-author-rounds"}
 {"at":"2026-12-16T17:36:34Z","detail":"awaiting_human: no new answers (open: Q-004, Q-005) (escalated to a person: Q-004, Q-005)","reason":"unit_awaiting_human","type":"plan.waiting","unit":"openspec:add-author-rounds"}
+{"at":"2026-12-20T19:57:07Z","by":"harness","reason":"the cause is gone: openspec:add-author-rounds is awaiting_human","type":"plan.resumed"}
