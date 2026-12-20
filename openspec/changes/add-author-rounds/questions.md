@@ -16,6 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged |
 | Q-004 | answered | 1.1 | technical | src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]` |
 | Q-005 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call |
+| Q-006 | open | 1.2 | technical | src/api/author-report.db.test.ts:166: hidden system cannot exclude default@production |
 <!-- l4:index:end -->
 
 ---
@@ -139,6 +140,29 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `src/api/author-routes.db.test.ts`: line 659, narrow the forbid to node requests: `when { context.region == "eu" && context.args has "model_profile" }`. The author call has `modelProfile` null, so it carries no `model_profile` and is allowed
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-006: src/api/author-report.db.test.ts:166: hidden system cannot exclude default@production
+
+- **Status:** open
+- **Blocking tasks:** 1.2
+- **Kind:** technical
+- **Asked:** 2026-12-20T21:44Z by claude-sonnet, run r-20261220T1957Z-8805, task 1.2
+
+### Context
+The test asserts the second system (after the read_registry/read_context forbid) does not include "default@production". The static AUTHOR_GUIDE (src/assist/guide.ts:49, in every system prompt, pinned equal to a docs file by guide.test.ts) always contains "default@production" in its prose. The spec only requires `none` under Blocks, Model profiles and Context sources. The `none` assertions at lines 163-165 and the resource://policies/ap-limits exclusion at line 167 pass.
+
+Harness note: the red tests and test-support files of this task are frozen. To let the next green change `src/api/author-report.db.test.ts`, set **Status** to `accepted` or `answered` to take option 1, which names the file, or write an answer that names its path or run `l4 questions accept Q-NNN --unit add-author-rounds`, then commit and push. An ignore file is never unfrozen by an answer, whatever it says. An answer that does not name the file leaves it frozen, and an answer edited after a run has used it counts as an override and unfreezes nothing.
+
+### Options
+1. Edit `src/api/author-report.db.test.ts`: delete line 166 (`assert.ok(!hidden.includes("default@production"));`), or replace it with an assertion on the `## Model profiles\nnone` section only
+
+### Clarifier suggestion
+Edit `src/api/author-report.db.test.ts`: delete line 166 (`assert.ok(!hidden.includes("default@production"));`), or replace it with an assertion on the `## Model profiles\nnone` section only
 
 ### Answer
 <!-- write below this line -->
