@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-20T23:55:51Z",
+  "integrated_revision": "fe34143d204d8d5b61958c7d0107a3aa4fc693d1",
+  "merge_commit": "fe34143d204d8d5b61958c7d0107a3aa4fc693d1",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 295,
+  "receipt_id": "m10/openspec:add-author-rounds/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "feab800b5db2aa6292fab205119289d16c1ca2cd",
+  "spec_digest": "a13555bc02684d86",
+  "target": "main",
+  "unit_id": "openspec:add-author-rounds"
+}
