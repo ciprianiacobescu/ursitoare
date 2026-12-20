@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | 1.1 | ambiguous | Task 1.1 (red) left a clause of C-eeff9479 unasserted: the lint's request for `a` is compared with `invokeLlmRequest` for the same inputs |
 | Q-003 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged |
 | Q-004 | answered | 1.1 | technical | src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]` |
-| Q-005 | open | 1.1 | technical | src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call |
+| Q-005 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call |
 <!-- l4:index:end -->
 
 ---
@@ -122,7 +122,7 @@ Do not reduce the assertions to the decision alone, and do not assert a forbid i
 
 ## Q-005: src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call
 
-- **Status:** open
+- **Status:** accepted
 - **Escalated by:** the delegate: delegate answer limit of task 1.1 reached (3)
 - **Blocking tasks:** 1.1
 - **Kind:** technical
