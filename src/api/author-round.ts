@@ -12,7 +12,15 @@ import { parseFlowText, validateFlowText } from "../authoring/index.ts";
 import type { Catalogue, Flow, Issue, JsonValue } from "../authoring/index.ts";
 import type { Clock } from "../core/index.ts";
 import { listProfiles } from "../llm/index.ts";
-import type { PrincipalEntity } from "../pdp/index.ts";
+import type {
+  ActionName,
+  Decision,
+  EntityUid,
+  PolicyEngine,
+  PolicyRequest,
+  PrincipalEntity,
+} from "../pdp/index.ts";
+import { recordDecision, userEntity } from "../pdp/index.ts";
 import {
   getAuthorRound,
   getVersion,
@@ -150,6 +158,7 @@ export async function draftRound(
 
 export interface PromptSource {
   pool: TenantPool;
+  policy: PolicyEngine;
   ctx: TenantContext;
   principal: PrincipalEntity;
   flowId: string;
@@ -157,6 +166,31 @@ export interface PromptSource {
   request: AuthorRequestRecord | null;
   baseHash: string | null;
   roundNo: number;
+}
+
+async function allowed(
+  policy: PolicyEngine,
+  pool: TenantPool,
+  ctx: TenantContext,
+  principal: PrincipalEntity,
+  action: ActionName,
+): Promise<boolean> {
+  const user = userEntity(principal);
+  const uid: EntityUid = { type: "Tenant", id: ctx.tenantId };
+  const request: PolicyRequest = {
+    principal: user.uid,
+    action,
+    resource: uid,
+    context: {},
+    entities: [user, { uid, attrs: { tenant: ctx.tenantId }, parents: [] }],
+  };
+  try {
+    const decision: Decision = await policy.check(request);
+    await withTenantTx(pool, ctx, (tx) => recordDecision(tx, ctx, decision, request));
+    return decision.decision === "allow" && decision.errors.length === 0;
+  } catch {
+    return false;
+  }
 }
 
 async function blocksOf(pool: TenantPool, ctx: TenantContext): Promise<Pick<AuthorPromptInput, "blocks" | "totalBlocks">> {
@@ -228,9 +262,13 @@ export async function promptOf(src: PromptSource): Promise<{
   system: string;
   messages: { role: "user" | "assistant"; content: string }[];
 }> {
-  const lists = await blocksOf(src.pool, src.ctx);
-  const profiles = await listProfiles(src.pool, src.ctx);
-  const sources = await sourcesOf(src.pool, src.ctx);
+  const mayReadRegistry = await allowed(src.policy, src.pool, src.ctx, src.principal, "read_registry");
+  const mayReadContext = await allowed(src.policy, src.pool, src.ctx, src.principal, "read_context");
+  const lists = mayReadRegistry
+    ? await blocksOf(src.pool, src.ctx)
+    : { blocks: [] as AuthorPromptInput["blocks"][number][], totalBlocks: 0 };
+  const profiles = mayReadRegistry ? await listProfiles(src.pool, src.ctx) : [];
+  const sources = mayReadContext ? await sourcesOf(src.pool, src.ctx) : [];
   let base: string | null = null;
   if (src.baseHash !== null) {
     const hash = src.baseHash;

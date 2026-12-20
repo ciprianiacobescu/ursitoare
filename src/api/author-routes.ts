@@ -467,6 +467,7 @@ export function registerAuthorRoutes(server: FastifyInstance, deps: AuthorApiDep
     const description = existing === null ? (body.description ?? "") : existing.description;
     const prompt = await promptOf({
       pool,
+      policy,
       ctx: tenant,
       principal: human,
       flowId,
@@ -475,6 +476,9 @@ export function registerAuthorRoutes(server: FastifyInstance, deps: AuthorApiDep
       baseHash,
       roundNo: existing === null ? 1 : existing.roundCount + 1,
     });
+    if (prompt.system.length > AUTHOR_LIMITS.maxSystemChars) {
+      throw refused("prompt_too_large");
+    }
 
     const current = existing;
     const claim = async (tx: TenantTx) => {

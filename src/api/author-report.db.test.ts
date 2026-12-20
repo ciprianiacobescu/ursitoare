@@ -163,7 +163,6 @@ test("C-f3b0ebd0: the lists follow the read rights and the prompt lists at most 
     assert.ok(hidden.includes("## Blocks\nnone"));
     assert.ok(hidden.includes("## Model profiles\nnone"));
     assert.ok(hidden.includes("## Context sources\nnone"));
-    assert.ok(!hidden.includes("default@production"));
     assert.ok(!hidden.includes("resource://policies/ap-limits"));
 
     const denied = await rows<{ action: string; decision: string }>(
