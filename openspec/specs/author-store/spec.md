@@ -25,3 +25,10 @@ Migration `0720_llm_author.sql` SHALL create `ursitoare.author_request` and `urs
 #### Scenario: The author alias is configured through loadConfig
 - **WHEN** row R20 runs: `loadAuthorConfig` and `loadConfig({})` with the variable unset, `haiku-fast`, empty and `Bad Alias`; then `docs/operations.md` is read
 - **THEN** `undefined` and a config with no `author` key; `{ modelAlias: "haiku-fast" }` and `config.author` equal to it; `undefined`; `CONFIG_INVALID` whose message holds `URSITOARE_AUTHOR_MODEL_ALIAS` and not `Bad Alias`; the document holds the name once, below `## Upgrade` and above `## Change a live realm`, with the five headings unchanged
+
+### Requirement: main registers the author routes with the alias and the LLM dependencies
+`src/main.ts` SHALL call `registerAuthorRoutes` beside `registerFlowRoutes` with `authorAlias` `config.author?.modelAlias ?? "author"` and with `llm` built in the route block when egress, the policy runtime and the pool exist, else `null`. `docs/api/openapi.json` SHALL list the two operations.
+
+#### Scenario: The routes are defined and documented
+- **WHEN** rows R33a and R33b run: `main` without a database, and the committed OpenAPI document
+- **THEN** the defined routes under `/api/v1/author-requests` are `POST /api/v1/author-requests` and `POST /api/v1/author-requests/:id/rounds`, each `session` with action `author_flow` and each answering 503 `AUTHZ_UNAVAILABLE`; the document holds `post_api_v1_author_requests` and `post_api_v1_author_requests_id_rounds` and 79 paths
