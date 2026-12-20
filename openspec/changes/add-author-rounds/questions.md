@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:394: round 2 is posted to a request that round 1 already converged |
 | Q-004 | answered | 1.1 | technical | src/api/author-routes.db.test.ts:484-485: a deployed forbid is named in the denial reasons, the test expects `[]` |
 | Q-005 | accepted | 1.1 | technical | src/api/author-routes.db.test.ts:659: the region forbid also denies the author's own call |
-| Q-006 | open | 1.2 | technical | src/api/author-report.db.test.ts:166: hidden system cannot exclude default@production |
+| Q-006 | accepted | 1.2 | technical | src/api/author-report.db.test.ts:166: hidden system cannot exclude default@production |
 <!-- l4:index:end -->
 
 ---
@@ -148,7 +148,8 @@ Edit `src/api/author-routes.db.test.ts`: line 659, narrow the forbid to node req
 
 ## Q-006: src/api/author-report.db.test.ts:166: hidden system cannot exclude default@production
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 1.2
 - **Kind:** technical
 - **Asked:** 2026-12-20T21:44Z by claude-sonnet, run r-20261220T1957Z-8805, task 1.2
