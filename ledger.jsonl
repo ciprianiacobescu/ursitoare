@@ -69,3 +69,5 @@
 {"at":"2026-12-20T19:57:07Z","by":"harness","reason":"the cause is gone: openspec:add-author-rounds is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-20T19:57:09Z","attempt":1,"cost_usd":10.275851,"runs":3,"type":"plan.charged","unit":"openspec:add-author-rounds"}
 {"at":"2026-12-20T19:57:09Z","run":"r-20261220T1957Z-8805","type":"unit.dispatched","unit":"openspec:add-author-rounds"}
+{"at":"2026-12-20T21:47:07Z","attempt":1,"cost_usd":20.322178,"runs":4,"type":"plan.charged","unit":"openspec:add-author-rounds"}
+{"at":"2026-12-20T21:47:07Z","run":"r-20261220T2147Z-babc","type":"unit.dispatched","unit":"openspec:add-author-rounds"}
