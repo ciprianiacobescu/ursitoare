@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { sequentialIds } from "../core/index.ts";
+import { sequentialIds, systemClock } from "../core/index.ts";
 import { createPolicyRuntime } from "../grants/policy-runtime.ts";
-import { aliasGrantSources } from "../llm/alias-grants.ts";
+import { aliasGrantSources, revokeAliasGrantTx } from "../llm/alias-grants.ts";
 import { invokeLlmRequest } from "../llm/request.ts";
 import { createLogger } from "../observability/index.ts";
 import { defaultSrcDir } from "../pdp/index.ts";
@@ -391,7 +391,7 @@ test("C-14c35e57: a reply equal to an existing version is not marked as the auth
       );
     const before = await snap();
     reply(rig, fenced(HUMAN));
-    const r2 = view(await next(rig, "alice", r1.requestId, "k2"));
+    const r2 = view(await first(rig, "alice", D1, "k2"));
     assert.equal(r2.draft?.created, false);
     assert.equal(r2.draft?.state, "published");
     assert.deepEqual(await snap(), before);
@@ -478,7 +478,11 @@ test("C-feb24a8f: the same alias grant governs the author call and an llm node",
     await rt.reload(rig.a.tenantId);
     assert.deepEqual(await nodeCheck(), allowed);
 
-    await rig.deploy(`forbid (principal, action == Action::"invoke_llm", resource);`);
+    const grantId = (allowed[1] as string[])[0] as string;
+    await withTenantTx(rig.db.appPool, rig.a, (tx) =>
+      revokeAliasGrantTx(tx, rig.a, grantId, { kind: "user", id: rig.users.carol }, { clock: systemClock }),
+    );
+    await rig.deploy();
     await rt.reload(rig.a.tenantId);
     await first(rig, "alice", D1, "k2");
     assert.deepEqual(await authorDecision(), ["deny", []]);
@@ -656,7 +660,7 @@ test("C-a4d247f0: the lint reads the deployed grants", async () => {
 
 test("C-eeff9479: the lint denies llm nodes the policy forbids by region", async () => {
   await withRig(undefined, async (rig) => {
-    await rig.deploy(`forbid (principal, action == Action::"invoke_llm", resource) when { context.region == "eu" };`);
+    await rig.deploy(`forbid (principal, action == Action::"invoke_llm", resource) when { context.region == "eu" && context.args has "model_profile" };`);
     const text = [
       'ursitoare: "0.1"',
       `flow: ${FLOW}`,
