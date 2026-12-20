@@ -20,6 +20,7 @@ import {
   listDefinedRoutes,
   registerAdminRoutes,
   registerAuditRoutes,
+  registerAuthorRoutes,
   registerBlockRoutes,
   registerCodeBlockRoutes,
   registerContextSourceRoutes,
@@ -64,6 +65,7 @@ import {
   getLlmProvider,
   profileCatalogueExtension,
 } from "./llm/index.ts";
+import type { LlmCallDeps } from "./llm/index.ts";
 import {
   bindInterpreter,
   registerRunWorkflow,
@@ -386,6 +388,34 @@ export async function main(deps: Partial<MainDeps> = {}): Promise<RunningServer 
       clock: pep.clock,
       extraSources: aliasSources,
     });
+  let authorLlm: LlmCallDeps | null = null;
+  if (config.egress !== undefined && runtime !== null && pep.pool !== null) {
+    const pool = pep.pool;
+    authorLlm = {
+      pool,
+      policy: runtime.engine,
+      gateway: createGateway(config.egress, { clock: systemClock, logger }),
+      adapters: defaultAdapters(),
+      services: createServiceResolver(pool),
+      providers: { get: (ctx, id) => getLlmProvider(pool, ctx, id) },
+      clock: systemClock,
+    };
+  }
+  registerAuthorRoutes(server, {
+    pool: pep.pool,
+    clock: pep.clock,
+    ids: systemIds,
+    engineKey: config.engineKey,
+    policy: runtime?.engine ?? null,
+    llm: authorLlm,
+    catalogueFor:
+      pep.pool === null
+        ? async () => {
+            throw new Error("database unavailable");
+          }
+        : profileAwareCatalogue(pep.pool),
+    authorAlias: config.author?.modelAlias ?? "author",
+  });
   registerFlowRoutes(server, {
     pool: pep.pool,
     clock: pep.clock,

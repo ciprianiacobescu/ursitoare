@@ -31,6 +31,8 @@ export type { ModelGrantApiDeps } from "./model-grant-routes.ts";
 export { registerModelGrantRoutes } from "./model-grant-routes.ts";
 export type { LlmProviderApiDeps } from "./llm-provider-routes.ts";
 export { registerLlmProviderRoutes } from "./llm-provider-routes.ts";
+export type { AuthorApiDeps, AuthorRoundView } from "./author-routes.ts";
+export { registerAuthorRoutes } from "./author-routes.ts";
 export type { FlowApiDeps } from "./flow-routes.ts";
 export { registerFlowRoutes } from "./flow-routes.ts";
 export type { GrantApiDeps } from "./grant-routes.ts";
