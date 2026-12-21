@@ -21,7 +21,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-008 | answered | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
 | Q-009 | answered | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
 | Q-010 | answered | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
-| Q-011 | open | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
+| Q-011 | answered | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
 | Q-013 | open | none | verdict | Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table |
 | Q-014 | open | none | verdict | Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table |
@@ -623,7 +623,8 @@ accept The hold can be waived. Criterion C-fc7bb860 is covered by the frozen bro
 
 ## Q-011: Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -768,6 +769,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_a9b67144.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. Criterion C-a9b67144 is covered by the frozen browser test test_bad_form_sends_nothing_and_a_good_one_registers, which runs the five Browser 2 steps at /admin/context-sources: three refused drafts with their field messages, zero posts and the typed values kept, then the valid draft posting once with the five-member body and a non-empty Idempotency-Key, the status text, the row cells, no Tokens or Digest column header, the emptied form, the list read twice, and the panel facts Tokens 15 and the digest. The generated test tried /admin-context-sources and /context-sources, neither of which is registered, so it timed out waiting for a textarea. The code matches the scenario: the submit runs checkRegisterForm first and sets field errors without a request, posts once through registerContextSource with crypto.randomUUID(), empties the form, bumps the reload key, and links each uri cell to ?source=<id>.
 ---
 
 ## Q-012: Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table
