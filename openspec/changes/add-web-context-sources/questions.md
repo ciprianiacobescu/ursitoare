@@ -18,7 +18,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-005 | open | none | verdict | Criterion C-6f8c7061 (web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source): accept as satisfied? |
 | Q-006 | answered | none | verdict | Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied? |
 | Q-007 | answered | none | verdict | Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied? |
-| Q-008 | open | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
+| Q-008 | answered | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
@@ -264,7 +264,8 @@ accept The criterion holds at the head. panelHeading clips a uri longer than 80 
 
 ## Q-008: Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -347,6 +348,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_fcfd47ec.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. Criterion C-fcfd47ec fixes the constants of pages.ts (the one navigation entry, the title, the two table specs and sourceIdFromSearch) and its scenario runs the Node rows Q1 to Q3 of test-plan.md, which pages.test.ts traces with three tests named with the criterion id. The generated end-to-end test failed for a reason of its own: it navigated to /admin-context-sources, the feature id, while the feature and CONTEXT_PAGES register the path /admin/context-sources and App.tsx mounts each feature at its path, so no Context sources heading could exist on the page it opened. The frozen browser test of Browser 1 opens the real path and checks the title, the h1 and the empty table text. Nothing in the code is wrong for this criterion.
 ---
 
 ## Q-009: Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table
