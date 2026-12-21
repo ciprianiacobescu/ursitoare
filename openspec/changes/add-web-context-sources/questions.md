@@ -17,7 +17,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-004 | answered | none | verdict | Criterion C-2bb9d443 (web-context › The panel shows the text as text and a new text is a new version › A script text is shown literally and a new version adds a row): accept as satisfied? |
 | Q-005 | open | none | verdict | Criterion C-6f8c7061 (web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source): accept as satisfied? |
 | Q-006 | answered | none | verdict | Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied? |
-| Q-007 | open | none | verdict | Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied? |
+| Q-007 | answered | none | verdict | Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied? |
 | Q-008 | open | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
@@ -231,7 +231,8 @@ accept The criterion holds at the head. contextErrorMessage builds on errorPanel
 
 ## Q-007: Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -258,6 +259,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion holds at the head. panelHeading clips a uri longer than 80 characters to its first 79 characters plus an ellipsis, and retireDialogText applies the same clip, so a 208-character uri gives the heading Source plus 79 characters and the ellipsis and a 144-character dialog description. The panel renders currentText as the only child of a pre, so the 600 characters appear as one text node; the panel Section carries break-words and the kit label of each Field is tied to its control by id inside a form named by aria-label, so each label counts once within its form. The frozen browser test test_long_values_lay_out_at_both_sizes runs exactly the four Browser 6 steps at 1366x860 and 390x844: it asserts the heading, the pre text, the facts, the label counts and the clipped dialog description, calls assert_layout and assert_accessible in each of the three states, checks scrollWidth against innerWidth and ends with an empty watch_csp list. That test is in the latest test report and was set aside only because it has no red record; the judge passed the criterion. The generated verifier tests of this unit opened /admin-context-sources, the feature id, instead of the registered path /admin/context-sources, which explains their failure at the head without any defect in the page.
 ---
 
 ## Q-008: Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table
