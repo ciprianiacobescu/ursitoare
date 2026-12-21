@@ -25,7 +25,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-012 | answered | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
 | Q-013 | answered | none | verdict | Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table |
 | Q-014 | answered | none | verdict | Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table |
-| Q-015 | open | none | verdict | Hold H-746511a4: UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table |
+| Q-015 | answered | none | verdict | Hold H-746511a4: UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -1196,7 +1196,8 @@ accept The hold can be waived. The generated test never reached the page: its li
 
 ## Q-015: Hold H-746511a4: UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -1295,3 +1296,4 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_150e8372.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. The generated test opened /admin-context-sources, the feature id, while the page is registered at /admin/context-sources, so it timed out waiting for the register form; that is a test defect. The code matches criterion C-150e8372: panelHeading clips a uri longer than 80 characters to its first 79 plus an ellipsis, and retireDialogText applies the same clip to the description, so a 208-character uri gives the heading Source plus 79 characters and the ellipsis and a 144-character description; the panel Section carries break-words, the facts hold the full uri in a wrapping dd, the pre holds the text as one node, and each kit Field ties its label to one control by id inside a form named by aria-label, so each label counts once within its form. The frozen browser test test_long_values_lay_out_at_both_sizes runs the Browser 6 steps at 1366x860 and 390x844 for an 18-segment uri, a 120-character title and a 600-character text, calling assert_layout(page, 72) and assert_accessible on the list page, the panel and the open dialog, and asserting the heading, the pre text, scrollWidth against innerWidth, the label counts, the clipped dialog description and an empty watch_csp list.
