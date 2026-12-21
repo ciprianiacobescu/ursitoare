@@ -90,3 +90,4 @@
 {"at":"2026-12-21T06:23:20Z","run":"r-20261221T0623Z-23de","type":"unit.dispatched","unit":"openspec:add-web-context-sources"}
 {"at":"2026-12-21T06:34:13Z","head":"ab73d29ac0394c7b3c57e521d34a4bff7e231c73","pr":297,"target_before":"13f39a538762c80ca3456d1e150ed3b08729f5e5","type":"unit.merge_requested","unit":"openspec:add-web-context-sources"}
 {"at":"2026-12-21T06:34:17Z","ci":"not_run","head":"ab73d29ac0394c7b3c57e521d34a4bff7e231c73","merge_commit":"589fa861d557a6680516cb9933ef7fd2e489c5d8","method":"squash","pr":297,"raced":false,"type":"unit.merged","unit":"openspec:add-web-context-sources"}
+{"at":"2026-12-21T06:34:22Z","branch":"l4/openspec/add-web-context-sources","head":"ab73d29ac0394c7b3c57e521d34a4bff7e231c73","type":"unit.branch_deleted","unit":"openspec:add-web-context-sources"}
