@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-21T09:35:27Z",
+  "integrated_revision": "c0c090c8d87a63b77d98165f077ce553113b7395",
+  "merge_commit": "c0c090c8d87a63b77d98165f077ce553113b7395",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 299,
+  "receipt_id": "m10/openspec:add-editor-panel-seam/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "ca01b0b916ada005254717392182c4c7ee5d68dc",
+  "spec_digest": "322d14ee401d5029",
+  "target": "main",
+  "unit_id": "openspec:add-editor-panel-seam"
+}
