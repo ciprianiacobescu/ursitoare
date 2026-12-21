@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { ADMIN_PAGES } from "../admin/pages.ts";
+import { CONTEXT_PAGES } from "../context/pages.ts";
 import { FLOW_PAGES } from "../flows/pages.ts";
 import { LLM_PAGES } from "../llm/pages.ts";
 import { RUN_PAGES } from "../runs/pages.ts";
@@ -22,6 +23,7 @@ const EXPECTED: Record<string, string> = {
   "admin-grants": "admin",
   "admin-policies": "admin",
   "admin-models": "admin",
+  "admin-context-sources": "admin",
 };
 
 const ADMIN_IDS = [
@@ -52,6 +54,7 @@ test("C-e722bbf4 the map holds eleven ids and admin-models closes the admin grou
     ADMIN_PAGES,
     TOOL_PAGES,
     LLM_PAGES,
+    CONTEXT_PAGES,
     FLOW_PAGES,
     RUN_PAGES,
   ];
@@ -70,9 +73,14 @@ test("C-e722bbf4 the map holds eleven ids and admin-models closes the admin grou
   assert.equal(Object.hasOwn(NAV_GROUP_OF, "flow-editor"), false);
   assert.equal(Object.hasOwn(NAV_GROUP_OF, "run"), false);
 
-  assert.deepEqual(shape(["home", ...ADMIN_IDS, "flows", "runs", "admin-models"].map(item)), [
-    ["home", null, ["home"]],
-    ["build", "Build", ["flows", "runs"]],
-    ["admin", "Admin", [...ADMIN_IDS, "admin-models"]],
-  ]);
+  assert.deepEqual(
+    shape(
+      ["home", ...ADMIN_IDS, "flows", "runs", "admin-models", "admin-context-sources"].map(item),
+    ),
+    [
+      ["home", null, ["home"]],
+      ["build", "Build", ["flows", "runs"]],
+      ["admin", "Admin", [...ADMIN_IDS, "admin-models", "admin-context-sources"]],
+    ],
+  );
 });

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { ADMIN_PAGES } from "../admin/pages.ts";
+import { CONTEXT_PAGES } from "../context/pages.ts";
 import { FLOW_PAGES } from "../flows/pages.ts";
 import { LLM_PAGES } from "../llm/pages.ts";
 import { RUN_PAGES } from "../runs/pages.ts";
@@ -21,6 +22,7 @@ const EXPECTED: Record<string, string> = {
   "admin-grants": "admin",
   "admin-policies": "admin",
   "admin-models": "admin",
+  "admin-context-sources": "admin",
 };
 
 function navIds(): string[] {
@@ -28,6 +30,7 @@ function navIds(): string[] {
     ...ADMIN_PAGES,
     ...TOOL_PAGES,
     ...LLM_PAGES,
+    ...CONTEXT_PAGES,
     ...FLOW_PAGES,
     ...RUN_PAGES,
   ];
