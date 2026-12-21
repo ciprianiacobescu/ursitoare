@@ -31,7 +31,7 @@ function ruleBodies(css: string, selector: string): string[] {
 test("C-6e1daab9 FlowEditorPage holds the layout, the ids and the index", () => {
   const page = PAGE();
   for (const needle of [
-    "splitPanels(listEditorPanels())",
+    "splitPanels(listEditorPanels(), heldCapabilities(session))",
     "jumpLinks(",
     'aria-label="On this page"',
     "sticky top-0",
