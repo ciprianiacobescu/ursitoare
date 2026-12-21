@@ -18,7 +18,7 @@ Values: `test-plan.md`, `test-plan-calls.md`; steps: `test-plan-browser.md`. Eac
 
 ## 5. Rows and names
 
-- [ ] 5.1 Write `web/src/context/views.test.ts` and `web/src/context/names.test.ts` ("The table rows, the facts, the dialog text, the names and the sources are fixed" (`C-98dea1f4`), rows V1 to V6 and N1, N2) first, then implement `sourceRows`, `versionRows`, `sourceFacts`, `currentText`, `panelHeading` and `retireDialogText` and fill `CONTEXT_NAMES`; run `pnpm run test web/src/context/views.test.ts` and `pnpm run test web/src/context/names.test.ts`
+- [x] 5.1 Write `web/src/context/views.test.ts` and `web/src/context/names.test.ts` ("The table rows, the facts, the dialog text, the names and the sources are fixed" (`C-98dea1f4`), rows V1 to V6 and N1, N2) first, then implement `sourceRows`, `versionRows`, `sourceFacts`, `currentText`, `panelHeading` and `retireDialogText` and fill `CONTEXT_NAMES`; run `pnpm run test web/src/context/views.test.ts` and `pnpm run test web/src/context/names.test.ts`
 
 ## 6. The page
 

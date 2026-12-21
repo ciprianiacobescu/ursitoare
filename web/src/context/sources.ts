@@ -4,6 +4,7 @@ import type { Api } from "../admin/shared.ts";
 import { checkKey, invalid, isRecord } from "../llm/common.ts";
 import { parseCursorPage } from "../kit/data/page-fetcher.ts";
 import { checkOwnerTeam } from "../flows/flows.ts";
+import { CONTEXT_NAMES } from "./messages.ts";
 import { SOURCE_ID_PATTERN } from "./pages.ts";
 
 export type DataClass = "public" | "private";
@@ -301,30 +302,82 @@ export function checkVersionText(
   return { ok: true };
 }
 
-export function sourceRows(_list: readonly ContextSourceRow[]): SourceTableRow[] {
-  throw new Error("not implemented");
+const CLIP_LENGTH = 80;
+
+function className(dataClass: DataClass): string {
+  return dataClass === "private" ? CONTEXT_NAMES["private"] ?? "" : CONTEXT_NAMES["public"] ?? "";
 }
 
-export function versionRows(_detail: ContextDetailRow): VersionTableRow[] {
-  throw new Error("not implemented");
+function stateName(state: "active" | "retired"): string {
+  return (state === "active" ? CONTEXT_NAMES["active"] : CONTEXT_NAMES["retired"]) ?? "";
 }
 
-export function sourceFacts(_detail: ContextDetailRow): { term: string; value: string }[] {
-  throw new Error("not implemented");
+function clipUri(uri: string): string {
+  const chars = Array.from(uri);
+  return chars.length > CLIP_LENGTH ? chars.slice(0, CLIP_LENGTH - 1).join("") + "…" : uri;
 }
 
-export function currentText(_detail: ContextDetailRow): string {
-  throw new Error("not implemented");
+function savedAt(stamp: string): string {
+  return `${stamp.slice(0, 10)} ${stamp.slice(11, 16)} UTC`;
 }
 
-export function panelHeading(_uri: string): string {
-  throw new Error("not implemented");
+export function sourceRows(list: readonly ContextSourceRow[]): SourceTableRow[] {
+  return list.map((s) => ({
+    id: s.id,
+    source: s.uri,
+    title: s.title,
+    team: s.ownerTeam,
+    dataClass: className(s.dataClass),
+    version: String(s.currentVersion),
+    state: stateName(s.state),
+  }));
 }
 
-export function retireDialogText(_uri: string): {
+export function versionRows(detail: ContextDetailRow): VersionTableRow[] {
+  return [...detail.versions]
+    .sort((a, b) => b.version - a.version)
+    .map((v) => ({
+      version: String(v.version),
+      saved: savedAt(v.createdAt),
+      savedBy: v.createdBy,
+      tokens: String(v.tokens),
+      state: v.retired
+        ? (CONTEXT_NAMES["retired"] ?? "")
+        : v.version === detail.currentVersion
+          ? (CONTEXT_NAMES["current"] ?? "")
+          : (CONTEXT_NAMES["earlier"] ?? ""),
+    }));
+}
+
+export function sourceFacts(detail: ContextDetailRow): { term: string; value: string }[] {
+  return [
+    { term: "URI", value: detail.uri },
+    { term: "State", value: stateName(detail.state) },
+    { term: "Version", value: String(detail.currentVersion) },
+    { term: "Tokens", value: String(detail.tokens) },
+    { term: "Digest", value: detail.digest },
+    { term: "Data class", value: className(detail.dataClass) },
+    { term: "Team", value: detail.ownerTeam },
+  ];
+}
+
+export function currentText(detail: ContextDetailRow): string {
+  const head = detail.versions.find((v) => v.version === detail.currentVersion);
+  return head?.text ?? "";
+}
+
+export function panelHeading(uri: string): string {
+  return `Source ${clipUri(uri)}`;
+}
+
+export function retireDialogText(uri: string): {
   title: string;
   description: string;
   action: string;
 } {
-  throw new Error("not implemented");
+  return {
+    title: CONTEXT_NAMES["retireTitle"] ?? "",
+    description: (CONTEXT_NAMES["retireDescription"] ?? "").replace("{uri}", () => clipUri(uri)),
+    action: CONTEXT_NAMES["retireConfirm"] ?? "",
+  };
 }

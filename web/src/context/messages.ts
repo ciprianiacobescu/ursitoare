@@ -2,7 +2,38 @@ import { registerAdminMessages } from "../admin/messages.ts";
 import { ApiRequestError } from "../api/client.ts";
 import { errorPanelModel } from "../kit/error-panel.ts";
 
-export const CONTEXT_NAMES: Readonly<Record<string, string>> = {};
+export const CONTEXT_NAMES: Readonly<Record<string, string>> = {
+  heading: "Context sources",
+  sourcesHeading: "Sources",
+  registerForm: "Register a source",
+  uri: "Source URI",
+  uriHint:
+    "For example resource://policies/ap-limits. A URI cannot be reused, even after the source is retired.",
+  title: "Title",
+  ownerTeam: "Owner team",
+  dataClass: "Data class",
+  private: "Private",
+  public: "Public",
+  text: "Text",
+  registerSubmit: "Register source",
+  registered: "Source registered. Open it to see its versions.",
+  panelHeading: "Source {uri}",
+  currentText: "Current text",
+  versionForm: "New version",
+  versionSubmit: "Add version",
+  versionAdded: "Version {n} added.",
+  retire: "Retire source",
+  retireConfirm: "Confirm retire",
+  retireTitle: "Retire source?",
+  retireDescription: "Retire {uri}? Flows that name it fail validation and their runs fail.",
+  retiredDone: "Source retired.",
+  retiredNote: "This source is retired. Its URI cannot be used again.",
+  sourceMissing: "No source has that id.",
+  active: "Active",
+  retired: "Retired",
+  current: "Current",
+  earlier: "Earlier",
+};
 
 export function registerContextMessages(): void {
   registerAdminMessages();
