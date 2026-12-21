@@ -10,7 +10,7 @@ Values: `test-plan.md`, `test-plan-calls.md`; steps: `test-plan-browser.md`. Eac
 
 ## 3. The forms
 
-- [ ] 3.1 Write `web/src/context/forms.test.ts` ("Each bad input has its field message and a valid form becomes the body" (`C-d36b2f23`), rows F1 to F4) first, then implement `checkRegisterForm` and `checkVersionText` (the owner team goes through `checkOwnerTeam`); run `pnpm run test web/src/context/forms.test.ts`
+- [x] 3.1 Write `web/src/context/forms.test.ts` ("Each bad input has its field message and a valid form becomes the body" (`C-d36b2f23`), rows F1 to F4) first, then implement `checkRegisterForm` and `checkVersionText` (the owner team goes through `checkOwnerTeam`); run `pnpm run test web/src/context/forms.test.ts`
 
 ## 4. Calls and messages
 

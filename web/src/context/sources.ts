@@ -3,6 +3,7 @@
 import type { Api } from "../admin/shared.ts";
 import { invalid, isRecord } from "../llm/common.ts";
 import { parseCursorPage } from "../kit/data/page-fetcher.ts";
+import { checkOwnerTeam } from "../flows/flows.ts";
 import { SOURCE_ID_PATTERN } from "./pages.ts";
 
 export type DataClass = "public" | "private";
@@ -222,20 +223,66 @@ export function retireContextSource(
   throw new Error("not implemented");
 }
 
-export function checkRegisterForm(_form: RegisterForm):
+const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
+const CONTROL_CHARACTER = {
+  test(value: string): boolean {
+    for (const ch of value) {
+      const code = ch.codePointAt(0) ?? 0;
+      if (code <= 0x1f || (code >= 0x7f && code <= 0x9f)) return true;
+    }
+    return false;
+  },
+};
+const URI_MESSAGE = "The URI starts with resource:// and uses letters, digits and . _ ~ / -.";
+const DELIMITER_MESSAGE = "The text cannot hold <approved_facts> or </approved_facts>.";
+
+function textProblem(text: string): string | null {
+  if (text === "") return "Enter the text of the fact.";
+  if (text.includes("\u0000")) return "The text cannot hold a null character.";
+  if (LONE_SURROGATE.test(text)) return "The text holds a character that cannot be stored.";
+  if (text.includes("<approved_facts>") || text.includes("</approved_facts>")) return DELIMITER_MESSAGE;
+  if (new TextEncoder().encode(text).length > MAX_TEXT_BYTES) {
+    return "The text is over 32,768 bytes. Shorten it.";
+  }
+  return null;
+}
+
+export function checkRegisterForm(form: RegisterForm):
   | {
       ok: true;
       body: { uri: string; title: string; ownerTeam: string; dataClass: DataClass; text: string };
     }
   | { ok: false; fields: Record<string, string> } {
-  throw new Error("not implemented");
+  const fields: Record<string, string> = {};
+  const uri = form.uri.trim();
+  const title = form.title.trim();
+  const team = checkOwnerTeam(form.ownerTeam);
+  if (!URI_PATTERN.test(uri)) fields["uri"] = URI_MESSAGE;
+  if (title === "") fields["title"] = "Enter a title.";
+  else if (CONTROL_CHARACTER.test(title) || LONE_SURROGATE.test(title)) {
+    fields["title"] = "The title cannot hold control characters.";
+  } else if (codePoints(title) > 120) fields["title"] = "Use a title of at most 120 characters.";
+  if (!team.ok) fields["ownerTeam"] = team.message;
+  if (form.dataClass !== "public" && form.dataClass !== "private") {
+    fields["dataClass"] = "Choose Private or Public.";
+  }
+  const problem = textProblem(form.text);
+  if (problem !== null) fields["text"] = problem;
+  if (Object.keys(fields).length > 0 || !team.ok) return { ok: false, fields };
+  return {
+    ok: true,
+    body: { uri, title, ownerTeam: team.value, dataClass: form.dataClass, text: form.text },
+  };
 }
 
 export function checkVersionText(
-  _text: string,
-  _current: string,
+  text: string,
+  current: string,
 ): { ok: true } | { ok: false; message: string } {
-  throw new Error("not implemented");
+  const problem = textProblem(text);
+  if (problem !== null) return { ok: false, message: problem };
+  if (text === current) return { ok: false, message: "That text is the current version." };
+  return { ok: true };
 }
 
 export function sourceRows(_list: readonly ContextSourceRow[]): SourceTableRow[] {
