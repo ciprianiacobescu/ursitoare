@@ -19,7 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-006 | answered | none | verdict | Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied? |
 | Q-007 | answered | none | verdict | Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied? |
 | Q-008 | answered | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
-| Q-009 | open | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
+| Q-009 | answered | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
@@ -353,7 +353,8 @@ accept The hold can be waived. Criterion C-fcfd47ec fixes the constants of pages
 
 ## Q-009: Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -464,6 +465,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_d36b2f23.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. Criterion C-d36b2f23 is about the pure functions checkRegisterForm and checkVersionText and its scenario runs the Node rows F1 to F4 of test-plan.md, which forms.test.ts traces with nineteen tests named with the criterion id covering the trimmed body, the fifteen bad values, the boundary values, the empty draft and the version text check. The generated test writer timed out, and its last draft opened /context-sources without signing in, a path that is not registered, so it never found the form. The browser side of these messages is covered by the frozen Browser 2 test, which fills the register form at /admin/context-sources and reads the uri, delimiter and size messages. No code defect is shown.
 ---
 
 ## Q-010: Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table
