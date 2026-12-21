@@ -101,3 +101,4 @@
 {"at":"2026-12-21T08:00:17Z","run":"r-20261221T0800Z-81cb","type":"unit.dispatched","unit":"openspec:add-editor-panel-seam"}
 {"at":"2026-12-21T09:27:12Z","head":"ca01b0b916ada005254717392182c4c7ee5d68dc","pr":299,"target_before":"0353667f1cda2e14abaa4437fb5459b902ed2deb","type":"unit.merge_requested","unit":"openspec:add-editor-panel-seam"}
 {"at":"2026-12-21T09:27:17Z","ci":"not_run","head":"ca01b0b916ada005254717392182c4c7ee5d68dc","merge_commit":"c0c090c8d87a63b77d98165f077ce553113b7395","method":"squash","pr":299,"raced":false,"type":"unit.merged","unit":"openspec:add-editor-panel-seam"}
+{"at":"2026-12-21T09:27:23Z","branch":"l4/openspec/add-editor-panel-seam","head":"ca01b0b916ada005254717392182c4c7ee5d68dc","type":"unit.branch_deleted","unit":"openspec:add-editor-panel-seam"}
