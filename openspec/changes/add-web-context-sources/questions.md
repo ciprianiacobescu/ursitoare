@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 6.1 | technical | e2e/test_m10_context.py:505 clips the retire dialog uri to 80 characters, but V5 fixes 79 plus an ellipsis |
-| Q-002 | open | none | verdict | Criterion C-fc7bb860 (web-context › The navigation and the page follow the caller's capability › The entry shows for register_context_source only and an empty tenant shows the form): accept as satisfi |
+| Q-002 | answered | none | verdict | Criterion C-fc7bb860 (web-context › The navigation and the page follow the caller's capability › The entry shows for register_context_source only and an empty tenant shows the form): accept as satisfi |
 | Q-003 | open | none | verdict | Criterion C-a9b67144 (web-context › A source is registered after the checks and the list shows names only › A bad form sends nothing and a good one registers a source): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-2bb9d443 (web-context › The panel shows the text as text and a new text is a new version › A script text is shown literally and a new version adds a row): accept as satisfied? |
 | Q-005 | open | none | verdict | Criterion C-6f8c7061 (web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source): accept as satisfied? |
@@ -68,7 +68,8 @@ Edit `e2e/test_m10_context.py`: at line 505 change `"Retire " + LONGURI[:80] + "
 
 ## Q-002: Criterion C-fc7bb860 (web-context › The navigation and the page follow the caller's capability › The entry shows for register_context_source only and an empty tenant shows the form): accept as satisfi
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -95,6 +96,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion holds at the head. The feature file registers the page under the capability register_context_source, and App.tsx renders the kit ErrorPanel with the FORBIDDEN text instead of the page element when the session lacks it, so bob sees one alert reading You are not allowed to do this., no table, no form, and SourcesSection never mounts, so the list is not requested. The Shell renders Admin links with react-router NavLink, which sets aria-current=page on the active path; the page title and h1 come from CONTEXT_TITLES and CONTEXT_NAMES; the empty table title is No context sources; a failed list read shows an alert with the kit INTERNAL text while the register form stays; an unknown source answered 404 shows No source has that id. The frozen browser test test_entry_shows_for_register_context_source_only runs the three Browser 1 variants exactly as test-plan-browser.md writes them and passed in the e2e gate. The only deviation from the scenario wording is that the failed-read alert is a p with role alert carrying the kit message rather than the ErrorPanel component; the test plan defines the observable as that alert text, and the judge passed it. The verifier's generated tests failed only because they navigate to /admin-context-sources, the feature id, instead of the route path /admin/context-sources.
 ---
 
 ## Q-003: Criterion C-a9b67144 (web-context › A source is registered after the checks and the list shows names only › A bad form sends nothing and a good one registers a source): accept as satisfied?
