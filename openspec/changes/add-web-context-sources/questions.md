@@ -20,7 +20,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-007 | answered | none | verdict | Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied? |
 | Q-008 | answered | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
 | Q-009 | answered | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
-| Q-010 | open | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
+| Q-010 | answered | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
 | Q-013 | open | none | verdict | Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table |
@@ -470,7 +470,8 @@ accept The hold can be waived. Criterion C-d36b2f23 is about the pure functions 
 
 ## Q-010: Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -617,6 +618,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_fc7bb860.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. Criterion C-fc7bb860 is covered by the frozen browser test test_entry_shows_for_register_context_source_only, which runs the three Browser 1 variants of test-plan-browser.md at /admin/context-sources: carol's Admin list with the one link marked aria-current page, the empty table text, the five form controls with the finance prefill and Private selected, the failed list read with the kit error text beside the register form, the unknown source showing No source has that id., and bob's single not-allowed alert with no table, no form and no list request. The generated test failed on its first assertion because it opened /admin-context-sources, the feature id, while the link it found points at /admin/context-sources, as its own error log shows, so the link could not be the current page. The code matches the scenario: the feature is gated by register_context_source, App.tsx renders the kit ErrorPanel instead of the page without that capability, the panel shows sourceMissing for a 404 and the section shows an alert for a failed list read.
 ---
 
 ## Q-011: Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table
