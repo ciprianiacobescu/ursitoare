@@ -6,7 +6,7 @@ Values: `test-plan.md`, `test-plan-calls.md`; steps: `test-plan-browser.md`. Eac
 
 ## 2. Reading the views
 
-- [ ] 2.1 Write `web/src/context/sources.test.ts` ("A list item carries names only, the detail adds the digest and the versions, and an unreadable answer is refused" (`C-48482c34`), rows P1 to P7) first, then implement the types, `parseContextSource`, `parseContextDetail`, `loadContextSources` and `loadContextDetail` in `sources.ts`; run `pnpm run test web/src/context/sources.test.ts`
+- [x] 2.1 Write `web/src/context/sources.test.ts` ("A list item carries names only, the detail adds the digest and the versions, and an unreadable answer is refused" (`C-48482c34`), rows P1 to P7) first, then implement the types, `parseContextSource`, `parseContextDetail`, `loadContextSources` and `loadContextDetail` in `sources.ts`; run `pnpm run test web/src/context/sources.test.ts`
 
 ## 3. The forms
 
