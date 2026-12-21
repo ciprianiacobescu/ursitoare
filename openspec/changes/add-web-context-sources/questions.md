@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-a9b67144 (web-context › A source is registered after the checks and the list shows names only › A bad form sends nothing and a good one registers a source): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-2bb9d443 (web-context › The panel shows the text as text and a new text is a new version › A script text is shown literally and a new version adds a row): accept as satisfied? |
 | Q-005 | open | none | verdict | Criterion C-6f8c7061 (web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source): accept as satisfied? |
-| Q-006 | open | none | verdict | Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied? |
+| Q-006 | answered | none | verdict | Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied? |
 | Q-007 | open | none | verdict | Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied? |
 | Q-008 | open | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
@@ -198,7 +198,8 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ## Q-006: Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -225,6 +226,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion holds at the head. contextErrorMessage builds on errorPanelModel, whose message is the kit catalogue text for the code and never the server's message, then overrides it with the fixed texts for ALREADY_EXISTS, CONTEXT_SOURCE_RETIRED and NOT_FOUND and appends Decision id: <id> for a 403 with a decisionId, so the register alerts read E1, E8 and, for a 201 body that is not a detail (postDetail throws INVALID_RESPONSE), E20, the kit text The engine sent an answer this page cannot read. A failed register or version post sets the form error under FORM_ERROR_KEY, which the kit Form renders as its one role alert div, and the draft state is not touched; a failed retire sets the panel's one alert, after clearing the version form's errors and the earlier status. No failure path calls onChanged, so neither the list nor the detail is read again. The server message sk-secret is never used. The frozen browser test test_each_refusal_has_its_fixed_text runs the three Browser 5 steps with these exact texts, the kept draft, the sk-secret check and the read counts, and passed in the e2e gate. The generated verifier test failed only because it opened /admin-context-sources instead of /admin/context-sources.
 ---
 
 ## Q-007: Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied?
