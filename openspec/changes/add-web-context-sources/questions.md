@@ -22,7 +22,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-009 | answered | none | verdict | Hold H-350d0cd0: UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table |
 | Q-010 | answered | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
 | Q-011 | answered | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
-| Q-012 | open | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
+| Q-012 | answered | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
 | Q-013 | open | none | verdict | Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table |
 | Q-014 | open | none | verdict | Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table |
 | Q-015 | open | none | verdict | Hold H-746511a4: UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table |
@@ -774,7 +774,8 @@ accept The hold can be waived. Criterion C-a9b67144 is covered by the frozen bro
 
 ## Q-012: Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -887,6 +888,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_2bb9d443.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. The generated test opened /admin-context-sources, the feature id, while the feature and CONTEXT_PAGES register the path /admin/context-sources, so it timed out waiting for a form that is on another page; that says nothing about the code. The code matches criterion C-2bb9d443: the panel renders currentText(detail) as the only child of a pre, so a script text is a text node and never a script element; checkVersionText refuses a text equal to the current one with That text is the current version. and submitVersion then sets the field error and returns without a request; a different text posts once through addContextVersion to /context-sources/<id>/versions with { text } and a fresh key, the status is Version <n> added. from the answer's currentVersion, versionRows sorts newest first and labels Current and Earlier, and onChanged bumps the reload key so the detail and the list are read again. The frozen browser test test_script_text_is_shown_literally_and_a_new_version_adds_a_row runs the Browser 3 steps at /admin/context-sources with exactly these texts, counts and body.
 ---
 
 ## Q-013: Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table
