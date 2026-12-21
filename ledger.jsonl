@@ -106,3 +106,5 @@
 {"at":"2026-12-21T09:35:27Z","revision":"c0c090c8d87a63b77d98165f077ce553113b7395","type":"unit.integrated","unit":"openspec:add-editor-panel-seam"}
 {"at":"2026-12-21T09:35:27Z","attempt":1,"cost_usd":0.215382,"runs":2,"type":"plan.charged","unit":"openspec:add-editor-panel-seam"}
 {"at":"2026-12-21T09:37:50Z","branch":"l4/archive/openspec/add-editor-panel-seam","head":"c15d2c91eb0d45ad842acc2956b4ecde9925b6ec","type":"unit.branch_deleted","unit":"openspec:add-editor-panel-seam"}
+{"at":"2026-12-21T09:37:52Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-21T09:37:52Z","run":"r-20261221T0937Z-84b3","type":"unit.dispatched","unit":"openspec:add-web-authoring-assist"}
