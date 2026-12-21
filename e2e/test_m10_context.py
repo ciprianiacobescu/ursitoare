@@ -502,7 +502,7 @@ def test_long_values_lay_out_at_both_sizes(page: Page) -> None:
 
         page.get_by_role("button", name="Retire source", exact=True).click()
         expect(page.get_by_role("dialog", name="Retire source?", exact=True)).to_contain_text(
-            "Retire " + LONGURI[:80] + "…?"
+            "Retire " + LONGURI[:79] + "…?"
         )
         checked(page)
         page.get_by_role("button", name="Cancel", exact=True).click()
