@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 
 import { ApiRequestError } from "../api/client.ts";
 import { browserSession } from "../auth/browser-session.ts";
+import { useSession } from "../auth/use-session.ts";
 import { DataTable } from "../kit/data/DataTable.tsx";
 import { createCursorList } from "../kit/data/cursor-list.ts";
 import { ErrorPanel } from "../kit/ErrorPanel.tsx";
@@ -27,6 +28,8 @@ import type { Baseline } from "./editor-model.ts";
 import type { EditorHandle } from "./editor-mount.ts";
 import { listEditorPanels } from "./editor-panels.ts";
 import type { EditorPanel } from "./editor-panels.ts";
+import { editorDirty, heldCapabilities, loadIntoEditor } from "./panel-seam.ts";
+import type { EditorIo } from "./panel-seam.ts";
 import { loadFlow } from "./flows.ts";
 import { flowErrorMessage } from "./messages.ts";
 import { FLOW_TABLES } from "./pages.ts";
@@ -60,6 +63,7 @@ export function FlowEditorPage(): ReactNode {
   const params = useParams();
   const flowId = params["flowId"] ?? "";
   const valid = FLOW_ID.test(flowId) && flowId.length <= 64;
+  const session = useSession();
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const handleRef = useRef<EditorHandle | null>(null);
   const busyRef = useRef(false);
@@ -308,8 +312,23 @@ export function FlowEditorPage(): ReactNode {
     summaryResult === null
       ? "No validation result yet. Choose Validate."
       : diagnosticsSummary(summaryResult, outcome?.validatedAt ?? null);
-  const workspace = splitPanels(listEditorPanels());
+  const workspace = splitPanels(listEditorPanels(), heldCapabilities(session));
   const links = jumpLinks(workspace);
+  const dirty = editorDirty(baseline, loaded.initialText, text);
+
+  const io: EditorIo = {
+    handle,
+    setText,
+    adopt: (nextText, saved) => {
+      const { canonical, result, ...version } = saved;
+      setBaseline({ text: nextText, version });
+      setOutcome({ canonical, result, validatedAt: version.validatedAt });
+      setTextRow(null);
+    },
+    resetVersions: () => {
+      list.reset();
+    },
+  };
 
   const columns = FLOW_TABLES.versions.columns.map((column) => ({
     ...column,
@@ -354,6 +373,13 @@ export function FlowEditorPage(): ReactNode {
         version: unchanged ? (baseline?.version ?? null) : null,
         canonical: unchanged ? (outcome?.canonical ?? null) : null,
         result: shownResult,
+        setText: (nextText, saved) => {
+          loadIntoEditor(io, nextText, saved);
+        },
+        dirty,
+        refreshVersions: () => {
+          list.reset();
+        },
       })}
     </Section>
   );

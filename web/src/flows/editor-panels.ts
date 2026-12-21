@@ -11,6 +11,9 @@ export interface EditorPanelContext {
   version: VersionRow | null;
   canonical: unknown;
   result: ValidationView | null;
+  setText?(text: string, saved?: SavedVersion): void;
+  dirty?: boolean;
+  refreshVersions?(): void;
 }
 
 export interface EditorPanel {
@@ -18,6 +21,7 @@ export interface EditorPanel {
   title: string;
   render: (context: EditorPanelContext) => ReactNode;
   placement?: "side" | "below";
+  capability?: string;
 }
 
 export type SavedVersion = Omit<VersionDetailRow, "text">;

@@ -1,20 +1,20 @@
-// Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
-
 import type { CapabilityState } from "../kit/capabilities.ts";
 import type { Baseline } from "./editor-model.ts";
 import type { EditorHandle } from "./editor-mount.ts";
 import type { SavedVersion } from "./editor-panels.ts";
 
-export function heldCapabilities(_session: CapabilityState | null): ReadonlySet<string> {
-  throw new Error("not implemented");
+export function heldCapabilities(session: CapabilityState | null): ReadonlySet<string> {
+  if (session === null || session.status !== "ready") return new Set<string>();
+  return session.me.capabilities;
 }
 
 export function editorDirty(
-  _baseline: Baseline | null,
-  _initialText: string,
-  _text: string,
+  baseline: Baseline | null,
+  initialText: string,
+  text: string,
 ): boolean {
-  throw new Error("not implemented");
+  if (baseline === null) return text !== initialText;
+  return text !== baseline.text;
 }
 
 export interface EditorIo {
@@ -24,6 +24,11 @@ export interface EditorIo {
   resetVersions(): void;
 }
 
-export function loadIntoEditor(_io: EditorIo, _text: string, _saved?: SavedVersion): void {
-  throw new Error("not implemented");
+export function loadIntoEditor(io: EditorIo, text: string, saved?: SavedVersion): void {
+  io.handle?.setText(text);
+  io.setText(text);
+  if (saved !== undefined) {
+    io.adopt(text, saved);
+    io.resetVersions();
+  }
 }

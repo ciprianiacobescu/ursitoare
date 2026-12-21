@@ -6,10 +6,19 @@ export interface WorkspacePanels {
   below: readonly EditorPanel[];
 }
 
-export function splitPanels(panels: readonly EditorPanel[]): WorkspacePanels {
+export function splitPanels(
+  panels: readonly EditorPanel[],
+  capabilities?: ReadonlySet<string>,
+): WorkspacePanels {
+  const allowed =
+    capabilities === undefined
+      ? panels
+      : panels.filter(
+          (panel) => panel.capability === undefined || capabilities.has(panel.capability),
+        );
   return {
-    side: panels.filter((panel) => panel.placement === "side"),
-    below: panels.filter((panel) => panel.placement !== "side"),
+    side: allowed.filter((panel) => panel.placement === "side"),
+    below: allowed.filter((panel) => panel.placement !== "side"),
   };
 }
 
