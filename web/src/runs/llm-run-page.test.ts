@@ -39,6 +39,7 @@ const FEATURE_FILES = [
   "69-admin-profiles.tsx",
   "70-flows.tsx",
   "71-flow-editor.tsx",
+  "72-admin-context-sources.tsx",
   "75-flow-graph.tsx",
   "80-runs.tsx",
   "81-run.tsx",
@@ -72,7 +73,7 @@ test("C-6fd6c518: A mocked run page shows the calls, and a failed read is confin
   assert.deepEqual(
     files.filter((name) => name.endsWith(".tsx")).sort(),
     [...FEATURE_FILES].sort(),
-    "this unit adds no feature file",
+    "the feature files are the 17 of before and 72-admin-context-sources.tsx",
   );
   assert.ok(files.includes("index.ts"), "the feature registry stays");
   assert.deepEqual(files.filter((name) => name.endsWith(".css")), [], "no feature stylesheet");
