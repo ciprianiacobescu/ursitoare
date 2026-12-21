@@ -23,7 +23,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-010 | answered | none | verdict | Hold H-8a36501f: UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table |
 | Q-011 | answered | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
 | Q-012 | answered | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
-| Q-013 | open | none | verdict | Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table |
+| Q-013 | answered | none | verdict | Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table |
 | Q-014 | open | none | verdict | Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table |
 | Q-015 | open | none | verdict | Hold H-746511a4: UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -893,7 +893,8 @@ accept The hold can be waived. The generated test opened /admin-context-sources,
 
 ## Q-013: Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -1022,6 +1023,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_6f8c7061.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. The generated test opened /admin-context-sources, the feature id, while the page is registered at /admin/context-sources, so its first assertion found no URI field; that is a test defect, not a code one. The code matches criterion C-6f8c7061: Retire source is a type button that opens the kit ConfirmDialog with retireDialogText, whose title is the fixed Retire source? and whose description is Retire <uri>? Flows that name it fail validation and their runs fail.; the dialog is destructive, so the kit puts the initial focus on Cancel, and opening it sends nothing; Cancel closes it; Confirm retire runs confirmRetire, which posts once through retireContextSource to /context-sources/<id>/retire with {} and a fresh key, shows Source retired. and bumps the reload key; a retired detail hides the form and the button and shows This source is retired. Its URI cannot be used again., with the state Retired in the facts, the version rows and the list row. The frozen browser test test_retire_waits_for_its_confirmation runs the Browser 4 steps at /admin/context-sources with these texts and counts.
 ---
 
 ## Q-014: Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table
