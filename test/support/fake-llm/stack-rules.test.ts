@@ -199,7 +199,7 @@ function deltaTexts(events: readonly ParsedEvent[]): string[] {
 
 test("C-572bcbdd the five rules and the six chunk fallback are built in", () => {
   assert.equal(typeof startFakeLlm, "function");
-  const first = STACK_LLM_RULES.slice(0, 5);
+  const first = STACK_LLM_RULES.slice(0, 8);
   assert.deepEqual(
     first.map((rule) => rule.id),
     [
@@ -207,14 +207,26 @@ test("C-572bcbdd the five rules and the six chunk fallback are built in", () => 
       "extract-inv-1002",
       "extract-inv-1003",
       "extract-inv-1004",
+      "author-repair-unknown-block",
+      "author-draft-ap-limits",
+      "extract-fact-ap-limit",
       "decide-default",
     ],
-    "the first five rule ids are in match order",
+    "the first eight rule ids are in match order",
   );
   assert.deepEqual(
     first.map((rule) => rule.when.userIncludes ?? rule.when.systemIncludes),
-    ["INV-1001", "INV-1002", "INV-1003", "INV-1004", "outcome"],
-    "the first five rules match on the invoice id or the outcome word",
+    [
+      "INV-1001",
+      "INV-1002",
+      "INV-1003",
+      "INV-1004",
+      "L2_UNKNOWN_BLOCK",
+      "M10-JOURNEY-ASSIST",
+      "[resource://policies/ap-limits@1]\nAP-LIMIT-7500",
+      "outcome",
+    ],
+    "the first eight rules match on the invoice id, the author markers, the fact or the outcome word",
   );
   for (const rule of first.slice(0, 4)) {
     const reply = rule.reply as FakeLlmReply;
