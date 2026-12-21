@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-21T06:42:25Z",
+  "integrated_revision": "589fa861d557a6680516cb9933ef7fd2e489c5d8",
+  "merge_commit": "589fa861d557a6680516cb9933ef7fd2e489c5d8",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 297,
+  "receipt_id": "m10/openspec:add-web-context-sources/1",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "ab73d29ac0394c7b3c57e521d34a4bff7e231c73",
+  "spec_digest": "16189604fe11e841",
+  "target": "main",
+  "unit_id": "openspec:add-web-context-sources"
+}
