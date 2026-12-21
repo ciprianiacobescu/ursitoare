@@ -1,7 +1,7 @@
 // Signature stub (milestone scaffold, docs/decisions/0002): the change that owns this file implements it.
 
 import type { Api } from "../admin/shared.ts";
-import { invalid, isRecord } from "../llm/common.ts";
+import { checkKey, invalid, isRecord } from "../llm/common.ts";
 import { parseCursorPage } from "../kit/data/page-fetcher.ts";
 import { checkOwnerTeam } from "../flows/flows.ts";
 import { SOURCE_ID_PATTERN } from "./pages.ts";
@@ -198,29 +198,45 @@ export async function loadContextDetail(api: Api<"get">, id: string): Promise<Co
   return detail;
 }
 
-export function registerContextSource(
-  _api: Api<"post">,
-  _body: unknown,
-  _key: string,
+async function postDetail(
+  api: Api<"post">,
+  path: string,
+  body: unknown,
+  key: string,
 ): Promise<ContextDetailRow> {
-  throw new Error("not implemented");
+  checkKey(key);
+  const answer: unknown = await api.post(path, body, { headers: { "Idempotency-Key": key } });
+  const detail = parseContextDetail(answer);
+  if (detail === null) throw invalid("context source");
+  return detail;
 }
 
-export function addContextVersion(
-  _api: Api<"post">,
-  _id: string,
-  _text: string,
-  _key: string,
+export async function registerContextSource(
+  api: Api<"post">,
+  body: unknown,
+  key: string,
 ): Promise<ContextDetailRow> {
-  throw new Error("not implemented");
+  if (!isRecord(body)) throw new RangeError("The source body is not valid.");
+  return postDetail(api, "/context-sources", body, key);
 }
 
-export function retireContextSource(
-  _api: Api<"post">,
-  _id: string,
-  _key: string,
+export async function addContextVersion(
+  api: Api<"post">,
+  id: string,
+  text: string,
+  key: string,
 ): Promise<ContextDetailRow> {
-  throw new Error("not implemented");
+  if (!SOURCE_ID_PATTERN.test(id)) throw new RangeError("The source id is not valid.");
+  return postDetail(api, `/context-sources/${id}/versions`, { text }, key);
+}
+
+export async function retireContextSource(
+  api: Api<"post">,
+  id: string,
+  key: string,
+): Promise<ContextDetailRow> {
+  if (!SOURCE_ID_PATTERN.test(id)) throw new RangeError("The source id is not valid.");
+  return postDetail(api, `/context-sources/${id}/retire`, {}, key);
 }
 
 const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;

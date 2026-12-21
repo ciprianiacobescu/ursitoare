@@ -14,7 +14,7 @@ Values: `test-plan.md`, `test-plan-calls.md`; steps: `test-plan-browser.md`. Eac
 
 ## 4. Calls and messages
 
-- [ ] 4.1 Write `web/src/context/calls.test.ts` ("The calls use their routes and each refusal has its fixed text" (`C-209335d2`), rows C1 to C3, X1 to X6, E1 to E21; it calls `registerContextMessages()` twice first) first, then implement `registerContextSource`, `addContextVersion`, `retireContextSource`, `registerContextMessages` and `contextErrorMessage`; run `pnpm run test web/src/context/calls.test.ts`
+- [x] 4.1 Write `web/src/context/calls.test.ts` ("The calls use their routes and each refusal has its fixed text" (`C-209335d2`), rows C1 to C3, X1 to X6, E1 to E21; it calls `registerContextMessages()` twice first) first, then implement `registerContextSource`, `addContextVersion`, `retireContextSource`, `registerContextMessages` and `contextErrorMessage`; run `pnpm run test web/src/context/calls.test.ts`
 
 ## 5. Rows and names
 
