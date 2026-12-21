@@ -1,0 +1,132 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web",
+      "runs/dry-run.ts",
+      "web/src/flows/workspace-sources.test.ts",
+      "web/src/flows/panel-seam.test.ts",
+      "e2e/test_m3_flow_editor.py",
+      "e2e/test_m6b_workspace.py",
+      "l4/specs/criteria.py",
+      "web/src/flows",
+      "web/src/auth/use-session.ts",
+      "web/src/kit/capabilities.ts",
+      "web/src/runs/DryRunPanel.tsx",
+      "node:assert/strict",
+      "web/src/flows/panel-seam.ts",
+      "web/src/flows/editor-panels.ts",
+      "web/src/flows/workspace.ts",
+      "web/src/flows/FlowEditorPage.tsx",
+      "**/EditorPanel.capability?",
+      "**/setText?",
+      "**/dirty?",
+      "**/refreshVersions?",
+      "**/index.ts",
+      "**/workspace.test.ts",
+      "web/src/runs/*.test.ts",
+      "web/src/flow-graph/*.test.ts",
+      "**/test_m6b_workspace.py",
+      "**/FlowEditorPage.tsx",
+      "**/[",
+      "module e2e",
+      "module l4",
+      "module node:assert",
+      "module runs",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "openspec/changes/add-editor-panel-seam/.l4/ledger/r-20261221T0644Z-0f37.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-editor-panel-seam/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "web/src/flows/FlowEditorPage.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/flows/editor-panels.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/flows/panel-seam.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/flows/panel-seam.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/flows/workspace-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/flows/workspace.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: web/src/flows/FlowEditorPage.tsx, web/src/flows/editor-panels.ts, web/src/flows/panel-seam.ts, web/src/flows/workspace.ts",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "web/src/flows/FlowEditorPage.tsx",
+      "web/src/flows/editor-panels.ts",
+      "web/src/flows/panel-seam.ts",
+      "web/src/flows/workspace.ts"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4568,
+      "passed": 4568,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 3,
+      "new_passed": 3,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
