@@ -97,3 +97,5 @@
 {"at":"2026-12-21T06:44:11Z","branch":"l4/archive/openspec/add-web-context-sources","head":"0353667f1cda2e14abaa4437fb5459b902ed2deb","type":"unit.branch_deleted","unit":"openspec:add-web-context-sources"}
 {"at":"2026-12-21T06:44:13Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-editor-panel-seam"}
 {"at":"2026-12-21T06:44:13Z","run":"r-20261221T0644Z-0f37","type":"unit.dispatched","unit":"openspec:add-editor-panel-seam"}
+{"at":"2026-12-21T08:00:17Z","attempt":1,"cost_usd":0.0,"runs":2,"type":"plan.charged","unit":"openspec:add-editor-panel-seam"}
+{"at":"2026-12-21T08:00:17Z","run":"r-20261221T0800Z-81cb","type":"unit.dispatched","unit":"openspec:add-editor-panel-seam"}
