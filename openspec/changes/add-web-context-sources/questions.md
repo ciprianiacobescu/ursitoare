@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | none | verdict | Criterion C-fc7bb860 (web-context › The navigation and the page follow the caller's capability › The entry shows for register_context_source only and an empty tenant shows the form): accept as satisfi |
 | Q-003 | answered | none | verdict | Criterion C-a9b67144 (web-context › A source is registered after the checks and the list shows names only › A bad form sends nothing and a good one registers a source): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-2bb9d443 (web-context › The panel shows the text as text and a new text is a new version › A script text is shown literally and a new version adds a row): accept as satisfied? |
-| Q-005 | open | none | verdict | Criterion C-6f8c7061 (web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source): accept as satisfied? |
+| Q-005 | answered | none | verdict | Criterion C-6f8c7061 (web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source): accept as satisfied? |
 | Q-006 | answered | none | verdict | Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied? |
 | Q-007 | answered | none | verdict | Criterion C-150e8372 (web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844): accept as satisfied? |
 | Q-008 | answered | none | verdict | Hold H-7fdfa664: UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table |
@@ -167,7 +167,8 @@ accept The criterion holds at the head. The panel renders currentText(detail) as
 
 ## Q-005: Criterion C-6f8c7061 (web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -194,6 +195,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The criterion holds at the head. Retire source is a type button that opens the kit ConfirmDialog with retireDialogText, whose title is the fixed Retire source?, whose description is Retire <uri>? Flows that name it fail validation and their runs fail. and whose action is Confirm retire; the dialog is destructive, so the kit model sets the initial focus on Cancel, and opening it sends no request. Cancel closes the dialog through the native close event, which calls onCancel. Confirm retire runs confirmRetire, which posts once through retireContextSource to /context-sources/<id>/retire with an empty object body and crypto.randomUUID() as the Idempotency-Key, sets the panel status to Source retired. and bumps the reload key so the list is read again. A retired detail makes active false, so the panel shows This source is retired. Its URI cannot be used again., no New version form and no Retire source button; sourceFacts gives State Retired, versionRows labels a retired version Retired, and sourceRows gives the list row the state Retired. The frozen browser test test_retire_waits_for_its_confirmation runs the Browser 4 steps of test-plan-browser.md at /admin/context-sources with exactly these texts, the focus check, the four version rows, the list row and the zero, zero and one post counts; the generated test of the verifier failed only because it opened a path that is not registered. The typecheck error quoted from the gate does not match the head: nav-groups.ts has the twelve distinct keys and no duplicate property.
 ---
 
 ## Q-006: Criterion C-4cd7c4f2 (web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server): accept as satisfied?
