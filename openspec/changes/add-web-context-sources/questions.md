@@ -24,7 +24,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-011 | answered | none | verdict | Hold H-413f1f37: UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table |
 | Q-012 | answered | none | verdict | Hold H-a996cda7: UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table |
 | Q-013 | answered | none | verdict | Hold H-04cca02d: UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table |
-| Q-014 | open | none | verdict | Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table |
+| Q-014 | answered | none | verdict | Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table |
 | Q-015 | open | none | verdict | Hold H-746511a4: UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -1028,7 +1028,8 @@ accept The hold can be waived. The generated test opened /admin-context-sources,
 
 ## Q-014: Hold H-9503d632: UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -1190,6 +1191,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_4cd7c4f2.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept The hold can be waived. The generated test never reached the page: its link search found no visible Context sources link, and its path fallback checked for the uri input immediately after each navigation with no wait, so on a single-page app that first reads /api/v1/me the count was zero even on the registered path /admin/context-sources; it then raised could not open the context sources page before any assertion of the criterion. The code matches criterion C-4cd7c4f2: a failed register or new-version post sets the form error under FORM_ERROR_KEY, which the kit Form renders as its one role alert, and the draft state is untouched; a failed retire sets the panel's one alert after clearing the version form's errors and the earlier status; contextErrorMessage gives the fixed texts for ALREADY_EXISTS, CONTEXT_SOURCE_RETIRED and NOT_FOUND, the kit text for an unreadable 201 body, and appends Decision id: <id> to a 403, never the server's message; no failure path calls onChanged, so nothing is read again. The frozen browser test test_each_refusal_has_its_fixed_text runs the Browser 5 steps at /admin/context-sources with these answers, texts, kept draft, sk-secret check and read counts.
 ---
 
 ## Q-015: Hold H-746511a4: UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table
