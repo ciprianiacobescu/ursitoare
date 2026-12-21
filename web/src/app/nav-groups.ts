@@ -23,6 +23,7 @@ export const NAV_GROUP_OF: Readonly<Record<string, NavGroupId>> = {
   "admin-grants": "admin",
   "admin-policies": "admin",
   "admin-models": "admin",
+  "admin-context-sources": "admin",
 };
 
 export const NAV_GROUP_LABELS: Readonly<Record<NavGroupId, string | null>> = {

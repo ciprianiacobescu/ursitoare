@@ -1,0 +1,260 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web",
+      "src",
+      "web/src/visual-pages.test.ts",
+      "web/src/context",
+      "web/src/features/72-admin-context-sources.tsx",
+      "web/src/app/nav-group-map.test.ts",
+      "web/src/app/nav-models.test.ts",
+      "web/src/runs/llm-run-page.test.ts",
+      "web/src/features",
+      "web/src/app/nav-context.test.ts",
+      "tools/pages.test.ts",
+      "runs/ui-foundation-sources.test.ts",
+      "e2e/test_m6b_shell.py",
+      "e2e/test_m6b_ui.py",
+      "e2e/test_l4_c_b744f8ee.py",
+      "e2e/test_m2_admin.py",
+      "web/src/app",
+      "node:assert/strict",
+      "e2e",
+      "web/src/context/pages.test.ts",
+      "web/src/app/nav-groups.ts",
+      "web/src/context/sources.test.ts",
+      "web/src/context/forms.test.ts",
+      "web/src/context/calls.test.ts",
+      "web/src/context/views.test.ts",
+      "web/src/context/names.test.ts",
+      "web/src/context/context-sources.test.ts",
+      "e2e/test_m10_context.py",
+      "**/pages.ts",
+      "**/sources.ts",
+      "**/messages.ts",
+      "**/ContextSourcesPage.tsx",
+      "**/SourcesSection.tsx",
+      "**/SourcePanel.tsx",
+      "**/?source=<id>",
+      "**/?source=",
+      "**/index.ts",
+      "**/[]",
+      "**/[",
+      "module e2e",
+      "module node:assert",
+      "module runs",
+      "module tools",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "e2e/test_m10_context.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "openspec/changes/add-web-context-sources/.l4/ledger/r-20261220T2357Z-99b6.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-context-sources/.l4/ledger/r-20261221T0214Z-3667.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-context-sources/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-context-sources/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "web/src/app/nav-context.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/app/nav-group-map.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/app/nav-groups.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/app/nav-models.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/context/ContextSourcesPage.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/context/SourcePanel.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/context/SourcesSection.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/context/calls.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/context/context-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/context/forms.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/context/messages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/context/names.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/context/pages.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/context/pages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/context/sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/context/sources.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/context/views.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/features/72-admin-context-sources.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/runs/llm-run-page.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: web/src/app/nav-groups.ts, web/src/context/ContextSourcesPage.tsx, web/src/context/SourcePanel.tsx, web/src/context/SourcesSection.tsx, web/src/context/messages.ts and 3 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "web/src/app/nav-groups.ts",
+      "web/src/context/ContextSourcesPage.tsx",
+      "web/src/context/SourcePanel.tsx",
+      "web/src/context/SourcesSection.tsx",
+      "web/src/context/messages.ts",
+      "web/src/context/pages.ts",
+      "web/src/context/sources.ts",
+      "web/src/features/72-admin-context-sources.tsx"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4565,
+      "passed": 4565,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 54,
+      "new_passed": 54,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}
