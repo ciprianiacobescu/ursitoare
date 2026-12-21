@@ -108,3 +108,5 @@
 {"at":"2026-12-21T09:37:50Z","branch":"l4/archive/openspec/add-editor-panel-seam","head":"c15d2c91eb0d45ad842acc2956b4ecde9925b6ec","type":"unit.branch_deleted","unit":"openspec:add-editor-panel-seam"}
 {"at":"2026-12-21T09:37:52Z","attempt":1,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-21T09:37:52Z","run":"r-20261221T0937Z-84b3","type":"unit.dispatched","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-21T12:03:33Z","attempt":1,"cost_usd":0.924726,"runs":1,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-21T12:03:33Z","detail":"task 1.1: max_task_attempts (3) reached in green on deepseek-free (1), claude-sonnet (3); last failure: the task's browser tests do not pass: test_m10_assist::test_an_author_describes_a_flow_and_the_fact_reaches_the_node[chromium]","reason":"unit_halted","type":"plan.stopped","unit":"openspec:add-web-authoring-assist"}
