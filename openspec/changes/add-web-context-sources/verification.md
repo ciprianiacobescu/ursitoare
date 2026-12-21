@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-context-sources: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-web-context-sources: PASS (round 2)
 
 traceability: 7/13 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 7/13 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base main@13f39a5387 contained |
-| 1 | integrity | ok | 1315.0 | 11 sub-checks (+1 unfrozen by human answers); scope: 24 changed file(s) |
-| 2 | build | ok | 44.7 |  |
-| 3 | tests | ok | 700.5 |  |
-| 4 | traceability | ok | 0.3 | 7/13 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m10_context.py) |
-| 5 | ui test generation | ok | 5558.9 | 7 fails_at_head, 4 not_testable, 1 writer_failed; 4 not_testable covered by step 4: notes, no hold (L4-VER-067); 1 carried from the base (L4-VER-086); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/app/nav-groups.ts, web/src/context/ContextSourcesPage.tsx, web/src/context/SourcePanel.tsx, web/src/context/SourcesSection.tsx, web/src/context/messages.ts and 3 more |
-| 8 | s1 judge | ok | 0.5 | 11/13 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 3607.7 | 9 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 1) |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -1024,6 +1024,23 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-e722bbf4 | ok | 0.760 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-4ef0679b | ok | 0.930 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-002 accept C-fc7bb860 by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. The feature file registers the page under the capability register_context_source, and App.tsx renders the kit ErrorPanel with the FORBIDDEN text instead of the page element when the session lacks it, so bob sees one alert reading You are not allowed to do this., no t...
+- Q-003 accept C-a9b67144 by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. The register submit runs checkRegisterForm first and returns with the field errors set when it refuses, so nothing is posted and the draft state is untouched; the messages for a bad uri, an empty text, the approved_facts delimiter and a text over 32,768 bytes are the...
+- Q-004 accept C-2bb9d443 by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. The panel renders currentText(detail) as the only child of a pre, so React escapes it and <script>alert(1)</script> appears as a text node, never as a script element; no dialog or CSP violation can arise from a text node. checkVersionText returns That text is the cur...
+- Q-005 accept C-6f8c7061 by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. Retire source is a type button that opens the kit ConfirmDialog with retireDialogText, whose title is the fixed Retire source?, whose description is Retire <uri>? Flows that name it fail validation and their runs fail. and whose action is Confirm retire; the dialog i...
+- Q-006 accept C-4cd7c4f2 by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. contextErrorMessage builds on errorPanelModel, whose message is the kit catalogue text for the code and never the server's message, then overrides it with the fixed texts for ALREADY_EXISTS, CONTEXT_SOURCE_RETIRED and NOT_FOUND and appends Decision id: <id> for a 403...
+- Q-007 accept C-150e8372 by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. panelHeading clips a uri longer than 80 characters to its first 79 characters plus an ellipsis, and retireDialogText applies the same clip, so a 208-character uri gives the heading Source plus 79 characters and the ellipsis and a 144-character dialog description. The...
+- Q-008 accept H-7fdfa664 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. Criterion C-fcfd47ec fixes the constants of pages.ts (the one navigation entry, the title, the two table specs and sourceIdFromSearch) and its scenario runs the Node rows Q1 to Q3 of test-plan.md, which pages.test.ts traces with three tests named with the criterion id. The ge...
+- Q-009 accept H-350d0cd0 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. Criterion C-d36b2f23 is about the pure functions checkRegisterForm and checkVersionText and its scenario runs the Node rows F1 to F4 of test-plan.md, which forms.test.ts traces with nineteen tests named with the criterion id covering the trimmed body, the fifteen bad values, ...
+- Q-010 accept H-8a36501f by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. Criterion C-fc7bb860 is covered by the frozen browser test test_entry_shows_for_register_context_source_only, which runs the three Browser 1 variants of test-plan-browser.md at /admin/context-sources: carol's Admin list with the one link marked aria-current page, the empty ta...
+- Q-011 accept H-413f1f37 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. Criterion C-a9b67144 is covered by the frozen browser test test_bad_form_sends_nothing_and_a_good_one_registers, which runs the five Browser 2 steps at /admin/context-sources: three refused drafts with their field messages, zero posts and the typed values kept, then the valid...
+- Q-012 accept H-a996cda7 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. The generated test opened /admin-context-sources, the feature id, while the feature and CONTEXT_PAGES register the path /admin/context-sources, so it timed out waiting for a form that is on another page; that says nothing about the code. The code matches criterion C-2bb9d443:...
+- Q-013 accept H-04cca02d by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. The generated test opened /admin-context-sources, the feature id, while the page is registered at /admin/context-sources, so its first assertion found no URI field; that is a test defect, not a code one. The code matches criterion C-6f8c7061: Retire source is a type button th...
+- Q-014 accept H-9503d632 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. The generated test never reached the page: its link search found no visible Context sources link, and its path fallback checked for the uri input immediately after each navigation with no wait, so on a single-page app that first reads /api/v1/me the count was zero even on the...
+- Q-015 accept H-746511a4 by the delegate (claude-fable-5-1 via claude-code): The hold can be waived. The generated test opened /admin-context-sources, the feature id, while the page is registered at /admin/context-sources, so it timed out waiting for the register form; that is a test defect. The code matches criterion C-150e8372: panelHeading clips a uri longer than 80 chara...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -1033,12 +1050,12 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-d36b2f23 | web-context › A form becomes the registration body and each bad input is named before any request › Each bad input has its field message and a valid form becomes the body | pass | pass | the judge passed it and a discriminating test passes |
 | C-209335d2 | web-context › Each call uses its route and each refusal has its fixed text › The calls use their routes and each refusal has its fixed text | pass | pass | the judge passed it and a discriminating test passes |
 | C-98dea1f4 | web-context › Rows, facts and the retirement text are fixed and the page sources follow the rules › The table rows, the facts, the dialog text, the names and the sources are fixed | pass | pass | the judge passed it and a discriminating test passes |
-| C-fc7bb860 | web-context › The navigation and the page follow the caller's capability › The entry shows for register_context_source only and an empty tenant shows the form | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-a9b67144 | web-context › A source is registered after the checks and the list shows names only › A bad form sends nothing and a good one registers a source | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-2bb9d443 | web-context › The panel shows the text as text and a new text is a new version › A script text is shown literally and a new version adds a row | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-6f8c7061 | web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-4cd7c4f2 | web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-150e8372 | web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844 | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-fc7bb860 | web-context › The navigation and the page follow the caller's capability › The entry shows for register_context_source only and an empty tenant shows the form | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. The feature file registers the page under the capability register_context_source, and App.tsx renders the kit ErrorPanel with the FORBIDDEN text instead of the page element when the session lacks it, so bob... |
+| C-a9b67144 | web-context › A source is registered after the checks and the list shows names only › A bad form sends nothing and a good one registers a source | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. The register submit runs checkRegisterForm first and returns with the field errors set when it refuses, so nothing is posted and the draft state is untouched; the messages for a bad uri, an empty text, the ... |
+| C-2bb9d443 | web-context › The panel shows the text as text and a new text is a new version › A script text is shown literally and a new version adds a row | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. The panel renders currentText(detail) as the only child of a pre, so React escapes it and <script>alert(1)</script> appears as a text node, never as a script element; no dialog or CSP violation can arise fr... |
+| C-6f8c7061 | web-context › Retiring a source needs a confirmation › Retire waits for its confirmation and then shows the retired source | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. Retire source is a type button that opens the kit ConfirmDialog with retireDialogText, whose title is the fixed Retire source?, whose description is Retire <uri>? Flows that name it fail validation and thei... |
+| C-4cd7c4f2 | web-context › Each refusal shows its fixed text and keeps the draft › Each engine refusal shows its fixed text and nothing from the server | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. contextErrorMessage builds on errorPanelModel, whose message is the kit catalogue text for the code and never the server's message, then overrides it with the fixed texts for ALREADY_EXISTS, CONTEXT_SOURCE_... |
+| C-150e8372 | web-context › The page lays out and passes the accessibility checks at both sizes › Long values lay out at 1366x860 and 390x844 | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The criterion holds at the head. panelHeading clips a uri longer than 80 characters to its first 79 characters plus an ellipsis, and retireDialogText applies the same clip, so a 208-character uri gives the heading Source plus 79 characters... |
 | C-e722bbf4 | web-shell › Navigation entries are grouped by a fixed map › The map covers every navigation id and nothing else | pass | pass | the judge passed it and a discriminating test passes |
 | C-4ef0679b | web-shell › Navigation entries are grouped by a fixed map › Entries are grouped, ordered and passed through | pass | pass | the judge passed it and a discriminating test passes |
 
@@ -1069,17 +1086,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, judge] Owner team input overrides its native combobox role to textbox (criterion C-fc7bb860): SourcesSection.tsx sets role="textbox" on the input that carries list={teamListId}. The implementer's note says this was done so get_by_role("textbox") finds the field; it overrides the native combobox semantics of an input with a datalist. Axe reports no violation, so this is a semantic nit rather than a criterion failure.
 - [minor, judge] Ordering of equality and text validity in checkVersionText is unpinned (spec gap) (criterion C-d36b2f23): checkVersionText runs textProblem before the equality check. No F-row scenario pins the case where the proposed text equals an empty current text, so a reasonable implementation could return the 'current version' message instead. The committed behaviour is to return the empty-text message first.
 - [minor, judge] FORBIDDEN with a malformed decisionId is unpinned (spec gap) (criterion C-209335d2): E8 covers a well-formed decisionId and E9 covers none, but no row pins a FORBIDDEN error whose decisionId is malformed. contextErrorMessage only appends a suffix when errorPanelModel yields a decision id, so a malformed one is silently dropped; another implementation could echo it.
-
-## Needs a human
-
-- UI criterion C-fcfd47ec has no end-to-end test; see the generated UI tests table
-- UI criterion C-d36b2f23 has no end-to-end test; see the generated UI tests table
-- UI criterion C-fc7bb860 has no end-to-end test; see the generated UI tests table
-- UI criterion C-a9b67144 has no end-to-end test; see the generated UI tests table
-- UI criterion C-2bb9d443 has no end-to-end test; see the generated UI tests table
-- UI criterion C-6f8c7061 has no end-to-end test; see the generated UI tests table
-- UI criterion C-4cd7c4f2 has no end-to-end test; see the generated UI tests table
-- UI criterion C-150e8372 has no end-to-end test; see the generated UI tests table
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
