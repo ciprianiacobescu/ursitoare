@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 6.1 | technical | e2e/test_m10_context.py:505 clips the retire dialog uri to 80 characters, but V5 fixes 79 plus an ellipsis |
+| Q-001 | accepted | 6.1 | technical | e2e/test_m10_context.py:505 clips the retire dialog uri to 80 characters, but V5 fixes 79 plus an ellipsis |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: e2e/test_m10_context.py:505 clips the retire dialog uri to 80 characters, but V5 fixes 79 plus an ellipsis
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 6.1
 - **Kind:** technical
 - **Asked:** 2026-12-21T02:12Z by claude-sonnet, run r-20261220T2357Z-99b6, task 6.1
