@@ -59,7 +59,14 @@ Red tests import each name from the file its header names, never from an `index.
 
 ## Failure cases
 
-A refused description sends nothing. A failing round shows its fixed text and ends the loop; saved drafts remain. A failed version read leaves the editor as it was.
+A refused description sends nothing. A failing round shows its fixed text and ends the loop; saved drafts remain. A failed version read shows `assistErrorMessage` as the panel's alert, calls no `setText` and leaves the editor as it was; `refreshVersions` still runs. While a loop runs the submit button is disabled and a second submit is ignored, so two loops never overlap. `Stop` during the version read changes nothing: the loop has ended by then. `newKey` and `onRound` are the panel's own functions and do not throw.
+
+## Readings
+
+- **Paths.** `createApiClient` puts its base url `/api/v1` before every path (`web/src/api/client.ts:90`), so `api.post("/author-requests")` is the route `POST /api/v1/author-requests`, and the browser tests route the full path.
+- **Counts.** `STACK_LLM_RULES` has nine ids: the eight of `slice(0, 8)` in their fixed order, then `extract-inv-1005` last. The edited `C-572bcbdd` test reads the first eight, `injected-rule.test.ts` and `m10-order.test.ts` all nine.
+- **Taken from main, not given here.** `messageFor` and `FALLBACK_MESSAGE` (`web/src/kit`), `ApiRequestError`, the seam's `setText(text, saved?)`, `dirty` and `refreshVersions` (`add-editor-panel-seam`, merged) and the `e2e/` helpers are existing code; `delivered-shapes.md` has their shapes.
+- **Roles.** The panel's closing sentence is in its `status` element, a refusal in its `alert` element.
 
 ## UNVERIFIED and verification
 
