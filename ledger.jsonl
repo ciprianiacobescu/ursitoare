@@ -110,3 +110,4 @@
 {"at":"2026-12-21T09:37:52Z","run":"r-20261221T0937Z-84b3","type":"unit.dispatched","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-21T12:03:33Z","attempt":1,"cost_usd":0.924726,"runs":1,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-21T12:03:33Z","detail":"task 1.1: max_task_attempts (3) reached in green on deepseek-free (1), claude-sonnet (3); last failure: the task's browser tests do not pass: test_m10_assist::test_an_author_describes_a_flow_and_the_fact_reaches_the_node[chromium]","reason":"unit_halted","type":"plan.stopped","unit":"openspec:add-web-authoring-assist"}
+{"actor":"agent","at":"2026-12-22T14:19:28Z","by":"the+github@ciprianiacobescu.com","extend":{},"harness_version":"0.4.63","marker":"CLAUDECODE","reason":"Unit restarted after a spec fix: the journey moved to task 4.1","type":"plan.resumed"}
