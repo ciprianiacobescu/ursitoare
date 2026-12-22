@@ -239,8 +239,8 @@ def start(page: Page) -> tuple[list[str], dict[str, list[dict[str, object]]]]:
     )
     hits = {
         "versions": versions,
-        "v1": answer(page, f"flows/{FLOW_ID}/versions/{H1}", (200, DETAIL1)),
-        "v2": answer(page, f"flows/{FLOW_ID}/versions/{H2}", (200, DETAIL2)),
+        "v1": answer(page, f"flows/{FLOW_ID}/versions/{H1.replace(':', '%3A')}", (200, DETAIL1)),
+        "v2": answer(page, f"flows/{FLOW_ID}/versions/{H2.replace(':', '%3A')}", (200, DETAIL2)),
     }
     return csp, hits
 

@@ -10,7 +10,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. Each task writes 
 
 ## 3. The panel
 
-- [ ] 3.1 Write `web/src/assist/assist-sources.test.ts` ("C-8f9b59b0 The sources hold the registration and the rules") first, and in the same red step `e2e/test_m10_assist_panel.py` (four tests, each `@pytest.mark.l4("C-b61f6e36")`), and change in place `e2e/test_m6b_ui.py::test_alice_builds_tests_and_reads_a_flow` (`design.md` § Frozen tests); then create `web/src/assist/DescribePanel.tsx` (design decisions 2 and 3) and register it in `web/src/features/71-flow-editor.tsx` above the `feature` marker. Run `pnpm run test web/src/assist/assist-sources.test.ts`, then the held `pnpm run test web/src/flows/editor-sources.test.ts`
+- [x] 3.1 Write `web/src/assist/assist-sources.test.ts` ("C-8f9b59b0 The sources hold the registration and the rules") first, and in the same red step `e2e/test_m10_assist_panel.py` (four tests, each `@pytest.mark.l4("C-b61f6e36")`), and change in place `e2e/test_m6b_ui.py::test_alice_builds_tests_and_reads_a_flow` (`design.md` § Frozen tests); then create `web/src/assist/DescribePanel.tsx` (design decisions 2 and 3) and register it in `web/src/features/71-flow-editor.tsx` above the `feature` marker. Run `pnpm run test web/src/assist/assist-sources.test.ts`, then the held `pnpm run test web/src/flows/editor-sources.test.ts`
 
 ## 4. The author part, the overlay and the journey
 
