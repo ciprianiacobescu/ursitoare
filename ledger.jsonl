@@ -113,3 +113,4 @@
 {"actor":"agent","at":"2026-12-22T14:19:28Z","by":"the+github@ciprianiacobescu.com","extend":{},"harness_version":"0.4.63","marker":"CLAUDECODE","reason":"Unit restarted after a spec fix: the journey moved to task 4.1","type":"plan.resumed"}
 {"at":"2026-12-22T14:20:52Z","attempt":2,"cost_usd":0.0,"runs":1,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-22T14:20:52Z","run":"r-20261222T1420Z-8bb2","type":"unit.dispatched","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-22T14:24:22Z","detail":"the spec of openspec:add-web-authoring-assist changed after the activation: spec digest 92359c19 frozen at the activation, d7d41a82 now on its branch l4/openspec/add-web-authoring-assist (1142bb8); changed: openspec/changes/add-web-authoring-assist/tasks.md, openspec/changes/add-web-authoring-assist/test-plan.md","reason":"inputs_changed","type":"plan.stopped","unit":"openspec:add-web-authoring-assist"}

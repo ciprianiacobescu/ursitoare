@@ -2,12 +2,12 @@
 
 - Status: stopped
 - Repository: https://github.com/ciprianiacobescu/ursitoare
-- Target: main at c15d2c91eb0d45ad842acc2956b4ecde9925b6ec
+- Target: main at 5569216a3d8fdc5cdb85fc51f3b6a77a74240c64
 - Merge: auto
 - Activated by: the+github@ciprianiacobescu.com (agent: CLAUDECODE)
 - No promotion target is set. Promotion was not performed.
-- Written: 2026-12-21T12:03:33Z
-- Stopped: unit_halted (openspec:add-web-authoring-assist): task 1.1: max_task_attempts (3) reached in green on deepseek-free (1), claude-sonnet (3); last failure: the task's browser tests do not pass: test_m10_assist::test_an_author_describes_a_flow_and_the_fact_reaches_the_node[chromium]
+- Written: 2026-12-22T14:24:23Z
+- Stopped: inputs_changed (openspec:add-web-authoring-assist): the spec of openspec:add-web-authoring-assist changed after the activation: spec digest 92359c19 frozen at the activation, d7d41a82 now on its branch l4/openspec/add-web-authoring-assist (1142bb8); changed: openspec/changes/add-web-authoring-assist/tasks.md, openspec/changes/add-web-authoring-assist/test-plan.md
 
 ## Units
 
@@ -69,10 +69,10 @@
 
 ### openspec:add-web-authoring-assist
 - Result: not integrated
-- Pull request: <forge>/ciprianiacobescu/ursitoare/pull/301
+- Pull request: none
 - Merge commit: none
 - Post-merge check: not run
-- Usage: $0.92, 1 run(s), 1 attempt(s)
+- Usage: $0.92, 2 run(s), 2 attempt(s)
 
 ## Batches
 
@@ -81,4 +81,4 @@
 ## Usage
 
 - Cost: $52.07
-- Runs that dispatched a unit: 23
+- Runs that dispatched a unit: 24
