@@ -395,7 +395,8 @@ def test_alice_builds_tests_and_reads_a_flow(
         assert box is not None
         return box["y"] + page.evaluate("window.scrollY")
 
-    assert abs(top("Graph") - top("Edit the flow")) <= 8
+    assert abs(top("Describe a flow") - top("Edit the flow")) <= 8
+    assert top("Graph") > top("Describe a flow")
     assert abs(top("Test run") - top("Dry run")) <= 8
     assert page.evaluate("document.documentElement.scrollHeight") <= MAX_FLOW_PAGE_PX
     visual.check("/flows/demo-ui", ready_flow)
