@@ -131,3 +131,5 @@
 {"at":"2026-12-22T15:18:54Z","run":"r-20261222T1518Z-89d8","type":"unit.dispatched","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-22T16:35:02Z","attempt":2,"cost_usd":1.116876,"runs":3,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-22T16:35:02Z","run":"r-20261222T1634Z-f35a","type":"unit.dispatched","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-22T19:09:43Z","attempt":2,"cost_usd":2.524846,"runs":3,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-22T19:09:43Z","detail":"task 3.1: max_task_attempts (3) reached in green on deepseek-free (2), hy4 (2), claude-sonnet (3); last failure: the task's browser tests do not pass: test_m6b_ui::test_alice_builds_tests_and_reads_a_flow[chromium]","reason":"unit_halted","type":"plan.stopped","unit":"openspec:add-web-authoring-assist"}

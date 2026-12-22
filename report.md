@@ -2,12 +2,12 @@
 
 - Status: stopped
 - Repository: https://github.com/ciprianiacobescu/ursitoare
-- Target: main at 5569216a3d8fdc5cdb85fc51f3b6a77a74240c64
+- Target: main at 1f13f0364cb84cf53ff6f63e4c09bc38dce1762a
 - Merge: auto
 - Activated by: the+github@ciprianiacobescu.com (agent: CLAUDECODE)
 - No promotion target is set. Promotion was not performed.
-- Written: 2026-12-22T14:24:23Z
-- Stopped: inputs_changed (openspec:add-web-authoring-assist): the spec of openspec:add-web-authoring-assist changed after the activation: spec digest 92359c19 frozen at the activation, d7d41a82 now on its branch l4/openspec/add-web-authoring-assist (1142bb8); changed: openspec/changes/add-web-authoring-assist/tasks.md, openspec/changes/add-web-authoring-assist/test-plan.md
+- Written: 2026-12-22T19:09:43Z
+- Stopped: unit_halted (openspec:add-web-authoring-assist): task 3.1: max_task_attempts (3) reached in green on deepseek-free (2), hy4 (2), claude-sonnet (3); last failure: the task's browser tests do not pass: test_m6b_ui::test_alice_builds_tests_and_reads_a_flow[chromium]
 
 ## Units
 
@@ -69,10 +69,12 @@
 
 ### openspec:add-web-authoring-assist
 - Result: not integrated
-- Pull request: none
+- Pull request: <forge>/ciprianiacobescu/ursitoare/pull/302
 - Merge commit: none
 - Post-merge check: not run
-- Usage: $0.92, 2 run(s), 2 attempt(s)
+- Usage: $3.45, 4 run(s), 2 attempt(s)
+- Delegate decisions:
+  - Q-001 (technical): accept by the delegate (claude-fable-5-1 via claude-code), $1.12
 
 ## Batches
 
@@ -80,5 +82,6 @@
 
 ## Usage
 
-- Cost: $52.07
-- Runs that dispatched a unit: 24
+- Cost: $56.27
+- Of which the readiness review: $1.68
+- Runs that dispatched a unit: 26
