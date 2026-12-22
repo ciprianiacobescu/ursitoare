@@ -3,17 +3,22 @@
 Merged web and test code at main@40e07ddf (`file:line`, paths under `web/src/` unless `e2e/`, `test/`, `src/`), the members `add-editor-panel-seam` adds, then the shapes of in-plan folders and of M9 with their `main:` tags.
 
 ```ts
-// flows/editor-panels.ts:8-20, :69 (the seam unit adds capability?, setText?, dirty?, refreshVersions?)
-export interface EditorPanelContext { flowId: string; text: string; version: VersionRow | null; canonical: unknown; result: ValidationView | null }
-export interface EditorPanel { id: string; title: string; render: (context: EditorPanelContext) => ReactNode; placement?: "side" | "below" }
+// flows/editor-panels.ts:8-27 (with the members add-editor-panel-seam added, merged as c0c090c8)
+export interface EditorPanelContext { flowId: string; text: string; version: VersionRow | null; canonical: unknown; result: ValidationView | null; setText?(text: string, saved?: SavedVersion): void; dirty?: boolean; refreshVersions?(): void }
+export interface EditorPanel { id: string; title: string; render: (context: EditorPanelContext) => ReactNode; placement?: "side" | "below"; capability?: string }
 export function registerEditorPanel(panel: EditorPanel): void
-// add-editor-panel-seam: the type of the saved version the panel hands to the context's setText(text, saved?)
+// the saved version the panel hands to setText; a VersionDetailRow is assignable to it
 export type SavedVersion = Omit<VersionDetailRow, "text">
 // flows/versions.ts:18, :31, :175 (VersionRow holds number, hash, state, requestedBy, validatedAt, validationOk and more)
 export interface VersionDetailRow extends VersionRow { text: string; canonical: unknown; result: ValidationView | null }
 export function loadVersion(client: Api<"get">, flowId: string, hash: string, signal?: AbortSignal): Promise<VersionDetailRow>   // GET /flows/<id>/versions/<hash>
 // admin/shared.ts:13; api/client.ts:156
 export type Api<K extends keyof ApiClient> = Pick<ApiClient, K>   // post<T>(path, body?, { headers? }); a network failure is ApiRequestError(0, "NETWORK_ERROR", ...)
+// api/client.ts:13; the base url "/api/v1" (:90) goes before every path
+export class ApiRequestError extends Error { readonly status: number; readonly code: string; readonly details: unknown; readonly requestId: string | null; constructor(status: number, code: string, message: string, opts?: { details?: unknown; requestId?: string | null; cause?: unknown }) }
+// kit/messages.ts:4, :34
+export const FALLBACK_MESSAGE = "Something went wrong. Try again, and tell an administrator if it keeps happening."
+export function messageFor(code: string): string
 ```
 
 - `web/src/tools/policies.ts:65`: the pending-count text is `1 grant change is not deployed.` for one and `<n> grant changes are not deployed.` otherwise. `web/src/features/75-flow-graph.tsx:7-12`: a panel registration above the `feature` marker (`flows/pages.ts:63`). `src/api/dry-run-routes.ts:152`: a dry run has `mode: "stub"`. `test/support/e2e-stack/stack.ts:258-270`: part env merges into `loadConfig(env)`. `deploy/compose.yaml:16-33`: `ursitoare.environment` is a map.
@@ -22,7 +27,7 @@ export type Api<K extends keyof ApiClient> = Pick<ApiClient, K>   // post<T>(pat
 In plan (the folders; no source tag):
 
 - `add-author-rounds`: `POST /api/v1/author-requests` (body `{ flowId, description }`) and `POST /api/v1/author-requests/{id}/rounds` (body `{}`), both with `Idempotency-Key`, 201 with an `AuthorRoundView` (the members of `AuthorRoundRow`; no draft text, the web reads the saved version by hash); refusals are 422 `OPERATION_REFUSED` with a `details.reason` (the six of rows E1 to E8), 403, 404, 400, 409 `IDEMPOTENCY_IN_PROGRESS`, 422 `IDEMPOTENCY_KEY_REUSED` and 503. A flow with no version gets version 1 from its first draft.
-- `add-llm-author`: `AUTHOR_PREAMBLE` starts every author `system` text; user messages are `<request>`, the description and `</request>`, then from round 2 the findings, one JSON object per line; `loadAuthorConfig(env)` reads `URSITOARE_AUTHOR_MODEL_ALIAS`; `/me` lists `author_flow` for alice, not for bob.
+- `add-llm-author`: `AUTHOR_PREAMBLE: string` is `You draft one Ursitoare flow as YAML for the person who asked.` (`src/assist/constants.ts:23`) and starts every author `system` text; user messages are `<request>`, the description and `</request>`, then from round 2 the findings, one JSON object per line; `loadAuthorConfig(env: Env): { modelAlias: string } | undefined` (`src/config/author.ts:6`) reads `URSITOARE_AUTHOR_MODEL_ALIAS`, `undefined` when it is unset or empty; `/me` lists `author_flow` for alice, not for bob.
 - `add-web-context-sources`: the page "Context sources" (Admin group): form "Register a source" (fields "Source URI", "Title", "Owner team", "Data class", "Text"; button "Register source"; status `Source registered. Open it to see its versions.`), table "Source list", `region("Source <uri>")` with the fact `Tokens`. `add-context-assembly`: a fact renders as `[resource://policies/ap-limits@1]`, a line break and its text.
 
 M9 shapes (declarations as merged; each `main:` tag gives the merged `path:line`):
