@@ -11,14 +11,15 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | 3.1 | technical | e2e/test_m10_assist_panel.py:242-243 version detail routes use an unencoded hash |
+| Q-001 | accepted | 3.1 | technical | e2e/test_m10_assist_panel.py:242-243 version detail routes use an unencoded hash |
 <!-- l4:index:end -->
 
 ---
 
 ## Q-001: e2e/test_m10_assist_panel.py:242-243 version detail routes use an unencoded hash
 
-- **Status:** open
+- **Status:** accepted
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** 3.1
 - **Kind:** technical
 - **Asked:** 2026-12-22T16:31Z by hy4, run r-20261222T1518Z-89d8, task 3.1
