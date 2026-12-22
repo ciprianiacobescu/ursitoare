@@ -102,7 +102,7 @@ nodes:
 
 ## Part, overlay and journey-text rows
 
-O19 (`test/support/stack/overlay-author.test.ts`, `C-35d4ae7f`): the files read as the scenario says; the held `overlay.test.ts::C-5e7430ac` and `::C-f6f4f3ca` run unedited. `author-part.test.ts` (`C-dfc8484f`) holds the rows of its scenario. `test/support/m10-journey-text.test.ts` (`C-1392ec3e`) reads `PY` (`e2e/test_m10_assist.py`) through `existsSync(p) ? readFileSync(p, "utf8") : ""` and uses `pythonStringConstant` of `test/support/m9-journey-text.ts`: J1 it is a function and `pythonStringConstant(PY, "DESCRIPTION")` does not throw; J2 the four names give the four constants; J3 `PY` with `DESCRIPTION = """x"""` appended gives `null`, a source without `FLOW_ID` gives `null`, and the banned patterns of the scenario are absent.
+O19 (`test/support/stack/overlay-author.test.ts`, `C-35d4ae7f`): the files read as the scenario says; the held `overlay.test.ts::C-5e7430ac` and `::C-f6f4f3ca` run unedited. `author-part.test.ts` (`C-dfc8484f`) holds the rows of its scenario. `test/support/m10-journey-text.test.ts` (`C-1392ec3e`) reads `PY` (`e2e/test_m10_assist.py`) through `existsSync(p) ? readFileSync(p, "utf8") : ""` and uses `pythonStringConstant` of `test/support/m9-journey-text.ts`: J1 it is a function and `pythonStringConstant(PY, "DESCRIPTION")` does not throw; J2 the four names give the four constants; J3 `PY` with `DESCRIPTION = """x"""` appended gives `null`, a source without `FLOW_ID` gives `null`, and the banned patterns of the scenario are absent; J4 (last assertion of the same test) `existsSync` of `test/support/e2e-stack/parts/67-author.ts` is true: the journey needs the alias that part gives, and this row makes the test fail at red.
 
 ## STACK-ONLY
 
