@@ -59,15 +59,19 @@ Red tests import each name from the file its header names, never from an `index.
 
 ## Failure cases
 
-A refused description sends nothing. A failing round shows its fixed text and ends the loop; saved drafts remain. A failed version read shows `assistErrorMessage` as the panel's alert, calls no `setText` and leaves the editor as it was; `refreshVersions` still runs. While a loop runs the submit button is disabled and a second submit is ignored, so two loops never overlap. `Stop` during the version read changes nothing: the loop has ended by then. `newKey` and `onRound` are the panel's own functions and do not throw.
+A refused description sends nothing. A failing round shows its fixed text and ends the loop; saved drafts remain. When `runRounds` returns an `error`, the panel shows `assistErrorMessage(error)` as its alert and never calls `endText`, so there is no closing sentence; the finished rounds stay listed. If at least one round finished, the draft of `finalRound(rounds)` is placed as after any loop: `load` reads and loads it, `hold` shows `heldText` and the button "Load the draft", `none` does nothing. With no finished round no version is read. A failed version read shows `assistErrorMessage` as the panel's alert, calls no `setText` and leaves the editor as it was; `refreshVersions` still runs. While a loop runs the submit button is disabled and a second submit is ignored, so two loops never overlap. `Stop` during the version read changes nothing: the loop has ended.
 
 ## Readings
 
-- **Paths.** `createApiClient` puts its base url `/api/v1` before every path (`web/src/api/client.ts:90`), so `api.post("/author-requests")` is the route `POST /api/v1/author-requests`, and the browser tests route the full path.
-- **Counts.** `STACK_LLM_RULES` has nine ids: the eight of `slice(0, 8)` in their fixed order, then `extract-inv-1005` last. The edited `C-572bcbdd` test reads the first eight, `injected-rule.test.ts` and `m10-order.test.ts` all nine.
-- **Taken from main, not given here.** `messageFor` and `FALLBACK_MESSAGE` (`web/src/kit`), `ApiRequestError`, the seam's `setText(text, saved?)`, `dirty` and `refreshVersions` (`add-editor-panel-seam`, merged) and the `e2e/` helpers are existing code; `delivered-shapes.md` has their shapes.
+- **Paths.** `createApiClient` puts its base url `/api/v1` before every path (`web/src/api/client.ts:90`); the browser tests route the full path.
+- **Counts.** `STACK_LLM_RULES` has nine ids: the eight of `slice(0, 8)` in their fixed order, then `extract-inv-1005` last.
+- **Taken from main.** `delivered-shapes.md` has the shapes of `messageFor`, `FALLBACK_MESSAGE`, `ApiRequestError` and the seam's members; the `e2e/` helpers are existing code.
+- **Counts in words.** In `roundLines` a count of 1 takes the singular and every other count, 0 included, the plural. An `errors` round always shows both parts (`0 errors, 2 lint findings`); `no problems` is the summary of a `clean` round; the warnings line is left out at 0.
+- **The fact rule.** `extract-fact-ap-limit` uses `reply.json` `{ limit: 7500 }`, like the invoice rules. A rule with both `systemIncludes` and `userIncludes` fires only when both match.
+- **An unknown block raises all three flags.** The merged `src/api/author-routes.db.test.ts` asserts it on the real route for `crm.lookup_account@1` (`[true, true, true]`, line 253); `C-f15cac3b` there asserts the clean draft's `reads_private` site.
+- **The held `C-8ac052fa`.** Its needles (`web/src/visual-pages.test.ts:76`) hold no `top(` line.
 - **Roles.** The panel's closing sentence is in its `status` element, a refusal in its `alert` element.
 
 ## UNVERIFIED and verification
 
-Ran on Node 24: `validateFlowText` on both drafts (`crm.lookup_account@1` is not in the test catalogue) and every scenario's C-id. Source-read, not run: the page height cap of the edited `test_m6b_ui` test with the panel above Graph (UNVERIFIED), the author routes' answers, the Context sources and Policies pages, `ensure_models`, `llmFor` and that a private fact is a `reads_private` site (`add-context-validation`). STACK-ONLY: the journey on the stack profile.
+Ran on Node 24: `validateFlowText` on both drafts (`crm.lookup_account@1` is not in the test catalogue) and every scenario's C-id. Source-read, not run: the page height cap of the edited `test_m6b_ui` test with the panel above Graph (UNVERIFIED), the Context sources and Policies pages, `ensure_models` and `llmFor`. STACK-ONLY: the journey on the stack profile.
