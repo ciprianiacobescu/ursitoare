@@ -6,7 +6,7 @@ Values: `test-plan.md`; browser steps: `test-plan-browser.md`. Each task writes 
 
 ## 2. The client
 
-- [ ] 2.1 Write `web/src/assist/rounds.test.ts` ("C-b7db122b Strict parsing", "C-a13e43fe The posts use their routes, bodies and keys", "C-3d3f296a Rounds follow while errors remain", "C-c8cf16f4 A network failure repeats the same key once", "C-8d7b98b1 Each ending has its sentence", "C-11df8073 A round reads as lines", "C-6a5508e0 The description is checked first", "C-974ed53b The placement follows the draft and the editor") and `web/src/assist/messages.test.ts` ("C-28e67eb5 Errors are fixed texts", rows E1 to E17) first; then implement `web/src/assist/rounds.ts` and `web/src/assist/messages.ts`. Run `pnpm run test web/src/assist/rounds.test.ts` and `pnpm run test web/src/assist/messages.test.ts`
+- [x] 2.1 Write `web/src/assist/rounds.test.ts` ("C-b7db122b Strict parsing", "C-a13e43fe The posts use their routes, bodies and keys", "C-3d3f296a Rounds follow while errors remain", "C-c8cf16f4 A network failure repeats the same key once", "C-8d7b98b1 Each ending has its sentence", "C-11df8073 A round reads as lines", "C-6a5508e0 The description is checked first", "C-974ed53b The placement follows the draft and the editor") and `web/src/assist/messages.test.ts` ("C-28e67eb5 Errors are fixed texts", rows E1 to E17) first; then implement `web/src/assist/rounds.ts` and `web/src/assist/messages.ts`. Run `pnpm run test web/src/assist/rounds.test.ts` and `pnpm run test web/src/assist/messages.test.ts`
 
 ## 3. The panel
 
