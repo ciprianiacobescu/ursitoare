@@ -3,6 +3,8 @@ services:
   ursitoare:
     image: ursitoare/ursitoare:e2e
     ports: !reset []
+    environment:
+      URSITOARE_AUTHOR_MODEL_ALIAS: haiku-fast
   owner-job:
     image: ursitoare/ursitoare:e2e
     environment:

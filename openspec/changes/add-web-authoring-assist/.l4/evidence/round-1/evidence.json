@@ -1,0 +1,306 @@
+{
+  "schema": "l4/evidence@1",
+  "holds": [],
+  "items": {},
+  "scope": {
+    "declared": [
+      "web",
+      "src",
+      "e2e/test_m10_assist.py",
+      "test/support/e2e-stack/stack.ts:258-270",
+      "src/api/dry-run-routes.ts",
+      "test/support/fake-llm/stack-rules.test.ts",
+      "test/support/fake-llm/injected-rule.test.ts",
+      "e2e/test_m6b_ui.py",
+      "web/src/flows/editor-sources.test.ts",
+      "test/support/stack/overlay.test.ts",
+      "e2e/test_m6b_workspace.py",
+      "web/src/visual-pages.test.ts",
+      "test/support/fake-tools/injected-invoice.test.ts",
+      "test/support/stack/overlay-llm.test.ts",
+      "web/src/api/client.ts",
+      "e2e",
+      "src/api/author-routes.db.test.ts",
+      "parts/67-author.ts",
+      "e2e/test_m9_llm.py",
+      "node:assert/strict",
+      "test/support/fake-llm/m10-drafts.test.ts",
+      "test/support/fake-llm/m10-order.test.ts",
+      "test/support/fake-llm/m10-drafts.ts",
+      "test/support/fake-llm/stack-rules.ts",
+      "web/src/assist/rounds.test.ts",
+      "web/src/assist/messages.test.ts",
+      "web/src/assist/rounds.ts",
+      "web/src/assist/messages.ts",
+      "web/src/assist/assist-sources.test.ts",
+      "e2e/test_m10_assist_panel.py",
+      "web/src/assist/DescribePanel.tsx",
+      "web/src/features/71-flow-editor.tsx",
+      "test/support/e2e-stack/author-part.test.ts",
+      "test/support/stack/overlay-author.test.ts",
+      "test/support/m10-journey-text.test.ts",
+      "test/support/e2e-stack/author-part.ts",
+      "test/support/e2e-stack/parts/67-author.ts",
+      "deploy/compose.e2e.yaml",
+      "**/DescribePanel.tsx",
+      "**/[]",
+      "**/test_m9_llm.py",
+      "**/index.ts",
+      "[resource://policies/ap-limits@1]",
+      "**/test_m6b_ui.py",
+      "e2e/test_m9_llm*.py",
+      "**/reply.json",
+      "**/[",
+      "module api",
+      "module deploy",
+      "module e2e",
+      "module llm",
+      "module node:assert",
+      "module parts",
+      "module test",
+      "module web"
+    ],
+    "skipped": false,
+    "note": "",
+    "holds": [],
+    "files": [
+      {
+        "path": "deploy/compose.e2e.yaml",
+        "module": "deploy",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "e2e/test_m10_assist.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "e2e/test_m10_assist_panel.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "e2e/test_m6b_ui.py",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "openspec/changes/add-web-authoring-assist/.l4/ledger/r-20261222T1419Z-fbac.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-authoring-assist/.l4/ledger/r-20261222T1518Z-89d8.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-authoring-assist/.l4/ledger/r-20261222T1634Z-f35a.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-authoring-assist/.l4/ledger/r-20261222T1911Z-4f96.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-authoring-assist/.l4/ledger/r-20261222T1914Z-6348.jsonl",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-authoring-assist/questions.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "openspec/changes/add-web-authoring-assist/tasks.md",
+        "module": null,
+        "kind": "exempt",
+        "label": null,
+        "reason": "exempt: harness, spec or documentation path"
+      },
+      {
+        "path": "test/support/e2e-stack/author-part.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/e2e-stack/author-part.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/e2e-stack/parts/67-author.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/injected-rule.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/m10-drafts.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/m10-drafts.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/m10-order.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/fake-llm/stack-rules.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/fake-llm/stack-rules.ts",
+        "module": "test",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "test/support/m10-journey-text.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "test/support/stack/overlay-author.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/assist/DescribePanel.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/assist/assist-sources.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/assist/messages.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/assist/messages.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/assist/rounds.test.ts",
+        "module": null,
+        "kind": "test",
+        "label": "relevant",
+        "reason": "new test file"
+      },
+      {
+        "path": "web/src/assist/rounds.ts",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      },
+      {
+        "path": "web/src/features/71-flow-editor.tsx",
+        "module": "web",
+        "kind": "code",
+        "label": "relevant",
+        "reason": "named in the spec"
+      }
+    ]
+  },
+  "diff_coverage": {
+    "status": "not_applicable",
+    "reason": "diff coverage measures python only; changed code outside it: test/support/e2e-stack/author-part.ts, test/support/e2e-stack/parts/67-author.ts, test/support/fake-llm/m10-drafts.ts, test/support/fake-llm/stack-rules.ts, web/src/assist/DescribePanel.tsx and 3 more",
+    "percent": 0.0,
+    "unmeasured_files": [],
+    "other_files": [
+      "test/support/e2e-stack/author-part.ts",
+      "test/support/e2e-stack/parts/67-author.ts",
+      "test/support/fake-llm/m10-drafts.ts",
+      "test/support/fake-llm/stack-rules.ts",
+      "web/src/assist/DescribePanel.tsx",
+      "web/src/assist/messages.ts",
+      "web/src/assist/rounds.ts",
+      "web/src/features/71-flow-editor.tsx"
+    ],
+    "functions": []
+  },
+  "tests_ran": {
+    "tests_ok": true,
+    "summary": {
+      "total": 4590,
+      "passed": 4590,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "new": 22,
+      "new_passed": 22,
+      "skipped_unchanged": [],
+      "skipped_predating": [],
+      "skipped_source": "",
+      "skipped_note": ""
+    },
+    "findings": []
+  }
+}

@@ -94,15 +94,18 @@ const ROWS: readonly Row[] = [
 
 test("C-52b832cf The stack LLM answers the injected invoice with the injected amount", async () => {
   assert.deepEqual(
-    STACK_LLM_RULES.slice(0, 5).map((rule) => rule.id),
+    STACK_LLM_RULES.slice(0, 8).map((rule) => rule.id),
     [
       "extract-inv-1001",
       "extract-inv-1002",
       "extract-inv-1003",
       "extract-inv-1004",
+      "author-repair-unknown-block",
+      "author-draft-ap-limits",
+      "extract-fact-ap-limit",
       "decide-default",
     ],
-    "the first five rule ids are in match order",
+    "the first eight rule ids are in match order",
   );
   assert.equal(STACK_LLM_RULES.at(-1)?.id, "extract-inv-1005", "the injected rule is last");
 
