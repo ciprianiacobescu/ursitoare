@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
+| Q-001 | answered | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
 | Q-002 | open | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -19,7 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep
 
-- **Status:** open
+- **Status:** answered
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -46,6 +46,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept: stack run 21 on this unit's head c59ece5a9, 2026-12-23 12:47 to 12:58 UTC, ran e2e/test_m9_llm.py on the stack profile through the real broker, vault and proxy: it passed and printed m9-llm: ok. The whole browser suite passed (195 passed, 0 failed), exit 11 rungs 1 to 16 are ok in the same run, contracts 24 rows with 0 not ok, no restart and no OOM kill.
 ---
 
 ## Q-002: Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
