@@ -16,6 +16,7 @@ import {
   heldText,
   roundLines,
   runRounds,
+  unreadText,
 } from "./rounds.ts";
 import type { AuthorRoundRow, RoundsControl } from "./rounds.ts";
 
@@ -28,6 +29,7 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
   const [started, setStarted] = useState(false);
   const [closing, setClosing] = useState<string | null>(null);
   const [held, setHeld] = useState<AuthorRoundRow | null>(null);
+  const [heldUnread, setHeldUnread] = useState(false);
   const [busy, setBusy] = useState(false);
   const [looping, setLooping] = useState(false);
   const busyRef = useRef(false);
@@ -50,13 +52,18 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
       const detail = await loadVersion(browserSession.api, context.flowId, row.draft.hash);
       if (!mountedRef.current) return false;
       if (!explicit && (dirtyRef.current ?? false)) {
+        setHeldUnread(false);
         setHeld(row);
         return false;
       }
       context.setText?.(detail.text, detail);
       return true;
     } catch (error) {
-      if (mountedRef.current) setAlert(assistErrorMessage(error));
+      if (mountedRef.current) {
+        setAlert(assistErrorMessage(error));
+        setHeldUnread(true);
+        setHeld(row);
+      }
       return false;
     }
   };
@@ -68,14 +75,22 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
     const withDraft = finalRound(result.rounds);
     if (result.error !== null) {
       setAlert(assistErrorMessage(result.error));
-    } else if (last !== null) {
-      setClosing(endText(withDraft ?? last, stoppedRef.current));
     }
-    if (withDraft === null || withDraft.draft === null) return;
+    if (withDraft === null || withDraft.draft === null) {
+      if (result.error === null && last !== null) {
+        setClosing(endText(withDraft ?? last, stoppedRef.current));
+      }
+      return;
+    }
     const placement = draftPlacement(withDraft, dirtyRef.current ?? false);
     if (placement === "load") {
-      await placeDraft(withDraft);
+      if (await placeDraft(withDraft)) {
+        if (result.error === null && mountedRef.current) {
+          setClosing(endText(withDraft, stoppedRef.current));
+        }
+      }
     } else if (placement === "hold") {
+      setHeldUnread(false);
       setHeld(withDraft);
     }
   };
@@ -91,6 +106,7 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
     setAlert(null);
     setClosing(null);
     setHeld(null);
+    setHeldUnread(false);
     setRounds([]);
     setStarted(true);
     stoppedRef.current = false;
@@ -132,6 +148,7 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
       if (await placeDraft(held, true)) {
         if (!mountedRef.current) return;
         setClosing(endText(held, stoppedRef.current));
+        setHeldUnread(false);
         setHeld(null);
       }
     } finally {
@@ -178,7 +195,9 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
       ) : null}
       {alert === null ? null : <p role="alert">{alert}</p>}
       {closing === null && held === null ? null : (
-        <p role="status">{held === null ? closing : heldText(held)}</p>
+        <p role="status">
+          {held === null ? closing : heldUnread ? unreadText(held) : heldText(held)}
+        </p>
       )}
       {held === null ? null : (
         <Button onClick={() => { void loadHeld(); }}>Load the draft</Button>
