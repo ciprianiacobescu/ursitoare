@@ -17,6 +17,7 @@ import { decisionsView, decisionsWanted, loadDecisions } from "./decisions.ts";
 import type { DecisionLoad } from "./decisions.ts";
 import { runPageView } from "./failures.ts";
 import { hookRows, hookTraceNote } from "./hook-rows.ts";
+import { callDurationDetails } from "./llm-call-duration.ts";
 import { llmCallsSection, llmCallsWanted, loadLlmCalls } from "./llm-calls.ts";
 import type { LlmCallsLoad } from "./llm-calls.ts";
 import { runTitle } from "./pages.ts";
@@ -432,24 +433,29 @@ export function RunPage(): ReactNode {
                 {llmCalls.kind === "empty" ? <p>{llmCalls.text}</p> : null}
                 {llmCalls.kind === "rows" ? (
                   <ul className="runs-hook-list" aria-label="LLM calls">
-                    {llmCalls.rows.map((row, index) => (
-                      <li key={`${row.text}-${String(index)}`}>
-                        <span className="[overflow-wrap:anywhere]">{row.text}</span>
-                        {row.badges.map((badge) => (
-                          <Badge key={badge.text} tone={badge.tone}>
-                            {badge.text}
-                          </Badge>
-                        ))}
-                        <dl className="runs-details">
-                          {row.details.map((detail) => (
-                            <div className="runs-detail-row" key={detail.term}>
-                              <dt>{detail.term}</dt>
-                              <dd>{detail.value}</dd>
-                            </div>
+                    {llmCalls.rows.map((row, index) => {
+                      const call = loadedCalls?.[index];
+                      const details =
+                        call === undefined ? row.details : [...row.details, ...callDurationDetails(call)];
+                      return (
+                        <li key={`${row.text}-${String(index)}`}>
+                          <span className="[overflow-wrap:anywhere]">{row.text}</span>
+                          {row.badges.map((badge) => (
+                            <Badge key={badge.text} tone={badge.tone}>
+                              {badge.text}
+                            </Badge>
                           ))}
-                        </dl>
-                      </li>
-                    ))}
+                          <dl className="runs-details">
+                            {details.map((detail) => (
+                              <div className="runs-detail-row" key={detail.term}>
+                                <dt>{detail.term}</dt>
+                                <dd>{detail.value}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </li>
+                      );
+                    })}
                   </ul>
                 ) : null}
               </Section>
