@@ -21,7 +21,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-008 | answered | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
 | Q-009 | answered | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
 | Q-010 | answered | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
-| Q-011 | open | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
+| Q-011 | answered | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table |
 | Q-013 | open | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -574,7 +574,8 @@ accept C-6a5508e0 is traced by the Node test in web/src/assist/rounds.test.ts, w
 
 ## Q-011: Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -593,6 +594,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept C-b61f6e36 already has end-to-end tests: the four tests of e2e/test_m10_assist_panel.py are each tagged with this criterion and cover its scenario with mocked answers. The first runs two rounds into a clean editor and asserts round 1, round 2 with no click, the closing sentence, the editor status Version 2 saved and validated. and two posts with different keys; the second presses Stop while round 1 is held and asserts Stopped after round 1 with zero round posts; the third edits the flow text first and asserts the held text, the Load the draft button and the editor status after pressing it; the fourth aborts the first post, asserts two posts with the same key, then the fixed refusal text and no sk-secret. The task plan puts these tests in a red step that cannot run e2e, so the criterion is left out of criteria_ids for the verifier to check. The hold can be waived.
 ---
 
 ## Q-012: Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table
