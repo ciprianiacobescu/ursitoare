@@ -1,13 +1,13 @@
 # Delivery plan m10
 
-- Status: stopped
+- Status: completed
 - Repository: https://github.com/ciprianiacobescu/ursitoare
-- Target: main at 1f13f0364cb84cf53ff6f63e4c09bc38dce1762a
+- Target: main at 2b7b1fa1a60bd7e84942781d89a4786670ab43e9
 - Merge: auto
 - Activated by: the+github@ciprianiacobescu.com (agent: CLAUDECODE)
 - No promotion target is set. Promotion was not performed.
-- Written: 2026-12-22T19:09:43Z
-- Stopped: unit_halted (openspec:add-web-authoring-assist): task 3.1: max_task_attempts (3) reached in green on deepseek-free (2), hy4 (2), claude-sonnet (3); last failure: the task's browser tests do not pass: test_m6b_ui::test_alice_builds_tests_and_reads_a_flow[chromium]
+- Written: 2026-12-23T00:49:48Z
+- Completed at: 2b7b1fa1a60bd7e84942781d89a4786670ab43e9
 
 ## Units
 
@@ -68,20 +68,18 @@
 - Usage: $0.22, 2 run(s), 1 attempt(s)
 
 ### openspec:add-web-authoring-assist
-- Result: not integrated
-- Pull request: <forge>/ciprianiacobescu/ursitoare/pull/302
-- Merge commit: none
-- Post-merge check: not run
-- Usage: $3.45, 4 run(s), 2 attempt(s)
-- Delegate decisions:
-  - Q-001 (technical): accept by the delegate (claude-fable-5-1 via claude-code), $1.12
+- Result: integrated at c26670195520dbf848682373f9d4f7a1566677cb
+- Pull request: 302
+- Merge commit: c26670195520dbf848682373f9d4f7a1566677cb
+- Post-merge check: pass with profile all (6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e)
+- Usage: $10.13, 7 run(s), 2 attempt(s)
 
 ## Batches
 
-- m10-assist (profile none): not checked
+- m10-assist (profile none): accepted at 2b7b1fa1a60bd7e84942781d89a4786670ab43e9
 
 ## Usage
 
-- Cost: $56.27
+- Cost: $62.95
 - Of which the readiness review: $1.68
-- Runs that dispatched a unit: 26
+- Runs that dispatched a unit: 29
