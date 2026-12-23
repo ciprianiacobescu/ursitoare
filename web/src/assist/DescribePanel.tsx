@@ -44,11 +44,15 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
     };
   }, []);
 
-  const placeDraft = async (row: AuthorRoundRow): Promise<boolean> => {
+  const placeDraft = async (row: AuthorRoundRow, explicit = false): Promise<boolean> => {
     if (row.draft === null) return false;
     try {
       const detail = await loadVersion(browserSession.api, context.flowId, row.draft.hash);
       if (!mountedRef.current) return false;
+      if (!explicit && (dirtyRef.current ?? false)) {
+        setHeld(row);
+        return false;
+      }
       context.setText?.(detail.text, detail);
       return true;
     } catch (error) {
@@ -125,7 +129,7 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
     setBusy(true);
     setAlert(null);
     try {
-      if (await placeDraft(held)) {
+      if (await placeDraft(held, true)) {
         if (!mountedRef.current) return;
         setClosing(endText(held, stoppedRef.current));
         setHeld(null);
