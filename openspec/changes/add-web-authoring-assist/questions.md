@@ -20,7 +20,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-007 | answered | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
 | Q-008 | answered | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
 | Q-009 | answered | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
-| Q-010 | open | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
+| Q-010 | answered | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table |
 | Q-013 | open | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
@@ -438,7 +438,8 @@ accept C-c8cf16f4 is traced by the Node test in web/src/assist/rounds.test.ts, w
 
 ## Q-010: Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -568,6 +569,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_6a5508e0.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept C-6a5508e0 is traced by the Node test in web/src/assist/rounds.test.ts, which asserts each of the six inputs of the scenario against checkDescription: the empty and blank texts give Describe the flow first., 8,000 code points give ok, 8,001 give the shorten text, a null character gives its text and D1 gives ok. The panel calls checkDescription in its submit handler before any post and shows the message as the field error. The generated browser test failed on its own precondition: it filtered the seed users by a capabilities key that the seed rows do not carry, so it never logged in. The journey e2e/test_m10_assist.py logs alice in and drives the panel. The hold can be waived.
 ---
 
 ## Q-011: Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table
