@@ -122,9 +122,15 @@ GAPS = """(name) => {
   const content = Array.from(region.children)
     .find((child) => child !== title && !child.classList.contains('ui-section-actions'));
   const card = region.getBoundingClientRect();
-  const heading = title.getBoundingClientRect();
+  // The title's own box stretches with its grid row, so the gap is measured from the title's text.
+  const text = document.createRange();
+  text.selectNodeContents(title);
+  const heading = text.getBoundingClientRect();
   const body = content.getBoundingClientRect();
-  return { cardHeight: card.height, gap: body.top - heading.bottom };
+  // The two cards share a grid row and are stretched to one height, so the content's own height is what differs.
+  const contentHeight = Array.from(content.children)
+    .reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
+  return { cardHeight: card.height, contentHeight, gap: body.top - heading.bottom };
 }
 """
 
@@ -152,8 +158,8 @@ def test_section_cards_keep_their_content_at_the_top(page: Page) -> None:
     details_gap = page.evaluate(GAPS, "Step details")
     assert timeline_gap is not None and details_gap is not None
 
-    assert details_gap["cardHeight"] > timeline_gap["cardHeight"], (
-        f"Step details is taller than Timeline: {details_gap} vs {timeline_gap}"
+    assert details_gap["contentHeight"] > timeline_gap["contentHeight"], (
+        f"Step details holds more than Timeline: {details_gap} vs {timeline_gap}"
     )
     assert timeline_gap["gap"] > 0, timeline_gap
     assert details_gap["gap"] > 0, details_gap
