@@ -142,3 +142,4 @@
 {"at":"2026-12-23T00:26:30Z","by":"harness","reason":"the cause is gone: openspec:add-web-authoring-assist is awaiting_human","type":"plan.resumed"}
 {"at":"2026-12-23T00:26:32Z","attempt":2,"cost_usd":9.207523,"runs":6,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-23T00:26:32Z","run":"r-20261223T0026Z-d213","type":"unit.dispatched","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-23T00:37:35Z","head":"165b9168fb56b34ff7062f3d01dcb4ef6e6ecb28","pr":302,"target_before":"1f13f0364cb84cf53ff6f63e4c09bc38dce1762a","type":"unit.merge_requested","unit":"openspec:add-web-authoring-assist"}
