@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-23T00:45:38Z",
+  "integrated_revision": "c26670195520dbf848682373f9d4f7a1566677cb",
+  "merge_commit": "c26670195520dbf848682373f9d4f7a1566677cb",
+  "plan_digest": "54bc97d095f3f5ec",
+  "plan_id": "m10",
+  "postcheck": "pass",
+  "pr": 302,
+  "receipt_id": "m10/openspec:add-web-authoring-assist/2",
+  "repository": "https://github.com/ciprianiacobescu/ursitoare",
+  "reviewed_head": "165b9168fb56b34ff7062f3d01dcb4ef6e6ecb28",
+  "spec_digest": "0da4a3206b21631c",
+  "target": "main",
+  "unit_id": "openspec:add-web-authoring-assist"
+}

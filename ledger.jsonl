@@ -145,3 +145,6 @@
 {"at":"2026-12-23T00:37:35Z","head":"165b9168fb56b34ff7062f3d01dcb4ef6e6ecb28","pr":302,"target_before":"1f13f0364cb84cf53ff6f63e4c09bc38dce1762a","type":"unit.merge_requested","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-23T00:37:41Z","ci":"not_run","head":"165b9168fb56b34ff7062f3d01dcb4ef6e6ecb28","merge_commit":"c26670195520dbf848682373f9d4f7a1566677cb","method":"squash","pr":302,"raced":false,"type":"unit.merged","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-23T00:37:48Z","branch":"l4/openspec/add-web-authoring-assist","head":"165b9168fb56b34ff7062f3d01dcb4ef6e6ecb28","type":"unit.branch_deleted","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-23T00:45:38Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"c26670195520dbf848682373f9d4f7a1566677cb","status":"pass","type":"unit.postcheck","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-23T00:45:38Z","revision":"c26670195520dbf848682373f9d4f7a1566677cb","type":"unit.integrated","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-23T00:45:38Z","attempt":2,"cost_usd":9.207523,"runs":6,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
