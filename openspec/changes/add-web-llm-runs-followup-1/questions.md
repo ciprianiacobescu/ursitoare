@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
-| Q-002 | open | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
+| Q-002 | answered | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -51,7 +51,7 @@ accept: stack run 21 on this unit's head c59ece5a9, 2026-12-23 12:47 to 12:58 UT
 
 ## Q-002: Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -70,3 +70,4 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept: this journey is stack-only, and stack run 21 on this unit's head proves it (m9-llm: ok, exit 11 ok, see Q-001).
