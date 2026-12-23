@@ -41,7 +41,7 @@ def start_held_read(page: Page):
         f"flows/{FLOW_ID}/versions",
         (200, {"items": [V2, V1], "next_cursor": None}),
     )
-    held = answer(page, V2_PATH, HOLD)
+    held = answer(page, V2_PATH, HOLD, (200, DETAIL2))
     return csp, held
 
 
@@ -55,6 +55,10 @@ def test_text_typed_while_the_saved_draft_is_read_is_kept(page: Page) -> None:
     draft_button = panel(page).get_by_role("button", name="Draft the flow", exact=True)
     with page.expect_request(re.compile(rf"/api/v1/{re.escape(V2_PATH)}(?:\?.*)?$")):
         draft_button.click()
+    for _ in range(100):
+        if held:
+            break
+        page.wait_for_timeout(50)
     assert len(held) == 1
 
     flow_text = page.get_by_role("textbox", name="Flow text", exact=True)
