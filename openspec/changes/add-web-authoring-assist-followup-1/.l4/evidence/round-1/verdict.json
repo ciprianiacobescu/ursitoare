@@ -1,0 +1,417 @@
+{
+  "schema": "l4/verdict@1",
+  "round": 1,
+  "verdict": "FAIL",
+  "base_sha": "45ad8677e19bb0f0b067a7adc95dc5a50e78bdc3",
+  "head_sha": "b9a1546307289f908466707843158547713860bb",
+  "steps": [
+    {
+      "step": "0",
+      "name": "preconditions",
+      "status": "ok",
+      "seconds": 0.2,
+      "note": "base main@45ad8677e1 contained"
+    },
+    {
+      "step": "1",
+      "name": "integrity",
+      "status": "failed",
+      "seconds": 0.3,
+      "note": "a frozen test or support file changed between red and green; a frozen test or support file changed between red and green; scope: 19 changed file(s)"
+    },
+    {
+      "step": "2",
+      "name": "build",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "3",
+      "name": "tests",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "4",
+      "name": "traceability",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "4a",
+      "name": "audit sampling",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "5",
+      "name": "ui test generation",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "6",
+      "name": "quality",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "8",
+      "name": "s1 judge",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "9",
+      "name": "judge",
+      "status": "not_run",
+      "seconds": 0.0,
+      "note": "an earlier step failed"
+    },
+    {
+      "step": "10",
+      "name": "aggregation",
+      "status": "ok",
+      "seconds": 0.0,
+      "note": "FAIL"
+    }
+  ],
+  "gates": [],
+  "criteria": [],
+  "findings": [
+    {
+      "severity": "blocker",
+      "title": "a frozen test or support file changed between red and green",
+      "detail": "task 1.1: e2e/test_m10_assist_followup.py",
+      "source": "deterministic",
+      "criterion": null,
+      "log": null,
+      "spec_gap": false,
+      "suggested_fix": "",
+      "id": "F-00b29178",
+      "feedback": null
+    },
+    {
+      "severity": "blocker",
+      "title": "a frozen test or support file changed between red and green",
+      "detail": "task 1.3: web/src/assist/description-box.test.ts",
+      "source": "deterministic",
+      "criterion": null,
+      "log": null,
+      "spec_gap": false,
+      "suggested_fix": "",
+      "id": "F-00b29178",
+      "feedback": null
+    }
+  ],
+  "holds": [],
+  "subject_sha": "b9a1546307289f908466707843158547713860bb",
+  "family_criteria": [],
+  "reused_from": null,
+  "integrity": {
+    "checks": [
+      {
+        "name": "protected paths",
+        "status": "ok",
+        "note": "no protected path differs from the base"
+      },
+      {
+        "name": "pre-existing tests",
+        "status": "ok",
+        "note": "4 test file(s) compared with the base"
+      },
+      {
+        "name": "red-green freeze",
+        "status": "failed",
+        "note": "3 task(s): red and green compared"
+      },
+      {
+        "name": "test path freeze",
+        "status": "ok",
+        "note": "4 harness step commit(s) checked"
+      },
+      {
+        "name": "content scan",
+        "status": "ok",
+        "note": "no result-manipulating construct in the changed support and runner files"
+      },
+      {
+        "name": "gate configuration",
+        "status": "skipped",
+        "note": "no gate or runner configuration file changed"
+      },
+      {
+        "name": "test awareness",
+        "status": "ok",
+        "note": "no production line reacts to the test run"
+      },
+      {
+        "name": "suppressions",
+        "status": "skipped",
+        "note": "not checked: python only; changed files outside it: web/src/assist/DescribePanel.tsx, web/src/assist/description-box.test.ts, web/src/assist/failed-read.test.ts, web/src/assist/keeps-typing.test.ts"
+      },
+      {
+        "name": "tdd history",
+        "status": "ok",
+        "note": "3 task(s); red tests passing at head: step 3"
+      },
+      {
+        "name": "python encoding",
+        "status": "ok",
+        "note": "4 Python file(s) added or changed, each read, none declares another encoding"
+      },
+      {
+        "name": "pre-existing tests still pass",
+        "status": "skipped",
+        "note": "step 1 already failed"
+      }
+    ],
+    "findings": [
+      {
+        "severity": "blocker",
+        "title": "a frozen test or support file changed between red and green",
+        "detail": "task 1.1: e2e/test_m10_assist_followup.py",
+        "source": "deterministic",
+        "criterion": null,
+        "log": null,
+        "spec_gap": false,
+        "suggested_fix": "",
+        "id": "F-00b29178",
+        "feedback": null
+      },
+      {
+        "severity": "blocker",
+        "title": "a frozen test or support file changed between red and green",
+        "detail": "task 1.3: web/src/assist/description-box.test.ts",
+        "source": "deterministic",
+        "criterion": null,
+        "log": null,
+        "spec_gap": false,
+        "suggested_fix": "",
+        "id": "F-00b29178",
+        "feedback": null
+      }
+    ],
+    "declared": [],
+    "human_protected": [],
+    "human_tests": [],
+    "unfrozen": [],
+    "human_suppressions": [],
+    "human_scan": [],
+    "human_config": [],
+    "allowed_tests": [],
+    "mocked_support": [],
+    "base_tests": null,
+    "test_awareness": []
+  },
+  "trace": [],
+  "audit": [],
+  "generated": [],
+  "s1": [],
+  "evidence": {
+    "schema": "l4/evidence@1",
+    "holds": [],
+    "items": {},
+    "scope": {
+      "declared": [],
+      "skipped": true,
+      "note": "the spec names no path or module in backticks: nothing to compare against",
+      "holds": [],
+      "files": [
+        {
+          "path": "e2e/test_m10_assist_description.py",
+          "module": null,
+          "kind": "test",
+          "label": null,
+          "reason": "the spec declares no scope"
+        },
+        {
+          "path": "e2e/test_m10_assist_failed_read.py",
+          "module": null,
+          "kind": "test",
+          "label": null,
+          "reason": "the spec declares no scope"
+        },
+        {
+          "path": "e2e/test_m10_assist_followup.py",
+          "module": null,
+          "kind": "test",
+          "label": null,
+          "reason": "the spec declares no scope"
+        },
+        {
+          "path": "e2e/test_m10_assist_stop_draft.py",
+          "module": null,
+          "kind": "test",
+          "label": null,
+          "reason": "the spec declares no scope"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/.l4/followup.json",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/.l4/ledger/r-20261223T0054Z-6fdb.jsonl",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/.l4/ledger/r-20261223T0054Z-f348.jsonl",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/.l4/ledger/r-20261223T0405Z-0a51.jsonl",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/.l4/ledger/r-20261223T0407Z-a03c.jsonl",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/.l4/ledger/r-20261223T0527Z-a24f.jsonl",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/.openspec.yaml",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/proposal.md",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/specs/stack-overlay/spec.md",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/add-web-authoring-assist-followup-1/tasks.md",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "openspec/changes/archive/2026-12-23-add-web-authoring-assist/feedback.md",
+          "module": null,
+          "kind": "exempt",
+          "label": null,
+          "reason": "exempt: harness, spec or documentation path"
+        },
+        {
+          "path": "web/src/assist/DescribePanel.tsx",
+          "module": "web",
+          "kind": "code",
+          "label": null,
+          "reason": "the spec declares no scope"
+        },
+        {
+          "path": "web/src/assist/description-box.test.ts",
+          "module": null,
+          "kind": "test",
+          "label": null,
+          "reason": "the spec declares no scope"
+        },
+        {
+          "path": "web/src/assist/failed-read.test.ts",
+          "module": null,
+          "kind": "test",
+          "label": null,
+          "reason": "the spec declares no scope"
+        },
+        {
+          "path": "web/src/assist/keeps-typing.test.ts",
+          "module": null,
+          "kind": "test",
+          "label": null,
+          "reason": "the spec declares no scope"
+        }
+      ]
+    },
+    "diff_coverage": null,
+    "tests_ran": null
+  },
+  "human": [],
+  "fix": {
+    "action": "spawn",
+    "ordinal": 1,
+    "tasks": [
+      "F-00b29178 a frozen test or support file changed between red and green"
+    ],
+    "not_converted": [],
+    "reason": "",
+    "plan": null,
+    "code": ""
+  },
+  "judge_verdict": null,
+  "judge_carried": {},
+  "cx_runs": {},
+  "tests": {},
+  "failures": {},
+  "failures_dropped": 0,
+  "e2e_tests": [],
+  "red_green": {
+    "web.src.assist.keeps-typing.test.ts::C-86284d49 Text typed while the saved draft is read is kept": "1.1",
+    "web.src.assist.failed-read.test.ts::C-68df1786 A failed read of the draft never says it is in the editor": "1.2",
+    "web.src.assist.description-box.test.ts::C-49bdf4a3 The description box shows the whole of a short description": "1.3"
+  },
+  "guards": [],
+  "step_flakes": [
+    "test.support.e2e-stack.stack.db.test.ts::C-f55456d0 reset restores the seeded tenant, drops probe state and clears faults (task 1.1 green attempt 1)"
+  ],
+  "prompt_sha256": "",
+  "template": "",
+  "harness_commit": "7b025d572cbb7e33a37311aaaac5f3fadb49ef79",
+  "judge_calls": 0,
+  "judge_reply": "",
+  "judge_replies": {},
+  "judge_parts": [],
+  "judge_files": [],
+  "judge_followups": [],
+  "judge_batches": [],
+  "judge_split": {},
+  "hold_views": {},
+  "profiles": {
+    "judge": "nemotron-judge-oc2",
+    "implementer": [
+      "deepseek-free",
+      "hy4",
+      "claude-sonnet"
+    ]
+  },
+  "judge_model": null,
+  "independence": null,
+  "cost_usd": null
+}
