@@ -381,6 +381,10 @@ export function heldText(row: AuthorRoundRow): string {
   return `The draft is saved as version ${row.draft?.number ?? 0}. Your editor has unsaved changes.`;
 }
 
+export function unreadText(row: AuthorRoundRow): string {
+  return `The draft is saved as version ${row.draft?.number ?? 0}. It could not be loaded.`;
+}
+
 export function draftPlacement(row: AuthorRoundRow, dirty: boolean): "none" | "load" | "hold" {
   if (row.draft === null) return "none";
   return dirty ? "hold" : "load";
