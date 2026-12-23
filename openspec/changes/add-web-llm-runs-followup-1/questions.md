@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
 | Q-002 | answered | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
-| Q-003 | open | none | verdict | Criterion C-a4af8939 (web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-a4af8939 (web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top): accept as satisfied? |
 <!-- l4:index:end -->
 
 ---
@@ -77,7 +77,7 @@ accept: this journey is stack-only, and stack run 21 on this unit's head proves 
 
 ## Q-003: Criterion C-a4af8939 (web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 2, verifier
@@ -104,3 +104,4 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept: the judge passes the criterion and calls the browser test adequate; only the record that this browser test fails without the change is missing. That was measured by hand on 2026-12-23: test_l4_c_a4af8939, the same file as on this branch, failed 4 of 4 runs without align-content: start (gap 320 px in Timeline against 20 px in Step details) and passed 5 of 5 with it (20 px in both). It passed in the e2e gate and in stack run 21, and the 1366 px screenshot of the run page shows each card's content directly under its title.
