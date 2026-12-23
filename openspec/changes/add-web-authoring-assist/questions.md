@@ -13,7 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 3.1 | technical | e2e/test_m10_assist_panel.py:242-243 version detail routes use an unencoded hash |
 | Q-002 | answered | none | verdict | Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied? |
-| Q-003 | open | none | verdict | Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied? |
+| Q-003 | answered | none | verdict | Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied? |
 | Q-005 | open | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
 | Q-006 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
@@ -88,7 +88,8 @@ accept The held test's assertions check every clause of the scenario: overlayPro
 
 ## Q-003: Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -115,6 +116,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The held test's assertions check the scenario row by row: twelve edited copies O1 to O12 each answer exactly one text, O5 removing the last alias answers fakes: alias llm.fake.test is missing on egress, the config-shaped fixture answers [] and its kek edit answers the O13 text, the planted copy answers the three texts for name, SSL_CERT_DIR and OWNER_JOB_TENANT_NAME in that order with no planted-9f2c in them, and null, [] and "x" each answer the same 22 texts without throwing. Tracing overlayProblems confirms each outcome: the texts are built from service names and keys only, never from environment values, the problem order is name, missing services, ports, runner, fakes, proxy, images, owner job, secrets, and a non-record input yields the name text, six missing services and fifteen secret texts, which is 22. The test is a held, unchanged M9 test and lacks a red record only for that reason.
 ---
 
 ## Q-004: Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied?
