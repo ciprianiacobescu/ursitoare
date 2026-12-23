@@ -12,7 +12,8 @@ const BROWSER_URL = new URL("../../../e2e/test_m10_assist_description.py", impor
 function cssSources(dir: URL): string {
   let text = "";
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const url = new URL(entry.name, dir);
+    // a folder needs its closing slash, or the names inside it resolve against its parent
+    const url = new URL(entry.isDirectory() ? `${entry.name}/` : entry.name, dir);
     if (entry.isDirectory()) {
       text += cssSources(url);
     } else if (entry.name.endsWith(".css")) {
