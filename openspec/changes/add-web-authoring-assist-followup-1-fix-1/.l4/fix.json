@@ -1,0 +1,15 @@
+{
+  "schema": "l4/fix-unit@1",
+  "parent": "openspec:add-web-authoring-assist-followup-1",
+  "round": 1,
+  "findings": [
+    "F-00b29178"
+  ],
+  "chores": [
+    "F-00b29178"
+  ],
+  "test_chores": [],
+  "refactors": [],
+  "retakes": [],
+  "repairs": []
+}
