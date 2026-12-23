@@ -22,7 +22,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-009 | answered | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
 | Q-010 | answered | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
 | Q-011 | answered | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
-| Q-012 | open | none | verdict | Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table |
+| Q-012 | answered | none | verdict | Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table |
 | Q-013 | open | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -599,7 +599,8 @@ accept C-b61f6e36 already has end-to-end tests: the four tests of e2e/test_m10_a
 
 ## Q-012: Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -618,6 +619,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept The criterion already has an end-to-end test: e2e/test_m10_assist.py is tagged with C-feb3e623 and its single journey test asserts every clause of the scenario on the fake profile. It expects the Policies page to read 1 grant change is not deployed. and then All grant changes are deployed., the source panel's Tokens 15, round 1 with L2_UNKNOWN_BLOCK and LINT_NO_GRANT at /nodes/lookup/uses, round 2 with no problems and Reads private data: /nodes/check/context/0 and no L2_ or LINT_ text, the closing sentence Draft ready: version 2 (validated). It is in the editor., versions 1 draft and 2 validated both with requestedBy alice and none published, the dry run completed with "limit": 7500 in the Output of check, bob with no Describe a flow region or link, assert_layout and assert_accessible at both widths on every page, empty CSP watch lists and exactly ten screenshot files before printing m10-assist: ok. The hold arose only because the verifier's own test writer timed out and the shipped browser test has no red record, which this repository's rules make impossible: a red step runs only the Node gate and a browser-only criterion is left for the verifier. The criterion itself was already accepted as satisfied on this same test. The hold can be waived.
 ---
 
 ## Q-013: Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table
