@@ -1,0 +1,71 @@
+# Questions — add-web-llm-runs-followup-1
+
+<!-- l4:questions v1
+How to answer: write under "### Answer" and set **Status** to `answered`.
+To accept the clarifier's suggestion as-is, set **Status** to `accepted`.
+Status values: open · answered · accepted · answered-by-clarifier · dismissed · superseded
+Kind values: technical · product · ambiguous · verdict · harness. For a `verdict` question, start the answer with `accept` or
+`reject`, then give your reason; for a `harness` question, with `accept` or `retry`.
+Do not change question IDs. Commit and push to the l4/… branch to resume the run. -->
+
+<!-- l4:index:start -->
+| ID | Status | Blocking | Kind | Question |
+|----|--------|----------|------|----------|
+| Q-001 | open | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
+| Q-002 | open | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
+<!-- l4:index:end -->
+
+---
+
+## Q-001: Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy)
+
+### Context
+Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the delegate's stack run runs the Python test `e2e/test_m9_llm.py::test_a_clean_and_an_injected_invoice_are_refused_at_pay` on the stack profile, where `ensure_models` registers provider `fake_llm` (Anthropic, `https://llm.fake.test`, region `eu`), stores a key, adds alias `haiku-fast` (model `fake-haiku`, snapshot `fake-haiku-2026-12-01`), creates `default` version 1 with `default@production` and the alias grant for role `author`, through the pages with the values of test-plan-browser.md § Journey step 1
+\- **THEN** steps 2 to 7 pass as on the fake profile, the provider key reaches the fake only through the proxy (the fake reads it from `x-api-key`) and appears on no page, no screenshot name and no printed line, and the test's last statement prints `m9-llm: ok` inside `with capsys.disabled():`, and exit 11 of the ladder is recorded in the same run; **STACK-ONLY:** the proof is the delegate's run (test-plan.md § STACK-ONLY)
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: not_verifiable
+Tracing tests: none
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-002: Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-46697efe: not_testable after 1 attempt(s); STACK-ONLY: the proof is the delegate's run of e2e/test_m9_llm.py on the real stack (broker, vault, proxy, fake provider key via x-api-key, exit 11 of the ladder); a single browser test on the served origin cannot check it..
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
