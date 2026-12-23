@@ -9,8 +9,8 @@ Regression scenarios for the web-llm capability, found by the verifier in add-we
 The behaviour pinned by the scenarios below SHALL hold.
 
 #### Scenario: Cards on the run page keep their content at the top
-- **WHEN** a completed run with one LLM call is open at 1366 px, its LLM step is selected and the Step details card is taller than the Timeline card
-- **THEN** in each card the first content element starts directly under the title, with the same gap in the short card as in the tall one
+- **WHEN** a completed run with one LLM call is open at 1366 px, its LLM step is selected and the Step details card holds more content than the Timeline card, which the page stretches to the same height
+- **THEN** in each card the first content element starts directly under the text of the title, with the same gap in the card with little content as in the full one
 
 ### Requirement: An LLM call shows how long it took — feedback FB-002
 The behaviour pinned by the scenarios below SHALL hold.
