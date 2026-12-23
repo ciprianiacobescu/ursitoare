@@ -244,6 +244,7 @@ textarea,
 .ui-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
   gap: var(--ui-space-3);
   padding: var(--ui-space-4);
   border: 1px solid var(--ui-color-divider);
