@@ -10,15 +10,15 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | web/src/kit/theme.css:244 | Cards on the run page keep their content at the top |
-| FB-002 | submitted | behaviour | web/src/runs/RunPage.tsx:433 | An LLM call shows how long it took |
+| FB-001 | taken | behaviour | web/src/kit/theme.css:244 | Cards on the run page keep their content at the top |
+| FB-002 | taken | behaviour | web/src/runs/RunPage.tsx:433 | An LLM call shows how long it took |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: Cards on the run page keep their content at the top
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** behaviour
 - **Where:** `web/src/kit/theme.css:244-257`
 - **Lesson:** no
@@ -51,12 +51,13 @@ On the run page two cards share a grid row, so the shorter one is stretched, and
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-web-llm-runs-followup-1
 
 ---
 
 ## FB-002: An LLM call shows how long it took
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** behaviour
 - **Where:** `web/src/runs/RunPage.tsx:433-456`
 - **Lesson:** no
@@ -99,3 +100,4 @@ An entry of LLM calls shows alias, snapshot, tokens and cost, but not how long t
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-web-llm-runs-followup-1
