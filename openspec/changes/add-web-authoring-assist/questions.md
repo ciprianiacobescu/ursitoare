@@ -15,7 +15,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-002 | answered | none | verdict | Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied? |
 | Q-003 | answered | none | verdict | Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied? |
-| Q-005 | open | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
+| Q-005 | answered | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
 | Q-006 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
 | Q-007 | open | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
 | Q-008 | open | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
@@ -154,7 +154,8 @@ accept The four mocked panel tests assert exactly the scenario. The first expect
 
 ## Q-005: Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -181,6 +182,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The journey test asserts every clause of the scenario on the fake profile. It expects 1 grant change is not deployed. then All grant changes are deployed. on Policies, the source panel's Tokens 15, round 1 with L2_UNKNOWN_BLOCK and LINT_NO_GRANT at /nodes/lookup/uses, round 2 with no L2_ or LINT_ text and Reads private data: /nodes/check/context/0, the closing sentence Draft ready: version 2 (validated). It is in the editor., versions 1 draft and 2 validated both with requestedBy equal to alice's user id and none published, the dry run completed with "limit": 7500 in the Output of check, bob with no Describe a flow region or link, assert_accessible and assert_layout at 1366x860 and 390x844 on every page, empty watch_csp lists for all three pages, and exactly ten screenshot files before printing m10-assist: ok. The source holds no sleep or skip. The test was only ignored for lacking a red record, which a browser test cannot have under this repository's rules.
 ---
 
 ## Q-006: Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as
