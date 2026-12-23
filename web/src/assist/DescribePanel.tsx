@@ -56,7 +56,10 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
       context.setText?.(detail.text, detail);
       return true;
     } catch (error) {
-      if (mountedRef.current) setAlert(assistErrorMessage(error));
+      if (mountedRef.current) {
+        setHeld(row);
+        setAlert(assistErrorMessage(error));
+      }
       return false;
     }
   };
@@ -68,13 +71,18 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
     const withDraft = finalRound(result.rounds);
     if (result.error !== null) {
       setAlert(assistErrorMessage(result.error));
-    } else if (last !== null) {
-      setClosing(endText(withDraft ?? last, stoppedRef.current));
     }
-    if (withDraft === null || withDraft.draft === null) return;
+    if (withDraft === null || withDraft.draft === null) {
+      if (result.error === null && last !== null) {
+        setClosing(endText(withDraft ?? last, stoppedRef.current));
+      }
+      return;
+    }
     const placement = draftPlacement(withDraft, dirtyRef.current ?? false);
     if (placement === "load") {
-      await placeDraft(withDraft);
+      if (await placeDraft(withDraft) && result.error === null && mountedRef.current) {
+        setClosing(endText(withDraft, stoppedRef.current));
+      }
     } else if (placement === "hold") {
       setHeld(withDraft);
     }
