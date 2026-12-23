@@ -1,0 +1,29 @@
+{
+  "schema": "l4/followup@1",
+  "parent": "openspec:add-web-authoring-assist",
+  "items": [
+    {
+      "id": "FB-001",
+      "sha256": "db962ecd9e594d2b0b844f6a0dabc406544d61c79773f493836ef68b2af8c675"
+    },
+    {
+      "id": "FB-002",
+      "sha256": "3346d2f8856fde52edde80075102843d34352449806d78c809bbe23125309d9e"
+    },
+    {
+      "id": "FB-003",
+      "sha256": "a1256559f6980c19862c2f086521c06b3ca98417bf67de05084dd3824353e28a"
+    },
+    {
+      "id": "FB-004",
+      "sha256": "584bfb42e17352f30fb7ef9a661ec25012a9c6b7514a9a6f720af470c12d3784"
+    }
+  ],
+  "chores": [
+    "F-3276d491"
+  ],
+  "test_chores": [
+    "F-3276d491"
+  ],
+  "refactors": []
+}
