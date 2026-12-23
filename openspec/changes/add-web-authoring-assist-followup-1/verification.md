@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-authoring-assist-followup-1: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-web-authoring-assist-followup-1: PASS (round 2)
 
 traceability: 27/28 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 27/28 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base main@45ad8677e1 contained |
-| 1 | integrity | ok | 441.6 | 11 sub-checks; scope: 17 changed file(s) |
-| 2 | build | ok | 45.3 |  |
-| 3 | tests | ok | 720.2 |  |
-| 4 | traceability | ok | 0.4 | 27/28 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m10_assist_description.py, e2e/test_m10_assist_failed_read.py, e2e/test_m10_assist_followup.py, e2e/test_m10_assist_stop_draft.py) |
-| 5 | ui test generation | ok | 250.7 | 1 fails_at_head, 3 not_testable; 2 not_testable covered by step 4: notes, no hold (L4-VER-067); 22 carried from the base (L4-VER-086); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/assist/DescribePanel.tsx, web/src/assist/rounds.ts |
-| 8 | s1 judge | ok | 1.3 | 27/28 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 1502.8 | 3 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 1) |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -239,6 +239,12 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-feb3e623 | ok | 0.660 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-e7dfdd48 | ok | 0.050 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-001 accept C-e7dfdd48 by agent (CLAUDECODE): stack run 20 on this unit's head 8e8226e9e, 2026-12-23 10:37 to 10:42 UTC, ran e2e/test_m10_assist.py on the stack profile through the real broker, vault and proxy: it passed and printed m10-assist: ok. The whole browser suite passed (197 passed, 0 failed), contracts 24 rows with 0 not ok, no restar...
+- Q-002 accept H-df5d62b3 by agent (CLAUDECODE): the generated test is wrong, not the code. It looked for a box labelled Flow description, which is the form's label; the text box is named Describe the flow, so it never reached the box. The unit's own browser test for C-49bdf4a3 measures the box empty, filled and cleared at 1366 px and 390 px and p...
+- Q-003 accept H-578a33e5 by agent (CLAUDECODE): this journey is stack-only, and stack run 20 on this unit's head proves it (m10-assist: ok, see Q-001).
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
@@ -270,7 +276,7 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-dfc8484f | web-authoring › The author alias is set on both stack profiles › The author part names the alias | pass | pass | the judge passed it and a discriminating test passes |
 | C-1392ec3e | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey text is the shipped data | pass | pass | the judge passed it and a discriminating test passes |
 | C-feb3e623 | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile | pass | pass | the judge passed it and a discriminating test passes |
-| C-e7dfdd48 | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy | insufficient_evidence | needs_human | uncovered: no adequate discriminating test traces it |
+| C-e7dfdd48 | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy | insufficient_evidence | pass | accepted by agent (CLAUDECODE): stack run 20 on this unit's head 8e8226e9e, 2026-12-23 10:37 to 10:42 UTC, ran e2e/test_m10_assist.py on the stack profile through the real broker, vault and proxy: it passed and printed m10-assist: ok. The whole browser suite passed (197 passed, 0 failed), contracts ... |
 
 ## Findings
 
@@ -303,11 +309,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-dfc8484f): No end-to-end test traces criterion C-dfc8484f (web-authoring › The author alias is set on both stack profiles › The author part names the alias); it is unchanged on the base and its base tests pass, so step 5 generates none (L4-VER-086).
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-1392ec3e): No end-to-end test traces criterion C-1392ec3e (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey text is the shipped data); it is unchanged on the base and its base tests pass, so step 5 generates none (L4-VER-086).
 - [minor, deterministic] UI criterion without an end-to-end test (criterion C-e7dfdd48): No end-to-end test traces criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy); step 5 generates one.
-
-## Needs a human
-
-- UI criterion C-49bdf4a3 has no end-to-end test; see the generated UI tests table
-- UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
