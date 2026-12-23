@@ -17,7 +17,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-004 | answered | none | verdict | Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied? |
 | Q-005 | answered | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
 | Q-006 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
-| Q-007 | open | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
+| Q-007 | answered | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
 | Q-008 | open | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
@@ -219,7 +219,8 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ## Q-007: Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -238,6 +239,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept C-5e7430ac is not a UI criterion: it checks the merged compose document produced offline by mergeCompose and overlayProblems, which has no browser-visible outcome, so no Playwright test can or should trace it. It is traced by the Node test in test/support/stack/overlay.test.ts, which asserts every clause of the scenario: overlayProblems on the merged committed files answers [], the name is ursitoare-e2e, the nine services are listed in order, no service has ports, and the secrets equal SECRET_FILES names in order with file ../.stack-e2e/secrets/<name>. The test plan lists this test as held and run unedited in task 4.1. The hold can be waived.
 ---
 
 ## Q-008: Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table
