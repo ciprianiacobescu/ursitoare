@@ -11,7 +11,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 <!-- l4:index:start -->
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
-| Q-001 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
+| Q-001 | answered | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
 | Q-002 | open | none | verdict | Hold H-df5d62b3: UI criterion C-49bdf4a3 has no end-to-end test; see the generated UI tests table |
 | Q-003 | open | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
@@ -20,7 +20,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 
 ## Q-001: Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as
 
-- **Status:** open
+- **Status:** answered
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -47,6 +47,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept: stack run 20 on this unit's head 8e8226e9e, 2026-12-23 10:37 to 10:42 UTC, ran e2e/test_m10_assist.py on the stack profile through the real broker, vault and proxy: it passed and printed m10-assist: ok. The whole browser suite passed (197 passed, 0 failed), contracts 24 rows with 0 not ok, no restart and no OOM kill.
 ---
 
 ## Q-002: Hold H-df5d62b3: UI criterion C-49bdf4a3 has no end-to-end test; see the generated UI tests table
