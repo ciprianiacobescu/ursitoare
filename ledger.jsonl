@@ -148,3 +148,4 @@
 {"at":"2026-12-23T00:45:38Z","detail":"6 gate(s) passed; left out (gates.e2e.serve is set and this runner starts no server): e2e","profile":"all","revision":"c26670195520dbf848682373f9d4f7a1566677cb","status":"pass","type":"unit.postcheck","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-23T00:45:38Z","revision":"c26670195520dbf848682373f9d4f7a1566677cb","type":"unit.integrated","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-23T00:45:38Z","attempt":2,"cost_usd":9.207523,"runs":6,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-23T00:47:38Z","branch":"l4/archive/openspec/add-web-authoring-assist","head":"2b7b1fa1a60bd7e84942781d89a4786670ab43e9","type":"unit.branch_deleted","unit":"openspec:add-web-authoring-assist"}
