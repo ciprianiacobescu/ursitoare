@@ -149,3 +149,4 @@
 {"at":"2026-12-23T00:45:38Z","revision":"c26670195520dbf848682373f9d4f7a1566677cb","type":"unit.integrated","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-23T00:45:38Z","attempt":2,"cost_usd":9.207523,"runs":6,"type":"plan.charged","unit":"openspec:add-web-authoring-assist"}
 {"at":"2026-12-23T00:47:38Z","branch":"l4/archive/openspec/add-web-authoring-assist","head":"2b7b1fa1a60bd7e84942781d89a4786670ab43e9","type":"unit.branch_deleted","unit":"openspec:add-web-authoring-assist"}
+{"at":"2026-12-23T00:47:39Z","batch":"m10-assist","profile":"none","revision":"2b7b1fa1a60bd7e84942781d89a4786670ab43e9","type":"batch.accepted"}
