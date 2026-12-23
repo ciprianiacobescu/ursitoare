@@ -225,7 +225,11 @@ def test_tool_settings_trust(
     checked(page)
 
     # step 2: Discover tools
-    section.get_by_role("button", name="Discover tools", exact=True).click()
+    # The page reads the server again after the discovery, which may be later than the status text.
+    with page.expect_response(
+        lambda r: r.request.method == "GET" and r.url.endswith("/api/v1/tool-servers/crm")
+    ):
+        section.get_by_role("button", name="Discover tools", exact=True).click()
     status = section.get_by_role("status").filter(has_text="Discovered")
     expect(status).to_have_text("Discovered 3 tools over MCP 2026-07-28.")
     # surface region pending digest
