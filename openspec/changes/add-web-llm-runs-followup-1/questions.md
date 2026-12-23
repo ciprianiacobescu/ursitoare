@@ -13,6 +13,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-46697efe (web-llm › The M9 journey proves LLM runs, their calls and the refusal at pay in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accep |
 | Q-002 | answered | none | verdict | Hold H-e3d2b897: UI criterion C-46697efe has no end-to-end test; see the generated UI tests table |
+| Q-003 | open | none | verdict | Criterion C-a4af8939 (web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top): accept as satisfied? |
 <!-- l4:index:end -->
 
 ---
@@ -71,3 +72,35 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 ### Answer
 <!-- write below this line -->
 accept: this journey is stack-only, and stack run 21 on this unit's head proves it (m9-llm: ok, exit 11 ok, see Q-001).
+
+---
+
+## Q-003: Criterion C-a4af8939 (web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 2, verifier
+- **Criteria:** C-a4af8939 (web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top)
+
+### Context
+Criterion C-a4af8939 (web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top) is needs human after round 2.
+
+Scenario:
+\- **WHEN** a completed run with one LLM call is open at 1366 px, its LLM step is selected and the Step details card holds more content than the Timeline card, which the page stretches to the same height
+\- **THEN** in each card the first content element starts directly under the text of the title, with the same gap in the card with little content as in the full one
+
+Why: uncovered: the tests that trace it are inadequate or did not pass
+Judge: pass
+Tracing tests: web.src.kit.section-top.test.ts::C-a4af8939 a section packs its rows at the top (passed, red_assertion, inadequate)
+Ignored tests: test_l4_c_a4af8939::test_section_cards_keep_their_content_at_the_top[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
