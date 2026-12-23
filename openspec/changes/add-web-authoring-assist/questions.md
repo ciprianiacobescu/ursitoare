@@ -23,7 +23,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-010 | answered | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
 | Q-011 | answered | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
 | Q-012 | answered | none | verdict | Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table |
-| Q-013 | open | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
+| Q-013 | answered | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -624,7 +624,8 @@ accept The criterion already has an end-to-end test: e2e/test_m10_assist.py is t
 
 ## Q-013: Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -643,3 +644,4 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept C-e7dfdd48 is marked STACK-ONLY in the specification: its proof is the delegate's run of e2e/test_m10_assist.py on the stack profile, not a browser test the verifier could generate or run in its gates. The proposal states that the stack run happens after the merge, is done by the delegate, blocks no task and no gate, and needs nothing from the implementer beyond the same test file. That test file exists and is the one the stack run executes: it calls ensure_models with the profile and key, writes its screenshots under STACK_OUT when set so they outlive the runner container, asserts the key appears on no page or path and ends by printing m10-assist: ok, which is the ok line the test plan's STACK-ONLY row names. The hold asks for an end-to-end test the project's own documents say cannot stand in for the proof, so the missing generated test is not a defect of this unit. Whether the criterion itself is satisfied remains a separate open question that only the stack run can answer and that this accept does not decide.
