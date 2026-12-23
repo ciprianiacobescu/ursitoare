@@ -10,17 +10,17 @@ verification round, turns them into a fix unit and checks that each one was addr
 <!-- l4:feedback-index:start -->
 | ID | Status | Kind | Where | Feedback |
 |----|--------|------|-------|----------|
-| FB-001 | submitted | behaviour | web/src/assist/DescribePanel.tsx:47 | Text typed while the saved draft is read is kept |
-| FB-002 | submitted | behaviour | web/src/assist/DescribePanel.tsx:60 | A failed read of the draft never says it is in the editor |
-| FB-003 | submitted | behaviour | web/src/assist/DescribePanel.tsx:150 | The description box shows the whole of a short description |
-| FB-004 | submitted | tests |  | Stop loads the saved text, shown by a draft that differs from the starter |
+| FB-001 | taken | behaviour | web/src/assist/DescribePanel.tsx:47 | Text typed while the saved draft is read is kept |
+| FB-002 | taken | behaviour | web/src/assist/DescribePanel.tsx:60 | A failed read of the draft never says it is in the editor |
+| FB-003 | taken | behaviour | web/src/assist/DescribePanel.tsx:150 | The description box shows the whole of a short description |
+| FB-004 | taken | tests |  | Stop loads the saved text, shown by a draft that differs from the starter |
 <!-- l4:feedback-index:end -->
 
 ---
 
 ## FB-001: Text typed while the saved draft is read is kept
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** behaviour
 - **Where:** `web/src/assist/DescribePanel.tsx:47-77`
 - **Lesson:** no
@@ -70,12 +70,13 @@ The panel checks for unsaved edits once, before it reads the saved version. Text
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-web-authoring-assist-followup-1
 
 ---
 
 ## FB-002: A failed read of the draft never says it is in the editor
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** behaviour
 - **Where:** `web/src/assist/DescribePanel.tsx:60-77`
 - **Lesson:** no
@@ -112,12 +113,13 @@ finish sets the closing sentence before the version is read. When that read fail
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-web-authoring-assist-followup-1
 
 ---
 
 ## FB-003: The description box shows the whole of a short description
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** behaviour
 - **Where:** `web/src/assist/DescribePanel.tsx:150-163`
 - **Lesson:** no
@@ -150,12 +152,13 @@ The box is one row high, so a description that wraps shows two half-cut lines at
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-web-authoring-assist-followup-1
 
 ---
 
 ## FB-004: Stop loads the saved text, shown by a draft that differs from the starter
 
-- **Status:** submitted
+- **Status:** taken
 - **Kind:** tests
 - **Lesson:** no
 - **By:** CiprianSpot, 2026-12-23T00:51:37Z
@@ -165,3 +168,4 @@ In e2e/test_m10_assist_panel.py the saved draft has version: 1.0.0, the same tex
 
 ### Outcome
 <!-- written by the harness -->
+Taken into add-web-authoring-assist-followup-1
