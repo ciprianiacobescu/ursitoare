@@ -188,6 +188,7 @@ accept The journey test asserts every clause of the scenario on the fake profile
 ## Q-006: Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as
 
 - **Status:** open
+- **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The criterion is STACK-ONLY: its proof is the delegate's run of e2e/test_m10_assist.py on the stack profile against the real broker, vault and proxy, with timing within the gateway budgets and no key in any page, screenshot name or printed line. I cannot run anything, and the repository holds no artifact of that run (the rulings are in a private run directory outside the repository), so I cannot check whether the run happened or passed. Only a person who ran or can run the stack profile can decide this.
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
