@@ -159,7 +159,7 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="[&>form]:flex [&>form]:items-end [&>form]:gap-2 [&_.ui-field]:flex-1 [&_.ui-field]:min-w-0">
+      <div className="[&>form]:flex [&>form]:flex-col [&>form]:items-stretch [&>form]:gap-2 sm:[&>form]:flex-row sm:[&>form]:items-end [&_.ui-field]:flex-1 [&_.ui-field]:min-w-0">
         <Form
           label="Flow description"
           submitLabel="Draft the flow"
@@ -172,8 +172,7 @@ export function DescribePanel({ context }: { context: EditorPanelContext }): Rea
             {(control) => (
               <textarea
                 {...control}
-                className="ui-input"
-                rows={1}
+                className="ui-input field-sizing-content max-h-60 overflow-y-auto"
                 value={description}
                 onChange={(event) => {
                   setDescription(event.target.value);
