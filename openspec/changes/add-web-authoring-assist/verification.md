@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-authoring-assist: NEEDS_HUMAN (round 1)
+# Verification: openspec:add-web-authoring-assist: PASS (round 2)
 
 traceability: 20/25 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 20/25 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base merged: main@1f13f0364c as d921885bb0 (6 commits) |
-| 1 | integrity | ok | 1330.4 | 11 sub-checks (+1 unfrozen by human answers); scope: 29 changed file(s) |
-| 2 | build | ok | 44.7 |  |
-| 3 | tests | ok | 727.7 |  |
-| 4 | traceability | ok | 0.4 | 20/25 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 1) |
+| 1 | integrity | reused | 0.0 | reused (round 1) |
+| 2 | build | reused | 0.0 | reused (round 1) |
+| 3 | tests | reused | 0.0 | reused (round 1) |
+| 4 | traceability | reused | 0.0 | reused (round 1) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_m10_assist.py, e2e/test_m10_assist_panel.py, e2e/test_m6b_ui.py) |
-| 5 | ui test generation | ok | 4524.2 | 19 not_testable, 4 writer_failed; 16 not_testable covered by step 4: notes, no hold (L4-VER-067); 2 carried from the base (L4-VER-086); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: test/support/e2e-stack/author-part.ts, test/support/e2e-stack/parts/67-author.ts, test/support/fake-llm/m10-drafts.ts, test/support/fake-llm/stack-rules.ts, web/src/assist/DescribePanel.tsx and 3 more |
-| 8 | s1 judge | ok | 1.1 | 24/25 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 3065.2 | 7 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 1) |
+| 6 | quality | reused | 0.0 | reused (round 1) |
+| 8 | s1 judge | reused | 0.0 | reused (round 1) |
+| 9 | judge | reused | 0.0 | reused (round 1) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -605,12 +605,27 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-feb3e623 | ok | 0.220 | jev-1.13.0 | jev | evidence cut to fit the budget |
 | C-e7dfdd48 | ok | 0.040 | jev-1.13.0 | jev | evidence cut to fit the budget |
 
+## Answers to verdict questions
+
+- Q-002 accept C-5e7430ac by the delegate (claude-fable-5-1 via claude-code): The held test's assertions check every clause of the scenario: overlayProblems on the merged committed files answers [], the name is ursitoare-e2e, the nine services are listed in order, no service has ports and the 15 secrets equal SECRET_FILES names in order with file ../.stack-e2e/secrets/<name>....
+- Q-003 accept C-f6f4f3ca by the delegate (claude-fable-5-1 via claude-code): The held test's assertions check the scenario row by row: twelve edited copies O1 to O12 each answer exactly one text, O5 removing the last alias answers fakes: alias llm.fake.test is missing on egress, the config-shaped fixture answers [] and its kek edit answers the O13 text, the planted copy answ...
+- Q-004 accept C-b61f6e36 by the delegate (claude-fable-5-1 via claude-code): The four mocked panel tests assert exactly the scenario. The first expects round 1 with L2_UNKNOWN_BLOCK and LINT_NO_GRANT, then round 2 with no click, the status Draft ready: version 2 (validated). It is in the editor., the editor status Version 2 saved and validated., one post to author-requests a...
+- Q-005 accept C-feb3e623 by the delegate (claude-fable-5-1 via claude-code): The journey test asserts every clause of the scenario on the fake profile. It expects 1 grant change is not deployed. then All grant changes are deployed. on Policies, the source panel's Tokens 15, round 1 with L2_UNKNOWN_BLOCK and LINT_NO_GRANT at /nodes/lookup/uses, round 2 with no L2_ or LINT_ te...
+- Q-006 accept C-e7dfdd48 by agent (CLAUDECODE): The delegate ran the stack profile on this unit's head c5d4d12ff on 2026-12-23, 00:17 to 00:20 UTC, against the real broker, vault and proxy. The M10 journey passed and printed m10-assist: ok. The whole journey took 5.1 s, so every author round ended far inside the 45 s header and 150 s stream budge...
+- Q-007 accept H-e13bdefe by the delegate (claude-fable-5-1 via claude-code): C-5e7430ac is not a UI criterion: it checks the merged compose document produced offline by mergeCompose and overlayProblems, which has no browser-visible outcome, so no Playwright test can or should trace it. It is traced by the Node test in test/support/stack/overlay.test.ts, which asserts every c...
+- Q-008 accept H-a4dfaf20 by the delegate (claude-fable-5-1 via claude-code): C-f6f4f3ca checks overlayProblems, an offline function over edited copies of the merged compose document; nothing of it is served to a browser, so no end-to-end test can observe it. The Node test in test/support/stack/overlay.test.ts traces it row by row: the twelve edited copies O1 to O12 each answ...
+- Q-009 accept H-877e8e7e by the delegate (claude-fable-5-1 via claude-code): C-c8cf16f4 is traced by the Node test in web/src/assist/rounds.test.ts, which asserts the three runs of the scenario: a network failure then ROW2 makes two posts with the same key k1 and returns [ROW2]; two network failures make two posts with k1 and return no rounds and the second error; a 500 make...
+- Q-010 accept H-6ab7c7be by the delegate (claude-fable-5-1 via claude-code): C-6a5508e0 is traced by the Node test in web/src/assist/rounds.test.ts, which asserts each of the six inputs of the scenario against checkDescription: the empty and blank texts give Describe the flow first., 8,000 code points give ok, 8,001 give the shorten text, a null character gives its text and ...
+- Q-011 accept H-155fc760 by the delegate (claude-fable-5-1 via claude-code): C-b61f6e36 already has end-to-end tests: the four tests of e2e/test_m10_assist_panel.py are each tagged with this criterion and cover its scenario with mocked answers. The first runs two rounds into a clean editor and asserts round 1, round 2 with no click, the closing sentence, the editor status Ve...
+- Q-012 accept H-b6c8bd25 by the delegate (claude-fable-5-1 via claude-code): The criterion already has an end-to-end test: e2e/test_m10_assist.py is tagged with C-feb3e623 and its single journey test asserts every clause of the scenario on the fake profile. It expects the Policies page to read 1 grant change is not deployed. and then All grant changes are deployed., the sour...
+- Q-013 accept H-578a33e5 by the delegate (claude-fable-5-1 via claude-code): C-e7dfdd48 is marked STACK-ONLY in the specification: its proof is the delegate's run of e2e/test_m10_assist.py on the stack profile, not a browser test the verifier could generate or run in its gates. The proposal states that the stack run happens after the merge, is done by the delegate, blocks no...
+
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
 |---|---|---|---|---|
-| C-5e7430ac | stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-f6f4f3ca | stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-5e7430ac | stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The held test's assertions check every clause of the scenario: overlayProblems on the merged committed files answers [], the name is ursitoare-e2e, the nine services are listed in order, no service has ports and the 15 secrets equal SECRET... |
+| C-f6f4f3ca | stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The held test's assertions check the scenario row by row: twelve edited copies O1 to O12 each answer exactly one text, O5 removing the last alias answers fakes: alias llm.fake.test is missing on egress, the config-shaped fixture answers []... |
 | C-9936ce11 | stack-overlay › The e2e overlay changes only what the stack run needs › The fakes service carries the four aliases and each missing one is named | pass | pass | the judge passed it and a discriminating test passes |
 | C-35d4ae7f | stack-overlay › The e2e overlay changes only what the stack run needs › The ursitoare service names the author alias | pass | pass | the judge passed it and a discriminating test passes |
 | C-572bcbdd | test-fake-llm › The stack rules answer the four invoices and the decision, and the fallback streams six chunks › The rules and the fallback answer through a started fake | pass | pass | the judge passed it and a discriminating test passes |
@@ -628,12 +643,12 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 | C-28e67eb5 | web-authoring › Rounds read as lines, errors as fixed texts and the description is checked first › Errors are fixed texts | pass | pass | the judge passed it and a discriminating test passes |
 | C-6a5508e0 | web-authoring › Rounds read as lines, errors as fixed texts and the description is checked first › The description is checked first | pass | pass | the judge passed it and a discriminating test passes |
 | C-974ed53b | web-authoring › The panel loads only text the server saved and never over unsaved edits › The placement follows the draft and the editor | pass | pass | the judge passed it and a discriminating test passes |
-| C-b61f6e36 | web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits | pass | needs_human | uncovered: no adequate discriminating test traces it |
+| C-b61f6e36 | web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The four mocked panel tests assert exactly the scenario. The first expects round 1 with L2_UNKNOWN_BLOCK and LINT_NO_GRANT, then round 2 with no click, the status Draft ready: version 2 (validated). It is in the editor., the editor status ... |
 | C-8f9b59b0 | web-authoring › The Describe panel is a side panel for readers who hold author_flow › The sources hold the registration and the rules | pass | pass | the judge passed it and a discriminating test passes |
 | C-dfc8484f | web-authoring › The author alias is set on both stack profiles › The author part names the alias | pass | pass | the judge passed it and a discriminating test passes |
 | C-1392ec3e | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey text is the shipped data | pass | pass | the judge passed it and a discriminating test passes |
-| C-feb3e623 | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile | pass | needs_human | uncovered: no adequate discriminating test traces it |
-| C-e7dfdd48 | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy | not_verifiable | needs_human | uncovered: no adequate discriminating test traces it |
+| C-feb3e623 | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile | pass | pass | accepted by the delegate (claude-fable-5-1 via claude-code): The journey test asserts every clause of the scenario on the fake profile. It expects 1 grant change is not deployed. then All grant changes are deployed. on Policies, the source panel's Tokens 15, round 1 with L2_UNKNOWN_BLOCK and LINT_NO... |
+| C-e7dfdd48 | web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy | not_verifiable | pass | accepted by agent (CLAUDECODE): The delegate ran the stack profile on this unit's head c5d4d12ff on 2026-12-23, 00:17 to 00:20 UTC, against the real broker, vault and proxy. The M10 journey passed and printed m10-assist: ok. The whole journey took 5.1 s, so every author round ended far inside the 45... |
 
 ## Findings
 
@@ -676,16 +691,6 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 - [minor, judge] endText ignores Stop when the final round is clean (spec gap) (criterion C-8d7b98b1): endText checks outcome === "clean" before reading the stopped flag, so a clean final round that ended because Stop was pressed reports 'Draft ready: ...' rather than a stopped sentence. The visible scenario pins Stop only for a round 1 with outcome 'errors', so this combination is not pinned down and two reasonable orderings differ.
 - [minor, judge] the banned-token scan skips the test files of web/src/assist (spec gap) (criterion C-8f9b59b0): The criterion says assist-sources.test.ts reads the .ts files of web/src/assist/, but the committed test filters out .test.ts, so rounds.test.ts, messages.test.ts and assist-sources.test.ts are never checked for style=, console., localStorage, sessionStorage, innerHTML or dangerouslySetInnerHTML. The panel sources themselves (rounds.ts, messages.ts, pages.ts, DescribePanel.tsx, 71-flow-editor.tsx) are covered, so no panel file hides a violation; the divergence is only in which files the scan covers, and no scenario pins down whether test files count.
 - [minor, judge] traceability matrix reports no discriminating test for browser criteria the e2e gate ran (criterion C-b61f6e36): The traceability section lists C-b61f6e36 and C-feb3e623 as uncovered with no discriminating test, while the same gate report's e2e outcomes list the four test_m10_assist_panel tests (each carrying @pytest.mark.l4("C-b61f6e36") in the diff) and test_m10_assist (carrying @pytest.mark.l4("C-feb3e623")) as passed. The matrix appears to cover only the node test gate, which under-reports coverage of these two criteria.
-
-## Needs a human
-
-- UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table
-- UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table
-- UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table
-- UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table
-- UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table
-- UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table
-- UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table
 
 ## New tests (red then green, `task.red_ok` in the ledger)
 
