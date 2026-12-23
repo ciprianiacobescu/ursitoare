@@ -17,7 +17,7 @@ The behaviour pinned by the scenarios below SHALL hold.
 
 #### Scenario: A failed read of the draft never says it is in the editor
 - **WHEN** the rounds end with a saved draft, the editor is clean and the read of that version answers 503
-- **THEN** the panel shows one alert with the fixed text, no text that says the draft is in the editor, and the button Load the draft, which loads the draft when the next read succeeds
+- **THEN** the panel shows one alert with the fixed text, no text that says the draft is in the editor, the status `The draft is saved as version <n>. It could not be loaded.` and the button Load the draft, which loads the draft when the next read succeeds
 
 ### Requirement: The description box shows the whole of a short description — feedback FB-003
 The behaviour pinned by the scenarios below SHALL hold.
