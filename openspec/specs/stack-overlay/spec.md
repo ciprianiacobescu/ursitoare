@@ -175,3 +175,24 @@ A reset killed between its two statements leaves no `ursitoare`; `db-roles` SHAL
 #### Scenario: The committed steps, two altered copies and the README row
 - **WHEN** a test reads `scripts/stack-e2e.sh`, every `scripts/stack-e2e.d/*.sh` present and `test/support/README.md`, and runs `scriptProblems` on the committed text, on `10-overlay.sh` with `$COMPOSE run` replaced by `docker compose run`, and on `20-reset.sh` with a line `$COMPOSE down -v` added
 - **THEN** the committed set answers `[]`; the first copy `step 10-overlay.sh: S3 docker compose outside $COMPOSE: docker compose run --rm runner node test/support/stack/keycloak-overlay.ts`; the second `step 20-reset.sh: S4 down outside the wipe command: $COMPOSE down -v`; `20-reset.sh` holds its three commands once each in order and compares `status` with `3`; no step holds a reserved port; the README has one line starting `` | `stack/keycloak-overlay.ts`, `stack/reset.ts`, `stack/fake-admin.ts` | `add-stack-realm-reset` | `` and U61's `` | `stack/` | `` row once
+
+### Requirement: Text typed while the saved draft is read is kept — feedback FB-001
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: Text typed while the saved draft is read is kept
+- **WHEN** the rounds end with a saved draft and a clean editor, and the person types in the Flow text while the read of that version is still in flight
+- **THEN** the typed text stays in the editor, the panel's status is the held text of that version and the button Load the draft shows
+
+### Requirement: A failed read of the draft never says it is in the editor — feedback FB-002
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: A failed read of the draft never says it is in the editor
+- **WHEN** the rounds end with a saved draft, the editor is clean and the read of that version answers 503
+- **THEN** the panel shows one alert with the fixed text, no text that says the draft is in the editor, the status `The draft is saved as version <n>. It could not be loaded.` and the button Load the draft, which loads the draft when the next read succeeds
+
+### Requirement: The description box shows the whole of a short description — feedback FB-003
+The behaviour pinned by the scenarios below SHALL hold.
+
+#### Scenario: The description box shows the whole of a short description
+- **WHEN** a description of about 200 characters is in the box at 1366 px and at 390 px wide
+- **THEN** the box is tall enough to show all of its text without scrolling inside it (its scrollHeight is not more than its clientHeight), and an empty box is as high as before
