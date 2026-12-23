@@ -12,6 +12,18 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 3.1 | technical | e2e/test_m10_assist_panel.py:242-243 version detail routes use an unencoded hash |
+| Q-002 | open | none | verdict | Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied? |
+| Q-003 | open | none | verdict | Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied? |
+| Q-004 | open | none | verdict | Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied? |
+| Q-005 | open | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
+| Q-006 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
+| Q-007 | open | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
+| Q-008 | open | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
+| Q-009 | open | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
+| Q-010 | open | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
+| Q-011 | open | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
+| Q-012 | open | none | verdict | Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table |
+| Q-013 | open | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
 ---
@@ -35,6 +47,578 @@ Harness note: the red tests and test-support files of this task are frozen. To l
 
 ### Clarifier suggestion
 Edit `e2e/test_m10_assist_panel.py`: on lines 242 and 243 replace `{H1}` with `{H1.replace(':', '%3A')}` and `{H2}` with `{H2.replace(':', '%3A')}` in the two `answer(page, f"flows/{FLOW_ID}/versions/...", ...)` calls, unfreezing only that file for this task.
+
+### Answer
+<!-- write below this line -->
+
+---
+
+## Q-002: Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean)
+
+### Context
+Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `mergeCompose(readCompose(), readOverlay())` runs on the committed files (test-plan.md § O1 to O17)
+\- **THEN** `overlayProblems` answers `[]`; `name` is `ursitoare-e2e`; the services are `ursitoare`, `owner-job`, `postgres`, `keycloak`, `mintkey-broker`, `mintkey-proxy`, `mintkey-vault`, `fakes`, `runner`; no service has `ports`; the 15 `secrets` equal `SECRET_FILES.map((f) => f.name)` in order, each `file` `../.stack-e2e/secrets/<name>`
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test.support.stack.overlay.test.ts::C-5e7430ac the committed overlay merged (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-003: Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value)
+
+### Context
+Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `overlayProblems` runs on 12 edited copies of the merged document (rows O1 to O12 of test-plan.md § O1 to O17; row O5, the last alias removed, now answers `fakes: alias llm.fake.test is missing on egress`), on the config-shaped fixture (O13 too), and on a copy whose `KC_URSITOARE_CLIENT_SECRET`, `SSL_CERT_DIR` and `OWNER_JOB_TENANT_NAME` hold `planted-9f2c` and whose `name` is `ursitoare`
+\- **THEN** each row answers exactly its problem (for example `ursitoare: publishes a port`); the fixture answers `[]`; the planted copy answers `name: project is not ursitoare-e2e`, `mintkey-proxy: SSL_CERT_DIR is not /etc/ursitoare-test-ca` and `owner-job: OWNER_JOB_TENANT_NAME is not E2E tenant`, none containing `planted-9f2c`; `null`, `[]` and `"x"` answer 22 texts (the same rows) and never throw
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test.support.stack.overlay.test.ts::C-f6f4f3ca overlayProblems names the broken (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-004: Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits)
+
+### Context
+Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits) is needs human after round 1.
+
+Scenario:
+\- **WHEN** `e2e/test_m10_assist_panel.py` runs its four tests with mocked answers (test-plan-browser.md § Panel): two rounds into a clean editor; Stop pressed while round 1 is in flight; an editor with unsaved edits; a refused round after a network failure
+\- **THEN** the first shows round 1, then with no click round 2, `Draft ready: version 2 (validated). It is in the editor.` and the editor status `Version 2 saved and validated.` after exactly two posts with different keys; the second makes one post and shows `Stopped after round 1. The latest draft is saved as version 1.`; the third shows the held text and the button, and pressing it gives that editor status; the fourth sends the first post twice with the same key, then shows the fixed text of the refusal and no `sk-secret`
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m10_assist_panel::test_a_network_failure_repeats_the_key_and_a_refusal_has_its_text[chromium] (no proof that it discriminates (no red, audit or generated record)); test_m10_assist_panel::test_stop_ends_after_the_round_in_flight[chromium] (no proof that it discriminates (no red, audit or generated record)); test_m10_assist_panel::test_two_rounds_then_the_saved_draft_is_loaded[chromium] (no proof that it discriminates (no red, audit or generated record)); test_m10_assist_panel::test_unsaved_edits_are_kept_until_the_draft_is_loaded[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-005: Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied?
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile)
+
+### Context
+Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile) is needs human after round 1.
+
+Scenario:
+\- **WHEN** steps 1 to 8 of test-plan-browser.md § Journey run on the fake profile (parts `65`, `66` and `67`)
+\- **THEN** the Policies page reads `1 grant change is not deployed.`, then `All grant changes are deployed.`; the source panel shows `Tokens` `15`; the panel shows round 1 (`L2_UNKNOWN_BLOCK` and `LINT_NO_GRANT` at `/nodes/lookup/uses`), then round 2 (no finding, `Reads private data: /nodes/check/context/0`) and `Draft ready: version 2 (validated). It is in the editor.`; versions 1 (`draft`) and 2 (`validated`) both have `requestedBy` alice and none is `published`; the dry run ends `completed` with `"limit": 7500` in the Output of `check`, which only rule `extract-fact-ap-limit` answers; bob has no section "Describe a flow"; every page passes `assert_accessible` and `assert_layout` at both widths, `watch_csp` finds nothing and ten screenshots exist
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: pass
+Tracing tests: none
+Ignored tests: test_m10_assist::test_an_author_describes_a_flow_and_the_fact_reaches_the_node[chromium] (no proof that it discriminates (no red, audit or generated record))
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-006: Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+- **Criteria:** C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy)
+
+### Context
+Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy) is needs human after round 1.
+
+Scenario:
+\- **WHEN** the delegate's stack run runs `e2e/test_m10_assist.py` on the stack profile, where `ensure_models(page, e2e_profile, key)` creates the provider, key, alias, `default@production` and the alias grant through the pages and the author's and the dry run's calls travel through the real broker, vault and proxy to `llm.fake.test`
+\- **THEN** steps 1 to 8 pass as on the fake profile, each author round finishes within the gateway's 45 s header and 150 s stream budgets, no page, screenshot name or printed line holds a provider key, and the last statement prints `m10-assist: ok`; **STACK-ONLY:** the proof is the delegate's run (test-plan.md § STACK-ONLY)
+
+Why: uncovered: no adequate discriminating test traces it
+Judge: not_verifiable
+Tracing tests: none
+Ignored tests: none
+
+Answer `accept` if the criterion is satisfied as it stands, or `reject` and say why.
+To set the check the fix must pass, end the reason with one sentence WHEN <the situation> THEN <the behaviour you expect>, with WHEN and THEN in capitals: it becomes a scenario of the fix unit. Without one, the fix is checked against the scenario above as it is written.
+
+### Options
+1. accept
+2. reject: <reason>, then WHEN ... THEN ... to set the check
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-007: Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-5e7430ac: not_testable after 1 attempt(s); The criterion checks merged compose file contents (name, services, ports, secrets), which has no browser-visible outcome at the served origin..
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-008: Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-f6f4f3ca: not_testable after 1 attempt(s); overlayProblems is an offline overlay function with no browser-visible outcome; the served page exposes nothing that a Playwright test can drive to observe it.
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-009: Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-c8cf16f4: writer_failed after 2 attempt(s); no answer within 600s.
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+The harness notes below show the test step 5 wrote and why it failed at the head: read them to tell a wrong test from wrong code.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Harness notes
+Harness note: why the test step 5 wrote failed at the head (redacted; paths relative to the repository):
+
+    test_l4_c_c8cf16f4::test_c_c8cf16f4_network_failure_repeats_the_same_key[chromium]:
+      >       _open_describe(page)
+      E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+      E           Call log:
+      E             - waiting for get_by_role("main").get_by_role("link").first
+      e2e/test_l4_c_c8cf16f4.py:121:
+      e2e/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py:632: TimeoutError
+
+Harness note: the last test step 5 wrote, e2e/test_l4_c_c8cf16f4.py (step 5 ended writer_failed; not committed, the file is removed after the run; at most 200 lines and 6,000 characters):
+
+       1  import json
+       2  import os
+       3  import re
+       4
+       5  import pytest
+       6  from playwright.sync_api import Page, expect
+       7
+       8  from conftest import login
+       9
+      10  BASE_URL = os.environ["L4_E2E_BASE_URL"]
+      11
+      12  ROW2 = {
+      13      "requestId": "author_00000000-0000-7000-8000-000000000000",
+      14      "flowId": "ap-limit-check",
+      15      "round": 2,
+      16      "maxRounds": 5,
+      17      "state": "converged",
+      18      "endReason": "clean",
+      19      "outcome": "clean",
+      20      "draft": {
+      21          "hash": "sha256:" + "b" * 64,
+      22          "number": 2,
+      23          "state": "validated",
+      24          "created": True,
+      25          "requestedBy": "u_alice",
+      26      },
+      27      "errors": [],
+      28      "warnings": [],
+      29      "lint": [],
+      30      "truncated": False,
+      31      "capabilities": {
+      32          "reads_untrusted": False,
+      33          "reads_private": True,
+      34          "has_send_or_pay": False,
+      35          "evidence": {
+      36              "reads_untrusted": [],
+      37              "reads_private": [
+      38                  {"at": "/nodes/check/context/0", "tool": "resource://policies/ap-limits"}
+      39              ],
+      40              "has_send_or_pay": [],
+      41          },
+      42      },
+      43      "decisionId": "dec_1",
+      44      "errorCode": None,
+      45  }
+      46
+      47  DESCRIPTION = "Check an amount against the approved limit for the journey"
+      48
+      49
+      50  class Posts:
+      51      def __init__(self, page: Page) -> None:
+      52          self.keys: list[str] = []
+      53          self.count = 0
+      54          self._script: list[str] = []
+      55          self._last = "network"
+      56          page.route("**/author-requests*", self._handle)
+      57
+      58      def script(self, *actions: str) -> None:
+      59          self.keys = []
+      60          self.count = 0
+      61          self._script = list(actions)
+      62          self._last = actions[0]
+      63
+      64      def _handle(self, route, request) -> None:
+      65          self.keys.append(request.headers.get("idempotency-key", ""))
+      66          self.count += 1
+      67          action = self._script.pop(0) if self._script else self._last
+      68          self._last = action
+      69          if action == "network":
+      70              route.abort()
+      71          elif action == "row2":
+      72              route.fulfill(status=200, content_type="application/json", body=json.dumps(ROW2))
+      73          else:
+      74              route.fulfill(
+      75                  status=500,
+      76                  content_type="application/json",
+      77                  body=json.dumps({"error": {"code": "INTERNAL", "message": "m"}}),
+      78              )
+      79
+      80
+      81  def _author(users: dict) -> dict:
+      82      for user in users.values():
+      83          if "author_flow" in user.get("capabilities", []):
+      84              return user
+      85      for name, user in users.items():
+      86          if "alice" in name:
+      87              return user
+      88      return next(iter(users.values()))
+      89
+      90
+      91  def _open_describe(page: Page) -> None:
+      92      page.goto(f"{BASE_URL}/flows")
+      93      new_flow = page.get_by_role("button", name=re.compile("new flow|create flow", re.I))
+      94      if new_flow.count() > 0:
+      95          new_flow.first.click()
+      96          page.get_by_role("textbox").last.fill("retry flow")
+      97          page.get_by_role("button", name=re.compile("create|save", re.I)).last.click()
+      98      form = page.get_by_label("Describe the flow")
+      99      if form.count() == 0:
+     100          flow_link = page.get_by_role("link", name=re.compile("retry flow", re.I))
+     101          if flow_link.count() == 0:
+     102              flow_link = page.get_by_role("main").get_by_role("link")
+     103          flow_link.first.click()
+     104          panel_button = page.get_by_role("button", name="Describe a flow")
+     105          if panel_button.count() > 0:
+     106              panel_button.first.click()
+     107      expect(form).to_be_visible()
+     108
+     109
+     110  def _draft(page: Page) -> None:
+     111      page.get_by_label("Describe the flow").fill(DESCRIPTION)
+     112      page.get_by_role("button", name="Draft the flow").click()
+     113
+     114
+     115  @pytest.mark.l4("C-c8cf16f4")
+     116  def test_c_c8cf16f4_network_failure_repeats_the_same_key(
+     117      page: Page, fresh_state, users
+     118  ) -> None:
+     119      login(page, _author(users))
+     120      _open_describe(page)
+     121      posts = Posts(page)
+     122
+     123      posts.script("network", "row2")
+     124      _draft(page)
+     125      expect(page.get_by_label("Rounds").locator("li")).to_have_count(1)
+     126      expect(page.get_by_role("status").first).to_be_visible()
+     127      assert posts.count == 2, "the failed first post is retried once"
+     128      assert posts.keys[0], "the post carries an idempotency key"
+    … (cut: 14 more lines)
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-010: Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-6a5508e0: writer_failed after 2 attempt(s); no answer within 600s.
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+The harness notes below show the test step 5 wrote and why it failed at the head: read them to tell a wrong test from wrong code.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Harness notes
+Harness note: why the test step 5 wrote failed at the head (redacted; paths relative to the repository):
+
+    test_l4_c_6a5508e0::test_the_description_is_checked_first[chromium]:
+      >       assert authors, "a seeded author with author_flow is required"
+      E       AssertionError: a seeded author with author_flow is required
+      E       assert []
+      e2e/test_l4_c_6a5508e0.py:53: AssertionError
+
+Harness note: the last test step 5 wrote, e2e/test_l4_c_6a5508e0.py (step 5 ended writer_failed; not committed, the file is removed after the run; at most 200 lines and 6,000 characters):
+
+       1  import os
+       2  import re
+       3
+       4  import pytest
+       5  from playwright.sync_api import Page, expect
+       6
+       7  from conftest import login
+       8
+       9  D1 = "M10-JOURNEY-ASSIST: check an amount against the approved limit"
+      10
+      11
+      12  def _field(page: Page):
+      13      return page.get_by_label("Describe the flow").first
+      14
+      15
+      16  def _open_describe(page: Page, origin: str) -> None:
+      17      if page.get_by_label("Describe the flow").count() > 0:
+      18          return
+      19      for path in ("/flows", "/assist", "/describe", "/authoring", "/"):
+      20          page.goto(origin + path)
+      21          if page.get_by_label("Describe the flow").count() > 0:
+      22              return
+      23          entry = (
+      24              page.get_by_role("link", name=re.compile("describe", re.I))
+      25              .or_(page.get_by_role("button", name=re.compile("describe", re.I)))
+      26              .first
+      27          )
+      28          if entry.count() > 0:
+      29              entry.click()
+      30              page.wait_for_timeout(400)
+      31              if page.get_by_label("Describe the flow").count() > 0:
+      32                  return
+      33          flow = page.get_by_role("link", name=re.compile("flow", re.I)).first
+      34          if flow.count() > 0:
+      35              flow.click()
+      36              page.wait_for_timeout(400)
+      37              if page.get_by_label("Describe the flow").count() > 0:
+      38                  return
+      39      expect(_field(page)).to_be_visible(timeout=15000)
+      40
+      41
+      42  @pytest.mark.l4("C-6a5508e0")
+      43  def test_the_description_is_checked_first(
+      44      page: Page, users: dict, fresh_state: None
+      45  ) -> None:
+      46      origin = os.environ["L4_E2E_BASE_URL"]
+      47      authors = [
+      48          user
+      49          for user in users.values()
+      50          if "author_flow" in user.get("capabilities", [])
+      51      ]
+      52      assert authors, "a seeded author with author_flow is required"
+      53      login(page, authors[0])
+      54
+      55      posted = []
+      56      page.on("request", lambda request: posted.append(request.url))
+      57
+      58      _open_describe(page, origin)
+      59      field = _field(page)
+      60      submit = page.get_by_role("button", name="Draft the flow")
+      61
+      62      for text, message in (
+      63          ("", "Describe the flow first."),
+      64          ("   ", "Describe the flow first."),
+      65          ("a" * 8001, "The description is over 8,000 characters. Shorten it."),
+      66          ("a\u0000b", "The description cannot hold a null character."),
+      67      ):
+      68          field.fill(text)
+      69          expect(page.get_by_text("Describe the flow first.")).to_have_count(0)
+      70          expect(
+      71              page.get_by_text("The description is over 8,000 characters. Shorten it.")
+      72          ).to_have_count(0)
+      73          expect(
+      74              page.get_by_text("The description cannot hold a null character.")
+      75          ).to_have_count(0)
+      76          submit.click()
+      77          expect(page.get_by_text(message).first).to_be_visible()
+      78          expect(page.get_by_role("list", name="Rounds")).to_have_count(0)
+      79
+      80      assert not any(
+      81          "/author-requests" in url for url in posted
+      82      ), "the description is checked before any request"
+      83
+      84      for text in ("a" * 8000, D1):
+      85          page.reload()
+      86          _open_describe(page, origin)
+      87          field = _field(page)
+      88          submit = page.get_by_role("button", name="Draft the flow")
+      89          field.fill(text)
+      90          expect(page.get_by_text("Describe the flow first.")).to_have_count(0)
+      91          expect(
+      92              page.get_by_text("The description is over 8,000 characters. Shorten it.")
+      93          ).to_have_count(0)
+      94          expect(
+      95              page.get_by_text("The description cannot hold a null character.")
+      96          ).to_have_count(0)
+      97          submit.click()
+      98          expect(page.get_by_role("list", name="Rounds")).to_be_visible()
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-011: Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-b61f6e36: writer_failed after 1 attempt(s); no answer within 600s.
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-012: Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-feb3e623: writer_failed after 1 attempt(s); no answer within 600s.
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
+
+### Answer
+<!-- write below this line -->
+---
+
+## Q-013: Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table
+
+- **Status:** open
+- **Blocking tasks:** none
+- **Kind:** verdict
+- **Asked:** round 1, verifier
+
+### Context
+After round 1 the verifier cannot decide on its own: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table
+
+Step 5 for C-e7dfdd48: not_testable after 1 attempt(s); STACK-ONLY criterion: its proof is the delegate's run of e2e/test_m10_assist.py on the stack profile (test-plan.md), an external run artifact not observable through a browser test..
+An accept lasts until the criterion's text or its tracing tests change (or a later reject); meanwhile this hold is not asked again, whatever step 5 reports in a later round.
+
+Answer `accept` if the unit can go on as it stands, or `reject` and say why; end the reason with a sentence WHEN ... THEN ... so that a fix unit can be made.
+
+### Options
+1. accept
+2. reject: <reason>
 
 ### Answer
 <!-- write below this line -->
