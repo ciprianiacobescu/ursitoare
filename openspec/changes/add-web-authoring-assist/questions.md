@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | accepted | 3.1 | technical | e2e/test_m10_assist_panel.py:242-243 version detail routes use an unencoded hash |
-| Q-002 | open | none | verdict | Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied? |
+| Q-002 | answered | none | verdict | Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied? |
 | Q-003 | open | none | verdict | Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied? |
 | Q-004 | open | none | verdict | Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied? |
 | Q-005 | open | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
@@ -55,7 +55,8 @@ Edit `e2e/test_m10_assist_panel.py`: on lines 242 and 243 replace `{H1}` with `{
 
 ## Q-002: Criterion C-5e7430ac (stack-overlay › The e2e overlay changes only what the stack run needs › The committed overlay merged over the committed base is clean): accept as satisfied?
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -82,6 +83,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The held test's assertions check every clause of the scenario: overlayProblems on the merged committed files answers [], the name is ursitoare-e2e, the nine services are listed in order, no service has ports and the 15 secrets equal SECRET_FILES names in order with file ../.stack-e2e/secrets/<name>. Reading the committed overlay, the base compose and overlayProblems confirms the merged document satisfies each rule: ports are reset on ursitoare and keycloak, both engine images are the e2e tag, the owner job has E2E tenant and org-a, the proxy has SSL_CERT_DIR, the canary host and the read-only CA mount, fakes carries the four aliases and runner the runner profile, and every secret file ends with /.stack-e2e/secrets/<name>. The only change of this unit to the overlay, URSITOARE_AUTHOR_MODEL_ALIAS on ursitoare, touches no rule, and this unit's new overlay-author test also asserts overlayProblems(merged) is []. The test was held as unchanged from M9 and lacks a red record only for that reason.
 ---
 
 ## Q-003: Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied?
