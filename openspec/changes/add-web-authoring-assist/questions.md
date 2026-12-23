@@ -18,7 +18,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-005 | answered | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
 | Q-006 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
 | Q-007 | answered | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
-| Q-008 | open | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
+| Q-008 | answered | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
 | Q-009 | open | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
@@ -244,7 +244,8 @@ accept C-5e7430ac is not a UI criterion: it checks the merged compose document p
 
 ## Q-008: Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -263,6 +264,7 @@ Answer `accept` if the unit can go on as it stands, or `reject` and say why; end
 
 ### Answer
 <!-- write below this line -->
+accept C-f6f4f3ca checks overlayProblems, an offline function over edited copies of the merged compose document; nothing of it is served to a browser, so no end-to-end test can observe it. The Node test in test/support/stack/overlay.test.ts traces it row by row: the twelve edited copies O1 to O12 each answer exactly one text, O5 answers the llm.fake.test alias text, the config-shaped fixture answers [] and its kek edit answers the O13 text, the planted copy answers the three texts without planted-9f2c, and null, [] and "x" each answer the same 22 texts. The hold can be waived.
 ---
 
 ## Q-009: Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table
