@@ -1,4 +1,4 @@
-# Verification: openspec:add-web-llm-runs-followup-1: NEEDS_HUMAN (round 2)
+# Verification: openspec:add-web-llm-runs-followup-1: PASS (round 3)
 
 traceability: 18/19 criteria covered by a discriminating test
 
@@ -14,17 +14,17 @@ traceability: 18/19 criteria covered by a discriminating test
 
 | Step | Name | Status | Seconds | Note |
 |---|---|---|---|---|
-| 0 | preconditions | ok | 0.3 | base merged: main@ebdedeb912 as ac5a1b89ac (1 commit) |
-| 1 | integrity | ok | 469.0 | 11 sub-checks; scope: 21 changed file(s) |
-| 2 | build | ok | 50.3 |  |
-| 3 | tests | ok | 792.9 |  |
-| 4 | traceability | ok | 0.4 | 18/19 criteria covered |
+| 0 | preconditions | reused | 0.0 | reused (round 2) |
+| 1 | integrity | reused | 0.0 | reused (round 2) |
+| 2 | build | reused | 0.0 | reused (round 2) |
+| 3 | tests | reused | 0.0 | reused (round 2) |
+| 4 | traceability | reused | 0.0 | reused (round 2) |
 | 4a | audit sampling | not_run | 0.0 | audit sampling writes pytest tests only; changed code is not python (the changed Python files are tests or test support: e2e/test_l4_c_3f2b3a3e.py, e2e/test_l4_c_a4af8939.py) |
-| 5 | ui test generation | ok | 23.1 | 2 not_testable; 2 not_testable covered by step 4: notes, no hold (L4-VER-067); 14 carried from the base (L4-VER-086); e2e support files shown to the writer: 1 |
-| 6 | quality | ok | 0.0 | not measured: diff coverage measures python only; changed code outside it: web/src/runs/RunPage.tsx, web/src/runs/llm-call-duration.ts |
-| 8 | s1 judge | ok | 1.0 | 17/19 criteria judged by jev; the state does not fit 450 tokens even without the excerpt |
-| 9 | judge | ok | 1757.9 | 4 call(s) |
-| 10 | aggregation | ok | 0.0 | NEEDS_HUMAN |
+| 5 | ui test generation | reused | 0.0 | reused (round 2) |
+| 6 | quality | reused | 0.0 | reused (round 2) |
+| 8 | s1 judge | reused | 0.0 | reused (round 2) |
+| 9 | judge | reused | 0.0 | reused (round 2) |
+| 10 | aggregation | ok | 0.0 | PASS |
 
 ## Gates
 
@@ -145,13 +145,14 @@ Diff coverage not measured: diff coverage measures python only; changed code out
 
 ## Answers to verdict questions
 
+- Q-003 accept C-a4af8939 by agent (CLAUDECODE): the judge passes the criterion and calls the browser test adequate; only the record that this browser test fails without the change is missing. That was measured by hand on 2026-12-23: test_l4_c_a4af8939, the same file as on this branch, failed 4 of 4 runs without align-content: start (gap 320 px in...
 - Q-001 accept C-46697efe by agent (CLAUDECODE): stack run 21 on this unit's head c59ece5a9, 2026-12-23 12:47 to 12:58 UTC, ran e2e/test_m9_llm.py on the stack profile through the real broker, vault and proxy: it passed and printed m9-llm: ok. The whole browser suite passed (195 passed, 0 failed), exit 11 rungs 1 to 16 are ok in the same run, cont...
 
 ## Criteria
 
 | Id | Criterion | Judge | Result | Reason |
 |---|---|---|---|---|
-| C-a4af8939 | web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top | pass | needs_human | uncovered: the tests that trace it are inadequate or did not pass |
+| C-a4af8939 | web-llm › Cards on the run page keep their content at the top — feedback FB-001 › Cards on the run page keep their content at the top | pass | pass | accepted by agent (CLAUDECODE): the judge passes the criterion and calls the browser test adequate; only the record that this browser test fails without the change is missing. That was measured by hand on 2026-12-23: test_l4_c_a4af8939, the same file as on this branch, failed 4 of 4 runs without ali... |
 | C-3f2b3a3e | web-llm › An LLM call shows how long it took — feedback FB-002 › An LLM call shows how long it took | pass | pass | the judge passed it and a discriminating test passes |
 | C-c5681a4b | web-llm › LLM call views are parsed strictly and read page by page › Parsing, reading pages and refusing a bad item | pass | pass | the judge passed it and a discriminating test passes |
 | C-7f7c6fa2 | web-llm › LLM call views are parsed strictly and read page by page › Texts, badges and the calls of a step | pass | pass | the judge passed it and a discriminating test passes |
