@@ -16,7 +16,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-003 | answered | none | verdict | Criterion C-f6f4f3ca (stack-overlay › The e2e overlay changes only what the stack run needs › Each broken rule names its problem and no value): accept as satisfied? |
 | Q-004 | answered | none | verdict | Criterion C-b61f6e36 (web-authoring › The panel loads only text the server saved and never over unsaved edits › The mocked panel loops, stops and keeps unsaved edits): accept as satisfied? |
 | Q-005 | answered | none | verdict | Criterion C-feb3e623 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey passes on the fake profile): accept as satisfied? |
-| Q-006 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
+| Q-006 | answered | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
 | Q-007 | answered | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
 | Q-008 | answered | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
 | Q-009 | answered | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
@@ -187,7 +187,7 @@ accept The journey test asserts every clause of the scenario on the fake profile
 
 ## Q-006: Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as
 
-- **Status:** open
+- **Status:** answered
 - **Escalated by:** the delegate (claude-fable-5-1 via claude-code): The criterion is STACK-ONLY: its proof is the delegate's run of e2e/test_m10_assist.py on the stack profile against the real broker, vault and proxy, with timing within the gateway budgets and no key in any page, screenshot name or printed line. I cannot run anything, and the repository holds no artifact of that run (the rulings are in a private run directory outside the repository), so I cannot check whether the run happened or passed. Only a person who ran or can run the stack profile can decide this.
 - **Blocking tasks:** none
 - **Kind:** verdict
@@ -215,6 +215,7 @@ To set the check the fix must pass, end the reason with one sentence WHEN <the s
 
 ### Answer
 <!-- write below this line -->
+accept The delegate ran the stack profile on this unit's head c5d4d12ff on 2026-12-23, 00:17 to 00:20 UTC, against the real broker, vault and proxy. The M10 journey passed and printed m10-assist: ok. The whole journey took 5.1 s, so every author round ended far inside the 45 s header and 150 s stream budgets. The journey's own checks that no page and no output directory name holds the provider key passed, and no provider-style key is in the run log. All ten screenshots were looked at and show the described state, with limit 7500 on the run page and no Describe panel for bob. The same run gave 24 of 24 contract rows, all conformance checks and no restart. One older browser test of the tool trust page failed there; this unit changes neither that test nor that page, and it checks a request count without waiting for it.
 ---
 
 ## Q-007: Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table
