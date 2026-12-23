@@ -12,7 +12,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | ID | Status | Blocking | Kind | Question |
 |----|--------|----------|------|----------|
 | Q-001 | answered | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
-| Q-002 | open | none | verdict | Hold H-df5d62b3: UI criterion C-49bdf4a3 has no end-to-end test; see the generated UI tests table |
+| Q-002 | answered | none | verdict | Hold H-df5d62b3: UI criterion C-49bdf4a3 has no end-to-end test; see the generated UI tests table |
 | Q-003 | open | none | verdict | Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table |
 <!-- l4:index:end -->
 
@@ -52,7 +52,7 @@ accept: stack run 20 on this unit's head 8e8226e9e, 2026-12-23 10:37 to 10:42 UT
 
 ## Q-002: Hold H-df5d62b3: UI criterion C-49bdf4a3 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -141,6 +141,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_49bdf4a3.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept: the generated test is wrong, not the code. It looked for a box labelled Flow description, which is the form's label; the text box is named Describe the flow, so it never reached the box. The unit's own browser test for C-49bdf4a3 measures the box empty, filled and cleared at 1366 px and 390 px and passed in the e2e gate and in stack run 20. The screenshots at both widths show the whole description.
 ---
 
 ## Q-003: Hold H-578a33e5: UI criterion C-e7dfdd48 has no end-to-end test; see the generated UI tests table
