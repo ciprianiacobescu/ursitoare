@@ -19,7 +19,7 @@ Do not change question IDs. Commit and push to the l4/… branch to resume the r
 | Q-006 | open | none | verdict | Criterion C-e7dfdd48 (web-authoring › The M10 journey proves describe, draft, fact and refusal in a browser › The journey runs on the stack profile against the real broker, vault and proxy): accept as |
 | Q-007 | answered | none | verdict | Hold H-e13bdefe: UI criterion C-5e7430ac has no end-to-end test; see the generated UI tests table |
 | Q-008 | answered | none | verdict | Hold H-a4dfaf20: UI criterion C-f6f4f3ca has no end-to-end test; see the generated UI tests table |
-| Q-009 | open | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
+| Q-009 | answered | none | verdict | Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table |
 | Q-010 | open | none | verdict | Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table |
 | Q-011 | open | none | verdict | Hold H-155fc760: UI criterion C-b61f6e36 has no end-to-end test; see the generated UI tests table |
 | Q-012 | open | none | verdict | Hold H-b6c8bd25: UI criterion C-feb3e623 has no end-to-end test; see the generated UI tests table |
@@ -269,7 +269,8 @@ accept C-f6f4f3ca checks overlayProblems, an offline function over edited copies
 
 ## Q-009: Hold H-877e8e7e: UI criterion C-c8cf16f4 has no end-to-end test; see the generated UI tests table
 
-- **Status:** open
+- **Status:** answered
+- **Answered by:** the delegate (claude-fable-5-1 via claude-code)
 - **Blocking tasks:** none
 - **Kind:** verdict
 - **Asked:** round 1, verifier
@@ -432,6 +433,7 @@ Harness note: the last test step 5 wrote, e2e/test_l4_c_c8cf16f4.py (step 5 ende
 
 ### Answer
 <!-- write below this line -->
+accept C-c8cf16f4 is traced by the Node test in web/src/assist/rounds.test.ts, which asserts the three runs of the scenario: a network failure then ROW2 makes two posts with the same key k1 and returns [ROW2]; two network failures make two posts with k1 and return no rounds and the second error; a 500 makes one post and returns that error. The production code matches: postWithRetry repeats a post once only for an ApiRequestError with status 0 and code NETWORK_ERROR. The behaviour is also driven in a browser by the fourth test of e2e/test_m10_assist_panel.py, which aborts the first post and asserts two posts with the same key. The generated test failed on its own navigation, waiting for a flow link in main after no flow was created, not on the panel's behaviour. The hold can be waived.
 ---
 
 ## Q-010: Hold H-6ab7c7be: UI criterion C-6a5508e0 has no end-to-end test; see the generated UI tests table
